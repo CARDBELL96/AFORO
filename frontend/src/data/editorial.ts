@@ -1,4 +1,5 @@
-import { PHOTO, unsplash, type Accent, type GenreId } from './events';
+import { EVENTS, type Accent, type GenreId } from './events';
+import { dayParts, formatTime } from '../lib/format';
 
 export interface EditorialCategory {
   id: GenreId;
@@ -52,13 +53,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Bajo profundo, láseres de altura y sesiones 360° donde la percusión afroperuana y los sintetizadores colisionan.',
     sonicDescriptor: 'MODULAR · TECHNO DE ALTURA · SISTEMA 360°',
     gridSpanClass: 'span-7',
-    image: {
-      photo: unsplash(PHOTO.crowdWarm, 1200),
-      poster: '/img/events/altiplano-sound.webp',
-      alt: 'Multitud iluminada por luces cálidas en un concierto nocturno en vivo',
-    },
+    image: EVENTS[7]!.image,
     accent: 'orange',
-    featuredArtistsSample: ['Colectivo Marejada', 'Apu Frequencies', 'Núcleo 3200'],
+    featuredArtistsSample: ['RÜFÜS DU SOL', 'Martin Garrix'],
   },
   {
     id: 'rock-indie',
@@ -67,13 +64,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Shoegaze limeño, post-punk del sur andino, guitarras al límite de saturación y salas íntimas.',
     sonicDescriptor: 'DISTORSIÓN · REVERB · SELLOS INDEPENDIENTES',
     gridSpanClass: 'span-5',
-    image: {
-      photo: unsplash(PHOTO.guitarBacklit, 1000),
-      poster: '/img/events/sotano-distorsion.webp',
-      alt: 'Guitarrista en contraluz sobre escenario con humo y reflectores',
-    },
+    image: EVENTS[0]!.image,
     accent: 'blue',
-    featuredArtistsSample: ['Bruma de Sillar', 'Marea Baja', 'Perros del Misti'],
+    featuredArtistsSample: ['The 1975', 'Cigarettes After Sex', 'Mustard Service'],
   },
   {
     id: 'cumbia-chicha',
@@ -82,13 +75,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Psicodelia amazónica, chicha con enchufe, órgano Farfisa en loop y timbales hasta el amanecer.',
     sonicDescriptor: 'GUITARRA PSICODÉLICA · TIMBAL · TROPICALISMO FUTURISTA',
     gridSpanClass: 'span-4',
-    image: {
-      photo: unsplash(PHOTO.stageTropical, 900),
-      poster: '/img/events/cumbia-cosmica.webp',
-      alt: 'Escenario vibrante con iluminación cálida y público bailando',
-    },
+    image: EVENTS[17]!.image,
     accent: 'lime',
-    featuredArtistsSample: ['Los Mirlos del Futuro', 'Órgano Solar', 'Conjunto Voltaje'],
+    featuredArtistsSample: ['Grupo 5', 'Corazón Serrano', 'Los Mirlos'],
   },
   {
     id: 'urbana',
@@ -97,13 +86,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Barras crudas, beats de club, R&B nocturno y los colectivos que redefinen el galpón y la calle.',
     sonicDescriptor: '808 SUB-BASS · CYPHER EN VIVO · CALDERA 360°',
     gridSpanClass: 'span-4',
-    image: {
-      photo: unsplash(PHOTO.urbanMic, 900),
-      poster: '/img/events/techno-altura.webp',
-      alt: 'Artista urbano en escenario con micrófono bajo haz de luz intensa',
-    },
+    image: EVENTS[5]!.image,
     accent: 'magenta',
-    featuredArtistsSample: ['Killa Bass Collective', 'Sombra 14', 'Norte Crudo'],
+    featuredArtistsSample: ['Bad Bunny', 'Feid'],
   },
   {
     id: 'festivales',
@@ -112,13 +97,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Múltiples escenarios de sol a madrugada entre los acantilados de la costa, el norte y los Andes.',
     sonicDescriptor: 'MULTIESCENARIO · EXPERIENCIA DE JORNADA COMPLETA',
     gridSpanClass: 'span-4',
-    image: {
-      photo: unsplash(PHOTO.festivalLasers, 900),
-      poster: '/img/events/pulso-festival.webp',
-      alt: 'Gran escenario de festival al aire libre con haces de luz cruzando el cielo nocturno',
-    },
+    image: EVENTS[19]!.image,
     accent: 'teal',
-    featuredArtistsSample: ['Pulso Festival', 'Cordillera Magnética', 'Trópico Norte'],
+    featuredArtistsSample: ['Festival de Bandas Ayacuchanas'],
   },
   {
     id: 'cultura',
@@ -127,13 +108,9 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
     subtitle: 'Comparsas en la calle, sesiones electroacústicas en casonas virreinales, cantos amazónicos y teatro sonoro.',
     sonicDescriptor: 'ARQUITECTURA VIVA · PATIOS HISTÓRICOS · AFORO ÍNTIMO',
     gridSpanClass: 'span-8',
-    image: {
-      photo: unsplash(PHOTO.lightInstall, 1200),
-      poster: '/img/events/noche-de-teatro.webp',
-      alt: 'Instalación lumínica y audiencia en espacio cultural contemporáneo',
-    },
+    image: EVENTS[14]!.image,
     accent: 'amber',
-    featuredArtistsSample: ['Illariy Huamán', 'Clara Vértiz', 'Coro Ribereño'],
+    featuredArtistsSample: ['Pelo D’Ambrosio', 'Damaris', 'Eva Ayllón'],
   },
 ];
 
@@ -146,13 +123,9 @@ export const PERU_CITY_SCENES: PeruCityScene[] = [
     headline: 'Acantilado, galpón industrial y circuito nocturno.',
     culturalPerspective:
       'De las casonas republicanas del Centro Histórico a los domos frente al mar en Costa Verde y Barranco, la capital articula grandes aforos con sótanos de culto.',
-    keyVenues: ['Barranco Arena', 'Anfiteatro Parque de la Exposición', 'Explanada del Pulso'],
+    keyVenues: ['Escenario DEMO · Sin recinto confirmado'],
     sonicIdentity: ['Post-punk & Shoegaze', 'Electrónica 360° & Salsa dura', 'Fusión afroperuana contemporánea'],
-    image: {
-      photo: unsplash(PHOTO.bigStage, 1000),
-      poster: '/img/events/pulso-festival.webp',
-      alt: 'Escenario de gran formato iluminado en noche de concierto en Lima',
-    },
+    image: EVENTS[0]!.image,
     accent: 'orange',
   },
   {
@@ -163,13 +136,9 @@ export const PERU_CITY_SCENES: PeruCityScene[] = [
     headline: 'Sillar volcánico, guitarras densas y noches de teatro.',
     culturalPerspective:
       'Al pie del Misti, la escena arequipeña ha consolidado uno de los circuitos de rock alternativo, ruido subterráneo y música de cámara más exigentes y fieles del país.',
-    keyVenues: ['Teatro Municipal de Arequipa', 'La Cripta', 'Patio Cultural Yanahuara'],
+    keyVenues: ['Escenario DEMO · Sin recinto confirmado'],
     sonicIdentity: ['Indie rock volcánico & Shoegaze', 'Garage & Punk de sótano', 'Orquesta joven contemporánea'],
-    image: {
-      photo: unsplash(PHOTO.nightSession, 1000),
-      poster: '/img/events/sotano-distorsion.webp',
-      alt: 'Sesión musical nocturna con iluminación dramática en Arequipa',
-    },
+    image: EVENTS[1]!.image,
     accent: 'cream',
   },
   {
@@ -180,13 +149,9 @@ export const PERU_CITY_SCENES: PeruCityScene[] = [
     headline: 'Electrónica andina, piedra viva y psicodelia de altura.',
     culturalPerspective:
       'Entre hangares industriales y el centro histórico, productores de downtempo, sound systems de altura y artistas visuales transforman los Andes en laboratorios acústicos.',
-    keyVenues: ['Centro de Convenciones Cusco', 'Hangar Apu', 'Foro Valle Sagrado'],
+    keyVenues: ['Escenario DEMO · Sin recinto confirmado'],
     sonicIdentity: ['Downtempo & dub andino', 'Techno a 3 400 metros', 'Experiencias lumínicas'],
-    image: {
-      photo: unsplash(PHOTO.visuals, 1000),
-      poster: '/img/events/altiplano-sound.webp',
-      alt: 'Concierto con visuales proyectados y atmósfera nocturna en Cusco',
-    },
+    image: EVENTS[7]!.image,
     accent: 'teal',
   },
   {
@@ -197,13 +162,9 @@ export const PERU_CITY_SCENES: PeruCityScene[] = [
     headline: 'Brisa norteña, chicha con enchufe y sesiones frente al mar.',
     culturalPerspective:
       'El eje entre el centro de Trujillo y la costa de Huanchaco impulsa festivales al atardecer frente a los caballitos de totora y noches de chicha eléctrica.',
-    keyVenues: ['Explanada Costera Huanchaco', 'Coliseo Norte', 'Casona Orbegoso Viva'],
+    keyVenues: ['Escenario DEMO · Sin recinto confirmado'],
     sonicIdentity: ['Chicha eléctrica & Guitarra surf', 'Bronces tropicales & Funk costero', 'Sesiones sunset'],
-    image: {
-      photo: unsplash(PHOTO.sunsetFest, 1000),
-      poster: '/img/events/chicha-voltaje.webp',
-      alt: 'Público al atardecer frente a escenario abierto en festival costero de Trujillo',
-    },
+    image: EVENTS[2]!.image,
     accent: 'lime',
   },
   {
@@ -214,52 +175,26 @@ export const PERU_CITY_SCENES: PeruCityScene[] = [
     headline: 'Cuerdas contemporáneas, memoria viva y vanguardia serrana.',
     culturalPerspective:
       'Huamanga reinventa su herencia musical con cantautores bilingües (quechua-castellano), arpas procesadas y encuentros íntimos en patios de piedra coloniales.',
-    keyVenues: ['Patio de Piedra San Cristóbal', 'Huamanga Club Cultural', 'Auditorio Los Andes'],
+    keyVenues: ['Escenario DEMO · Sin recinto confirmado'],
     sonicIdentity: ['Canción andina contemporánea', 'Arpa & guitarra ayacuchana', 'Poesía sonora bilingüe'],
-    image: {
-      photo: unsplash(PHOTO.intimate, 1000),
-      poster: '/img/events/noche-de-teatro.webp',
-      alt: 'Escenario íntimo con iluminación cálida y cuerdas en vivo en Ayacucho',
-    },
+    image: EVENTS[3]!.image,
     accent: 'amber',
   },
 ];
 
-export const INITIAL_DEMO_TICKETS: DemoUserTicket[] = [
-  {
-    ticketId: 'AFR-TK-9042',
-    eventId: 'evt-pacifico-nocturno',
-    eventSlug: 'pulso-pacifico',
-    eventTitle: 'Pulso Pacífico: Sesión de Medianoche',
-    artist: 'Colectivo Marejada + Orquesta Abismo',
-    city: 'Lima',
-    venue: 'Barranco Arena',
-    dateFormatted: 'SÁB 14 NOV · 21:00',
-    doorsTime: 'Puertas 19:30',
-    zoneName: 'Pista Pulso (frente a escenario)',
-    seatOrAccess: 'ACCESO GENERAL PISTA · PUERTA B',
-    holderName: 'VALERIA MENDOZA · DEMO',
-    pricePaid: 145,
-    status: 'ACTIVA_DEMO',
-    pulseHash: 'PULSO-LIM-9042-88F1',
-    createdAt: '2026-10-15',
-  },
-  {
-    ticketId: 'AFR-TK-7731',
-    eventId: 'evt-cordillera-fest',
-    eventSlug: 'cordillera-magnetica',
-    eventTitle: 'Festival Cordillera Magnética',
-    artist: '14 artistas en 2 escenarios · Edición Valle & Altura',
-    city: 'Cusco',
-    venue: 'Centro de Convenciones Cusco',
-    dateFormatted: 'SÁB 05 DIC · 15:00',
-    doorsTime: 'Puertas 14:00',
-    zoneName: 'Pase Jornada Completa',
-    seatOrAccess: 'ABONO GENERAL · ACCESO PRINCIPAL',
-    holderName: 'VALERIA MENDOZA · DEMO',
-    pricePaid: 120,
-    status: 'ACTIVA_DEMO',
-    pulseHash: 'PULSO-CUS-7731-42C9',
-    createdAt: '2026-10-12',
-  },
-];
+/** Semillas F2 nuevas. Pases históricos persistidos conservan su instantánea original. */
+export const INITIAL_DEMO_TICKETS: DemoUserTicket[] = [EVENTS[0]!, EVENTS[7]!].map((event, index) => {
+  const dp = dayParts(event.startsAt);
+  const tier = event.tiers[0]!;
+  return {
+    ticketId: `AFR-F2-DEMO-${index + 1}`,
+    eventId: event.id, eventSlug: event.slug, eventTitle: event.title,
+    artist: event.artist, city: event.city, venue: event.venue,
+    dateFormatted: `${dp.weekday} ${dp.day} ${dp.month} · ${formatTime(event.startsAt)}`,
+    doorsTime: event.doors, zoneName: tier.name,
+    seatOrAccess: 'ACCESO SIMULADO · SIN VALIDEZ DE INGRESO',
+    holderName: 'VALERIA MENDOZA · DEMO', pricePaid: tier.price,
+    status: 'ACTIVA_DEMO', pulseHash: `DEMO-F2-${index + 1}`,
+    createdAt: '2026-11-20',
+  };
+});

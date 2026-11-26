@@ -1,0 +1,50 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 100 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    errores_tecnicos...............: 0      0/s
+    latencia_reserva...............: avg=201.17ms med=220.77ms p(95)=252.12ms p(99)=253.94ms max=254.46ms
+    rechazos_aforo.................: 50     158.106566/s
+    reservas_exitosas..............: 50     158.106566/s
+
+    HTTP
+    http_req_duration..............: avg=112.1ms  med=62.96ms  p(95)=249.41ms p(99)=252.79ms max=254.46ms
+      { expected_response:true }...: avg=70ms     med=34.01ms  p(95)=204.98ms p(99)=219.69ms max=222.79ms
+    http_req_failed................: 25.00% 50 out of 200
+    http_reqs......................: 200    632.426265/s
+
+    EXECUTION
+    iteration_duration.............: avg=227.51ms med=242.56ms p(95)=299.81ms p(99)=302.92ms max=305.06ms
+    iterations.....................: 100    316.213133/s
+
+    NETWORK
+    data_received..................: 80 kB  252 kB/s
+    data_sent......................: 63 kB  199 kB/s
+
+
+
+
+running (0m00.3s), 000/100 VUs, 100 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 100 VUs  0m00.3s/1m30s  100/100 iters, 1 per VU

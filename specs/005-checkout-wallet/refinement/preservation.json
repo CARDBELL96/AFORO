@@ -1,0 +1,30 @@
+{
+  "total": 301,
+  "preserved": 280,
+  "modified": [
+    "frontend/src/components/CartDrawer.tsx",
+    "frontend/src/components/CategoriesMosaicSection.tsx",
+    "frontend/src/components/Chrome.tsx",
+    "frontend/src/components/DigitalTicket.tsx",
+    "frontend/src/components/EventCard.tsx",
+    "frontend/src/components/EventQuickModal.tsx",
+    "frontend/src/components/FilterPanel.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/PeruDiscoverySection.tsx",
+    "frontend/src/components/Photo.tsx",
+    "frontend/src/components/PulseCatalogSection.tsx",
+    "frontend/src/components/SearchOverlay.tsx",
+    "frontend/src/components/TicketPicker.tsx",
+    "frontend/src/components/TicketsModal.tsx",
+    "frontend/src/components/VenueStageMap.tsx",
+    "frontend/src/pages/Checkout.tsx",
+    "frontend/src/pages/Confirmation.tsx",
+    "frontend/src/pages/EventDetail.tsx",
+    "frontend/src/pages/Events.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/styles/index.css"
+  ],
+  "missing": [],
+  "testsChanged": [],
+  "publicAssetsChanged": []
+}

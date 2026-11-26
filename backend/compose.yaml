@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aforo
+      POSTGRES_PASSWORD: ${AFORO_DB_PASSWORD:?define AFORO_DB_PASSWORD}
+      POSTGRES_DB: aforo_demo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - aforo_sprint2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aforo -d aforo_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+  redis:
+    image: redis:7.4
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+volumes:
+  aforo_sprint2:

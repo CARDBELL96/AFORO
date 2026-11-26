@@ -89,7 +89,7 @@ export function CategoriesMosaicSection({
                       <span className="aforo-cat-card__index">[{cat.index}]</span>
                       <span className="aforo-cat-card__descriptor">{cat.sonicDescriptor}</span>
                       <span className="aforo-cat-card__count">
-                        {count} {count === 1 ? 'FECHA DEMO' : 'FECHAS DEMO'}
+                        {count} {count === 1 ? 'PROPUESTA' : 'PROPUESTAS'}
                       </span>
                     </div>
 

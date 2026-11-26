@@ -1,0 +1,1330 @@
+{
+  "routes": [
+    {
+      "slug": "the-1975-aforo-sessions",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "mustard-service",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "los-vaguens",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "arena",
+      "blocks": 32,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "auditorium",
+      "blocks": 15,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "width": 1440,
+      "document": 1440,
+      "canvasWidth": 744,
+      "canvasScrollWidth": 744,
+      "canvasHeight": 380,
+      "canvasScrollHeight": 380,
+      "template": "open-air",
+      "blocks": 18,
+      "sticky": {
+        "nav": 100,
+        "panel": 116
+      }
+    },
+    {
+      "slug": "the-1975-aforo-sessions",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mustard-service",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-vaguens",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "width": 768,
+      "document": 768,
+      "canvasWidth": 681,
+      "canvasScrollWidth": 681,
+      "canvasHeight": 348,
+      "canvasScrollHeight": 348,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 768,
+        "scroll": 768,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "the-1975-aforo-sessions",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mustard-service",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-vaguens",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "width": 390,
+      "document": 390,
+      "canvasWidth": 332,
+      "canvasScrollWidth": 332,
+      "canvasHeight": 170,
+      "canvasScrollHeight": 170,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 390,
+        "scroll": 390,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "the-1975-aforo-sessions",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mustard-service",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-vaguens",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "arena",
+      "blocks": 32,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "auditorium",
+      "blocks": 15,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "width": 360,
+      "document": 360,
+      "canvasWidth": 302,
+      "canvasScrollWidth": 302,
+      "canvasHeight": 154,
+      "canvasScrollHeight": 154,
+      "template": "open-air",
+      "blocks": 18,
+      "panel": {
+        "width": 360,
+        "scroll": 360,
+        "primary": 784,
+        "total": 734
+      }
+    }
+  ],
+  "errors": [],
+  "templates": [
+    "arena",
+    "auditorium",
+    "open-air"
+  ]
+}

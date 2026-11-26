@@ -1,0 +1,13 @@
+{
+  "frontend/src/pages/Home.tsx": "cbd5aa27dc8a8c28ed41d246ac9b15d53fd1065e20bbbfa0fd87ac6e583d74c6",
+  "frontend/src/styles/home.css": "a906a363b9a18e249ec202c14907a88638dcc9db3882a00f0532331ad014b5ee",
+  "frontend/src/lib/hero.ts": "b23c2854dfc3f2d03cf1073078ee8e325b575da08b1125f9239375bfca11b675",
+  "frontend/src/lib/hero.test.ts": "976f942cc5d9c41e3c21823453ff3b6481fe4620862c0bf75e8beb1217bf72dc",
+  "frontend/src/styles/base.css": "745b8f68be47bdf47de4668765dc3f6ddf9c8f26fad63bfa5b853b8e9a5729db",
+  "frontend/src/styles/chrome.css": "f1436844644ba1042dbb824457e67c534198e1b4cf3f43aa8e2eae2175f601b3",
+  "frontend/src/styles/editorial.css": "04675ecb061dca7196e9d2ee7a55f1b70bf30fd4bef5165603a3dda71dcd83dd",
+  "frontend/src/styles/explore.css": "a0b4934b52a945810ed26175867e6ad3262936e7c9c0a5f16b2619bed0dde3ef",
+  "frontend/src/styles/regression.test.ts": "d3e2c5a4b37c30fe7fa53e133c96b5407f62fff6af3d5f492a1b25fa8b35e9ca",
+  "frontend/src/lib/store.tsx": "398ee383eb418bc8274bc130ba1cc6c36e31509b02c728930281a1adf347b6ae",
+  "docs/diagramas-exportados/aforo-enfoque-general.png": "dbc653adad9405efd9437edb0304268ac0b3f8079283afc3f81bfc302ac9a68c"
+}

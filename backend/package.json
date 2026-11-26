@@ -1,0 +1,32 @@
+{
+  "name": "aforo-api-core",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run build && jest --runInBand --coverage",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "setup": "tsx scripts/setup.ts",
+    "check": "npm test",
+    "cache:invalidate": "tsx scripts/invalidate-catalog.ts",
+    "build:deploy": "npm run build && tsx scripts/export-demo.ts",
+    "db:migrate": "node dist/db/deploy.js migrate",
+    "db:deploy": "node dist/db/deploy.js deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.23.1",
+    "redis": "^5.12.4",
+    "swagger-ui-dist": "^5.36.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "jest": "^30.5.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

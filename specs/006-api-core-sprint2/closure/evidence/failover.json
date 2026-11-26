@@ -1,0 +1,35 @@
+{
+  "before": {
+    "enabled": true,
+    "requests": 1616,
+    "hits": 1606,
+    "misses": 10,
+    "readFailures": 4,
+    "writeFailures": 0,
+    "sourceLoads": 10,
+    "coalesced": 0
+  },
+  "during": {
+    "enabled": true,
+    "requests": 1617,
+    "hits": 1606,
+    "misses": 11,
+    "readFailures": 5,
+    "writeFailures": 0,
+    "sourceLoads": 11,
+    "coalesced": 0
+  },
+  "after": {
+    "enabled": true,
+    "requests": 1622,
+    "hits": 1607,
+    "misses": 15,
+    "readFailures": 8,
+    "writeFailures": 0,
+    "sourceLoads": 15,
+    "coalesced": 0
+  },
+  "events": 20,
+  "seedInvalidation": true,
+  "recovered": true
+}

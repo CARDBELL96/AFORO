@@ -59,6 +59,8 @@ export type Match =
   | { name: 'home' }
   | { name: 'events' }
   | { name: 'event'; slug: string }
+  | { name: 'checkout' }
+  | { name: 'confirmation'; orderId: string }
   | { name: 'notfound' };
 
 export function matchRoute(path: string): Match {
@@ -66,6 +68,9 @@ export function matchRoute(path: string): Match {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (clean === '/') return { name: 'home' };
   if (clean === '/eventos') return { name: 'events' };
+  if (clean === '/checkout') return { name: 'checkout' };
+  const order = /^\/compra\/(AFR-ORDER-[a-zA-Z0-9-]+)$/.exec(clean);
+  if (order?.[1]) return { name: 'confirmation', orderId: order[1] };
   const m = /^\/eventos\/([a-z0-9-]+)$/.exec(clean);
   if (m && m[1]) return { name: 'event', slug: m[1] };
   return { name: 'notfound' };

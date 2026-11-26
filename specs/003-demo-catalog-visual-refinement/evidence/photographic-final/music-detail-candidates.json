@@ -1,0 +1,427 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "pages": {
+      "197293167": {
+        "pageid": 197293167,
+        "ns": 6,
+        "title": "File:A close view of a vintage guitar amplifier.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 12425200,
+            "width": 6016,
+            "height": 4016,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg/1280px-A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1280,
+            "thumbheight": 854,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg/3840px-A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg/1280px-A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1280,
+              "height": 854,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg/3840px-A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:A_close_view_of_a_vintage_guitar_amplifier.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/197293167",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-08-12 09:42:45",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "A close view of a vintage guitar amplifier",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Guitar amps|Marshall amplifiers|Self-published work",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "A close view of a vintage audio amplifier displaying various knobs for speed, intensity, presence, bass, middle, treble, and volume. The device is resting on a black surface in a sound studio.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2020-07-05 11:18:09",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Shixart1985\" title=\"User:Shixart1985\">Shixart1985</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY 2.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution 2.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by/2.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-2.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "186238979": {
+        "pageid": 186238979,
+        "ns": 6,
+        "title": "File:Live band performing on stage at night during a music festival in an outdoor venue.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 12051835,
+            "width": 6048,
+            "height": 4024,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg/1280px-Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1280,
+            "thumbheight": 852,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg/3840px-Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg/1280px-Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1280,
+              "height": 852,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg/3840px-Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/186238979",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-03-15 19:57:13",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Live band performing on stage at night during a music festival in an outdoor venue",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Musicians|Festivals|Music performances|Self-published work",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "A vibrant music festival atmosphere features a live band playing on stage. The crowd enjoys the energetic performance under colorful lights, creating a lively ambiance.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2025-08-01 23:13:51",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Shixart1985\" title=\"User:Shixart1985\">Shixart1985</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY 2.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution 2.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by/2.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-2.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "190017920": {
+        "pageid": 190017920,
+        "ns": 6,
+        "title": "File:Musician performs on stage with electric guitar during live concert at local venue in evening light.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 1704199,
+            "width": 2300,
+            "height": 1530,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg/1280px-Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1280,
+            "thumbheight": 851,
+            "responsiveUrls": {
+              "2": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg/1280px-Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1280,
+              "height": 851,
+              "srcset": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Musician_performs_on_stage_with_electric_guitar_during_live_concert_at_local_venue_in_evening_light.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/190017920",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-04-22 10:02:39",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Musician performs on stage with electric guitar during live concert at local venue in evening light",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Music festivals|Concerts|Music performances|Self-published work",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "A musician plays an electric guitar passionately while performing on stage. The venue is filled with energy as the audience enjoys the live music experience late in the evening.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2025-07-12 23:18:44",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Shixart1985\" title=\"User:Shixart1985\">Shixart1985</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY 2.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution 2.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by/2.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-2.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      "187457169": {
+        "pageid": 187457169,
+        "ns": 6,
+        "title": "File:Vibrant drum kit illuminated with blue lighting at a live music event in an indoor venue.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "size": 21452716,
+            "width": 6016,
+            "height": 4016,
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg/1280px-Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1280,
+            "thumbheight": 854,
+            "responsiveUrls": {
+              "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg/3840px-Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg/1280px-Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1280,
+              "height": 854,
+              "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg/3840px-Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187457169",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-03-30 06:23:56",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Vibrant drum kit illuminated with blue lighting at a live music event in an indoor venue",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Musicians|Musical instruments|Drums|Self-published work|Music recording",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "A dynamic drum kit takes center stage, glowing with blue lights. Microphones surround the setup, preparing for an energetic performance in a bustling indoor setting.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2022-02-18 18:02:54",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:Shixart1985\" title=\"User:Shixart1985\">Shixart1985</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY 2.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution 2.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by/2.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-2.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

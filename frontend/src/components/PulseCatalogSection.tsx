@@ -1,3 +1,4 @@
+import { publicLabel } from '../lib/presentation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GENRES, type GenreId } from '../data/events';
 import { Link } from '../router';
@@ -12,14 +13,13 @@ import {
 } from '../lib/filters';
 import { dayParts, formatPrice, formatTime } from '../lib/format';
 import { useStore } from '../lib/store';
-import { EditorialCard, saleBadgeClass } from './EventCard';
+import { DemoNotice, EditorialCard, saleBadgeClass } from './EventCard';
 import { Icon } from './Icon';
 
-const CITY_TABS = ['TODAS', 'Lima', 'Arequipa', 'Cusco', 'Trujillo', 'Ayacucho', 'Máncora', 'Iquitos', 'Cajamarca', 'Huancayo'];
+const CITY_TABS = ['TODAS', 'Lima', 'Arequipa', 'Cusco', 'Trujillo', 'Ayacucho', 'Iquitos', 'Huancayo'];
 
 const MONTH_OPTIONS = [
   { value: 'TODOS', label: 'Toda la temporada' },
-  { value: '2026-10', label: 'Octubre 2026' },
   { value: '2026-11', label: 'Noviembre 2026' },
   { value: '2026-12', label: 'Diciembre 2026' },
   { value: '2027-01', label: 'Enero 2027' },
@@ -106,7 +106,7 @@ export function PulseCatalogSection({
         {/* Cabecera Editorial de Sección */}
         <div className="aforo-section__header">
           <div className="aforo-section__header-left">
-            <span className="aforo-section__index">01 // CARTELERA OFICIAL (DEMO)</span>
+            <span className="aforo-section__index">01 // CARTELERA · PROPUESTAS FICTICIAS</span>
             <h2 id="catalog-heading" className="aforo-section__title">
               PROGRAMACIÓN EN PULSO
             </h2>
@@ -353,14 +353,15 @@ export function PulseCatalogSection({
                         <strong className="aforo-ledger__date">
                           {dp.weekday} {dp.day} {dp.month} · {formatTime(event.startsAt)}
                         </strong>
-                        <span className="aforo-ledger__doors">{event.doors}</span>
+                        <span className="aforo-ledger__doors">{publicLabel(event.doors)}</span>
                       </div>
 
                       <div className="aforo-ledger__main-col">
-                        <span className="aforo-ledger__artist">{event.artist}</span>
+                        <DemoNotice />
+                        <span className="aforo-ledger__artist">{publicLabel(event.artist)}</span>
                         <h3 className="aforo-ledger__title">
                           <Link to={`/eventos/${event.slug}`} newTab>
-                            {event.title}
+                            {publicLabel(event.title)}
                           </Link>
                         </h3>
                         <span className="aforo-ledger__cat">{genreLabel(event.genre)}</span>
@@ -369,14 +370,14 @@ export function PulseCatalogSection({
                       <div className="aforo-ledger__venue-col">
                         <strong className="aforo-ledger__city">{event.city}</strong>
                         <span className="aforo-ledger__venue">
-                          {event.venue} ({event.district})
+                          {publicLabel(event.venue)} ({event.district})
                         </span>
                         <span className="aforo-ledger__coords">{event.coordinates}</span>
                       </div>
 
                       <div className="aforo-ledger__zones-col">
                         <span className={`aforo-badge ${saleBadgeClass(event.sale)}`}>
-                          {event.saleLabel}
+                          {publicLabel(event.saleLabel)}
                         </span>
                         <span className="aforo-ledger__zones-count">
                           {openTiers} de {event.tiers.length} sectores activos

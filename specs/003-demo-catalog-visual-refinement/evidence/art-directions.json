@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "the-1975-aforo-sessions",
+    "artist": "The 1975",
+    "motif": "window",
+    "city": "Lima",
+    "date": "2026-11-27",
+    "price": 180
+  },
+  {
+    "slug": "cigarettes-after-sex",
+    "artist": "Cigarettes After Sex",
+    "motif": "haze",
+    "city": "Arequipa",
+    "date": "2026-11-28",
+    "price": 150
+  },
+  {
+    "slug": "mustard-service",
+    "artist": "Mustard Service",
+    "motif": "cassette",
+    "city": "Trujillo",
+    "date": "2026-11-29",
+    "price": 85
+  },
+  {
+    "slug": "los-vaguens",
+    "artist": "Los Vaguens",
+    "motif": "zine",
+    "city": "Ayacucho",
+    "date": "2026-12-04",
+    "price": 45
+  },
+  {
+    "slug": "coldplay-colors-experience",
+    "artist": "Coldplay",
+    "motif": "ribbons",
+    "city": "Lima",
+    "date": "2026-12-05",
+    "price": 240
+  },
+  {
+    "slug": "bad-bunny-urban-night",
+    "artist": "Bad Bunny",
+    "motif": "city",
+    "city": "Lima",
+    "date": "2026-12-06",
+    "price": 220
+  },
+  {
+    "slug": "feid-ferxxo-session",
+    "artist": "Feid",
+    "motif": "greenhouse",
+    "city": "Arequipa",
+    "date": "2026-12-11",
+    "price": 160
+  },
+  {
+    "slug": "rufus-du-sol-after-dark",
+    "artist": "RÜFÜS DU SOL",
+    "motif": "dunes",
+    "city": "Cusco",
+    "date": "2026-12-12",
+    "price": 170
+  },
+  {
+    "slug": "martin-garrix-electronic-night",
+    "artist": "Martin Garrix",
+    "motif": "prism",
+    "city": "Lima",
+    "date": "2026-12-13",
+    "price": 180
+  },
+  {
+    "slug": "mon-laferte-noche-de-autor",
+    "artist": "Mon Laferte",
+    "motif": "flower",
+    "city": "Cusco",
+    "date": "2026-12-04",
+    "price": 110
+  },
+  {
+    "slug": "grupo-5-fiesta-nortena",
+    "artist": "Grupo 5",
+    "motif": "brass",
+    "city": "Trujillo",
+    "date": "2026-11-27",
+    "price": 70
+  },
+  {
+    "slug": "corazon-serrano-en-vivo",
+    "artist": "Corazón Serrano",
+    "motif": "fan",
+    "city": "Huancayo",
+    "date": "2026-11-28",
+    "price": 65
+  },
+  {
+    "slug": "armonia-10-noche-de-cumbia",
+    "artist": "Armonía 10",
+    "motif": "keys",
+    "city": "Arequipa",
+    "date": "2026-11-29",
+    "price": 60
+  },
+  {
+    "slug": "daniela-darcourt-salsa-night",
+    "artist": "Daniela Darcourt",
+    "motif": "stairs",
+    "city": "Lima",
+    "date": "2026-12-11",
+    "price": 90
+  },
+  {
+    "slug": "eva-ayllon-raices-del-peru",
+    "artist": "Eva Ayllón",
+    "motif": "strings",
+    "city": "Lima",
+    "date": "2026-11-28",
+    "price": 100
+  },
+  {
+    "slug": "pelo-dambrosio-sonidos-andinos",
+    "artist": "Pelo D'Ambrosio",
+    "motif": "ridge",
+    "city": "Huancayo",
+    "date": "2026-12-05",
+    "price": 55
+  },
+  {
+    "slug": "damaris-encuentro-andino",
+    "artist": "Damaris",
+    "motif": "weave",
+    "city": "Ayacucho",
+    "date": "2026-12-06",
+    "price": 50
+  },
+  {
+    "slug": "los-mirlos-psicodelia-amazonica",
+    "artist": "Los Mirlos",
+    "motif": "leaves",
+    "city": "Iquitos",
+    "date": "2026-12-12",
+    "price": 65
+  },
+  {
+    "slug": "mar-de-copas-rock-peruano",
+    "artist": "Mar de Copas",
+    "motif": "rain",
+    "city": "Arequipa",
+    "date": "2026-12-18",
+    "price": 80
+  },
+  {
+    "slug": "festival-bandas-ayacuchanas",
+    "artist": "Festival de Bandas Ayacuchanas",
+    "motif": "collage",
+    "city": "Ayacucho",
+    "date": "2026-12-19",
+    "price": 35
+  }
+]

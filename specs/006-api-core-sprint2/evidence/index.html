@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFORO · Evidencias del Sprint 2</title>
+<style>
+body{margin:auto;padding:32px;max-width:1200px;background:#101114;color:#f4f0e8;font:16px/1.6 system-ui}a{color:#d8f36a}nav{display:flex;gap:18px;flex-wrap:wrap}figure{margin:28px 0}img{display:block;max-width:100%;height:auto;border-radius:8px}figcaption{margin-top:8px}
+</style>
+<h1>AFORO · Sprint 2</h1>
+<p>Reserva transaccional, pago simulado, boleto firmado y validación en línea.</p>
+<nav><a href="../quickstart.md">Guía de exposición</a><a href="report.md">Informe y matriz</a><a href="coverage-html/index.html">Cobertura Jest</a><a href="rest.json">Prueba REST</a><a href="postgres.txt">PostgreSQL</a><a href="k6/runs.json">Datos k6</a></nav>
+<figure><img src="k6/contencion.svg" alt="Latencia p95 y resultados por escalón"><figcaption>Los seis escalones de contención local.</figcaption></figure>
+<figure><a href="swagger.png"><img loading="lazy" src="swagger.png" alt="Rutas REST en Swagger"></a><figcaption>Swagger UI con el contrato de API Core.</figcaption></figure>
+<figure><a href="checkout-core.png"><img loading="lazy" src="checkout-core.png" alt="Checkout conectado a API Core"></a><figcaption>Pago simulado con reserva de PostgreSQL.</figcaption></figure>
+<figure><a href="wallet-core.png"><img loading="lazy" src="wallet-core.png" alt="Boleto emitido en AFORO Wallet"></a><figcaption>Boleto individual emitido por Tickets.</figcaption></figure>
+<figure><a href="qr-core.png"><img loading="lazy" src="qr-core.png" alt="QR firmado ampliado en Wallet"></a><figcaption>QR ampliado decodificado en la prueba de navegador.</figcaption></figure>
+</html>

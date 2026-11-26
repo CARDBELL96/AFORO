@@ -1,0 +1,29 @@
+{
+  "routes": [
+    "/metrics/cache",
+    "/health",
+    "/api/v1/catalog/events",
+    "/api/v1/identity/demo-session",
+    "/api/v1/reservations/hold",
+    "/api/v1/reservations",
+    "/api/v1/payments/demo",
+    "/api/v1/access/validate-entry"
+  ],
+  "catalogProposals": 20,
+  "reservation": {
+    "id": "cbea7057-c101-4a1e-bfa1-270ad91df407",
+    "status": "PENDING_PAYMENT",
+    "expiresAt": "2026-11-26T01:14:44.391Z",
+    "quantity": 2
+  },
+  "simulated": true,
+  "orderId": "9e339776-092d-424c-a761-cbbc48fad25b",
+  "totalCents": 36000,
+  "tickets": [
+    "9a5ef808-e177-4e5d-92ba-3eaccf69e574",
+    "17c008b7-93d9-48e1-a85e-92294651a008"
+  ],
+  "admission": true,
+  "repeatedAdmission": false,
+  "idempotent": true
+}

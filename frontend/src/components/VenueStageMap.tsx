@@ -1,288 +1,32 @@
-import type { AforoEvent, TicketTier } from '../data/events';
+import { publicLabel } from '../lib/presentation';
+import { useState, useId, type CSSProperties } from 'react';
+import type { AforoEvent } from '../data/events';
+import { EVENT_PHOTOGRAPHY } from '../data/photography';
+import { displayTier, planBlocks, sectorColor, templateLabel, venueConfig } from '../lib/venue';
 import { formatPrice } from '../lib/format';
-
-interface VenueStageMapProps {
-  event: AforoEvent;
-  selectedTierId: string;
-  onSelectTier: (tierId: string) => void;
-}
-
-/**
- * Plano acústico interactivo del recinto (SVG).
- * Toma el diagrama espacial en trapecios de Gemini y lo tiñe dinámicamente con
- * el acento de color del evento (`var(--acc)`), sincronizado en ambas direcciones
- * con los botones accesibles por teclado y con el talón de entradas de Claude.
- */
-export function VenueStageMap({ event, selectedTierId, onSelectTier }: VenueStageMapProps) {
-  const tiers = event.tiers;
-  const frontTier: TicketTier | undefined = tiers[0];
-  const midTier: TicketTier | undefined = tiers[1];
-  const upperTier: TicketTier | undefined = tiers[2];
-
-  const getZoneStyle = (tier: TicketTier | undefined, isSelected: boolean) => {
-    if (!tier || tier.status === 'sold_out') {
-      return {
-        fill: 'rgba(36, 38, 43, 0.55)',
-        stroke: 'rgba(166, 166, 173, 0.25)',
-        text: '#A6A6AD',
-      };
-    }
-    if (isSelected) {
-      return {
-        fill: 'rgba(255, 85, 56, 0.26)',
-        stroke: 'var(--acc)',
-        text: '#F4F0E8',
-      };
-    }
-    if (tier.status === 'few') {
-      return {
-        fill: 'rgba(216, 243, 106, 0.12)',
-        stroke: '#D8F36A',
-        text: '#D8F36A',
-      };
-    }
-    return {
-      fill: 'rgba(244, 240, 232, 0.06)',
-      stroke: 'rgba(244, 240, 232, 0.32)',
-      text: '#F4F0E8',
-    };
-  };
-
-  const frontStyle = getZoneStyle(frontTier, selectedTierId === frontTier?.id);
-  const midStyle = getZoneStyle(midTier, selectedTierId === midTier?.id);
-  const upperStyle = getZoneStyle(upperTier, selectedTierId === upperTier?.id);
-
-  return (
-    <div className="aforo-stage-map" data-accent={event.accent} aria-label={`Mapa de sectores para ${event.venue}`}>
-      <div className="aforo-stage-map__header">
-        <div>
-          <span className="aforo-mono-tag">PLANO ACÚSTICO DE RECINTO</span>
-          <p className="aforo-stage-map__venue-name">
-            {event.venue} · {event.city}
-          </p>
-        </div>
-        <div className="aforo-stage-map__legend" aria-hidden="true">
-          <span className="aforo-stage-map__legend-item">
-            <i className="legend-swatch legend-swatch--selected" /> Activo
-          </span>
-          <span className="aforo-stage-map__legend-item">
-            <i className="legend-swatch legend-swatch--lime" /> Últimos
-          </span>
-          <span className="aforo-stage-map__legend-item">
-            <i className="legend-swatch legend-swatch--soldout" /> Agotado
-          </span>
-        </div>
-      </div>
-
-      <div className="aforo-stage-map__canvas">
-        <svg aria-hidden="true" viewBox="0 0 560 360" className="aforo-stage-map__svg">
-          {/* Líneas de eje y cobertura acústica */}
-          <line x1="280" y1="10" x2="280" y2="350" stroke="rgba(244,240,232,0.07)" strokeDasharray="4 4" />
-          <circle cx="280" cy="60" r="240" fill="none" stroke="rgba(244,240,232,0.05)" />
-          <circle cx="280" cy="60" r="165" fill="none" stroke="rgba(244,240,232,0.06)" />
-
-          {/* ESCENARIO / TARIMA PRINCIPAL */}
-          <g>
-            <path d="M 165 22 L 395 22 L 375 74 L 185 74 Z" fill="#101114" stroke="var(--acc)" strokeWidth="2" />
-            <line x1="200" y1="30" x2="360" y2="30" stroke="#D8F36A" strokeWidth="2" />
-            <text
-              x="280"
-              y="51"
-              textAnchor="middle"
-              fill="#F4F0E8"
-              fontFamily="JetBrains Mono, monospace"
-              fontSize="11"
-              fontWeight="700"
-              letterSpacing="2"
-            >
-              ESCENARIO // TARIMA PRINCIPAL
-            </text>
-            <text
-              x="280"
-              y="66"
-              textAnchor="middle"
-              fill="#A6A6AD"
-              fontFamily="JetBrains Mono, monospace"
-              fontSize="8.5"
-            >
-              L-ACOUSTICS LINE ARRAY · 102 dB SPL
-            </text>
-          </g>
-
-          {/* ZONA 01: FRENTE / PISTA */}
-          {frontTier && (
-            <g
-              className={`aforo-stage-map__zone ${
-                frontTier.status === 'sold_out' ? 'is-disabled' : 'is-interactive'
-              }`}
-              onClick={() => {
-                if (frontTier.status !== 'sold_out') onSelectTier(frontTier.id);
-              }}
-            >
-              <path
-                d="M 145 92 L 415 92 L 440 168 L 120 168 Z"
-                fill={frontStyle.fill}
-                stroke={frontStyle.stroke}
-                strokeWidth={selectedTierId === frontTier.id ? '2.5' : '1.5'}
-              />
-              <text
-                x="280"
-                y="126"
-                textAnchor="middle"
-                fill={frontStyle.text}
-                fontFamily="Big Shoulders Display, Inter Display, sans-serif"
-                fontSize="19"
-                fontWeight="800"
-                letterSpacing="1"
-              >
-                01 · {frontTier.name.toUpperCase()}
-              </text>
-              <text
-                x="280"
-                y="148"
-                textAnchor="middle"
-                fill={frontStyle.text}
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="11"
-                fontWeight="600"
-              >
-                {formatPrice(frontTier.price)} ·{' '}
-                {frontTier.status === 'sold_out' ? 'AGOTADO' : `${frontTier.remaining}% LIBRE`}
-              </text>
-            </g>
-          )}
-
-          {/* ZONA 02: MEDIO / PLATEA */}
-          {midTier && (
-            <g
-              className={`aforo-stage-map__zone ${
-                midTier.status === 'sold_out' ? 'is-disabled' : 'is-interactive'
-              }`}
-              onClick={() => {
-                if (midTier.status !== 'sold_out') onSelectTier(midTier.id);
-              }}
-            >
-              <path
-                d="M 105 182 L 455 182 L 485 260 L 75 260 Z"
-                fill={midStyle.fill}
-                stroke={midStyle.stroke}
-                strokeWidth={selectedTierId === midTier.id ? '2.5' : '1.5'}
-              />
-              <text
-                x="280"
-                y="218"
-                textAnchor="middle"
-                fill={midStyle.text}
-                fontFamily="Big Shoulders Display, Inter Display, sans-serif"
-                fontSize="19"
-                fontWeight="800"
-                letterSpacing="1"
-              >
-                02 · {midTier.name.toUpperCase()}
-              </text>
-              <text
-                x="280"
-                y="240"
-                textAnchor="middle"
-                fill={midStyle.text}
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="11"
-                fontWeight="600"
-              >
-                {formatPrice(midTier.price)} ·{' '}
-                {midTier.status === 'sold_out' ? 'AGOTADO' : `${midTier.remaining}% LIBRE`}
-              </text>
-            </g>
-          )}
-
-          {/* ZONA 03: SUPERIOR / GALERÍA */}
-          {upperTier ? (
-            <g
-              className={`aforo-stage-map__zone ${
-                upperTier.status === 'sold_out' ? 'is-disabled' : 'is-interactive'
-              }`}
-              onClick={() => {
-                if (upperTier.status !== 'sold_out') onSelectTier(upperTier.id);
-              }}
-            >
-              <path
-                d="M 65 274 L 495 274 L 515 340 L 45 340 Z"
-                fill={upperStyle.fill}
-                stroke={upperStyle.stroke}
-                strokeWidth={selectedTierId === upperTier.id ? '2.5' : '1.5'}
-              />
-              <text
-                x="280"
-                y="306"
-                textAnchor="middle"
-                fill={upperStyle.text}
-                fontFamily="Big Shoulders Display, Inter Display, sans-serif"
-                fontSize="18"
-                fontWeight="800"
-                letterSpacing="1"
-              >
-                03 · {upperTier.name.toUpperCase()}
-              </text>
-              <text
-                x="280"
-                y="326"
-                textAnchor="middle"
-                fill={upperStyle.text}
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="10.5"
-                fontWeight="600"
-              >
-                {formatPrice(upperTier.price)} ·{' '}
-                {upperTier.status === 'sold_out' ? 'SECTOR AGOTADO' : `${upperTier.remaining}% LIBRE`}
-              </text>
-            </g>
-          ) : (
-            <g>
-              <rect
-                x="185"
-                y="282"
-                width="190"
-                height="46"
-                fill="#101114"
-                stroke="rgba(244,240,232,0.18)"
-              />
-              <text
-                x="280"
-                y="309"
-                textAnchor="middle"
-                fill="#A6A6AD"
-                fontFamily="JetBrains Mono, monospace"
-                fontSize="10"
-              >
-                CONSOLA FOH & CONTROL LUMÍNICO
-              </text>
-            </g>
-          )}
-        </svg>
-      </div>
-
-      {/* Botones accesibles por teclado sincronizados con el mapa */}
-      <div className="aforo-stage-map__quick-buttons" role="group" aria-label="Seleccionar sector del mapa">
-        {tiers.map((t, idx) => {
-          const isSelected = selectedTierId === t.id;
-          const isSoldOut = t.status === 'sold_out';
-          return (
-            <button
-              key={t.id}
-              type="button"
-              disabled={isSoldOut}
-              onClick={() => onSelectTier(t.id)}
-              className={`aforo-stage-map__pill ${isSelected ? 'is-selected' : ''} ${
-                isSoldOut ? 'is-soldout' : ''
-              }`}
-            >
-              <span className="aforo-stage-map__pill-num">0{idx + 1}</span>
-              <span className="aforo-stage-map__pill-name">{t.name}</span>
-              <span className="aforo-stage-map__pill-price">{formatPrice(t.price)}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+export function VenueStageMap({event,selectedTierId,onSelectTier}:{event:AforoEvent;selectedTierId:string;onSelectTier:(id:string)=>void}) {
+ const patternId=useId().replaceAll(":","");
+ const config=venueConfig(event),[zoom,setZoom]=useState(1);
+ const order: Record<string,number> = {preferente:0,general:1,panoramica:2};
+ const tiers=[...event.tiers].sort((a,b)=>(order[a.id]??3)-(order[b.id]??3));
+ const active=tiers.find(t=>t.id===selectedTierId),index=tiers.findIndex(t=>t.id===selectedTierId);
+ const reference=EVENT_PHOTOGRAPHY[index===0?'rufus-du-sol-after-dark':index===1?'grupo-5-fiesta-nortena':'coldplay-colors-experience']!;
+ return <div className="venue-map" data-template={config.template}>
+ <header><div><span className="eyebrow">{templateLabel[config.template]} · Diseño referencial</span><p className="venue-subtitle">Sectores y accesos · Plano ilustrativo</p></div><div className="venue-zoom"><button onClick={()=>setZoom(z=>Math.max(1,z-.25))} disabled={zoom===1} aria-label="Alejar mapa">−</button><output aria-label="Zoom">{Math.round(zoom*100)}%</output><button onClick={()=>setZoom(z=>Math.min(2,z+.25))} disabled={zoom===2} aria-label="Acercar mapa">+</button><button onClick={()=>setZoom(1)}>Restablecer</button></div></header>
+ <div className={`venue-canvas ${zoom>1?'is-zoomed':''}`}><svg style={{width:`${zoom*100}%`}} viewBox="0 0 900 460" role="group" aria-label={`Sectores de ${publicLabel(event.title)}`}>
+ <defs><pattern id={patternId} width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#aaa" strokeWidth="1"/></pattern></defs>
+ {config.template==='arena'?<><ellipse cx="450" cy="230" rx="397" ry="215" fill="#171a1e" stroke="#4b5058"/><ellipse cx="450" cy="230" rx="292" ry="132" fill="none" stroke="#555b63" strokeDasharray="3 7"/></>:<path d={config.template==='auditorium'?'M250 22H650Q825 55 878 218L870 385Q450 480 30 385L22 218Q75 55 250 22Z':'M142 28H758L820 420H80Z'} fill="#171a1e" stroke="#555b63"/>}
+ {config.template==='arena'?<><rect x="103" y="165" width="70" height="130" rx="7" fill="#eee7db"/><text transform="translate(145 230) rotate(-90)" textAnchor="middle" style={{fill:'#101114'}}>ESCENARIO</text>{config.runway&&<path d="M173 214H247V246H173Z" fill="#eee7db"/>}</>:<><rect x="305" y="26" width="290" height="65" rx="8" fill="#eee7db"/><text x="450" y="64" textAnchor="middle" style={{fill:'#101114'}}>ESCENARIO</text></>}
+ {tiers.map((tier,i)=>{const sold=tier.status==='sold_out',selected=selectedTierId===tier.id;return <g key={tier.id} role="button" tabIndex={sold?-1:0} aria-disabled={sold} aria-pressed={selected} aria-label={`${displayTier(tier.name)}, ${formatPrice(tier.price)}${sold?', agotado':tier.status==='few'?', últimas entradas':''}`} style={{'--sector-color':sectorColor(tier.id)} as CSSProperties} className={`venue-zone ${selected?'selected':''} ${sold?'sold':''} ${tier.status==='few'?'few':''}`} onClick={()=>!sold&&onSelectTier(tier.id)} onKeyDown={e=>{if(!sold&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onSelectTier(tier.id)}}}>
+ {planBlocks(config.template,i).map(block=><g key={block.code}><path d={block.path}/>{sold&&<path d={block.path} style={{fill:`url(#${patternId})`,fillOpacity:.7,stroke:'none'}}/>}{block.seats?.map((seat,j)=><rect key={j} x={seat.x-2} y={seat.y-1.5} width="4" height="3" rx="1" fill="currentColor" opacity=".55"/>)}<text x={block.x} y={block.y} textAnchor="middle" className="venue-block-label">{block.code}</text></g>)}
+ </g>})}
+ {config.template==='open-air'&&<g fill="none" stroke="#747b83"><path d="M190 110H710M190 213H710M190 313H406M494 313H710" strokeWidth="2"/><path d="M160 115L120 400M740 115L780 400" strokeDasharray="4 7"/><path d="M350 96V106M550 96V106"/></g>}
+ <g className="venue-technical"><rect x={config.template==='arena'?650:416} y={config.template==='arena'?211:config.template==='open-air'?300:395} width="68" height={config.template==='open-air'?20:35} rx="4"/><text x={config.template==='arena'?684:450} y={config.template==='arena'?232:config.template==='open-air'?314:417} textAnchor="middle">FOH</text></g>
+ <text x="125" y="446" className="venue-access">↗ ACCESO A</text><text x="675" y="446" className="venue-access">ACCESO B ↖</text>
+ </svg></div>
+ <p className="venue-legend">● Seleccionado · ○ Disponible · ┄ Últimas entradas · ▨ Agotado · Espacios entre sectores: pasillos</p>
+ <div className="venue-options">{event.tiers.map(t=><button key={t.id} style={{'--sector-color':sectorColor(t.id)} as CSSProperties} disabled={t.status==='sold_out'} aria-pressed={t.id===selectedTierId} onClick={()=>onSelectTier(t.id)}><i aria-hidden="true" />{displayTier(t.name)} · {formatPrice(t.price)}{t.status==='sold_out'?' · Agotado':t.id===selectedTierId?' · Seleccionado':t.status==='few'?' · Últimas':''}</button>)}</div>
+ {active&&<figure className="sector-view"><img src={reference.src} alt="Vista ilustrativa de un concierto; no es el recinto del evento" loading="lazy"/><figcaption><strong>{displayTier(active.name)} · {index===0?'Cercanía escénica':index===1?'Perspectiva intermedia':'Vista panorámica'}</strong><span>Imagen ilustrativa de archivo. No garantiza ubicación ni visibilidad.</span><a href={reference.credit.details}>Foto: {reference.credit.author} · {reference.credit.license}</a></figcaption></figure>}
+ <p className="event-demo">Simulación académica · Sin venta oficial. Butacas dibujadas como referencia, sin selección individual.</p>
+ </div>
 }

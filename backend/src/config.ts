@@ -1,0 +1,39 @@
+function requiredUrl(env: NodeJS.ProcessEnv, name: string, protocols: string[]) {
+  const value=env[name];
+  try {
+    const url=new URL(value ?? '');
+    if (!protocols.includes(url.protocol) || !url.hostname) throw new Error();
+    return value!;
+  } catch {
+    throw new Error(name+' debe ser una URL válida ('+protocols.join(', ')+').');
+  }
+}
+
+export function readConfig(env: NodeJS.ProcessEnv=process.env) {
+  const production=env.NODE_ENV==='production';
+  const databaseUrl=requiredUrl(env,'DATABASE_URL',['postgres:','postgresql:']);
+  if (env.REDIS_URL!==undefined) requiredUrl(env,'REDIS_URL',['redis:','rediss:']);
+  const port=Number(env.PORT??4310);
+  if (!/^\d+$/.test(env.PORT??'4310') || port<1 || port>65535)
+    throw new Error('PORT debe ser un entero entre 1 y 65535.');
+  const secret=env.AFORO_JWT_SECRET??'';
+  const operatorKey=env.AFORO_OPERATOR_KEY;
+  if (Buffer.byteLength(secret)<32) throw new Error('AFORO_JWT_SECRET requiere al menos 32 bytes.');
+  if (production && (!operatorKey || Buffer.byteLength(operatorKey)<24 || operatorKey===secret))
+    throw new Error('AFORO_OPERATOR_KEY requiere un secreto distinto de al menos 24 bytes en producción.');
+  const host=env.AFORO_HOST??(production?'0.0.0.0':'127.0.0.1');
+  if (!['127.0.0.1','0.0.0.0','::'].includes(host) || (production && host==='127.0.0.1'))
+    throw new Error('AFORO_HOST debe ser una dirección de escucha válida.');
+  const origins=new Set<string>();
+  const allowed=(env.AFORO_CORS_ORIGINS??'').split(',').map(origin=>origin.trim()).filter(Boolean);
+  const publicOrigin=env.AFORO_PUBLIC_ORIGIN??(env.RAILWAY_PUBLIC_DOMAIN?'https://'+env.RAILWAY_PUBLIC_DOMAIN:undefined);
+  for (const origin of [...allowed,...(publicOrigin?[publicOrigin]:[])]) {
+    try {
+      const url=new URL(origin);
+      if (url.origin!==origin || !['https:','http:'].includes(url.protocol) || (production && url.protocol!=='https:')) throw new Error();
+    } catch { throw new Error('Configura orígenes exactos de CORS, HTTPS en producción, sin rutas ni barra final.'); }
+    origins.add(origin);
+  }
+  if (production && !allowed.length) throw new Error('AFORO_CORS_ORIGINS requiere el origen HTTPS del frontend.');
+  return { production,databaseUrl,port,host,secret,operatorKey,origins };
+}

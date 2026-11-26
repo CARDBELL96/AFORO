@@ -1,0 +1,10 @@
+{
+  "downloadWithCredits": true,
+  "focusContained": true,
+  "legacyQrDecoded": true,
+  "emptyWalletSurvivesReload": true,
+  "escapeClosed": true,
+  "fontLoaded": true,
+  "noOverlappingDialogs": true,
+  "catalogErrorRecovered": true
+}

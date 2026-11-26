@@ -1,0 +1,15 @@
+{
+  "docsStatus": 200,
+  "cssStatus": 200,
+  "openapi": "3.0.3",
+  "paths": [
+    "/metrics/cache",
+    "/health",
+    "/api/v1/catalog/events",
+    "/api/v1/identity/demo-session",
+    "/api/v1/reservations/hold",
+    "/api/v1/reservations",
+    "/api/v1/payments/demo",
+    "/api/v1/access/validate-entry"
+  ]
+}

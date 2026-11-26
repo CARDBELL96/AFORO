@@ -60,6 +60,7 @@ export function Events() {
       <header className="explore__head">
         <div className="wrap">
           <h1 className="display display--lg">{heading}</h1>
+          <p className="event-demo">Eventos ficticios con artistas reales · Sin venta oficial</p>
           <p className="explore__sub">
             {genre ? genre.blurb : 'Conciertos, festivales, fiestas y carnavales de todo el Perú.'}
             {ready && (
@@ -97,6 +98,9 @@ export function Events() {
         </aside>
 
         <section className="explore__main" aria-label="Resultados">
+          {ready && filters.saved && [...saved].some((id) => !events.some((event) => event.id === id)) && (
+            <p className="event-demo" role="status">Algunos guardados pertenecen a un catálogo anterior. Se conservan en este navegador y no se reasignan a otros artistas.</p>
+          )}
           <div className="toolbar">
             <button type="button" className="btn btn--ghost toolbar__filters" onClick={() => setSheetOpen(true)}>
               <Icon name="filter" size={18} /> Filtros{active > 0 ? ` · ${active}` : ''}

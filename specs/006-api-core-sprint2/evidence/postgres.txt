@@ -1,0 +1,36 @@
+                           version                           | current_setting |      statement_timestamp      
+-------------------------------------------------------------+-----------------+-------------------------------
+ PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit | read committed  | 2026-11-25 16:55:09.347277-05
+(1 row)
+
+ inventory_rows | capacity | sold | held | oversold 
+----------------+----------+------+------+----------
+             66 |     7450 |    3 | 1950 |        0
+(1 row)
+
+     status      | count 
+-----------------+-------
+ CONFIRMED       |     2
+ PENDING_PAYMENT |  1950
+(2 rows)
+
+ pending_outbox 
+----------------
+              0
+(1 row)
+
+ tickets 
+---------
+       3
+(1 row)
+
+ admitted 
+----------
+        1
+(1 row)
+
+ deadlocks | xact_commit | xact_rollback 
+-----------+-------------+---------------
+         0 |        4690 |           524
+(1 row)
+

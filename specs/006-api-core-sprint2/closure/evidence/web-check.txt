@@ -1,0 +1,451 @@
+
+> aforo-root@1.0.0 check
+> npm run check:web
+
+
+> aforo-root@1.0.0 check:web
+> npm --prefix frontend run check
+
+
+> aforo-fusion@1.0.0 check
+> npm run typecheck && npm run test && npm run build
+
+
+> aforo-fusion@1.0.0 typecheck
+> tsc --noEmit
+
+
+> aforo-fusion@1.0.0 test
+> node --import tsx --test "src/**/*.test.ts"
+
+TAP version 13
+# Subtest: F2: exactamente las veinte propuestas aprobadas, sin sustituciones ni identidades repetidas
+ok 1 - F2: exactamente las veinte propuestas aprobadas, sin sustituciones ni identidades repetidas
+  ---
+  duration_ms: 3.6755
+  type: 'test'
+  ...
+# Subtest: F2: veinte vigentes y accesibles, ciudades, fechas y precios coinciden con la matriz
+ok 2 - F2: veinte vigentes y accesibles, ciudades, fechas y precios coinciden con la matriz
+  ---
+  duration_ms: 2.074
+  type: 'test'
+  ...
+# Subtest: F2: datos completos, sectores y disponibilidad sin contradicciones
+ok 3 - F2: datos completos, sectores y disponibilidad sin contradicciones
+  ---
+  duration_ms: 0.7856
+  type: 'test'
+  ...
+# Subtest: F2: filtros por búsqueda, género, ciudad y limpieza cubren el catálogo real
+ok 4 - F2: filtros por búsqueda, género, ciudad y limpieza cubren el catálogo real
+  ---
+  duration_ms: 6.9141
+  type: 'test'
+  ...
+# Subtest: F2: TOP estable con selección F1, tres destacados y transición temporal
+ok 5 - F2: TOP estable con selección F1, tres destacados y transición temporal
+  ---
+  duration_ms: 1.0081
+  type: 'test'
+  ...
+# Subtest: F2: veinte composiciones originales, cuarenta variantes locales trazables e intactas
+ok 6 - F2: veinte composiciones originales, cuarenta variantes locales trazables e intactas
+  ---
+  duration_ms: 558.4543
+  type: 'test'
+  ...
+# Subtest: F2: semillas y recursos editoriales corresponden a nuevas identidades; carrito antiguo no se reasigna
+ok 7 - F2: semillas y recursos editoriales corresponden a nuevas identidades; carrito antiguo no se reasigna
+  ---
+  duration_ms: 1.1372
+  type: 'test'
+  ...
+# Subtest: F2.1: conserva exactamente los veinte artistas, datos y recursos SVG aprobados
+ok 8 - F2.1: conserva exactamente los veinte artistas, datos y recursos SVG aprobados
+  ---
+  duration_ms: 4.6055
+  type: 'test'
+  ...
+# Subtest: F2.1: inventario verificable de veinte fotos, licencia, autor, modificaciones y ShareAlike conservados
+ok 9 - F2.1: inventario verificable de veinte fotos, licencia, autor, modificaciones y ShareAlike conservados
+  ---
+  duration_ms: 57.7933
+  type: 'test'
+  ...
+# Subtest: F2.1: variantes WebP locales, dimensiones y hashes íntegros; tamaños responsivos sin hotlinks
+ok 10 - F2.1: variantes WebP locales, dimensiones y hashes íntegros; tamaños responsivos sin hotlinks
+  ---
+  duration_ms: 1150.7447
+  type: 'test'
+  ...
+# Subtest: F2.1: ambientales no se atribuyen al artista; las veinte propuestas mantienen SVG de respaldo
+ok 11 - F2.1: ambientales no se atribuyen al artista; las veinte propuestas mantienen SVG de respaldo
+  ---
+  duration_ms: 26.9508
+  type: 'test'
+  ...
+# Subtest: F2.1 definitivo: las variantes previas permanecen intactas y las fuentes son distintas por evento
+ok 12 - F2.1 definitivo: las variantes previas permanecen intactas y las fuentes son distintas por evento
+  ---
+  duration_ms: 487.7895
+  type: 'test'
+  ...
+# Subtest: agregar suma cantidades de la misma entrada
+ok 13 - agregar suma cantidades de la misma entrada
+  ---
+  duration_ms: 3.6889
+  type: 'test'
+  ...
+# Subtest: la cantidad por entrada tiene un tope
+ok 14 - la cantidad por entrada tiene un tope
+  ---
+  duration_ms: 0.3712
+  type: 'test'
+  ...
+# Subtest: cantidad 0 o menor elimina la línea
+ok 15 - cantidad 0 o menor elimina la línea
+  ---
+  duration_ms: 0.3274
+  type: 'test'
+  ...
+# Subtest: el total suma precio × cantidad
+ok 16 - el total suma precio × cantidad
+  ---
+  duration_ms: 0.642
+  type: 'test'
+  ...
+# Subtest: las entradas agotadas o inexistentes no cuentan
+ok 17 - las entradas agotadas o inexistentes no cuentan
+  ---
+  duration_ms: 0.3064
+  type: 'test'
+  ...
+# Subtest: sanitizeLines descarta datos corruptos
+ok 18 - sanitizeLines descarta datos corruptos
+  ---
+  duration_ms: 0.3779
+  type: 'test'
+  ...
+# Subtest: F4: carrito calcula céntimos exactos, valida cantidades y conserva instantáneas
+ok 19 - F4: carrito calcula céntimos exactos, valida cantidades y conserva instantáneas
+  ---
+  duration_ms: 2.9754
+  type: 'test'
+  ...
+# Subtest: F4: iniciar formalmente sesión y recuperarla no reinicia TTL absoluto
+ok 20 - F4: iniciar formalmente sesión y recuperarla no reinicia TTL absoluto
+  ---
+  duration_ms: 1.5467
+  type: 'test'
+  ...
+# Subtest: F4: cambio de selección invalida la sesión; reinicio requiere acción explícita
+ok 21 - F4: cambio de selección invalida la sesión; reinicio requiere acción explícita
+  ---
+  duration_ms: 1.3105
+  type: 'test'
+  ...
+# Subtest: F4: pendiente y rechazo no emiten; reintento aprobado emite una unidad por boleto
+ok 22 - F4: pendiente y rechazo no emiten; reintento aprobado emite una unidad por boleto
+  ---
+  duration_ms: 6.6705
+  type: 'test'
+  ...
+# Subtest: F4: doble clic, recarga y repetición de confirmación generan un solo pedido
+ok 23 - F4: doble clic, recarga y repetición de confirmación generan un solo pedido
+  ---
+  duration_ms: 4.4165
+  type: 'test'
+  ...
+# Subtest: F4: expiración durante procesamiento domina aprobación y no emite
+ok 24 - F4: expiración durante procesamiento domina aprobación y no emite
+  ---
+  duration_ms: 0.8194
+  type: 'test'
+  ...
+# Subtest: F4: consumo conserva líneas y cantidades ajenas a la compra
+ok 25 - F4: consumo conserva líneas y cantidades ajenas a la compra
+  ---
+  duration_ms: 0.5353
+  type: 'test'
+  ...
+# Subtest: F4: historial no reasigna artista, fecha ni importes y merge no duplica
+ok 26 - F4: historial no reasigna artista, fecha ni importes y merge no duplica
+  ---
+  duration_ms: 0.5792
+  type: 'test'
+  ...
+# Subtest: F4: almacenamiento corrupto no emite ni inventa pedidos; error al guardar se comunica
+ok 27 - F4: almacenamiento corrupto no emite ni inventa pedidos; error al guardar se comunica
+  ---
+  duration_ms: 1.4409
+  type: 'test'
+  ...
+# Subtest: F4: billetera vaciada persiste vacía; datos corruptos no rompen consulta histórica
+ok 28 - F4: billetera vaciada persiste vacía; datos corruptos no rompen consulta histórica
+  ---
+  duration_ms: 3.956
+  type: 'test'
+  ...
+# Subtest: F4: rutas dedicadas de compra y recibo, sin endpoints de servidor ficticios
+ok 29 - F4: rutas dedicadas de compra y recibo, sin endpoints de servidor ficticios
+  ---
+  duration_ms: 1.6105
+  type: 'test'
+  ...
+# Subtest: F4: varios eventos y sectores conservan cantidades, importes y titulares por unidad
+ok 30 - F4: varios eventos y sectores conservan cantidades, importes y titulares por unidad
+  ---
+  duration_ms: 24.4581
+  type: 'test'
+  ...
+# Subtest: F4: reconciliación prepara consumo una sola vez y conserva nuevas selecciones
+ok 31 - F4: reconciliación prepara consumo una sola vez y conserva nuevas selecciones
+  ---
+  duration_ms: 3.2142
+  type: 'test'
+  ...
+# Subtest: F4: QR nuevo y heredado se decodifican a token opaco, sin información personal
+ok 32 - F4: QR nuevo y heredado se decodifican a token opaco, sin información personal
+  ---
+  duration_ms: 245.8754
+  type: 'test'
+  ...
+# Subtest: F4: descarga SVG escapa texto y contiene QR sin scripts ni datos de contacto
+ok 33 - F4: descarga SVG escapa texto y contiene QR sin scripts ni datos de contacto
+  ---
+  duration_ms: 9.9988
+  type: 'test'
+  ...
+# Subtest: normalize quita tildes y mayúsculas
+ok 34 - normalize quita tildes y mayúsculas
+  ---
+  duration_ms: 3.0184
+  type: 'test'
+  ...
+# Subtest: la búsqueda ignora tildes y mayúsculas, y busca en ciudad, título y line-up
+ok 35 - la búsqueda ignora tildes y mayúsculas, y busca en ciudad, título y line-up
+  ---
+  duration_ms: 3.3524
+  type: 'test'
+  ...
+# Subtest: filtra por género y ciudad
+ok 36 - filtra por género y ciudad
+  ---
+  duration_ms: 1.9535
+  type: 'test'
+  ...
+# Subtest: el precio máximo usa la entrada disponible más barata
+ok 37 - el precio máximo usa la entrada disponible más barata
+  ---
+  duration_ms: 0.8696
+  type: 'test'
+  ...
+# Subtest: ordena por fecha y por precio
+ok 38 - ordena por fecha y por precio
+  ---
+  duration_ms: 2.2724
+  type: 'test'
+  ...
+# Subtest: los eventos pasados no aparecen
+ok 39 - los eventos pasados no aparecen
+  ---
+  duration_ms: 0.308
+  type: 'test'
+  ...
+# Subtest: el filtro de fines de semana excluye los eventos entre semana
+ok 40 - el filtro de fines de semana excluye los eventos entre semana
+  ---
+  duration_ms: 54.3911
+  type: 'test'
+  ...
+# Subtest: el filtro de próximos 30 días respeta la fecha actual
+ok 41 - el filtro de próximos 30 días respeta la fecha actual
+  ---
+  duration_ms: 0.3966
+  type: 'test'
+  ...
+# Subtest: solo guardados
+ok 42 - solo guardados
+  ---
+  duration_ms: 0.6809
+  type: 'test'
+  ...
+# Subtest: ciudades con conteo, ordenadas por cantidad
+ok 43 - ciudades con conteo, ordenadas por cantidad
+  ---
+  duration_ms: 3.4571
+  type: 'test'
+  ...
+# Subtest: URL ⇄ filtros es reversible y descarta valores inválidos
+ok 44 - URL ⇄ filtros es reversible y descarta valores inválidos
+  ---
+  duration_ms: 1.3217
+  type: 'test'
+  ...
+# Subtest: formatPrice usa soles
+ok 45 - formatPrice usa soles
+  ---
+  duration_ms: 2.1004
+  type: 'test'
+  ...
+# Subtest: las fechas se muestran en hora de Lima, no en UTC
+ok 46 - las fechas se muestran en hora de Lima, no en UTC
+  ---
+  duration_ms: 64.0116
+  type: 'test'
+  ...
+# Subtest: límites de día
+ok 47 - límites de día
+  ---
+  duration_ms: 2.0866
+  type: 'test'
+  ...
+# Subtest: dateLabel para eventos de varios días
+ok 48 - dateLabel para eventos de varios días
+  ---
+  duration_ms: 5.1188
+  type: 'test'
+  ...
+# Subtest: Hero: utiliza el destacado vigente del catálogo, no el primer evento ordinario
+ok 49 - Hero: utiliza el destacado vigente del catálogo, no el primer evento ordinario
+  ---
+  duration_ms: 7.4449
+  type: 'test'
+  ...
+# Subtest: Hero: orden cronológico y desempate por identidad, independientes del orden del arreglo
+ok 50 - Hero: orden cronológico y desempate por identidad, independientes del orden del arreglo
+  ---
+  duration_ms: 0.5549
+  type: 'test'
+  ...
+# Subtest: Hero: sin destacados válidos vuelve al modo institucional
+ok 51 - Hero: sin destacados válidos vuelve al modo institucional
+  ---
+  duration_ms: 4.4943
+  type: 'test'
+  ...
+# Subtest: Hero: aplica fin explícito y duración efectiva existente de seis horas
+ok 52 - Hero: aplica fin explícito y duración efectiva existente de seis horas
+  ---
+  duration_ms: 1.7873
+  type: 'test'
+  ...
+# Subtest: Hero: excluye fechas inválidas y fines incoherentes sin romper Inicio
+ok 53 - Hero: excluye fechas inválidas y fines incoherentes sin romper Inicio
+  ---
+  duration_ms: 0.5203
+  type: 'test'
+  ...
+# Subtest: Hero: respeta el catálogo congelado sin ordenar ni modificar la entrada
+ok 54 - Hero: respeta el catálogo congelado sin ordenar ni modificar la entrada
+  ---
+  duration_ms: 0.3167
+  type: 'test'
+  ...
+# Subtest: Hero: paleta por evento con contraste de botón y secundario verificado
+ok 55 - Hero: paleta por evento con contraste de botón y secundario verificado
+  ---
+  duration_ms: 2.1812
+  type: 'test'
+  ...
+# Subtest: F4.1: etiquetas públicas limpias sin cambiar identificadores o datos originales
+ok 56 - F4.1: etiquetas públicas limpias sin cambiar identificadores o datos originales
+  ---
+  duration_ms: 2.3808
+  type: 'test'
+  ...
+# Subtest: F4.1: agrupar por concierto conserva selección individual y separa fechas históricas
+ok 57 - F4.1: agrupar por concierto conserva selección individual y separa fechas históricas
+  ---
+  duration_ms: 0.5016
+  type: 'test'
+  ...
+# Subtest: integración StoreProvider: sincroniza carrito, favoritos y pases QR demo entre pestañas en < 100ms
+ok 58 - integración StoreProvider: sincroniza carrito, favoritos y pases QR demo entre pestañas en < 100ms
+  ---
+  duration_ms: 16.1782
+  type: 'test'
+  ...
+# Subtest: F3: veinte eventos con plantilla válida y sectores existentes sin crear butacas
+ok 59 - F3: veinte eventos con plantilla válida y sectores existentes sin crear butacas
+  ---
+  duration_ms: 2.3617
+  type: 'test'
+  ...
+# Subtest: F3: arena, auditorio y explanada tienen geometría y configuración diferenciadas
+ok 60 - F3: arena, auditorio y explanada tienen geometría y configuración diferenciadas
+  ---
+  duration_ms: 0.5692
+  type: 'test'
+  ...
+# Subtest: resuelve las rutas conocidas
+ok 61 - resuelve las rutas conocidas
+  ---
+  duration_ms: 3.4345
+  type: 'test'
+  ...
+# Subtest: lo desconocido es 404
+ok 62 - lo desconocido es 404
+  ---
+  duration_ms: 0.5081
+  type: 'test'
+  ...
+# Subtest: parseRouteLocation separa path, search y hash (\#entradas)
+ok 63 - parseRouteLocation separa path, search y hash (\#entradas)
+  ---
+  duration_ms: 0.4982
+  type: 'test'
+  ...
+# Subtest: resolveLinkAttrs garantiza target="_blank" y rel="noopener noreferrer" en nueva pestaña
+ok 64 - resolveLinkAttrs garantiza target="_blank" y rel="noopener noreferrer" en nueva pestaña
+  ---
+  duration_ms: 0.4515
+  type: 'test'
+  ...
+# Subtest: US1 Regresión: prohibido usar zoom o transform: scale() como reducción artificial del Hero o raíz
+ok 65 - US1 Regresión: prohibido usar zoom o transform: scale() como reducción artificial del Hero o raíz
+  ---
+  duration_ms: 129.7192
+  type: 'test'
+  ...
+# Subtest: US1 Regresión: inmutabilidad estricta de base.css, editorial.css, explore.css y secciones inferiores de home.css
+ok 66 - US1 Regresión: inmutabilidad estricta de base.css, editorial.css, explore.css y secciones inferiores de home.css
+  ---
+  duration_ms: 5.9194
+  type: 'test'
+  ...
+# Subtest: US1 Calibración del Hero: escala tipográfica proporcionada al 100 % y clip-path con margen horizontal seguro
+ok 67 - US1 Calibración del Hero: escala tipográfica proporcionada al 100 % y clip-path con margen horizontal seguro
+  ---
+  duration_ms: 1.3468
+  type: 'test'
+  ...
+# Subtest: US1 Regresión DOM (T011): comparación ANTES vs DESPUÉS en el mismo viewport y nivel de zoom
+ok 68 - US1 Regresión DOM (T011): comparación ANTES vs DESPUÉS en el mismo viewport y nivel de zoom
+  ---
+  duration_ms: 49.5825
+  type: 'test'
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4515.414
+
+> aforo-fusion@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 76 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.35 kB │ gzip:   0.65 kB
+dist/assets/index-4nHduM63.css  125.34 kB │ gzip:  23.36 kB
+dist/assets/index-CPKnKyyX.js   436.19 kB │ gzip: 125.57 kB
+✓ built in 5.67s

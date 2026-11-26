@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/JetBrains/JetBrainsMono/blob/master/fonts/ttf/JetBrainsMono-Medium.ttf",
+  "license": "SIL Open Font License 1.1",
+  "licenseFile": "JetBrainsMono-OFL.txt",
+  "retrieved": "2026-11-21",
+  "transformation": "Conversión de contenedor TTF a WOFF mediante compresión zlib de tablas, sin alterar glifos ni metadatos.",
+  "sourceSha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+  "woffSha256": "ff266e3a31cecc8ace29f4b7aebdebb2377f792747e43567075ff8f356bfe22a"
+}

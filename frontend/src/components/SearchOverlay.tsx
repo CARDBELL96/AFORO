@@ -1,3 +1,4 @@
+import { publicLabel } from '../lib/presentation';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { GENRES } from '../data/events';
 import { Link, navigate } from '../router';
@@ -78,9 +79,9 @@ export function SearchOverlay() {
                       <span className="search__thumb">
                         <Photo image={ev.image} mode="poster" />
                       </span>
-                      <span className="search__title">{ev.title}</span>
+                      <span className="search__title">{publicLabel(ev.title)}</span>
                       <span className="search__meta">
-                        {dateLabel(ev)} · {ev.city} · {genreLabel(ev.genre)} · {ev.artist}
+                        {dateLabel(ev)} · {ev.city} · {genreLabel(ev.genre)} · {publicLabel(ev.artist)}
                       </span>
                     </Link>
                     <div className="search__actions">

@@ -1,3 +1,5 @@
+import { CoreCheckout } from './pages/CoreCheckout';
+import { coreEnabled } from './lib/commerce/core-client';
 import { useEffect } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { Header } from './components/Chrome';
@@ -9,6 +11,8 @@ import { EventDetail } from './pages/EventDetail';
 import { Events } from './pages/Events';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
+import { Checkout } from './pages/Checkout';
+import { Confirmation } from './pages/Confirmation';
 import { matchRoute, useRoute } from './router';
 import { useScrolled } from './lib/hooks';
 import { useStore } from './lib/store';
@@ -48,6 +52,8 @@ export function App() {
         {route.name === 'home' && <Home />}
         {route.name === 'events' && <Events />}
         {route.name === 'event' && <EventDetail slug={route.slug} />}
+        {route.name === 'checkout' && (coreEnabled ? <CoreCheckout /> : <Checkout />)}
+        {route.name === 'confirmation' && <Confirmation orderId={route.orderId} />}
         {route.name === 'notfound' && <NotFound />}
       </main>
       <Footer />

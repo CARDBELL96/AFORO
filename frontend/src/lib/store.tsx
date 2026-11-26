@@ -1,3 +1,4 @@
+import type { WalletTicket } from './commerce/contracts';
 // Estado global unificado de AFORO Fusion:
 // - Eventos (carga/error/listo)
 // - Carrito lateral (persistido y sincronizado entre pestañas)
@@ -18,6 +19,9 @@ import type { AforoEvent } from '../data/events';
 import { INITIAL_DEMO_TICKETS, type DemoUserTicket } from '../data/editorial';
 import { fetchEvents } from '../data/repository';
 import { addLine, removeLine, sanitizeLines, setQty as setLineQty, type CartLine } from './cart';
+import { demoCommerce, cartSignature } from './commerce/demo';
+import { mergeTickets } from './commerce/wallet';
+import type { DemoOrder } from './commerce/contracts';
 
 export type EventsState =
   | { status: 'loading' }
@@ -43,8 +47,10 @@ export interface Store {
   ticketsOpen: boolean;
   setTicketsOpen: (open: boolean) => void;
   tickets: DemoUserTicket[];
-  addDemoTicket: (ticket: DemoUserTicket) => void;
+  addDemoTicket: (ticket: WalletTicket) => void;
   removeDemoTicket: (ticketId: string) => void;
+  completeOrder: (order: DemoOrder) => void;
+  commerceError: string | null;
   quickEvent: AforoEvent | null;
   openQuickEvent: (event: AforoEvent) => void;
   closeQuickEvent: () => void;
@@ -85,7 +91,13 @@ export function parseStoredSaved(raw: unknown): Set<string> {
 }
 
 export function parseStoredTickets(raw: unknown): DemoUserTicket[] {
-  if (Array.isArray(raw) && raw.length > 0) return raw as DemoUserTicket[];
+  if (Array.isArray(raw)) return raw.filter((ticket): ticket is DemoUserTicket => {
+    if (!ticket || typeof ticket !== 'object') return false;
+    const item=ticket as Record<string,unknown>;
+    return ['ticketId','eventId','eventSlug','eventTitle','artist','city','venue','dateFormatted','doorsTime','zoneName','seatOrAccess','holderName','pulseHash','createdAt'].every(key=>typeof item[key]==='string')
+      && typeof item.pricePaid==='number' && Number.isFinite(item.pricePaid)
+      && (item.status==='ACTIVA_DEMO'||item.status==='USADA_DEMO');
+  });
   return INITIAL_DEMO_TICKETS;
 }
 
@@ -118,7 +130,7 @@ export function subscribeCrossTabStorage(
       handlers.onSaved(parseStoredSaved(parseRawJSON(e.newValue)));
     } else if (e.key === TICKETS_KEY) {
       const parsed = parseRawJSON(e.newValue);
-      handlers.onTickets(Array.isArray(parsed) ? (parsed as DemoUserTicket[]) : INITIAL_DEMO_TICKETS);
+      handlers.onTickets(parseStoredTickets(parsed));
     }
   };
   target.addEventListener('storage', onStorage);
@@ -140,6 +152,28 @@ export function StoreProvider({ children }: PropsWithChildren) {
   const [ticketsOpen, setTicketsOpen] = useState(false);
   const [quickEvent, setQuickEvent] = useState<AforoEvent | null>(null);
   const [globalCity, setGlobalCity] = useState<string>('TODAS');
+  const [commerceError, setCommerceError] = useState<string | null>(null);
+
+  // Reconciliación recuperable: los boletos y el recibo ya existen en una única escritura F4.
+  // Si hubo recarga entre claves legadas, comparar antes/después evita consumir dos veces.
+  const completeOrder = useCallback((order: DemoOrder) => {
+    if (demoCommerce.getOrder(order.id)?.settled) return;
+    try {
+      const currentLines = sanitizeLines(readJSON(CART_KEY));
+      const currentTickets = parseStoredTickets(readJSON(TICKETS_KEY));
+      const settlement = demoCommerce.prepareSettlement(order.id,currentLines);
+      const nextLines = cartSignature(currentLines) === settlement.beforeSignature
+        ? settlement.after : currentLines;
+      const nextTickets = mergeTickets(currentTickets, order.tickets);
+      window.localStorage.setItem(TICKETS_KEY, JSON.stringify(nextTickets));
+      window.localStorage.setItem(CART_KEY, JSON.stringify(nextLines));
+      demoCommerce.markSettled(order.id);
+      setTickets(nextTickets); setLines(nextLines); setCommerceError(null);
+    } catch {
+      const message = 'El pedido DEMO está guardado; no pudimos actualizar la billetera. Habilita el almacenamiento y recarga para recuperarlo.';
+      setCommerceError(message); throw new Error(message);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -166,6 +200,12 @@ export function StoreProvider({ children }: PropsWithChildren) {
   useEffect(() => writeJSON(CART_KEY, lines), [lines]);
   useEffect(() => writeJSON(SAVED_KEY, [...saved]), [saved]);
   useEffect(() => writeJSON(TICKETS_KEY, tickets), [tickets]);
+
+  useEffect(() => {
+    for (const order of demoCommerce.read().orders.filter(o=>!o.settled)) {
+      try { completeOrder(order); } catch { break; }
+    }
+  }, [completeOrder]);
 
   useEffect(() => {
     return subscribeCrossTabStorage(window, {
@@ -200,8 +240,8 @@ export function StoreProvider({ children }: PropsWithChildren) {
     [],
   );
 
-  const addDemoTicket = useCallback((ticket: DemoUserTicket) => {
-    setTickets((prev) => [ticket, ...prev]);
+  const addDemoTicket = useCallback((ticket: WalletTicket) => {
+    setTickets((prev) => prev.some(old=>old.ticketId===ticket.ticketId)?prev:[ticket, ...prev]);
   }, []);
 
   const removeDemoTicket = useCallback((ticketId: string) => {
@@ -235,6 +275,8 @@ export function StoreProvider({ children }: PropsWithChildren) {
       tickets,
       addDemoTicket,
       removeDemoTicket,
+      completeOrder,
+      commerceError,
       quickEvent,
       openQuickEvent,
       closeQuickEvent,
@@ -262,6 +304,8 @@ export function StoreProvider({ children }: PropsWithChildren) {
       tickets,
       addDemoTicket,
       removeDemoTicket,
+      completeOrder,
+      commerceError,
       quickEvent,
       openQuickEvent,
       closeQuickEvent,

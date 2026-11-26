@@ -1,0 +1,1744 @@
+[
+  {
+    "slug": "the-1975-aforo-sessions",
+    "title": "Matty Healy of The 1975.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Matty_Healy_of_The_1975.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Matty_Healy_of_The_1975.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Matty_Healy_of_The_1975.jpg/1280px-Matty_Healy_of_The_1975.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Carla Huysmans / reflektormag",
+    "credit": "Own work; fotografía de Carla Huysmans para reflektormag.com",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "restrictions": "",
+    "description": "Matty Healy de The 1975, actuación en Buenos Aires en 2017. Foto de Carla Huysmans para reflektormag.com.",
+    "sourceWidth": 3648,
+    "sourceHeight": 5472,
+    "sourceSha256": "6eaef1b5dafa876a6fb21b9b3f2f54a8e43485b4ceee74bf87a7d78f985f4b90",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-the-1975-aforo-sessions",
+    "artist": "The 1975",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; monocromo y normalización de contraste.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "the-1975-aforo-sessions-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34822,
+        "sha256": "7b9bfb7b87dd9023a31a43ce5d2c5cb49b94196cc6f2073c7a9aa748f6813c31",
+        "crop": {
+          "left": 0,
+          "top": 734,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "the-1975-aforo-sessions-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 288024,
+        "sha256": "0b3c91b08af7646fb1603f83ef8987f7cb7f1704d505b6f98b262a0d9ca198e4",
+        "crop": {
+          "left": 0,
+          "top": 734,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "the-1975-aforo-sessions-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 18426,
+        "sha256": "1603c7798192430fa7317b0e5cf94d0cdab8c41391ef9d8aab1adff3e425dbf2",
+        "crop": {
+          "left": 0,
+          "top": 294,
+          "width": 1280,
+          "height": 1600
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "the-1975-aforo-sessions-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 137914,
+        "sha256": "efad1966e9382b5c8edc08b4d1b615982751dfe5dc91acafad871ee8d53311a3",
+        "crop": {
+          "left": 0,
+          "top": 294,
+          "width": 1280,
+          "height": 1600
+        }
+      },
+      {
+        "name": "hero-1280",
+        "file": "the-1975-aforo-sessions-hero-1280.webp",
+        "width": 1280,
+        "height": 1600,
+        "bytes": 575764,
+        "sha256": "1e176077328bc2625a675d5af912b033b9fd311e23d671adb46d48ce0382e6b7",
+        "crop": {
+          "left": 0,
+          "top": 294,
+          "width": 1280,
+          "height": 1600
+        }
+      }
+    ]
+  },
+  {
+    "slug": "cigarettes-after-sex",
+    "title": "POS17 @Kristsll-197 (35166607974).jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:POS17_@Kristsll-197_(35166607974).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/40/POS17_%40Kristsll-197_%2835166607974%29.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/POS17_%40Kristsll-197_%2835166607974%29.jpg/1280px-POS17_%40Kristsll-197_%2835166607974%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Krists Luhaers",
+    "credit": "POS17_@Kristsll-197",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "Photo: Krists Luhaers // @Kristsll",
+    "sourceWidth": 4914,
+    "sourceHeight": 3276,
+    "sourceSha256": "1556ea60a39ff4c5677c112660c7b6bbed3406192db7cea14deba11d943b022c",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-cigarettes-after-sex",
+    "artist": "Cigarettes After Sex",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; monocromo y normalización de contraste.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "cigarettes-after-sex-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24758,
+        "sha256": "4fed83f3263b1404bd27fba552cec69bbf815b9d7dbead059e484aa6c71cf9d4",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "cigarettes-after-sex-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 169762,
+        "sha256": "d9bfb761bf97b1ac3e933349f1aa6c2a0395caaecfc0eedc1341e6138452f075",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "cigarettes-after-sex-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 48626,
+        "sha256": "4a31ba56eb994735f68f6db1f6c01b35f272cb4d26d68c9364921da131aeca59",
+        "crop": {
+          "left": 414,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "cigarettes-after-sex-portrait-800.webp",
+        "width": 682,
+        "height": 853,
+        "bytes": 122440,
+        "sha256": "fb0ccdf7c5db79b2c84e2c13babc741ce2b263d1e8cdadaad7f561ee217fb07c",
+        "crop": {
+          "left": 414,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bad-bunny-urban-night",
+    "title": "Bad Bunny 2019 by Glenn Francis.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_2019_by_Glenn_Francis.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Bad_Bunny_2019_by_Glenn_Francis.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Bad_Bunny_2019_by_Glenn_Francis.jpg/1280px-Bad_Bunny_2019_by_Glenn_Francis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Glenn Francis (Toglenn)",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Bad Bunny in Los Angeles California on October 11, 2019 - Photo by Glenn Francis of www.PacificProDigital.com",
+    "sourceWidth": 3434,
+    "sourceHeight": 5151,
+    "sourceSha256": "614fb98ae2e3a2a04ac75e98d25d20d97bde0af55f016b0ea80eee577bc5d492",
+    "reviewedAt": "2026-11-20",
+    "assetTag": "nocturne",
+    "eventId": "demo-f2-bad-bunny-urban-night",
+    "artist": "Bad Bunny",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; tratamiento urbano de luminosidad y saturación moderadas.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "bad-bunny-urban-night-nocturne-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19542,
+        "sha256": "b532e742e851b59ec5edaabdc923d2a4dd0969b03d30d9962aeb0d56c9c2e8e2",
+        "crop": {
+          "left": 0,
+          "top": 82,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "bad-bunny-urban-night-nocturne-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 73660,
+        "sha256": "330bb15c3290e405d620695a8fa68c70931c26412bca3339d1bc35cea2e2f499",
+        "crop": {
+          "left": 0,
+          "top": 82,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "bad-bunny-urban-night-nocturne-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 32946,
+        "sha256": "17b3b8074f618b1000d73265d6524bcc8f3c901b16c9e07d828d5cc0b82dfe91",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 1280,
+          "height": 1600
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "bad-bunny-urban-night-nocturne-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 83998,
+        "sha256": "6f4b4f46a91c71abee9ab13fc86b666b1db4466d907d601d5556407b1908c79c",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 1280,
+          "height": 1600
+        }
+      }
+    ]
+  },
+  {
+    "slug": "feid-ferxxo-session",
+    "title": "Feid 2022.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Feid_2022.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Feid_2022.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Feid_2022.jpg/1280px-Feid_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Tribal Wiki Writer",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Feid for the music video for his single \"Castigo\"",
+    "sourceWidth": 5184,
+    "sourceHeight": 3888,
+    "sourceSha256": "d3c201ee7151cc23d049d790cf7ab25cbb15699648388521872911b57bf1288f",
+    "reviewedAt": "2026-11-20",
+    "assetTag": "nocturne",
+    "eventId": "demo-f2-feid-ferxxo-session",
+    "artist": "Feid",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; tratamiento urbano de luminosidad y saturación moderadas.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "feid-ferxxo-session-nocturne-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 33650,
+        "sha256": "63c4022a8efd4c5cbf4083dbcc257b0974bd9af16d633a2bda7a50f0dd103e74",
+        "crop": {
+          "left": 0,
+          "top": 168,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "feid-ferxxo-session-nocturne-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 171178,
+        "sha256": "1b52bf695c8ca09ef8a3c1884bdca4b1171e964dace9aa7b9fe359a745adf6c0",
+        "crop": {
+          "left": 0,
+          "top": 168,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "feid-ferxxo-session-nocturne-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 41740,
+        "sha256": "dd740d31e8d830f5985b53953e7bdabba149d738755b9a33608a762c28710e15",
+        "crop": {
+          "left": 512,
+          "top": 0,
+          "width": 768,
+          "height": 960
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "feid-ferxxo-session-nocturne-portrait-800.webp",
+        "width": 768,
+        "height": 960,
+        "bytes": 128948,
+        "sha256": "6fd1db06c46d0f11749b180b606b3d4c06e66b37d94279bbbdf5f710325d67bd",
+        "crop": {
+          "left": 512,
+          "top": 0,
+          "width": 768,
+          "height": 960
+        }
+      }
+    ]
+  },
+  {
+    "slug": "rufus-du-sol-after-dark",
+    "title": "Rufus Du Sol (29357069668).jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Rufus_Du_Sol_(29357069668).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/18/Rufus_Du_Sol_%2829357069668%29.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Rufus_Du_Sol_%2829357069668%29.jpg",
+    "author": "FifthLegend from Eagan, Minnesota, United States of America",
+    "credit": "Rufus Du Sol",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "Rufus Du Sol",
+    "sourceWidth": 2000,
+    "sourceHeight": 1334,
+    "sourceSha256": "14de4d8ee5cec8c8b5d914acc3683f9e4679d20462502c055878a0dd4c05fc67",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-rufus-du-sol-after-dark",
+    "artist": "RÜFÜS DU SOL",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "rufus-du-sol-after-dark-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30334,
+        "sha256": "612313d30d96a13a8a5be2ceb7fbd666bfc85878841515f1271b97d122d9b0fd",
+        "crop": {
+          "left": 0,
+          "top": 105,
+          "width": 2000,
+          "height": 1125
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "rufus-du-sol-after-dark-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 79432,
+        "sha256": "5500f6ad46981d6034bc00675e7dbe3578dd08d1e12b898d5c3664b5cb123345",
+        "crop": {
+          "left": 0,
+          "top": 105,
+          "width": 2000,
+          "height": 1125
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "rufus-du-sol-after-dark-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 34516,
+        "sha256": "97744477ec7b5d0518c6331f0dd191c1757c7aebba3b8f39b9272d2c98774c98",
+        "crop": {
+          "left": 467,
+          "top": 0,
+          "width": 1067,
+          "height": 1334
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "rufus-du-sol-after-dark-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 70668,
+        "sha256": "1d5efa675a3682e018b271c6cbb92e9e5cd58dbad919c4365d8e81aa691748fb",
+        "crop": {
+          "left": 467,
+          "top": 0,
+          "width": 1067,
+          "height": 1334
+        }
+      }
+    ]
+  },
+  {
+    "slug": "martin-garrix-electronic-night",
+    "title": "Garrix Palmesus 2018.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Garrix_Palmesus_2018.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Garrix_Palmesus_2018.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Garrix_Palmesus_2018.jpg/1280px-Garrix_Palmesus_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Jørund Føreland Pedersen",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Martin Garrix at Palmesus 2018",
+    "sourceWidth": 1600,
+    "sourceHeight": 1067,
+    "sourceSha256": "f94190175ca20f0d90f3e6de5c201aa342abc4888a923594d7fdd6eab2c1850f",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-martin-garrix-electronic-night",
+    "artist": "Martin Garrix",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "martin-garrix-electronic-night-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 39834,
+        "sha256": "4994deea9fc757cdecd960c5cd1667f32875dcfd260335fb1fe322db228266ff",
+        "crop": {
+          "left": 0,
+          "top": 110,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "martin-garrix-electronic-night-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 147386,
+        "sha256": "3997d9eab398ae4016fd121fa659158a8ef6f81ec742d1aa07395e8603a4d5af",
+        "crop": {
+          "left": 0,
+          "top": 110,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "martin-garrix-electronic-night-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 62360,
+        "sha256": "a0123ab5f0a4a98b1f6c7585614c571569bc831acddb6117a525b4037b7aadb8",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "martin-garrix-electronic-night-portrait-800.webp",
+        "width": 683,
+        "height": 854,
+        "bytes": 125612,
+        "sha256": "8a58fecb251d64e41fd17a2bb1b66f02fc19aa9673a32001a36bc9987c6e285d",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      }
+    ]
+  },
+  {
+    "slug": "mon-laferte-noche-de-autor",
+    "title": "MX KG MON LAFERTE (49635605121).jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:MX_KG_MON_LAFERTE_(49635605121).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/88/MX_KG_MON_LAFERTE_%2849635605121%29.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/MX_KG_MON_LAFERTE_%2849635605121%29.jpg/1280px-MX_KG_MON_LAFERTE_%2849635605121%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Secretaría de Cultura Ciudad de México from México",
+    "credit": "MX KG MON LAFERTE",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "Sábado 7 de marzo de 2020\n \nEn el Zócalo de la Ciudadde México y como parte de las actividades de Tiempo de Mujeres Festival por la igualdad, se realizó un concierto masivo con las cantantes y compositoras Mon Laferte (México-Chile), Ana Tijoux (Chile) y Sara Curruchich (Guatemala).\n\nFotografía: Karla Gil/ Secretaría de Cultura de la Ciudad de México",
+    "sourceWidth": 3300,
+    "sourceHeight": 2200,
+    "sourceSha256": "2d413fdf34bc97746d509e150666ec2c8bea733d8cf89b6ad712e86be44a22e0",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-mon-laferte-noche-de-autor",
+    "artist": "Mon Laferte",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "mon-laferte-noche-de-autor-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19704,
+        "sha256": "37570e0d954bfa028e3d12f1d509057f612a98aad00ced725860d35592b52ec9",
+        "crop": {
+          "left": 0,
+          "top": 15,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "mon-laferte-noche-de-autor-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 71990,
+        "sha256": "86fc647bda67ba8987378de45614cc0d98a4e07177345fa5afd637873862a0c5",
+        "crop": {
+          "left": 0,
+          "top": 15,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "mon-laferte-noche-de-autor-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 40236,
+        "sha256": "c19c193ac3ec72f853859e129688143125c2675849e52b596b73c746437358ad",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "mon-laferte-noche-de-autor-portrait-800.webp",
+        "width": 682,
+        "height": 853,
+        "bytes": 78860,
+        "sha256": "76ad070e76b54a12d24f556157123b5b9c6128029a4c344834896d94fe6c70d8",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      }
+    ]
+  },
+  {
+    "slug": "corazon-serrano-en-vivo",
+    "title": "CS 04.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:CS_04.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/ba/CS_04.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/CS_04.jpg/1280px-CS_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Mansoncc",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Corazón Serrano durante una presentación en Chocope, La Libertad (13 de Noviembre de 2022).",
+    "sourceWidth": 4000,
+    "sourceHeight": 1935,
+    "sourceSha256": "bfe374309e8960eab07c1ad51745405e86143efab61a0a977e65d4a69183ee78",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-corazon-serrano-en-vivo",
+    "artist": "Corazón Serrano",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "corazon-serrano-en-vivo-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 61734,
+        "sha256": "1f016d5bd64887b3035f39bd9818cad2bd8b9a76a41cc45a4866fa2085ee57a6",
+        "crop": {
+          "left": 90,
+          "top": 0,
+          "width": 1100,
+          "height": 619
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "corazon-serrano-en-vivo-wide-1280.webp",
+        "width": 1100,
+        "height": 619,
+        "bytes": 159910,
+        "sha256": "b664aca49b0eabf3f37ece4e38c40552675448ff52bfacb5871e8cb11022760b",
+        "crop": {
+          "left": 90,
+          "top": 0,
+          "width": 1100,
+          "height": 619
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "corazon-serrano-en-vivo-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 78336,
+        "sha256": "e542682ff0e00c6078bede76946fdd975485536f4ba533f3c69c4dd6815d087a",
+        "crop": {
+          "left": 393,
+          "top": 0,
+          "width": 495,
+          "height": 619
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "corazon-serrano-en-vivo-portrait-800.webp",
+        "width": 495,
+        "height": 619,
+        "bytes": 85130,
+        "sha256": "f73df62d21f8af8c39be631904944f5c12c0dd2aaa6b525f78366db00e2e39d2",
+        "crop": {
+          "left": 393,
+          "top": 0,
+          "width": 495,
+          "height": 619
+        }
+      }
+    ]
+  },
+  {
+    "slug": "daniela-darcourt-salsa-night",
+    "title": "Daniela Darcourt - 2021.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniela_Darcourt_-_2021.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Daniela_Darcourt_-_2021.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Daniela_Darcourt_-_2021.jpg",
+    "author": "Dawa08",
+    "credit": "Own work",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "restrictions": "",
+    "description": "Concierto en vivo - Gran teatro Nacional",
+    "sourceWidth": 3712,
+    "sourceHeight": 5024,
+    "sourceSha256": "c6117399e3f92a141792bdad84d88b2b59bb374f5fc32d1f923c509c293750e6",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-daniela-darcourt-salsa-night",
+    "artist": "Daniela Darcourt",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "daniela-darcourt-salsa-night-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 13742,
+        "sha256": "7700de46de0eec0959e461dbd4bddf4513b9b3caedd009ad25c818a3b95d6646",
+        "crop": {
+          "left": 0,
+          "top": 212,
+          "width": 3712,
+          "height": 2088
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "daniela-darcourt-salsa-night-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 40456,
+        "sha256": "764ed4deeeb9381df5b7c6df5ffe0117fa1f53d46e51670f6ad6f6ca4ed12959",
+        "crop": {
+          "left": 0,
+          "top": 212,
+          "width": 3712,
+          "height": 2088
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "daniela-darcourt-salsa-night-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 26018,
+        "sha256": "1013e686db979b3e288f9d6d70ec70f829acb4274b10279cf1c6a2621bd0813b",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 3712,
+          "height": 4640
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "daniela-darcourt-salsa-night-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 53356,
+        "sha256": "8e0ce4f4c532485bb3b717ad3257de885ce89e4e56d38a771d20b1589beef581",
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 3712,
+          "height": 4640
+        }
+      }
+    ]
+  },
+  {
+    "slug": "eva-ayllon-raices-del-peru",
+    "title": "Eva Ayllón.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Eva_Ayll%C3%B3n.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Eva_Ayll%C3%B3n.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Eva_Ayll%C3%B3n.jpg/1280px-Eva_Ayll%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Viva Iquique www.vivaiquique.cl",
+    "credit": "https://www.flickr.com/photos/vivaiquique/6313311428/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "\"Melodías del Norte\" Illapu y Eva Ayllón",
+    "sourceWidth": 3216,
+    "sourceHeight": 2136,
+    "sourceSha256": "4c41d9e7ebb6c908dc73b7ba3095f975fa11d78473a5abb97f0e6a873dd42fa4",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-eva-ayllon-raices-del-peru",
+    "artist": "Eva Ayllón",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "eva-ayllon-raices-del-peru-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 37664,
+        "sha256": "92d31132d5004c083bd1a7d8c45380ac702f37cceb813f545ca6f57800bab07a",
+        "crop": {
+          "left": 0,
+          "top": 23,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "eva-ayllon-raices-del-peru-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 135936,
+        "sha256": "b49a6c42eada16df7fa610e2b6147115f19a921c8ba254ff6c79b6fbbbdd8527",
+        "crop": {
+          "left": 0,
+          "top": 23,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "eva-ayllon-raices-del-peru-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 39520,
+        "sha256": "5cb2c89489bc8674959bd0401de864f70c698d300d14f9a81901670a13336bd1",
+        "crop": {
+          "left": 390,
+          "top": 0,
+          "width": 680,
+          "height": 850
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "eva-ayllon-raices-del-peru-portrait-800.webp",
+        "width": 680,
+        "height": 850,
+        "bytes": 79016,
+        "sha256": "a57f52087b515ab7cbfe5af7166fafe1bb59e39d9279c0d752a30d03286666dd",
+        "crop": {
+          "left": 390,
+          "top": 0,
+          "width": 680,
+          "height": 850
+        }
+      }
+    ]
+  },
+  {
+    "slug": "damaris-encuentro-andino",
+    "title": "DAMARIS PERUANA square.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:DAMARIS_PERUANA_square.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/12/DAMARIS_PERUANA_square.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/DAMARIS_PERUANA_square.jpg/1280px-DAMARIS_PERUANA_square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Padma3",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Cantante",
+    "sourceWidth": 3980,
+    "sourceHeight": 3980,
+    "sourceSha256": "9027f94ffec60aa42a1e8cff67d46da22d6f03c22e20ab25fe6579c4b5abd0c8",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-damaris-encuentro-andino",
+    "artist": "Damaris",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "damaris-encuentro-andino-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 60342,
+        "sha256": "9bb5378a67c7e2ffdc848d5b338a0911562c88de0bb9fe52f8dd5be9eb71b642",
+        "crop": {
+          "left": 0,
+          "top": 88,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "damaris-encuentro-andino-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 191644,
+        "sha256": "1deedb220e38ebb42ceaf6ebae802c9fd625634a33fe8753f008caf8706a95ef",
+        "crop": {
+          "left": 0,
+          "top": 88,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "damaris-encuentro-andino-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 67954,
+        "sha256": "17c3c5569b4a0af89e08eed45b3d9eb32e4fd77c5bb1dbcf7240cc530fc80a6f",
+        "crop": {
+          "left": 128,
+          "top": 0,
+          "width": 1024,
+          "height": 1280
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "damaris-encuentro-andino-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 166868,
+        "sha256": "9127a1ce23ed17db5304d8cfa0f0e1db951571d257358ca278b397e2d24c3d5a",
+        "crop": {
+          "left": 128,
+          "top": 0,
+          "width": 1024,
+          "height": 1280
+        }
+      }
+    ]
+  },
+  {
+    "slug": "mar-de-copas-rock-peruano",
+    "title": "Mar de copas 2.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Mar_de_copas_2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/da/Mar_de_copas_2.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mar_de_copas_2.jpg/1280px-Mar_de_copas_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Axxgreazz",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "restrictions": "",
+    "description": "Derivado de Image:Mar de copas.jpg",
+    "sourceWidth": 1856,
+    "sourceHeight": 1240,
+    "sourceSha256": "a6d72a894f6d489ee0e4d8f7353a7a2f9c1c6f1dea6511ba67f21c6b36bc5df8",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-mar-de-copas-rock-peruano",
+    "artist": "Mar de Copas",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 3.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "mar-de-copas-rock-peruano-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29650,
+        "sha256": "202cfdf5d2eff32101026840fc80e50ce966e132e90bf4374af47be87a8c09e5",
+        "crop": {
+          "left": 0,
+          "top": 68,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "mar-de-copas-rock-peruano-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 115960,
+        "sha256": "8bf1c917e3661af553bac1af09fd67eaebd14fe847503756cc4aef9d70c57f44",
+        "crop": {
+          "left": 0,
+          "top": 68,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "mar-de-copas-rock-peruano-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 32026,
+        "sha256": "a5d7e2952cd5c681342d4ba9122530718f5324c3ad00035507d389b7a6a96d0c",
+        "crop": {
+          "left": 490,
+          "top": 0,
+          "width": 684,
+          "height": 855
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "mar-de-copas-rock-peruano-portrait-800.webp",
+        "width": 684,
+        "height": 855,
+        "bytes": 66090,
+        "sha256": "adf1168d2c440f1f13b4d8b364cf360fc6326031fb43185174abad9675555387",
+        "crop": {
+          "left": 490,
+          "top": 0,
+          "width": 684,
+          "height": 855
+        }
+      }
+    ]
+  },
+  {
+    "slug": "festival-bandas-ayacuchanas",
+    "title": "Carnaval ayacuchano (24649634087).jpg",
+    "kind": "environment",
+    "source": "https://commons.wikimedia.org/wiki/File:Carnaval_ayacuchano_(24649634087).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Carnaval_ayacuchano_%2824649634087%29.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Carnaval_ayacuchano_%2824649634087%29.jpg/1280px-Carnaval_ayacuchano_%2824649634087%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "EduardoZambrano from Lima, Peru",
+    "credit": "Carnaval ayacuchano",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "restrictions": "",
+    "description": "Carnaval ayacuchano",
+    "sourceWidth": 2448,
+    "sourceHeight": 3264,
+    "sourceSha256": "8e8237484332a66bd5fec19976f607392b3c62ff031a7f83d0d5f4aed63d36f3",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-festival-bandas-ayacuchanas",
+    "artist": "Festival de Bandas Ayacuchanas",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "festival-bandas-ayacuchanas-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 68070,
+        "sha256": "704d2435f3e21052492b44abaebf1adb99e98b97fc0d8b11cdbcd5a116eab5bc",
+        "crop": {
+          "left": 0,
+          "top": 494,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "festival-bandas-ayacuchanas-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 252524,
+        "sha256": "21911b2ef540526835c9effddd5baff7606d29ec6e09b6acc4b0ee06479ce04c",
+        "crop": {
+          "left": 0,
+          "top": 494,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "festival-bandas-ayacuchanas-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 76762,
+        "sha256": "30baeb311698538bbce3fb33c6cd8e87721556cc9382f190da12044bf382eb6c",
+        "crop": {
+          "left": 0,
+          "top": 54,
+          "width": 1280,
+          "height": 1600
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "festival-bandas-ayacuchanas-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 194234,
+        "sha256": "cd53178a3c4d69e6461ec8eccc130766bf7791ca8bead458623a5c32ae21e4b0",
+        "crop": {
+          "left": 0,
+          "top": 54,
+          "width": 1280,
+          "height": 1600
+        }
+      }
+    ]
+  },
+  {
+    "slug": "los-mirlos-psicodelia-amazonica",
+    "title": "Los Mirlos @ Muffatwerk.jpg",
+    "kind": "artist",
+    "source": "https://commons.wikimedia.org/wiki/File:Los_Mirlos_@_Muffatwerk.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Los_Mirlos_%40_Muffatwerk.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Los_Mirlos_%40_Muffatwerk.jpg/960px-Los_Mirlos_%40_Muffatwerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Montecruz Foto",
+    "credit": "https://www.flickr.com/photos/libertinus/42515922380/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "restrictions": "",
+    "description": "Los Mirlos in Europa.",
+    "sourceWidth": 1070,
+    "sourceHeight": 710,
+    "sourceSha256": "8df35d417dc11a7c72d867aa413d2cbc2faaa1f679197f652e6ab445ffd0ce4d",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-los-mirlos-psicodelia-amazonica",
+    "artist": "Los Mirlos",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "los-mirlos-psicodelia-amazonica-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 46856,
+        "sha256": "9557875b4a1ab518278523047d82aadf6b68861c63bf1ec40f1bce03d6db9ab3",
+        "crop": {
+          "left": 0,
+          "top": 49,
+          "width": 960,
+          "height": 540
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "los-mirlos-psicodelia-amazonica-wide-1280.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 95682,
+        "sha256": "da0f7239a446b349cb1e189de9c1724af0e9b7c6e3600a804c5c89de472321d6",
+        "crop": {
+          "left": 0,
+          "top": 49,
+          "width": 960,
+          "height": 540
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "los-mirlos-psicodelia-amazonica-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 63574,
+        "sha256": "e3e55703502c2416cf5405ad783faa269f8e8e2442d2090c9a8328515ac8e05d",
+        "crop": {
+          "left": 225,
+          "top": 0,
+          "width": 510,
+          "height": 637
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "los-mirlos-psicodelia-amazonica-portrait-800.webp",
+        "width": 510,
+        "height": 637,
+        "bytes": 72734,
+        "sha256": "98505de33be20d4662f8fa9af8b855182fed5ca3728daf71b10c4ef561f5ecbd",
+        "crop": {
+          "left": 225,
+          "top": 0,
+          "width": 510,
+          "height": 637
+        }
+      }
+    ]
+  },
+  {
+    "slug": "mustard-service",
+    "title": "A close view of a vintage guitar amplifier.jpg",
+    "kind": "environment",
+    "assetTag": "analog",
+    "source": "https://commons.wikimedia.org/wiki/File:A_close_view_of_a_vintage_guitar_amplifier.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A_close_view_of_a_vintage_guitar_amplifier.jpg/1280px-A_close_view_of_a_vintage_guitar_amplifier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Shixart1985",
+    "credit": "Own work",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "A close view of a vintage audio amplifier displaying various knobs for speed, intensity, presence, bass, middle, treble, and volume. The device is resting on a black surface in a sound studio.",
+    "sourceWidth": 6016,
+    "sourceHeight": 4016,
+    "sourceSha256": "155c99c0bb0b31ffb0f0c516119c204ea0deb8264e3b7d34b8ba62b9771ac3a3",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-mustard-service",
+    "artist": "Mustard Service",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; saturación moderada y luminosidad cálida.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "mustard-service-analog-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 31586,
+        "sha256": "c4cc1ffe9ec3178c487175277527dfd730ab7495a105139d216901ddb0faec8d",
+        "crop": {
+          "left": 0,
+          "top": 134,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "mustard-service-analog-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 99694,
+        "sha256": "47943b55f7af842fe5ba3f4312ae586935819afc7293205378051f40fb897d6d",
+        "crop": {
+          "left": 0,
+          "top": 134,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "mustard-service-analog-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 35918,
+        "sha256": "3343b80fc404591eb4fbed49eae05850124c0b25028140ca9cd517533c4bb018",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "mustard-service-analog-portrait-800.webp",
+        "width": 683,
+        "height": 854,
+        "bytes": 62602,
+        "sha256": "dad3caac2e4ba539e5fd0bdfed97f2dac85ef6d3db1c5eaab6e36362afa0683a",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      }
+    ]
+  },
+  {
+    "slug": "coldplay-colors-experience",
+    "title": "Coldplay live in Kai Tak Stadium 9 April 2025 as part of their Music of Spheres World Tour.jpg",
+    "kind": "artist",
+    "assetTag": "spheres",
+    "source": "https://commons.wikimedia.org/wiki/File:Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg/1280px-Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Netaholic13",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Coldplay live in Kai Tak Stadium 9 April 2025 as part of their Music of Spheres World Tour",
+    "sourceWidth": 4160,
+    "sourceHeight": 3120,
+    "sourceSha256": "85dbb13fabe26d1821bce08a97ff70403d1f47034d6d81037016d7c7cc7b661f",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-coldplay-colors-experience",
+    "artist": "Coldplay",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "coldplay-colors-experience-spheres-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 70812,
+        "sha256": "bed0a9be1b94f8153a6589f7dc2aaa0760518b9046d99a927a560fc200c6c9be",
+        "crop": {
+          "left": 0,
+          "top": 168,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "coldplay-colors-experience-spheres-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 328618,
+        "sha256": "7e1937d2eb58091733f07e656285df9668081b4cb1ac6c4e5e95273043915177",
+        "crop": {
+          "left": 0,
+          "top": 168,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "coldplay-colors-experience-spheres-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 75260,
+        "sha256": "d6534b3b6c1eb562586baf51204b01eb11ec851c753859af9c2b5130aae369f0",
+        "crop": {
+          "left": 192,
+          "top": 0,
+          "width": 768,
+          "height": 960
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "coldplay-colors-experience-spheres-portrait-800.webp",
+        "width": 768,
+        "height": 960,
+        "bytes": 220228,
+        "sha256": "961e5949e5ac94d6147af356a5925b4b655b93964e72584aff19ddfc664f1a17",
+        "crop": {
+          "left": 192,
+          "top": 0,
+          "width": 768,
+          "height": 960
+        }
+      }
+    ]
+  },
+  {
+    "slug": "grupo-5-fiesta-nortena",
+    "title": "Live band performing on stage at night during a music festival in an outdoor venue.jpg",
+    "kind": "environment",
+    "assetTag": "night-stage",
+    "source": "https://commons.wikimedia.org/wiki/File:Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg/1280px-Live_band_performing_on_stage_at_night_during_a_music_festival_in_an_outdoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Shixart1985",
+    "credit": "Own work",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "A vibrant music festival atmosphere features a live band playing on stage. The crowd enjoys the energetic performance under colorful lights, creating a lively ambiance.",
+    "sourceWidth": 6048,
+    "sourceHeight": 4024,
+    "sourceSha256": "1faee438765cbf6de556271bf5a121f792f62386cb8635143fd05e8dbb619521",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-grupo-5-fiesta-nortena",
+    "artist": "Grupo 5",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "grupo-5-fiesta-nortena-night-stage-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 33838,
+        "sha256": "a667c4733c2b9bb2651d08c472f3b744eca05522cfd0071ba3dcaf111dbe04c7",
+        "crop": {
+          "left": 0,
+          "top": 109,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "grupo-5-fiesta-nortena-night-stage-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 115718,
+        "sha256": "d4833b5c57859dcd599c001add3fb1c3bd74ac424c294fcfe72e4079532c7213",
+        "crop": {
+          "left": 0,
+          "top": 109,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "grupo-5-fiesta-nortena-night-stage-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 39832,
+        "sha256": "d6046494f2ed61489f3a8270d51ccffb427b035133b16ce75a1a29631e579fcd",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 852
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "grupo-5-fiesta-nortena-night-stage-portrait-800.webp",
+        "width": 682,
+        "height": 852,
+        "bytes": 77384,
+        "sha256": "4e8e9c9d7c25d58488daf0c7978f02b21d1378b4d8624930b333aad23dd6ec80",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 852
+        }
+      }
+    ]
+  },
+  {
+    "slug": "armonia-10-noche-de-cumbia",
+    "title": "Vibrant drum kit illuminated with blue lighting at a live music event in an indoor venue.jpg",
+    "kind": "environment",
+    "assetTag": "blue-stage",
+    "source": "https://commons.wikimedia.org/wiki/File:Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg/1280px-Vibrant_drum_kit_illuminated_with_blue_lighting_at_a_live_music_event_in_an_indoor_venue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Shixart1985",
+    "credit": "Own work",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "restrictions": "",
+    "description": "A dynamic drum kit takes center stage, glowing with blue lights. Microphones surround the setup, preparing for an energetic performance in a bustling indoor setting.",
+    "sourceWidth": 6016,
+    "sourceHeight": 4016,
+    "sourceSha256": "2cbe80745b0657a24f44ac92c3fe9cf4292df89f55ff6abc7ed8495ee7892714",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-armonia-10-noche-de-cumbia",
+    "artist": "Armonía 10",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY 2.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "armonia-10-noche-de-cumbia-blue-stage-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 40418,
+        "sha256": "5acf5e774c399a69f5f1d9d08db09bbbbb7479b15ffc6089948db5e9f57730ab",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "armonia-10-noche-de-cumbia-blue-stage-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 123074,
+        "sha256": "8054fb348bdf1dcc342024ef4f5c09efc7087b2693569fa19d33967536c21058",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "armonia-10-noche-de-cumbia-blue-stage-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 46946,
+        "sha256": "1b37c10ce9e3a937f81ffd022dc9e2305c349f93616c90e89cb28022d7c943cf",
+        "crop": {
+          "left": 273,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "armonia-10-noche-de-cumbia-blue-stage-portrait-800.webp",
+        "width": 683,
+        "height": 854,
+        "bytes": 85394,
+        "sha256": "0cb6d3cd1bf68b2cef21cbd89c0c8cdd72aa2ceebd6215b025023222a07a9900",
+        "crop": {
+          "left": 273,
+          "top": 0,
+          "width": 683,
+          "height": 854
+        }
+      }
+    ]
+  },
+  {
+    "slug": "los-vaguens",
+    "title": "The Tank - 56 Seat Theater.jpg",
+    "kind": "environment",
+    "assetTag": "underground",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Tank_-_56_Seat_Theater.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/19/The_Tank_-_56_Seat_Theater.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/The_Tank_-_56_Seat_Theater.jpg/1280px-The_Tank_-_56_Seat_Theater.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Anthony Sertel Dean",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "an example photo to show the look of The Tank's blackbox theater with the stage lights on",
+    "sourceWidth": 5472,
+    "sourceHeight": 3648,
+    "sourceSha256": "272cd32880a3d4886fc2040117ad144420d138328da81575dcf984f293abfca4",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-los-vaguens",
+    "artist": "Los Vaguens",
+    "changes": "Recorte por formato, redimensionado y conversión WebP.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "los-vaguens-underground-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 13312,
+        "sha256": "28e1999463fa0740e10d716ccbc121acbca44a85957bcacd0b3b21c966bc065c",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "los-vaguens-underground-wide-1280.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 59712,
+        "sha256": "9b019bb6d26cd30130dc127758d5c0d07d6c01b7078c2aab03ece71ac6b94b6a",
+        "crop": {
+          "left": 0,
+          "top": 67,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "los-vaguens-underground-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 20674,
+        "sha256": "3666211de0d8317903136a2660c6cbe654dad6ceb13b66f25b6fc037b75ab856",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "los-vaguens-underground-portrait-800.webp",
+        "width": 682,
+        "height": 853,
+        "bytes": 44498,
+        "sha256": "36ddf995b53d689dc40454c2b93a80f323b9b93b4227f92bd0ed2e7f1d320e36",
+        "crop": {
+          "left": 299,
+          "top": 0,
+          "width": 682,
+          "height": 853
+        }
+      }
+    ]
+  },
+  {
+    "slug": "pelo-dambrosio-sonidos-andinos",
+    "title": "Concerto chitarra.jpg",
+    "kind": "environment",
+    "assetTag": "acoustic-study",
+    "source": "https://commons.wikimedia.org/wiki/File:Concerto_chitarra.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Concerto_chitarra.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Concerto_chitarra.jpg/3840px-Concerto_chitarra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Jazz Club Ferrara",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "restrictions": "",
+    "description": "Guitar concert",
+    "sourceWidth": 5315,
+    "sourceHeight": 3543,
+    "sourceSha256": "34e7e8ebc928b4113fb45e11ad12c6b3fdc2de8f34ee2ad84ba74e3d8c1ce9f5",
+    "reviewedAt": "2026-11-20",
+    "eventId": "demo-f2-pelo-dambrosio-sonidos-andinos",
+    "artist": "Pelo D'Ambrosio",
+    "changes": "Recorte por formato, redimensionado y conversión WebP; detalle de instrumento, excluyendo el rostro del intérprete.",
+    "adaptationLicense": "CC BY-SA 4.0",
+    "rightsReview": {
+      "commercial": "La licencia de copyright CC BY/BY-SA permite uso comercial bajo sus condiciones; no se anuncia venta oficial.",
+      "modification": "Recortes y optimización permitidos; conservar atribución, indicar cambios y mantener ShareAlike cuando aplique.",
+      "personality": "No se dispone de cesión de imagen/model release ni se presupone. Uso contextual académico DEMO, sin patrocinio o respaldo. No usar como campaña comercial de entradas confirmadas.",
+      "metadataRestrictions": "Sin aviso específico en metadatos; no equivale a cesión de derechos de imagen."
+    },
+    "variants": [
+      {
+        "name": "wide-640",
+        "file": "pelo-dambrosio-sonidos-andinos-acoustic-study-wide-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20492,
+        "sha256": "4588003c785da5825591ae8d54ed7e0e8acecb2a513f0465b3837e3705263059",
+        "crop": {
+          "left": 0,
+          "top": 712,
+          "width": 883,
+          "height": 497
+        }
+      },
+      {
+        "name": "wide-1280",
+        "file": "pelo-dambrosio-sonidos-andinos-acoustic-study-wide-1280.webp",
+        "width": 883,
+        "height": 497,
+        "bytes": 45216,
+        "sha256": "d714dc213175a08604ab667eae7c036be7cebb447924a8d1896244637514fa6d",
+        "crop": {
+          "left": 0,
+          "top": 712,
+          "width": 883,
+          "height": 497
+        }
+      },
+      {
+        "name": "portrait-480",
+        "file": "pelo-dambrosio-sonidos-andinos-acoustic-study-portrait-480.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 23450,
+        "sha256": "5f24baab839db81b95669a95e3987007b1fd402e69a7656f7d92a0270c1b4c4f",
+        "crop": {
+          "left": 0,
+          "top": 408,
+          "width": 883,
+          "height": 1104
+        }
+      },
+      {
+        "name": "portrait-800",
+        "file": "pelo-dambrosio-sonidos-andinos-acoustic-study-portrait-800.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 71700,
+        "sha256": "0c3b0537d9b735384f8e0b3ed7d4134690c04e493a125fcf20cd4b68145660b6",
+        "crop": {
+          "left": 0,
+          "top": 408,
+          "width": 883,
+          "height": 1104
+        }
+      }
+    ]
+  }
+]

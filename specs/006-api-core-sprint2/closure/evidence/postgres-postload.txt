@@ -1,0 +1,97 @@
+                           version                           |   isolation    
+-------------------------------------------------------------+----------------
+ PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit | read committed
+(1 row)
+
+     tablename     |                 indexname                 |                                                             indexdef                                                              
+-------------------+-------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------
+ access_admissions | access_admissions_pkey                    | CREATE UNIQUE INDEX access_admissions_pkey ON public.access_admissions USING btree (ticket_id)
+ catalog_sectors   | catalog_sectors_pkey                      | CREATE UNIQUE INDEX catalog_sectors_pkey ON public.catalog_sectors USING btree (event_id, id)
+ outbox_events     | outbox_events_pkey                        | CREATE UNIQUE INDEX outbox_events_pkey ON public.outbox_events USING btree (id)
+ payments          | payments_buyer_id_idempotency_key_key     | CREATE UNIQUE INDEX payments_buyer_id_idempotency_key_key ON public.payments USING btree (buyer_id, idempotency_key)
+ payments          | payments_pkey                             | CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)
+ payments          | payments_reservation_id_key               | CREATE UNIQUE INDEX payments_reservation_id_key ON public.payments USING btree (reservation_id)
+ reservations      | reservation_buyer_event                   | CREATE INDEX reservation_buyer_event ON public.reservations USING btree (buyer_id, event_id)
+ reservations      | reservation_expiry                        | CREATE INDEX reservation_expiry ON public.reservations USING btree (expires_at) WHERE (status = 'PENDING_PAYMENT'::text)
+ reservations      | reservation_sector                        | CREATE INDEX reservation_sector ON public.reservations USING btree (event_id, sector_id) WHERE (status = 'PENDING_PAYMENT'::text)
+ reservations      | reservations_buyer_id_idempotency_key_key | CREATE UNIQUE INDEX reservations_buyer_id_idempotency_key_key ON public.reservations USING btree (buyer_id, idempotency_key)
+ reservations      | reservations_pkey                         | CREATE UNIQUE INDEX reservations_pkey ON public.reservations USING btree (id)
+ sector_inventory  | sector_inventory_pkey                     | CREATE UNIQUE INDEX sector_inventory_pkey ON public.sector_inventory USING btree (event_id, sector_id)
+ tickets           | tickets_order_id_ordinal_key              | CREATE UNIQUE INDEX tickets_order_id_ordinal_key ON public.tickets USING btree (order_id, ordinal)
+ tickets           | tickets_pkey                              | CREATE UNIQUE INDEX tickets_pkey ON public.tickets USING btree (id)
+(14 rows)
+
+  datname   | numbackends | xact_commit | xact_rollback | blks_read | blks_hit | deadlocks 
+------------+-------------+-------------+---------------+-----------+----------+-----------
+ aforo_demo |           4 |       22626 |          1046 |        18 |   518852 |         0
+(1 row)
+
+ violated_sectors 
+------------------
+                0
+(1 row)
+
+     status      | count 
+-----------------+-------
+ CONFIRMED       |     5
+ EXPIRED         |  1950
+ PENDING_PAYMENT |  1847
+(3 rows)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on reservations  (cost=35.72..128.52 rows=960 width=49) (actual time=0.008..0.008 rows=0 loops=1)
+   Recheck Cond: ((expires_at <= statement_timestamp()) AND (status = 'PENDING_PAYMENT'::text))
+   Buffers: shared hit=2
+   ->  Bitmap Index Scan on reservation_expiry  (cost=0.00..35.48 rows=960 width=0) (actual time=0.007..0.007 rows=0 loops=1)
+         Index Cond: (expires_at <= statement_timestamp())
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=20
+ Planning Time: 0.095 ms
+ Execution Time: 0.020 ms
+(10 rows)
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using sector_inventory_pkey on sector_inventory  (cost=0.14..8.16 rows=1 width=12) (actual time=0.008..0.009 rows=1 loops=1)
+   Index Cond: ((event_id = 'demo-f2-the-1975-aforo-sessions'::text) AND (sector_id = 'general'::text))
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.042 ms
+ Execution Time: 0.014 ms
+(7 rows)
+
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=98.99..100.60 rows=647 width=128) (actual time=0.254..0.255 rows=20 loops=1)
+   Sort Key: e.slug
+   Sort Method: quicksort  Memory: 31kB
+   Buffers: shared hit=2
+   ->  GroupAggregate  (cost=51.70..68.78 rows=647 width=128) (actual time=0.132..0.246 rows=20 loops=1)
+         Group Key: e.id
+         Buffers: shared hit=2
+         ->  Merge Left Join  (cost=51.70..55.84 rows=647 width=125) (actual time=0.114..0.130 rows=60 loops=1)
+               Merge Cond: (e.id = s.event_id)
+               Buffers: shared hit=2
+               ->  Sort  (cost=48.33..49.95 rows=647 width=96) (actual time=0.063..0.064 rows=20 loops=1)
+                     Sort Key: e.id
+                     Sort Method: quicksort  Memory: 27kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on catalog_events e  (cost=0.00..18.12 rows=647 width=96) (actual time=0.015..0.018 rows=20 loops=1)
+                           Filter: (id !~~ 'load-%'::text)
+                           Rows Removed by Filter: 12
+                           Buffers: shared hit=1
+               ->  Sort  (cost=3.37..3.52 rows=60 width=61) (actual time=0.048..0.050 rows=61 loops=1)
+                     Sort Key: s.event_id
+                     Sort Method: quicksort  Memory: 31kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on catalog_sectors s  (cost=0.00..1.60 rows=60 width=61) (actual time=0.007..0.013 rows=72 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=82
+ Planning Time: 2.638 ms
+ Execution Time: 0.276 ms
+(28 rows)
+

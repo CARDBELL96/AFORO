@@ -1,0 +1,6 @@
+[
+  "frontend/src/components/TicketPicker.tsx",
+  "frontend/src/components/VenueStageMap.tsx",
+  "frontend/src/lib/venue.ts",
+  "frontend/src/styles/tickets.css"
+]

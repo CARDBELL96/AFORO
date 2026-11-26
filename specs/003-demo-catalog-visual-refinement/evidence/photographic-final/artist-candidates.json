@@ -1,0 +1,2186 @@
+{
+  "Bad Bunny concert": {
+    "batchcomplete": "",
+    "continue": {
+      "gsroffset": 4,
+      "continue": "gsroffset||"
+    },
+    "query": {
+      "pages": {
+        "183635857": {
+          "pageid": 183635857,
+          "ns": 6,
+          "title": "File:Bad Bunny Performs.jpg",
+          "index": 1,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 3359305,
+              "width": 4032,
+              "height": 2268,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bad_Bunny_Performs.jpg/1280px-Bad_Bunny_Performs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 720,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bad_Bunny_Performs.jpg/3840px-Bad_Bunny_Performs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bad_Bunny_Performs.jpg/1280px-Bad_Bunny_Performs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 720,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bad_Bunny_Performs.jpg/3840px-Bad_Bunny_Performs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Bad_Bunny_Performs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_Performs.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/183635857",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-02-09 21:32:12",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Bad Bunny Performs",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "CC-Zero|Self-published work|Images with extracted images|Concerts in Puerto Rico|Bad Bunny in 2025",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Bad Bunny performing Baile Inolvidable at the 'No me quiero ir de aquí' Residency - Puerto Rico",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2025-09-05",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Comecoquito\" title=\"User:Comecoquito\">Comecoquito</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Zero, Public Domain Dedication",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "183917935": {
+          "pageid": 183917935,
+          "ns": 6,
+          "title": "File:Bad Bunny Performs (cropped).jpg",
+          "index": 4,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 263941,
+              "width": 683,
+              "height": 911,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Bad_Bunny_Performs_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 1707,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Bad_Bunny_Performs_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1707
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Bad_Bunny_Performs_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_Performs_(cropped).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/183917935",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-02-13 15:23:20",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Bad Bunny Performs (cropped)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "CC-Zero|Extracted images|Concerts in Puerto Rico|Bad Bunny in 2025",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Bad Bunny performing Baile Inolvidable at the 'No me quiero ir de aquí' Residency - Puerto Rico",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2025-09-05",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Comecoquito\" title=\"User:Comecoquito\">Comecoquito</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Zero, Public Domain Dedication",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "190995113": {
+          "pageid": 190995113,
+          "ns": 6,
+          "title": "File:Bad Bunny Performs (cropped) 2.jpg",
+          "index": 2,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 92399,
+              "width": 170,
+              "height": 400,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Bad_Bunny_Performs_%28cropped%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 3012,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Bad_Bunny_Performs_%28cropped%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 3012
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Bad_Bunny_Performs_%28cropped%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_Performs_(cropped)_2.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/190995113",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-05-02 17:13:01",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Bad Bunny Performs (cropped) 2",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "CC-Zero|Extracted images|Concerts in Puerto Rico|Bad Bunny in 2025",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Bad Bunny performing 'Baile Inolvidable' at the 'No me quiero ir de aquí' Residency - Puerto Rico",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2025-09-05",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "Own work",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "User:Comecoquito",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Zero, Public Domain Dedication",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "72877375": {
+          "pageid": 72877375,
+          "ns": 6,
+          "title": "File:Bad Bunny concierto Ecuador 2.jpg",
+          "index": 3,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 65380,
+              "width": 398,
+              "height": 654,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bad_Bunny_concierto_Ecuador_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 2103,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bad_Bunny_concierto_Ecuador_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 2103
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Bad_Bunny_concierto_Ecuador_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_concierto_Ecuador_2.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/72877375",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2018-09-19 20:42:26",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Bad Bunny concierto Ecuador 2",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Files from external sources with reviewed licenses|Bad Bunny in 2018|Images from YouTube|Still images of YouTube videos",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Bad Bunny concierto en Ecuador",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2018-09-19",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<bdi lang=\"en\" dir=\"ltr\"><a href=\"//commons.wikimedia.org/wiki/Commons:YouTube_files\" title=\"Commons:YouTube files\">YouTube</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/watch?v=rJH4R2uxTRI\"><bdi lang=\"\">BAD BUNNY CONCIERTO COMPLETO GUAYAQUIL ECUADOR 2017</bdi></a> – View/save archived versions on <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/*/https://www.youtube.com/watch?v=rJH4R2uxTRI\">archive.org</a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/channel/UCaVHRvsq4Ug7hURAtSI4g5g\">Los Capos del Genero TV</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 3.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 3.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/3.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-3.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Feid concert": {
+    "batchcomplete": "",
+    "query": {
+      "pages": {
+        "137929908": {
+          "pageid": 137929908,
+          "ns": 6,
+          "title": "File:321 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona).jpg",
+          "index": 1,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 6633550,
+              "width": 4160,
+              "height": 2984,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 918,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 918,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:321_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_(Barcelona).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137929908",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2023-09-21 23:27:38",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "321 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Feid|Estadi Olímpic Lluís Companys|Events in Estadi Olímpic Lluís Companys|Self-published work|Cultural heritage monuments in Spain with known IDs|Images from Wiki Loves Monuments 2023|Uploaded via Campaign:wlm-es-cat|Files with coordinates missing SDC location of creation|Images from Wiki Loves Monuments missing SDC depicts|Images from Wiki Loves Monuments missing SDC location of creation|Cultural heritage monuments in Spain missing SDC location of creation|Cultural heritage monuments in Spain missing SDC depicts|Images from Wiki Loves Monuments 2023 in Spain|Concerts in Barcelona|Queues in Catalonia|All media supported by Wikimedia España in 2023",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "GPSLatitude": {
+                  "value": "41.364910",
+                  "source": "commons-desc-page"
+                },
+                "GPSLongitude": {
+                  "value": "2.154950",
+                  "source": "commons-desc-page"
+                },
+                "GPSMapDatum": {
+                  "value": "WGS-84",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2023-07-09 19:36:36",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Enric\" title=\"User:Enric\">Enric</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "137929904": {
+          "pageid": 137929904,
+          "ns": 6,
+          "title": "File:322 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona).jpg",
+          "index": 2,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 6687068,
+              "width": 4160,
+              "height": 2928,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 901,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 901,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:322_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_(Barcelona).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137929904",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2023-09-21 23:27:35",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "322 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Feid|Estadi Olímpic Lluís Companys|Events in Estadi Olímpic Lluís Companys|Self-published work|Cultural heritage monuments in Spain with known IDs|Images from Wiki Loves Monuments 2023|Uploaded via Campaign:wlm-es-cat|Files with coordinates missing SDC location of creation|Images from Wiki Loves Monuments missing SDC depicts|Images from Wiki Loves Monuments missing SDC location of creation|Cultural heritage monuments in Spain missing SDC location of creation|Cultural heritage monuments in Spain missing SDC depicts|Images from Wiki Loves Monuments 2023 in Spain|Concerts in Barcelona|Queues in Catalonia|All media supported by Wikimedia España in 2023",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "GPSLatitude": {
+                  "value": "41.364910",
+                  "source": "commons-desc-page"
+                },
+                "GPSLongitude": {
+                  "value": "2.154950",
+                  "source": "commons-desc-page"
+                },
+                "GPSMapDatum": {
+                  "value": "WGS-84",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2023-07-09 19:36:50",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Enric\" title=\"User:Enric\">Enric</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "137929906": {
+          "pageid": 137929906,
+          "ns": 6,
+          "title": "File:323 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona).jpg",
+          "index": 4,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 6530100,
+              "width": 4160,
+              "height": 2896,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 891,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 891,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:323_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_(Barcelona).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137929906",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2023-09-21 23:27:35",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "323 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Feid|Estadi Olímpic Lluís Companys|Events in Estadi Olímpic Lluís Companys|Self-published work|Cultural heritage monuments in Spain with known IDs|Images from Wiki Loves Monuments 2023|Uploaded via Campaign:wlm-es-cat|Files with coordinates missing SDC location of creation|Images from Wiki Loves Monuments missing SDC depicts|Images from Wiki Loves Monuments missing SDC location of creation|Cultural heritage monuments in Spain missing SDC location of creation|Cultural heritage monuments in Spain missing SDC depicts|Images from Wiki Loves Monuments 2023 in Spain|Concerts in Barcelona|Queues in Catalonia|All media supported by Wikimedia España in 2023",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "GPSLatitude": {
+                  "value": "41.364910",
+                  "source": "commons-desc-page"
+                },
+                "GPSLongitude": {
+                  "value": "2.154950",
+                  "source": "commons-desc-page"
+                },
+                "GPSMapDatum": {
+                  "value": "WGS-84",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2023-07-09 19:39:39",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Enric\" title=\"User:Enric\">Enric</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "137929905": {
+          "pageid": 137929905,
+          "ns": 6,
+          "title": "File:324 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona).jpg",
+          "index": 3,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 6192283,
+              "width": 4160,
+              "height": 2832,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 871,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/1280px-324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 871,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg/3840px-324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_%28Barcelona%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:324_Fent_cua_per_al_concert_de_Feid_davant_l%27Estadi_Ol%C3%ADmpic_de_Montju%C3%AFc_(Barcelona).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/137929905",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2023-09-21 23:27:35",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "324 Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Feid|Estadi Olímpic Lluís Companys|Events in Estadi Olímpic Lluís Companys|Self-published work|Cultural heritage monuments in Spain with known IDs|Images from Wiki Loves Monuments 2023|Uploaded via Campaign:wlm-es-cat|Files with coordinates missing SDC location of creation|Images from Wiki Loves Monuments missing SDC depicts|Images from Wiki Loves Monuments missing SDC location of creation|Cultural heritage monuments in Spain missing SDC location of creation|Cultural heritage monuments in Spain missing SDC depicts|Images from Wiki Loves Monuments 2023 in Spain|Concerts in Barcelona|Queues in Catalonia|All media supported by Wikimedia España in 2023",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "GPSLatitude": {
+                  "value": "41.364910",
+                  "source": "commons-desc-page"
+                },
+                "GPSLongitude": {
+                  "value": "2.154950",
+                  "source": "commons-desc-page"
+                },
+                "GPSMapDatum": {
+                  "value": "WGS-84",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Fent cua per al concert de Feid davant l'Estadi Olímpic de Montjuïc (Barcelona)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2023-07-09 19:40:07",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Enric\" title=\"User:Enric\">Enric</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Coldplay Music of the Spheres": {
+    "batchcomplete": "",
+    "continue": {
+      "gsroffset": 4,
+      "continue": "gsroffset||"
+    },
+    "query": {
+      "pages": {
+        "141364236": {
+          "pageid": 141364236,
+          "ns": 6,
+          "title": "File:Coldplay Jakarta.jpg",
+          "index": 3,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 449538,
+              "width": 750,
+              "height": 938,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Coldplay_Jakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 1601,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Coldplay_Jakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1601
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Coldplay_Jakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Coldplay_Jakarta.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/141364236",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2023-11-25 04:39:14",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Coldplay Jakarta",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Music of the Spheres World Tour|Self-published work|November 2023 in Jakarta|Coldplay in 2023",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Music of Spheres World Tour - Jakarta",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2023-11-15",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Jachtan&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Jachtan (page does not exist)\">Jachtan</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "163555899": {
+          "pageid": 163555899,
+          "ns": 6,
+          "title": "File:Coldplay live in Kai Tak Stadium 9 April 2025 as part of their Music of Spheres World Tour.jpg",
+          "index": 1,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 2028379,
+              "width": 4160,
+              "height": 3120,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg/1280px-Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 960,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg/3840px-Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg/1280px-Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 960,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg/3840px-Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Coldplay_live_in_Kai_Tak_Stadium_9_April_2025_as_part_of_their_Music_of_Spheres_World_Tour.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/163555899",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2025-04-14 10:18:35",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Coldplay live in Kai Tak Stadium 9 April 2025 as part of their Music of Spheres World Tour",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Self-published work|Coldplay in Hong Kong on 9 April 2025",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Coldplay live in Kai Tak Stadium 9 April 2025 as part of their Music of Spheres World Tour",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2025-04-09",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Netaholic13\" title=\"User:Netaholic13\">Netaholic13</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "202174429": {
+          "pageid": 202174429,
+          "ns": 6,
+          "title": "File:MUSIC of the SPHERES manuscript.jpg",
+          "index": 2,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 270372,
+              "width": 1024,
+              "height": 966,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/MUSIC_of_the_SPHERES_manuscript.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 1208,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/a/aa/MUSIC_of_the_SPHERES_manuscript.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1208
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/MUSIC_of_the_SPHERES_manuscript.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:MUSIC_of_the_SPHERES_manuscript.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202174429",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-10-24 07:26:09",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "MUSIC of the SPHERES manuscript",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Text logos|With trademark|PD text|PD textlogo|PD-text missing SDC copyright status|Coldplay artworks",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "MUSIC of the SPHERES out October 15th Jul 20, 2021",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2026-10-24",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<p>[<a rel=\"nofollow\" class=\"external free\" href=\"https://www.coldplay.com/music-of-the-spheres-out-october-15th\">https://www.coldplay.com/music-of-the-spheres-out-october-15th</a> MUSIC of the SPHERES out October 15th\n</p>\nJul 20, 2021]",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Coldplay",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "trademarked",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "202355171": {
+          "pageid": 202355171,
+          "ns": 6,
+          "title": "File:Music of the Spheres (back cover).jpg",
+          "index": 4,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 88111,
+              "width": 593,
+              "height": 600,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Music_of_the_Spheres_%28back_cover%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 1295,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Music_of_the_Spheres_%28back_cover%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1295
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Music_of_the_Spheres_%28back_cover%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Music_of_the_Spheres_(back_cover).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202355171",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-10-28 01:00:44",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Music of the Spheres (back cover)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Text logos|With trademark|PD text|PD textlogo|PD-text missing SDC copyright status|Coldplay artworks",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "cover Music of the Spheres",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2026-10-27",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.discogs.com/release/20587606-Coldplay-Music-Of-The-Spheres\">Coldplay – Music Of The Spheres</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Parlophone",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "trademarked",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Pelo D Ambrosio": {
+    "batchcomplete": "",
+    "continue": {
+      "gsroffset": 4,
+      "continue": "gsroffset||"
+    },
+    "query": {
+      "pages": {
+        "143387006": {
+          "pageid": 143387006,
+          "ns": 6,
+          "title": "File:Certificado da transladação dos restos mortais de frei Pedro da Guarda, frei Ambrósio de Jesus, 23 de maio de 1624, Lisboa, Portugal - Image 118919.jpg",
+          "index": 1,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 304783,
+              "width": 870,
+              "height": 1280,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Certificado_da_translada%C3%A7%C3%A3o_dos_restos_mortais_de_frei_Pedro_da_Guarda%2C_frei_Ambr%C3%B3sio_de_Jesus%2C_23_de_maio_de_1624%2C_Lisboa%2C_Portugal_-_Image_118919.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 1883,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Certificado_da_translada%C3%A7%C3%A3o_dos_restos_mortais_de_frei_Pedro_da_Guarda%2C_frei_Ambr%C3%B3sio_de_Jesus%2C_23_de_maio_de_1624%2C_Lisboa%2C_Portugal_-_Image_118919.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1883
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Certificado_da_translada%C3%A7%C3%A3o_dos_restos_mortais_de_frei_Pedro_da_Guarda%2C_frei_Ambr%C3%B3sio_de_Jesus%2C_23_de_maio_de_1624%2C_Lisboa%2C_Portugal_-_Image_118919.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Certificado_da_translada%C3%A7%C3%A3o_dos_restos_mortais_de_frei_Pedro_da_Guarda,_frei_Ambr%C3%B3sio_de_Jesus,_23_de_maio_de_1624,_Lisboa,_Portugal_-_Image_118919.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143387006",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2024-01-01 22:46:51",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Certificado da transladação dos restos mortais de frei Pedro da Guarda, frei Ambrósio de Jesus, 23 de maio de 1624, Lisboa, Portugal - Image 118919",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Files from Arquipelagos.pt|Convento de São Bernardino (Câmara de Lobos)|1653 documents|1624 documents|PD-old-100-expired|1624 in Portugal|1620s works in Portugal|CC-PD-Mark|Lisbon in the 1620s|Madeira in the 1620s|1624-04-23|Frei Pedro da Guarda|History of Câmara de Lobos|PD-old missing SDC copyright status|Uploaded with Catrapilha",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "<p><b>Certificado da transladação dos restos mortais de frei Pedro da Guarda</b>.<br>\n</p><p>Manuscrito sobre papel.<br>\nOriginal de frei Ambrósio de Jesus, 23 de maio de 1624.<br>\nCópia de 1653, certificada pelo notário Hero de Florença.<br>\n</p>\nColeção do padre Manuel Nóbrega, Quinta Grande, ilha da Madeira.<p class=\"mw-empty-elt\"></p>\n<p>Pub. in <i>Girão, </i>revista de temas culturais do concelho de Câmara de Lobos, n.º 8, dir. do Dr. Manuel Pedro S. Freitas, Grupo Desportivo do Estreito de Câmara de Lobos, 1.º Semestre de 1992, ilha da Madeira.<br>\n<b>Cronologia</b><br>\n<b>1459</b> – vinda para a Ilha de <b>frei Gil de Carvalho</b>, quando os franciscanos começavam a abandonar o primitivo eremitério de São João no Funchal, instalando-se em Câmara de Lobos junto à ribeira com dois leigos, João Afonso e Martinho Afonso, em terrenos doados por João Afonso, escudeiro do infante D. Henrique e sua mulher Inês Lopes, progenitores da família Correia; <b>1479</b> – inundação e parcial destruição das primitivas instalações; <b>1480</b> – reconstrução da igreja e demais instalações do convento, então para <b>10</b> a <b>12 frades reformados</b>, em local mais afastado da ribeira, sendo superior frei Jorge de Sousa; <b>1485</b> – vinda para a Madeira e instalação em São Bernardino de <b>frei Pedro da Guarda</b>, futuro “Santo Servo de Deus”, “querendo subtrair-se à admiração que causavam as suas virtudes”; <b>1505</b>, 27 jul. – falecimento em São Bernardino do “Santo Servo de Deus”; <b>1533</b> – nova reedificação do convento;<b>1590</b>, 27 maio – falecimento de <b>Frei António Descalço</b>, antigo canavieiro de <b>António Correia </b>“o Grande”, em “cheiro de santidade”; <b>1597</b>, 8 jan. – descoberta oficial das relíquias de Fr. Pedro da Guarda pelo bispo D. Luís Figueiredo de Lemos; <b>1607</b>, 12 dez. – testamento de <b>João Bettencourt de Vasconcelos</b> a favor do convento, de cuja capela-mor era padroeiro; <b>1612</b>, 20 out. – alvará a favor do guardião de São Bernardino para serem <b>pregadores da colegiada de São Sebastião </b>os seus frades, com ordenado anual de 15$000 réis e a obrigação de pregarem no Advento e na Quaresma; <b>1685</b>, 28 jan. – certificado do tabelião de Câmara de Lobos de dois milagres de <b>Fr. Pedro da Guarda</b>, um efetuado sobre <b>Manuel Martins</b>, por alcunha “o gordinho”, que havia 3 dias que perdera a fala e outro sobre <b>João Vieira</b>, pedreiro, que perdera uma vista com uma lasca de pedra e a recuperou na “cova do Santo”; <b>1729</b> – eleição na câmara do Funchal de um tesoureiro para arrecadação das esmolas para a beatificação de Frei Pedro da Guarda; <b>1735</b> – ampliação e reconstrução da igreja, conforme inscrição no frontispício da igreja; <b>1753</b>, 27 fev. – provisão régia enviada pelo Desembargo do Paço a favor da Custódia confirmando a mercê de D. João IV da metade de todas as condenações pecuniárias dos Ministros desta Ilha para ajuda das despesas da <b>beatificação do Santo Servo de Deus</b>, Frei Pedro da Guarda; <b>1831 a 1833</b> – instalação precária do Seminário Diocesano, depois instalado no extinto convento da Encarnação do Funchal; <b>1835</b> – inventário por ordem do governador do bispado, cónego <b>António Alfredo de Santa Catarina Braga</b>, de todos os pertences do convento que passaram à responsabilidade da paróquia de São Sebastião; <b>1837</b>, 18 jun. – remoção das imagens ainda existentes no antigo convento, algumas para a paróquia e outras para casas particulares; <b>c. 1911 </b>– instalação da <b>Madre Mary Jane Wilson</b> com o seminário; <b>1916</b>, 18 out. – falecimento no convento da madre Wilson; <b>1926</b>, 24 out. – bênção pelo bispo do Funchal, D. António Manuel Pereira Ribeiro (1879-1957), durante as festas de S. Francisco, nesse ano ligeiramente adaptadas para coincidirem com as celebrações do 7.º centenário da morte do patriarca dos Franciscanos; <b>1931 a 1933 </b>– funcionamento nestas instalações das aulas do curso preparatório do Seminário Diocesano; <b>1939</b>, 15 abr. – transladação dos restos da Madre Wilson para a capela da sede das Irmãs Vitorianas, à R. do Carmo, no Funchal; <b>1960</b> – fundação da paróquia de Santa Cecília com sede nas instalações do antigo convento; <b>1994</b> – incêndio na zona do altar-mor; <b>2006</b>, jan. – maqueta final projeto de reabilitação do ateliê dos arquitetos Victor Mestre e Sofia Aleixo; <b>2014 e 2015</b> – obras de reabilitação geral do conjunto, a cargo da paróquia de Santa Cecília com o apoio da Ordem de S. Francisco; <b>2015</b>, 3 mar. – inauguração das obras de reabilitação</p>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1624-05-23",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span typeof=\"mw:File\"><a href=\"https://www.arquipelagos.pt/\" title=\"Arquipelagos\" rel=\"nofollow\"><img alt=\"Arquipelagos\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Logo_Arquipelagos.png/250px-Logo_Arquipelagos.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"150\" height=\"54\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Logo_Arquipelagos.png/330px-Logo_Arquipelagos.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"403\" data-file-height=\"145\"></a></span> (<a rel=\"nofollow\" class=\"external text\" href=\"https://www.arquipelagos.pt/imagem/certificado-da-transladacao-dos-restos-mortais-de-frei-pedro-da-guarda-frei-ambrosio-de-jesus-23-de-maio-de-1624-lisboa-portugal/\">consultar ficha</a>)",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Frei Ambrósio de Jesus",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "202222012": {
+          "pageid": 202222012,
+          "ns": 6,
+          "title": "File:Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹 (55608385260).jpg",
+          "index": 3,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 13602976,
+              "width": 3332,
+              "height": 5032,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg/1280px-Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 1933,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg/1280px-Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1933,
+                "srcset": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608385260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_(55608385260).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202222012",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-10-25 19:53:54",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹 (55608385260)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Flickr images reviewed by FlickreviewR 2|Photographs by Vitor Oliveira|Photographs by Vitor Oliveira to check",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "<p>A Igreja Paroquial de Santa isabel foi construída no século XVIII, para responder ao aumento de população naquela zona da cidade.\n</p><p><br>\nA sede da paróquia era a ermida de Santo Ambrósio que, em 1755, apesar do terramoto, sofreu poucos danos. No entanto, dado o crescimento populacional tornara-se pequena demais para albergar todos os fiéis. \n</p><p><br>\nA ermida foi por isso demolida e, a 4 de julho de 1742, iniciaram-se as obras da Igreja de Santa Isabel. A data em que a igreja ficou pronta não é certa, o que se sabe é que 16 anos depois de lançada a primeira pedra, havia apenas as paredes exteriores. O atraso na construção da Igreja de Santa Isabel é atribuído, principalmente à concorrência de outras grandes obras para as quais o dinheiro não chegaria e, numa fase posterior, ao esforço de reconstrução de lisboa após o Terramoto de 1755.\n</p><p><br>\nCronologia:\n1741: Instituição da Paróquia de Santa Isabel na ermida de Santo Ambrósio;\n1742: Fundação e início da construção da igreja paroquial de Santa Isabel, pelo 1º Cardeal Patriarca de Lisboa, D. Tomás de Almeida, que apoia as obras com fundos próprios;\n1755: O Terramoto de Lisboa não causa danos significativos no edifício, ainda em construção;\n2013: Projeto de reabilitação do teto do templo da autoria de Michael Biberstein, elaborado por convite do prior José Manuel Pereira de Almeira; com o falecimento do artiste nesse mesmo ano, a equipa é alargada, passando a contar com a participação de Julião Sarmento, do curador Delfim Sardo, da Galeria Jeanne Bucher-Jaeger de Paris, e da Factum Art Foundation, a quem coube a execução da pintura;\n</p>\n2016: Inauguração do novo teto realizado no âmbito do projeto “Um Céu para Santa Isabel”, orçado em 222 000€. <a rel=\"nofollow\" class=\"external text\" href=\"https://www.jf-campodeourique.pt/patrimony/10/igreja_de_santa_isabel\">www.jf-campodeourique.pt/patrimony/10/igreja_de_santa_isabel</a>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2026-10-17 13:59:02",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/21446942@N00/55608385260/\">Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/21446942@N00/\">Vitor Oliveira</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "202222051": {
+          "pageid": 202222051,
+          "ns": 6,
+          "title": "File:Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹 (55608388540).jpg",
+          "index": 2,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 14598969,
+              "width": 3456,
+              "height": 5184,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg/1280px-Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 1920,
+              "responsiveUrls": {
+                "2": "https://upload.wikimedia.org/wikipedia/commons/4/42/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg/1280px-Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 1920,
+                "srcset": "https://upload.wikimedia.org/wikipedia/commons/4/42/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2855608388540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santa_Isabel_-_Lisboa_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_(55608388540).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202222051",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-10-25 19:54:55",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹 (55608388540)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Flickr images reviewed by FlickreviewR 2|Photographs by Vitor Oliveira|Photographs by Vitor Oliveira to check",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "<p>A Igreja Paroquial de Santa isabel foi construída no século XVIII, para responder ao aumento de população naquela zona da cidade.\n</p><p><br>\nA sede da paróquia era a ermida de Santo Ambrósio que, em 1755, apesar do terramoto, sofreu poucos danos. No entanto, dado o crescimento populacional tornara-se pequena demais para albergar todos os fiéis. \n</p><p><br>\nA ermida foi por isso demolida e, a 4 de julho de 1742, iniciaram-se as obras da Igreja de Santa Isabel. A data em que a igreja ficou pronta não é certa, o que se sabe é que 16 anos depois de lançada a primeira pedra, havia apenas as paredes exteriores. O atraso na construção da Igreja de Santa Isabel é atribuído, principalmente à concorrência de outras grandes obras para as quais o dinheiro não chegaria e, numa fase posterior, ao esforço de reconstrução de lisboa após o Terramoto de 1755.\n</p><p><br>\nCronologia:\n1741: Instituição da Paróquia de Santa Isabel na ermida de Santo Ambrósio;\n1742: Fundação e início da construção da igreja paroquial de Santa Isabel, pelo 1º Cardeal Patriarca de Lisboa, D. Tomás de Almeida, que apoia as obras com fundos próprios;\n1755: O Terramoto de Lisboa não causa danos significativos no edifício, ainda em construção;\n2013: Projeto de reabilitação do teto do templo da autoria de Michael Biberstein, elaborado por convite do prior José Manuel Pereira de Almeira; com o falecimento do artiste nesse mesmo ano, a equipa é alargada, passando a contar com a participação de Julião Sarmento, do curador Delfim Sardo, da Galeria Jeanne Bucher-Jaeger de Paris, e da Factum Art Foundation, a quem coube a execução da pintura;\n</p>\n2016: Inauguração do novo teto realizado no âmbito do projeto “Um Céu para Santa Isabel”, orçado em 222 000€. <a rel=\"nofollow\" class=\"external text\" href=\"https://www.jf-campodeourique.pt/patrimony/10/igreja_de_santa_isabel\">www.jf-campodeourique.pt/patrimony/10/igreja_de_santa_isabel</a>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2026-10-17 14:37:18",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/21446942@N00/55608388540/\">Igreja de Santa Isabel - Lisboa - Portugal 🇵🇹</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/21446942@N00/\">Vitor Oliveira</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "194776239": {
+          "pageid": 194776239,
+          "ns": 6,
+          "title": "File:Senhor Crucificado, matriz de São Jorge - 2011-04-04 - Image 81809.jpg",
+          "index": 4,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 216149,
+              "width": 732,
+              "height": 1280,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Senhor_Crucificado%2C_matriz_de_S%C3%A3o_Jorge_-_2011-04-04_-_Image_81809.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 2238,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Senhor_Crucificado%2C_matriz_de_S%C3%A3o_Jorge_-_2011-04-04_-_Image_81809.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 2238
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Senhor_Crucificado%2C_matriz_de_S%C3%A3o_Jorge_-_2011-04-04_-_Image_81809.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Senhor_Crucificado,_matriz_de_S%C3%A3o_Jorge_-_2011-04-04_-_Image_81809.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/194776239",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-06-29 02:38:19",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Senhor Crucificado, matriz de São Jorge - 2011-04-04 - Image 81809",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Files from Arquipelagos.pt|Igreja de São Jorge (Santana)|Items with VRTS permission confirmed|Files with PermissionTicket template but without P6305 SDC statement|Crucifixes in Madeira|2011 in Santana (Madeira)|Uploaded with Catrapilha|Photographs by Rui Carita",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "<p><b>Senhor Crucificado</b><br>\n</p><p>Madeira entalhada e policromada.<br>\nOficina portuguesa, 1683 ou 1750 (c.).<br>\nAltar colateral do Senhor Bom Jesus.<br>\nFotografia de 4 de Abril de 2011.<br>\n</p>\nIgreja matriz de São Jorge, ilha da Madeira.  <p class=\"mw-empty-elt\"></p>\n<p>Esta imagem, antes ter sido repintada recentemente, incorporou a <i>Exposição de Escultura Religiosa</i> de 1954, organizada pelo Eng.º Luiz Peter Clode e o padre Manuel Juvenal Pita Ferreira no Convento de Santa Clara, onde teve o <b>n.º 102</b>, sendo dada como do século XVIII, o que hoje já não aparenta tão decididamente.<br>\nIgreja matriz rural com <b>excepcional recheio de talha barroca e rococó</b>, única de que se conhece na Região o <b>desenho do projecto inicial do retábulo</b>, assinado pelo mestre das obras reais. A Igreja apresenta-se isolada em adro murado e o conjunto dos <b>retábulos entalhados e dourados </b>é um dos de melhor qualidade existentes na Madeira, tudo contribuindo para que o conjunto seja o mais importante acervo de arte sacra da costa norte da ilha da Madeira. <b>Bibliografia</b>: padre Silvério Aníbal de Matos, <i>São Jorge e suas Ermidas</i>, Câmara Municipal de Santana, 2000; Rui Carita, ficha de <i>Monumento.pt</i>, 2003.<br>\n<b>Cronologia</b>:<br>\n<b>1475</b> – Fundação da primitiva ermida com esta invocação no Sítio do Calhau; <b>1509</b>, 5 ago. – criação da capelania de São Jorge e de Santana, cujo capelão usufruía de um ordenado anual de 5$000 réis, para além do pé-de-altar, com a obrigação de “<i>dizer missa aos Domingos e festas e a confessar e dar todos os sacramentos</i>“; <b>1515</b>, 4 dez. – mandado do rei D. Manuel a Antão Álvares, almoxarife da capitania de Machico, para o recebedor do tesouro entregar vários ornamentos e alfaias para a igreja de São Jorge; <b>1516</b>, 12 mar. – recibo em como as alfaias foram entregues em São Jorge; <b>1517</b> – criação de um curato; <b>1521</b> – referência ao ordenado do vigário de São Jorge, mandando o provedor Francisco Álvares a Sebastião Carvalho pagar ao padre Diogo Fernandes, como vigário da igreja de São Jorge e Santana, “<i>de seu ordenado deste ano</i>“, 9$000 réis; <b>1522</b> – referência de que o ordenado do pároco passou a 9$800 réis; <b>1525</b> – indicação para pagamento ao padre Gonçalo Lopes, como vigário <i>rameiro</i>; <b>1528</b> –  informações sobre a existência de um beneficiado, então denominado <i>raçoeiro</i>, Bernardo do Quintal, com 8$00 réis, apresentado por carta régia de 12 out. desse ano e confirmado pelo Dr. António da Mota, provisor da sé do Funchal, então vacante, a 14 nov., e que se mantém em funções, pelo menos, até 1537; <b>1530</b> – ordem de pagamento ao padre Artur Lopes Salazar, entre jan. e março, 3$200 e ao padre Ambrósio Rodrigues, a partir de março; <b>1535</b> – indicação do pagamento ao padre João Gomes, de 13$300, tendo havido então um aumento de ordenado e indicando-se ter o Jorge Dias falecido em 1533; <b>1536</b> – indicação de que o padre João Gomes ter de ordenado 15$300 réis, situação que se mantém em 1537; <b>1552</b>, 4 jul. – alvará de aumento do ordenado anual do vigário, fixando-o em 8$000, um moio de trigo e uma pipa de vinho; <b>1572</b>, 27 nov. – alvará ao pároco de São Jorge, padre António Sá Amorim, do vencimento anual de 25$000 réis, em virtude de ter a freguesia “<i>mais de 100 fogos</i>“, acrescentando mesmo ter 106 fogos, pelo que a Mesa da Consciência e Ordens arbitrava esse global; <b>1574</b>, 12 mar. – ordem do rei D. Sebastião para a igreja de São Jorge ter dotação de 5$000 réis anuais para a <i>fábrica</i>, mil réis acima das suas congéneres do Norte da Ilha; <b>1578</b>, 18 mar. – extinção da colegiada de São Jorge; <b>1589</b>, 20 abr. – acrescentamento do ordenado do vigário com mais 30 alqueires de trigo e uma quarta de vinho “<i>para as despesas da sacristia</i>“, assim como “<i>$300 réis das missas dos Infantes</i>“; <b>1598</b> – referência a um incêndio ter destruído a <b>igreja do sítio do Calhau</b>e os fregueses a terem reconstruído; <b>1631</b>, 28 jul. – provimento mandando ordenar as Confrarias do Bom Jesus e da Senhora do Rosário; 11 ago. – provisão proibindo a passagem de gado pela escarpa, pelo perigo que representava para a Igreja, situada na base da mesma; 29 ago. – provisão do cónego licenciado Francisco de Aguiar idêntica à anterior; <b>1643</b>, 30 ago. – provimento do licenciado Francisco Rebelo, vigário da Ponta do Sol, por não haver sacristia, “<i>uma coisa que ordinariamente há em qualquer ermida para guarda, recolhimento dos ornamentos e decência para se vestirem os sacerdotes</i>“, exortando então “<i>todos os fregueses, que com a maior brevidade possível tratem com o reverendo vigário de fazer uma sacristia</i>“, referindo “<i>que não deve custar muito, pois não faltam nesta terra madeiras e a pedra para ela está à porta</i>“, pois que “<i>sendo este povo tão grande e de tanta gente, cada um que ajude com o seu pouco e se fará com facilidade e ficará a capela-mor livre para recolher mais gente, enquanto se não acrescenta a igreja, como está mandado nas visitações atrás</i>“; <b>1645</b>, 20 jul. – provimento do cónego Gonçalves Cidrão em que refere que a igreja, “<i>que pelo risco do lugar em que está, lançaram sortes para a fazer em outra parte</i>“, mas “<i>foi o Santo servido que nesse lugar ficasse e fosse Deus adorado e servido e venerado</i>“; <b>1647</b>, 20 jul. – provimento para o ordenamento das Confrarias de São Jorge e do Santíssimo e execução de “<i>caixinhas de três chaves</i> (…) <i>dentro de um mês</i>” para a administração das mesmas; <b>1653</b>, 28 jul. – informação do Visitador de que a imagem do Senhor Jesus, “<i>tão excelente e devota</i> (…) <i>que custou o feitio 30$000 reis</i>” não havia sido paga; <b>1660</b>, 19 jul. – doação do terreno do <b>Sítio da Achada</b> pelo morgado Francisco de Carvalhal e Vasconcelos, mediante a celebração de quatro missas anuais por sua alma e de seus sucessores; 4 set. – informação de ter sido iniciada a <b>nova igreja no Sítio da Achada</b>, determinando o Visitador a construção de um forno de cal, a vinda de pedra de cal do Porto Santo, ficando todo esse encargo para o capitão Henrique Teixeira Calaça e tendo o serviço paroquial passado a realizar-se na capela de São Pedro; <b>1672</b>, 27 nov. – alvará aumentando o ordenado do vigário para 25$000 em dinheiro; <b>1669</b>, 16 jul. – provimento determinando a preservação de “<i>coisas profanas</i>” do “<i>lugar da Igreja Velha</i>“; 26 ago. – novo provimento do Visitador determinando a construção de uma casa sobre a sacristia para os Visitadores, com tribuna sobre a capela-mor; <b>1672</b> – ordem do bispo D. Frei Gabriel de Almeida de se fechar a tribuna sobre a capela-mor “<i>por desnecessária</i>“; <b>1677</b>, 8 jul. – informação de se encontrar concluída a nova igreja, faltando somente algumas alfaias e deixando o serviço paroquial realizar-se na capela de São Pedro; <b>1698</b>, 20 abr. – provisão de aumento de ordenado ao vigário com mais 30 alqueires de trigo e um quarto de vinho; <b>1706</b>, 12 jul. – provisão do Visitador proibindo exercícios militares “<i>de rebate e alardo</i>” no adro da igreja; 15 ago. – informação de que o retábulo-mor, dedicado a São Jorge, apresentava “<b>ruturas</b>“; <b>1720</b> (c.) – texto de Henrique Henriques de Noronha afirmando: “<i>que foi a mais antiga de todas as da parte Norte; por cujo respeito ião em tempos mais antigos os vigários circunvizinhos com suas cruzes assistir nela à procissão do Corpo de Deus; cuja observância guardam ainda hoje as duas que lhe ficam mais próximas, que são a de Santana e a do Arco</i>“; <b>1727</b> – informação de que não estava terminado o camarim; 10 out. – provisão do bispo para que o pároco António Fernandes Barradas requeresse um cura coadjutor do vigário; <b>1728</b>, 28 ago. – nomeação provisória do padre Sebastião Gonçalves para coadjutor do vigário; <b>1731</b>, 3 out. – visitação do cónego doutor Bernardo Rodrigues Nogueira, comissário do Santo Ofício, admoestando de novo o padre Barradas, pois que “<i>que visitando esta Paroquial de São Jorge</i>“, presenciara “<i>com dor e lástima o pouco asseio desta Igreja e a pobreza de ornamentos, descaminho e falta de zelo nos bens das Confrarias e da mesma</i>” igreja, sendo o pároco afastado; <b>1732</b>, set. – início de funções como vice-vigário do padre Francisco Marques de Mendonça; <b>1734</b>, 3 jul. – exame do padre Marques de Mendonça para vigário de São Jorge, sendo o padre Barradas afastado para a Calheta; <b>1737</b>, 13 set. – informação de se terem começado as obras de ampliação da igreja; <b>1740</b> – trasladação dos ossos da igreja em obras para a capela de São Pedro; <b>1749</b>, 9 jan. – breve do Papa Bento XIV de indulgência plenária à Confraria de São Jorge; <b>1743</b>, 27 jul. – informação de já haver serviço na capela-mor e provimento do bispo D. Frei João do Nascimento para ordenação da Confraria do Santíssimo, que não tinha Compromisso; <b>1744</b>, 28 jun. – provisão de ereção da Confraria do Santíssimo; <b>1746</b>, 11 fev. – alvará régio de criação de um curato; 2 dez. – inquirição ao mestre das obras reais João Martins de Abreu e ao mestre pedreiro Pedro Fernandes Pimenta sobre a petição do vigário Francisco Marques de Mendonça de um retábulo dourado, pintura do orago, azulejos e muros para o adro da igreja; 3 dez. – informação do escrivão da fazenda e contos Domingos Afonso Barroso, servindo de Provedor, não entendendo necessário o muro para o adro; <b>1748</b>, 3 maio – termo de sujeição da Confraria do Santíssimo; 13 maio – aprovação do Compromisso da Confraria do Santíssimo; <b>1749</b>, 8 nov. – ordem do conde de Unhão para se efetuar o processo para o altar de São Jorge; 10 dez. – ordem do provedor da fazenda Manuel Teixeira de Castro para se deslocarem a São Jorge o mestre das obras reais Domingos Rodrigues Martins e o entalhador Julião Francisco Ferreira; <b>1750</b>, 8 jan. – termo de juramento do entalhador para se deslocar a São Jorge com o mestre das obras reais, feito perante o provedor adjunto Domingos Afonso Barroso; 18 jul. – informação do mestre das obras reais Domingos Rodrigues Martins do orçamento do novo retábulo com tribuna, de que executa desenho, ficando a talha a cargo de Julião Francisco Ferreira e o douramento, de José António da Costa; 20 jul. – juramento do dourador comprometendo-se a executar o douramento e a pintura de São Jorge para o altar; 25 jul. – informação do provedor da fazenda alvitrando a vinda do painel de São Jorge de Lisboa, por ficar em metade do preço; <b>1751</b>, 3 fev. – informação positiva do Conselho da Fazenda; <b>1755</b> – informação sobre a demarcação do local onde fora a primitiva igreja no calhau; <b>1758 </b>– informação do sítio da “<i>Igreja Velha</i>” ter sido vendido ao padre José António de Aguiar por 4$000; <b>1756</b>, 4 ago. – informação de residir em São Jorge José António da Costa “<i>por causa do douramento e da pintura</i>” da igreja; <b>1761</b>, 17 set. – benção da nova igreja pelo bispo D. Afonso da Costa Brandão e trasladação dos ossos da capela de São Pedro para a “<i>casa dos ossos</i>” no vão da escada da torre; 19 set. – ordenação de minoristas e presbíteros da Diocese na nova igreja de São Jorge; <b>1776</b>, 24 set. – escritura de doação do morgado Diogo de Ornelas Frazão de Figueirôa e sua mulher D. Isabel Maria Brito do terreno anexo à igreja designado por Passal; <b>1840</b>, 5 mar. – ruína do teto do corpo da igreja motivado por fortes chuvadas; <b>1846</b>, 17 nov. – diligência do governador José Silvestre Ribeiro para se angariarem fundos para a reconstrução do telhado da igreja; <b>1849</b>, 14 maio – aprovação da proposta das obras na igreja na Câmara dos Deputados, em Lisboa; <b>1850</b>, 15 abr. – início da obra de reposição do tecto; <b>1892</b>, 27 fev. – ciclone que causou danos na igreja, especialmente na residência paroquial;</p>",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2011-04-04",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span typeof=\"mw:File\"><a href=\"https://www.arquipelagos.pt/\" title=\"Arquipelagos\" rel=\"nofollow\"><img alt=\"Arquipelagos\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Logo_Arquipelagos.png/250px-Logo_Arquipelagos.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"150\" height=\"54\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Logo_Arquipelagos.png/330px-Logo_Arquipelagos.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"403\" data-file-height=\"145\"></a></span> (<a rel=\"nofollow\" class=\"external text\" href=\"https://www.arquipelagos.pt/imagem/senhor-crucificado-1683-ou-1750-c-matriz-de-sao-jorge-ilha-da-madeira/\">consultar ficha</a>)",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<bdi><a href=\"https://www.wikidata.org/wiki/Q67605179\" class=\"extiw\" title=\"d:Q67605179\"><span title=\"Portuguese historian and teacher\">Rui Carita</span></a></bdi>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Mustard Service band": {
+    "batchcomplete": "",
+    "continue": {
+      "gsroffset": 4,
+      "continue": "gsroffset||"
+    },
+    "query": {
+      "pages": {
+        "184756311": {
+          "pageid": 184756311,
+          "ns": 6,
+          "title": "File:Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-0287).jpg",
+          "index": 2,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 26948114,
+              "width": 8256,
+              "height": 5504,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 853,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 853,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_(20230915-CDP-APHIS-0287).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184756311",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-02-22 14:42:00",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-0287)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Harrodsburg, Kentucky|PD USDA|Flickr images missing SDC creator|Flickr images reviewed by FlickreviewR 2|United States photographs taken on 2023-09-15|Files from U.S. Department of Agriculture Flickr stream|U.S. Department of Agriculture Flickr files uploaded by OptimusPrimeBot|Flickr images missing SDC published in",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "A horse fitted with a flat shoe and hoof band is being inspected by a team from Animal and Plant Health Inspection Services (APHIS), Animal Care before participating in the Kentucky Celebration competition in Harrodsburg, KY, Sept. 15, 2023. APHIS works with certified Horse Industry Organizations (HIO) and licensed Designated Qualified Persons (DQP) to help ensure the effective identification of sored horses, that proper penalties are imposed, and that the goal of eliminating the practice of soring is achieved. Soring is used to accentuate a horse’s gait. It is accomplished by irritating or blistering a horse’s forelegs with chemical irritants (such as mustard oil) or mechanical devices. Walking horses are known for possessing a naturally smooth gait, but in order to be more successful in competitions their gait will often be exaggerated. APHIS officials also monitor as many unaffiliated horse shows (i.e., horse shows that do not hire licensed DQPs) as time and resources allow. APHIS monitors HIO compliance by reviewing show management, HIO, and DQP reports that are filed with the agency, and by conducting audits of records maintained by the certified DQP programs. APHIS Veterinary Medical Officers (VMO) also attend selected shows and sales to evaluate HIOs' inspection procedures and the performance of individual DQPs. (USDA photo by Christophe Paul)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "Taken on 15 September 2023, 17:25:38",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usdagov/53199505234\">20230915-CDP-APHIS-0287</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/usdagov/\">USDAgov</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "184756047": {
+          "pageid": 184756047,
+          "ns": 6,
+          "title": "File:Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-0369).jpg",
+          "index": 3,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 22645560,
+              "width": 8256,
+              "height": 5504,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 853,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 853,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-0369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_(20230915-CDP-APHIS-0369).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184756047",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-02-22 14:38:48",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-0369)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Harrodsburg, Kentucky|PD USDA|Flickr images missing SDC creator|Flickr images reviewed by FlickreviewR 2|United States photographs taken on 2023-09-15|Files from U.S. Department of Agriculture Flickr stream|U.S. Department of Agriculture Flickr files uploaded by OptimusPrimeBot|Flickr images missing SDC published in",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "A horse fitted with a flat shoe and hoof band is being inspected by a team from Animal and Plant Health Inspection Services (APHIS), Animal Care before participating in the Kentucky Celebration competition in Harrodsburg, KY, Sept. 15, 2023. APHIS works with certified Horse Industry Organizations (HIO) and licensed Designated Qualified Persons (DQP) to help ensure the effective identification of sored horses, that proper penalties are imposed, and that the goal of eliminating the practice of soring is achieved. Soring is used to accentuate a horse’s gait. It is accomplished by irritating or blistering a horse’s forelegs with chemical irritants (such as mustard oil) or mechanical devices. Walking horses are known for possessing a naturally smooth gait, but in order to be more successful in competitions their gait will often be exaggerated. APHIS officials also monitor as many unaffiliated horse shows (i.e., horse shows that do not hire licensed DQPs) as time and resources allow. APHIS monitors HIO compliance by reviewing show management, HIO, and DQP reports that are filed with the agency, and by conducting audits of records maintained by the certified DQP programs. APHIS Veterinary Medical Officers (VMO) also attend selected shows and sales to evaluate HIOs' inspection procedures and the performance of individual DQPs. (USDA photo by Christophe Paul)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "Taken on 15 September 2023, 17:40:09",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usdagov/53200039510\">20230915-CDP-APHIS-0369</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/usdagov/\">USDAgov</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "184754567": {
+          "pageid": 184754567,
+          "ns": 6,
+          "title": "File:Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-1378).jpg",
+          "index": 4,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 37646165,
+              "width": 8256,
+              "height": 5504,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1280,
+              "thumbheight": 853,
+              "responsiveUrls": {
+                "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              },
+              "thumbattribs": {
+                "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg/1280px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 853,
+                "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg/3840px-Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_%2820230915-CDP-APHIS-1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Kentucky_Celebration_Harrodsburg-APHIS-15-16_September_2023_(20230915-CDP-APHIS-1378).jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184754567",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2026-02-22 14:20:49",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Kentucky Celebration Harrodsburg-APHIS-15-16 September 2023 (20230915-CDP-APHIS-1378)",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Harrodsburg, Kentucky|PD USDA|Flickr images missing SDC creator|Flickr images reviewed by FlickreviewR 2|United States photographs taken on 2023-09-15|Files from U.S. Department of Agriculture Flickr stream|U.S. Department of Agriculture Flickr files uploaded by OptimusPrimeBot|Flickr images missing SDC published in",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "A horse fitted with a flat shoe and hoof band stands in the show ring during the Kentucky Celebration competition in Harrodsburg, KY, Sept. 15, 2023. Animal and Plant Health Inspection Services (APHIS) works with certified Horse Industry Organizations (HIO) and licensed Designated Qualified Persons (DQP) to help ensure the effective identification of sored horses, that proper penalties are imposed, and that the goal of eliminating the practice of soring is achieved. Soring is used to accentuate a horse’s gait. It is accomplished by irritating or blistering a horse’s forelegs with chemical irritants (such as mustard oil) or mechanical devices. Walking horses are known for possessing a naturally smooth gait, but in order to be more successful in competitions their gait will often be exaggerated. APHIS officials also monitor as many unaffiliated horse shows (i.e., horse shows that do not hire licensed DQPs) as time and resources allow. APHIS monitors HIO compliance by reviewing show management, HIO, and DQP reports that are filed with the agency, and by conducting audits of records maintained by the certified DQP programs. APHIS Veterinary Medical Officers (VMO) also attend selected shows and sales to evaluate HIOs' inspection procedures and the performance of individual DQPs. (USDA photo by Christophe Paul)",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "Taken on 15 September 2023, 19:40:13",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usdagov/53199740436\">20230915-CDP-APHIS-1378</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/usdagov/\">USDAgov</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Public domain",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Copyrighted": {
+                  "value": "False",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "pd",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "13205052": {
+          "pageid": 13205052,
+          "ns": 6,
+          "title": "File:Last of the Many - geograph.org.uk - 664011.jpg",
+          "index": 1,
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "size": 131198,
+              "width": 640,
+              "height": 447,
+              "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Last_of_the_Many_-_geograph.org.uk_-_664011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+              "thumbwidth": 1280,
+              "thumbheight": 894,
+              "thumbattribs": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Last_of_the_Many_-_geograph.org.uk_-_664011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                "decoding": "async",
+                "loading": "lazy",
+                "width": 1280,
+                "height": 894
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Last_of_the_Many_-_geograph.org.uk_-_664011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Last_of_the_Many_-_geograph.org.uk_-_664011.jpg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13205052",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2011-02-07 18:51:45",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Last of the Many - geograph.org.uk - 664011",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Images from Geograph Britain and Ireland|Information field template with formatting|Buses in the London Borough of Barking and Dagenham|September 1976 in London|1976 in the London Borough of Barking and Dagenham|Buses in London photographed in 1976|London Buses route 150 buses in garages|Images by Martin Addison|RT class London buses in LT grey band livery",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "GPSLatitude": {
+                  "value": "51.568150",
+                  "source": "commons-desc-page"
+                },
+                "GPSLongitude": {
+                  "value": "0.130300",
+                  "source": "commons-desc-page"
+                },
+                "GPSMapDatum": {
+                  "value": "WGS-84",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Last of the Many London Transport AEC Regent buses (RT's) parked at Chadwell Heath.  They were outstationed from Seven Kings garage whilst it was being rebuilt.  The post war RT's began to enter service in 1947 and over 4000 were built.  The last RT's were withdrawn in 1979.  Many of the more modern designs introduced in the late 1960's and early 1970's to replace the RT's were withdrawn at the same time, having failed to cut the mustard.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "1976-09",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "From <a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/photo/664011\">geograph.org.uk</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/profile/4942\">Martin Addison</a>",
+                  "source": "commons-desc-page"
+                },
+                "Attribution": {
+                  "value": "Martin Addison",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 2.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 2.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/2.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-2.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Los Vaguens": {
+    "batchcomplete": ""
+  }
+}

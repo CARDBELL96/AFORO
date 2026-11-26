@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EVENTS } from '../data/events';
+import { EVENTS } from './fixtures/sprint01-events';
 import { MAX_PER_TIER, addLine, cartCount, cartTotal, removeLine, resolveLines, sanitizeLines, setQty } from './cart';
 
 test('agregar suma cantidades de la misma entrada', () => {

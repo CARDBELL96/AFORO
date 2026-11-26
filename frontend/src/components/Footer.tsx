@@ -38,11 +38,12 @@ export function Footer() {
           <ul>
             <li><Link to="/">Portada & Programación en pulso</Link></li>
             <li><Link to="/eventos">Explorar todos los conciertos</Link></li>
+            <li><a href="/img/events/photography/final-credits.html">Créditos fotográficos</a></li>
             <li><Link to={`/eventos${serializeFilters({ ...DEFAULT_FILTERS, when: 'weekend' })}`}>Este fin de semana</Link></li>
             <li><Link to={`/eventos${serializeFilters({ ...DEFAULT_FILTERS, saved: true })}`}>Tus guardados</Link></li>
             <li>
               <button type="button" className="footer__btn-link" onClick={() => setTicketsOpen(true)}>
-                Mis Entradas (Billetera QR Demo)
+                Mis entradas · Wallet
               </button>
             </li>
           </ul>

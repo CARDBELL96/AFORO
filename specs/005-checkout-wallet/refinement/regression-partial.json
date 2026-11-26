@@ -1,0 +1,6 @@
+{
+  "widths": [],
+  "scenarios": [],
+  "errors": [],
+  "failure": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.wallet-list-item').filter({ hasText: 'Artista del catálogo anterior' })\u001b[22m\n"
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "size": 50,
+    "eventId": "load-2e8cd4f2-f73c-477f-9936-c8d77e60b865",
+    "exitCode": 0,
+    "initial": {
+      "capacity": 25,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 25
+    },
+    "final": {
+      "capacity": 25,
+      "sold_count": 0,
+      "active_holds_count": 25,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 25,
+    "business": 25,
+    "technical": 0,
+    "httpRps": 215.54594987004734,
+    "avg": 252.34138399999995,
+    "p50": 256.2131,
+    "p95": 338.440565,
+    "p99": 394.2528939999998
+  },
+  {
+    "size": 100,
+    "eventId": "load-c065e14e-057d-4888-9227-4f356aaaa44a",
+    "exitCode": 0,
+    "initial": {
+      "capacity": 50,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 50
+    },
+    "final": {
+      "capacity": 50,
+      "sold_count": 0,
+      "active_holds_count": 50,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 50,
+    "business": 50,
+    "technical": 0,
+    "httpRps": 632.4262654217146,
+    "avg": 201.17321700000005,
+    "p50": 220.77215,
+    "p95": 252.121395,
+    "p99": 253.947967
+  },
+  {
+    "size": 250,
+    "eventId": "load-01daf467-add0-4aae-846d-d0d6df153621",
+    "exitCode": 0,
+    "initial": {
+      "capacity": 125,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 125
+    },
+    "final": {
+      "capacity": 125,
+      "sold_count": 0,
+      "active_holds_count": 125,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 125,
+    "business": 125,
+    "technical": 0,
+    "httpRps": 770.0122724555985,
+    "avg": 367.06664519999987,
+    "p50": 400.22365,
+    "p95": 462.06370499999997,
+    "p99": 469.77633199999997
+  },
+  {
+    "size": 500,
+    "eventId": "load-4a2d1aff-63ed-4466-b613-1e6e2481262e",
+    "exitCode": 0,
+    "initial": {
+      "capacity": 250,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 250
+    },
+    "final": {
+      "capacity": 250,
+      "sold_count": 0,
+      "active_holds_count": 250,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 250,
+    "business": 250,
+    "technical": 0,
+    "httpRps": 693.7081503215616,
+    "avg": 830.9808857999992,
+    "p50": 930.0645,
+    "p95": 1047.4331599999998,
+    "p99": 1059.283964
+  },
+  {
+    "size": 1000,
+    "eventId": "load-dcff37dc-0dc7-45ed-a4e1-5edcc86814d2",
+    "exitCode": 99,
+    "initial": {
+      "capacity": 500,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 500
+    },
+    "final": {
+      "capacity": 500,
+      "sold_count": 0,
+      "active_holds_count": 500,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 500,
+    "business": 72,
+    "technical": 428,
+    "httpRps": 1004.2149559164328,
+    "avg": 791.6089791958047,
+    "p50": 767.9019499999999,
+    "p95": 1138.6071749999999,
+    "p99": 1154.950256
+  },
+  {
+    "size": 2000,
+    "eventId": "load-404d075b-d8fc-4cbb-9b16-4956712bbbf3",
+    "exitCode": 99,
+    "initial": {
+      "capacity": 1000,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 1000
+    },
+    "final": {
+      "capacity": 1000,
+      "sold_count": 0,
+      "active_holds_count": 897,
+      "available": 103
+    },
+    "oversold": 0,
+    "success": 897,
+    "business": 0,
+    "technical": 1103,
+    "httpRps": 1074.8830624067757,
+    "avg": 1307.4122358974357,
+    "p50": 1313.4308,
+    "p95": 2086.06148,
+    "p99": 2143.584544
+  }
+]
