@@ -1,0 +1,1150 @@
+{
+  "viewports": [
+    {
+      "width": 360,
+      "home": {
+        "width": 360,
+        "scrollWidth": 360,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2157.0016498565674
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1063.1266498565674
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 455.57977294921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 489.31414794921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 602.8922729492188
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 636.6266479492188
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 696.5328979492188
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 730.2672729492188
+          }
+        ],
+        "broken": [],
+        "top": "demo-f2-the-1975-aforo-sessions",
+        "nav": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(244, 240, 232)"
+        }
+      },
+      "cartelera": {
+        "width": 360,
+        "scrollWidth": 360,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2187.75
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1093.875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 382.4375
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 486.328125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 520.0625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 633.640625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 667.375
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 727.28125
+          }
+        ],
+        "broken": [],
+        "count": 20
+      },
+      "explorar": {
+        "width": 360,
+        "scrollWidth": 360,
+        "overflow": [
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 379.203125
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 379.203125
+          },
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 506.484375
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 506.484375
+          },
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 605.625
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 605.625
+          },
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 724.625
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 724.625
+          }
+        ],
+        "broken": [],
+        "count": 20
+      }
+    },
+    {
+      "width": 768,
+      "home": {
+        "width": 768,
+        "scrollWidth": 768,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2157.7274112701416
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1063.8524112701416
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 794.9305419921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 828.6649169921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 910.6649169921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 944.3992919921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1030.1180419921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1063.8524169921875
+          }
+        ],
+        "broken": [],
+        "top": "demo-f2-the-1975-aforo-sessions",
+        "nav": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(244, 240, 232)"
+        }
+      },
+      "cartelera": {
+        "width": 768,
+        "scrollWidth": 768,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2187.75
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1093.875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 824.953125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 858.6875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 940.6875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 974.421875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1060.140625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1093.875
+          }
+        ],
+        "broken": [],
+        "count": 20
+      },
+      "explorar": {
+        "width": 768,
+        "scrollWidth": 768,
+        "overflow": [
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 905.671875
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 905.671875
+          },
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 1079.765625
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 1079.765625
+          }
+        ],
+        "broken": [],
+        "count": 20
+      }
+    },
+    {
+      "width": 1024,
+      "home": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2192.7314109802246
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1081.4501609802246
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1047.3876953125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1081.4501953125
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 2192.7314453125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1163.3408203125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1197.4033203125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1328.4658203125
+          }
+        ],
+        "broken": [],
+        "top": "demo-f2-the-1975-aforo-sessions",
+        "nav": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(244, 240, 232)"
+        }
+      },
+      "cartelera": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2222.5625
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 1111.28125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1077.21875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1111.28125
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 2222.5625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1193.171875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1227.234375
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1358.296875
+          }
+        ],
+        "broken": [],
+        "count": 20
+      },
+      "explorar": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "overflow": [
+          {
+            "tag": "LI",
+            "class": "",
+            "right": 1080
+          },
+          {
+            "tag": "BUTTON",
+            "class": "chip ",
+            "right": 1080
+          }
+        ],
+        "broken": [],
+        "count": 20
+      }
+    },
+    {
+      "width": 1440,
+      "home": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2664.048854827881
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 2664.048828125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1453.439453125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1619.908203125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1658.455078125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1749.033203125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1787.580078125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1920.830078125
+          }
+        ],
+        "broken": [],
+        "top": "demo-f2-the-1975-aforo-sessions",
+        "nav": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(244, 240, 232)"
+        }
+      },
+      "cartelera": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "overflow": [
+          {
+            "tag": "DIV",
+            "class": "marquee__track",
+            "right": 2701.53125
+          },
+          {
+            "tag": "UL",
+            "class": "marquee__row",
+            "right": 2701.53125
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1452.375
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1490.921875
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1657.390625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1695.9375
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1786.515625
+          },
+          {
+            "tag": "LI",
+            "class": "marquee__item",
+            "right": 1825.0625
+          }
+        ],
+        "broken": [],
+        "count": 20
+      },
+      "explorar": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "overflow": [],
+        "broken": [],
+        "count": 20
+      }
+    }
+  ],
+  "routes": [
+    {
+      "slug": "the-1975-aforo-sessions",
+      "title": "The 1975 — AFORO Sessions",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/the-1975-aforo-sessions-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1453.0778007507324
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1453.0777587890625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1453.0777587890625
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "title": "Cigarettes After Sex",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/cigarettes-after-sex-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1849.1382865905762
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1849.1383056640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1457.2008056640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1546.3414306640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1588.2633056640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1723.3726806640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1765.2945556640625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1807.2164306640625
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "mustard-service",
+      "title": "Mustard Service",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/mustard-service-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1767.7843208312988
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1767.7843017578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1473.1905517578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1515.1124267578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1642.0186767578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1683.9405517578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1725.8624267578125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1767.7843017578125
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "los-vaguens",
+      "title": "Los Vaguens",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/los-vaguens-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1738.2902793884277
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1738.290283203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1465.430908203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1612.524658203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1654.446533203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1696.368408203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1738.290283203125
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "title": "Coldplay — Colors Experience",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/coldplay-colors-experience-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "title": "Bad Bunny — Urban Night",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/bad-bunny-urban-night-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "title": "Feid — Ferxxo Session",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/feid-ferxxo-session-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1477.3696727752686
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1477.36962890625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1477.36962890625
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "title": "RÜFÜS DU SOL — After Dark",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/rufus-du-sol-after-dark-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1548.1135473251343
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1548.113525390625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1464.269775390625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1506.191650390625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1548.113525390625
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "title": "Martin Garrix — Electronic Night",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/martin-garrix-electronic-night-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "title": "Mon Laferte — Noche de Autor",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/mon-laferte-noche-de-autor-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1498.4636516571045
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1498.463623046875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1456.541748046875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1498.463623046875
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "title": "Grupo 5 — Fiesta Norteña",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/grupo-5-fiesta-nortena-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "title": "Corazón Serrano — En Vivo",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/corazon-serrano-en-vivo-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1462.7384586334229
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1462.7384033203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1462.7384033203125
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "title": "Armonía 10 — Noche de Cumbia",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/armonia-10-noche-de-cumbia-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "title": "Daniela Darcourt — Salsa Night",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/daniela-darcourt-salsa-night-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "title": "Eva Ayllón — Raíces del Perú",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/eva-ayllon-raices-del-peru-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1521.7155303955078
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1521.715576171875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1479.793701171875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1521.715576171875
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "title": "Pelo D'Ambrosio — Sonidos Andinos",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/pelo-dambrosio-sonidos-andinos-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1452.9794082641602
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1452.9793701171875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1452.9793701171875
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "title": "Damaris — Encuentro Andino",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/damaris-encuentro-andino-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1629.3841304779053
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1629.3841552734375
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1503.6185302734375
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1545.5404052734375
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1587.4622802734375
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1629.3841552734375
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "title": "Los Mirlos — Psicodelia Amazónica",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/los-mirlos-psicodelia-amazonica-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1668.039026260376
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1668.0390625
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1542.2734375
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1584.1953125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1626.1171875
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1668.0390625
+        }
+      ],
+      "broken": []
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "title": "Mar de Copas — Rock Peruano",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/mar-de-copas-rock-peruano-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [],
+      "broken": []
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "title": "Festival de Bandas Ayacuchanas",
+      "entradas": 1,
+      "image": {
+        "loaded": true,
+        "src": "http://127.0.0.1:4180/img/events/festival-bandas-ayacuchanas-wide.svg"
+      },
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": [
+        {
+          "tag": "DIV",
+          "class": "marquee__track",
+          "right": 1591.8564128875732
+        },
+        {
+          "tag": "UL",
+          "class": "marquee__row",
+          "right": 1591.8564453125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1466.0908203125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1508.0126953125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1549.9345703125
+        },
+        {
+          "tag": "LI",
+          "class": "marquee__item",
+          "right": 1591.8564453125
+        }
+      ],
+      "broken": []
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359",
+    "Failed to decode downloaded font: http://127.0.0.1:4180/fonts/jetbrains-mono-medium.woff",
+    "OTS parsing error: invalid sfntVersion: 1008821359"
+  ],
+  "scenarios": {
+    "searchAndClear": true,
+    "cityAndGenre": true,
+    "empty": true,
+    "fallback": "/img/events/the-1975-aforo-sessions-poster.svg",
+    "bothFailed": 1,
+    "errorFallback": true,
+    "cropImages": 60
+  }
+}

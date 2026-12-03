@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EVENTS } from '../data/events';
+import { EVENTS } from './fixtures/sprint01-events';
 import { DEFAULT_FILTERS, citiesWithCount, filterEvents, minPrice, normalize, parseFilters, serializeFilters, upcoming } from './filters';
 
 const NOW = new Date('2026-10-16T12:00:00-05:00');

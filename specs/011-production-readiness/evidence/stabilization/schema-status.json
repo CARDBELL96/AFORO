@@ -1,0 +1,20 @@
+{
+  "postgresVersion": "160015",
+  "migrationLedger": true,
+  "tables": 25,
+  "migrations": [
+    {
+      "version": "001-sprint2-baseline",
+      "status": "applied"
+    },
+    {
+      "version": "002-identity",
+      "status": "applied"
+    },
+    {
+      "version": "003-ecosystem",
+      "status": "applied"
+    }
+  ],
+  "unknownVersions": 0
+}

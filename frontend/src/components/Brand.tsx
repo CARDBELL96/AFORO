@@ -30,7 +30,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
 
 export function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="AFORO - inicio">
+    <Link to="/" className="brand">
       <PulseGlyph className="brand__glyph" size={30} />
       <Wordmark />
       <span className="brand__country">PE</span>

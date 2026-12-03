@@ -122,6 +122,39 @@
   .wordmark { font-size: 1.5rem; }
 }
 
+/* ───────── Cuenta ───────── */
+.account-guest { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.account-guest button, .account-menu nav :is(a,button) { min-height: 38px; padding-inline: 8px; font-size: .8125rem; font-weight: 650; }
+.account-guest__login { display: flex; align-items: center; gap: 5px; }
+.account-guest__compact { display:none; }
+.account-guest__register { color: var(--lime); }
+.account-guest button:hover, .account-menu nav :is(a,button):hover { color: var(--lime); }
+.account-menu { position: relative; }
+.account-menu summary { display: grid; place-items:center; list-style: none; cursor:pointer; }
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu nav { position:absolute; right:0; top:calc(100% + 8px); z-index:5; width:max-content; max-width:85vw;
+  padding:8px; display:grid; background:#101114; color:#f4f0e8; border:1px solid #666; border-radius:8px; }
+.account-menu nav :is(a,button) { display:flex; align-items:center; text-align:left; }
+.account-menu nav p { max-width:24ch; color:#ff9987; }
+@media (min-width:1081px) and (max-width:1270px) {
+  .chrome[data-identity] .bar__nav { display:none; }
+  .chrome[data-identity] .bar__actions { margin-left:auto; }
+}
+@media (max-width:560px) {
+  .chrome[data-identity] .bar { gap: 6px; padding-inline: 12px; }
+  .chrome[data-identity] .brand { gap: 6px; }
+  .chrome[data-identity] .brand__country, .chrome[data-identity] .bar__tickets-btn { display:none; }
+  .chrome[data-identity] .bar__actions { gap: 3px; margin-left:auto; }
+  .chrome[data-identity] .bar__actions .icon-btn { width: 36px; min-width: 36px; }
+  .account-guest { gap: 3px; }
+  .account-guest button { padding-inline: 4px; font-size: .75rem; }
+}
+@media (max-width:420px) {
+  .account-guest__compact { display:inline; }
+  .account-guest__wide { display:none; }
+  .chrome[data-identity] .bar__actions .icon-btn { width:32px; min-width:32px; }
+}
+
 /* ───────── Cinta en bucle ───────── */
 .marquee { overflow: hidden; }
 .marquee__track { display: flex; width: max-content; animation: marquee var(--marquee-s, 40s) linear infinite; }

@@ -1,0 +1,139 @@
+{
+  "mobileRoutes": [
+    {
+      "title": "The 1975 — AFORO Sessions",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Cigarettes After Sex",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Mustard Service",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Los Vaguens",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Coldplay — Colors Experience",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Bad Bunny — Urban Night",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Feid — Ferxxo Session",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "RÜFÜS DU SOL — After Dark",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Martin Garrix — Electronic Night",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Mon Laferte — Noche de Autor",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Grupo 5 — Fiesta Norteña",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Corazón Serrano — En Vivo",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Armonía 10 — Noche de Cumbia",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Daniela Darcourt — Salsa Night",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Eva Ayllón — Raíces del Perú",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Pelo D'Ambrosio — Sonidos Andinos",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Damaris — Encuentro Andino",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Los Mirlos — Psicodelia Amazónica",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Mar de Copas — Rock Peruano",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    },
+    {
+      "title": "Festival de Bandas Ayacuchanas",
+      "width": 360,
+      "scrollWidth": 360,
+      "broken": 0
+    }
+  ],
+  "interactions": {
+    "mobileFilter": true,
+    "mobileFilterClosed": true,
+    "ledger": true,
+    "focus": {
+      "width": "3px",
+      "style": "solid",
+      "color": "rgb(213, 224, 231)"
+    },
+    "reducedMotion": "none",
+    "oldWalletPreserved": true,
+    "oldSavedNotice": true,
+    "oldCartPreserved": true
+  },
+  "errors": []
+}

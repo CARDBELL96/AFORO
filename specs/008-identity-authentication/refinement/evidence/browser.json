@@ -1,0 +1,22 @@
+{
+  "register": 202,
+  "invalidLogin": 401,
+  "invalidCode": 400,
+  "verified": true,
+  "reset": true,
+  "persistedAccountId": "a6531307-cb54-420f-a680-d508cea9bae5",
+  "selection": {
+    "eventId": "demo-f2-the-1975-aforo-sessions",
+    "sectorId": "general",
+    "quantity": 1
+  },
+  "holds": 1,
+  "wallet": true,
+  "viewports": [
+    1440,
+    768,
+    390
+  ],
+  "pageErrors": [],
+  "persistedInPostgres": true
+}

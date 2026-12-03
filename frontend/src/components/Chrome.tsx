@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Link, navigate, useRoute } from '../router';
 import { cartCount } from '../lib/cart';
 import { DEFAULT_FILTERS, filterEvents, serializeFilters } from '../lib/filters';
@@ -6,6 +7,8 @@ import { useStore } from '../lib/store';
 import { Brand } from './Brand';
 import { Icon } from './Icon';
 import { Marquee } from './Marquee';
+import { identityEnabled } from '../lib/commerce/core-client';
+import { useSession } from '../lib/identity/session';
 
 const HEADER_CITIES = ['TODAS', 'Lima', 'Arequipa', 'Cusco', 'Trujillo', 'Ayacucho', 'Máncora', 'Iquitos', 'Cajamarca', 'Huancayo'];
 
@@ -28,6 +31,21 @@ function Ticker() {
 
 export function Header({ solid }: { solid: boolean }) {
   const { path } = useRoute();
+  const {profile,loading,openAccount,logout}=useSession();
+  const [loggingOut,setLoggingOut]=useState(false);
+  const [logoutError,setLogoutError]=useState('');
+  const menu=useRef<HTMLDetailsElement>(null);
+  const accountButton=useRef<HTMLButtonElement>(null);
+  const closeMenu=()=>menu.current?.removeAttribute('open');
+  const signOut=async()=>{
+    setLoggingOut(true);setLogoutError('');
+    try {
+      await logout();
+      if(path.startsWith('/cuenta/') || path==='/checkout') navigate('/');
+      requestAnimationFrame(()=>accountButton.current?.focus());
+    } catch { setLogoutError('No pudimos cerrar la sesión. Inténtalo de nuevo.'); }
+    finally { setLoggingOut(false); }
+  };
   const {
     lines,
     saved,
@@ -64,7 +82,7 @@ export function Header({ solid }: { solid: boolean }) {
   };
 
   return (
-    <div className="chrome" data-solid={solid}>
+    <div className="chrome" data-solid={solid} data-identity={identityEnabled || undefined}>
       <Ticker />
       <header className="bar">
         <Brand />
@@ -116,7 +134,7 @@ export function Header({ solid }: { solid: boolean }) {
             type="button"
             className="bar__tickets-btn"
             onClick={() => setTicketsOpen(true)}
-            aria-label={`Mis Entradas (${tickets.length})`}
+            aria-label={`Mis Entradas ${tickets.length}`}
           >
             <Icon name="ticket" size={17} />
             <span className="bar__tickets-label">Mis Entradas</span>
@@ -143,14 +161,37 @@ export function Header({ solid }: { solid: boolean }) {
             <kbd className="kbd" aria-hidden="true">/</kbd>
           </button>
 
+          {identityEnabled&&(profile?<details className="account-menu" ref={menu}
+            onBlur={event=>{if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();}}
+            onKeyDown={event=>{if(event.key==='Escape'){closeMenu();menu.current?.querySelector('summary')?.focus();}}}>
+            <summary className="icon-btn" aria-label="Menú de cuenta"><Icon name="user" size={18}/></summary>
+            <nav aria-label="Cuenta AFORO">
+              <Link to="/cuenta/perfil" onClick={closeMenu}>Mi perfil</Link>
+              <Link to="/cuenta/perfil?vista=compras" onClick={closeMenu}>Mis compras</Link>
+              <button type="button" className="link-btn" onClick={()=>{closeMenu();setTicketsOpen(true);}}>Mis entradas / Wallet</button>
+              <button type="button" className="link-btn" disabled={loggingOut} onClick={()=>void signOut()}>
+                {loggingOut?'Cerrando sesión…':'Cerrar sesión'}
+              </button>
+              {logoutError&&<p role="alert">{logoutError}</p>}
+            </nav>
+          </details>:<div className="account-guest" aria-label="Cuenta AFORO">
+            <button className="account-guest__login" type="button" disabled={loading}
+              aria-label="Iniciar sesión" ref={accountButton} onClick={()=>openAccount('ingresar')}>
+              <Icon name="user" size={18}/> <span className="account-guest__wide">Iniciar sesión</span>
+              <span className="account-guest__compact" aria-hidden="true">Entrar</span>
+            </button>
+            <button className="account-guest__register" type="button" disabled={loading}
+              onClick={()=>openAccount('registro')}>Crear cuenta</button>
+          </div>)}
+
           <button
             type="button"
             className="icon-btn"
             onClick={() => setCartOpen(true)}
-            aria-label={`Carrito (${count} entradas)`}
+            aria-label={`Carrito (${count} ${count===1?'entrada':'entradas'})`}
           >
             <Icon name="bag" />
-            {count > 0 && <span className="badge">{count}</span>}
+            {(count > 0 || identityEnabled) && <span className="badge">{count}</span>}
           </button>
         </div>
       </header>

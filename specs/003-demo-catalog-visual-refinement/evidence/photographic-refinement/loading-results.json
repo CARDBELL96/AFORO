@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    },
+    {
+      "loading": "lazy",
+      "priority": "auto"
+    }
+  ],
+  "hero": {
+    "loading": "eager",
+    "priority": "high",
+    "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-hero-1280.webp"
+  }
+}

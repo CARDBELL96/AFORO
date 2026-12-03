@@ -1,0 +1,14 @@
+{
+  "studio": true,
+  "web": true,
+  "accessManual": true,
+  "duplicateRejected": true,
+  "admitted": 1,
+  "profilePersisted": true,
+  "sessionRevoked": true,
+  "viewports": [
+    1440,
+    768,
+    390
+  ]
+}

@@ -1,5 +1,6 @@
 // Router mínimo basado en la History API (sin dependencias).
 import { useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { isLegalPage, type LegalPageId } from './data/legal';
 
 const listeners = new Set<() => void>();
 
@@ -59,6 +60,10 @@ export type Match =
   | { name: 'home' }
   | { name: 'events' }
   | { name: 'event'; slug: string }
+  | { name: 'checkout' }
+  | { name: 'legal'; id: LegalPageId }
+  | { name: 'account'; screen: 'ingresar' | 'registro' | 'verificar' | 'recuperar' | 'restablecer' | 'perfil' }
+  | { name: 'confirmation'; orderId: string }
   | { name: 'notfound' };
 
 export function matchRoute(path: string): Match {
@@ -66,6 +71,16 @@ export function matchRoute(path: string): Match {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (clean === '/') return { name: 'home' };
   if (clean === '/eventos') return { name: 'events' };
+  if (clean === '/checkout') return { name: 'checkout' };
+  if (clean.startsWith('/legal/')) {
+    const id=clean.slice('/legal/'.length);
+    if (isLegalPage(id)) return {name:'legal',id};
+  }
+  const account=clean.slice('/cuenta/'.length);
+  if (clean.startsWith('/cuenta/') && (account==='ingresar' || account==='registro' || account==='verificar'
+    || account==='recuperar' || account==='restablecer' || account==='perfil')) return {name:'account',screen:account};
+  const order = /^\/compra\/(AFR-ORDER-[a-zA-Z0-9-]+)$/.exec(clean);
+  if (order?.[1]) return { name: 'confirmation', orderId: order[1] };
   const m = /^\/eventos\/([a-z0-9-]+)$/.exec(clean);
   if (m && m[1]) return { name: 'event', slug: m[1] };
   return { name: 'notfound' };

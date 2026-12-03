@@ -1,5 +1,21 @@
 # Modelo C4 — Nivel 2: Diagrama de Contenedores de Software (C2)
 
+## Corte integrado · Sprint 3
+
+La [estabilización](../../specs/011-production-readiness/SPRINT-3-READINESS.md) valida el perfil conectado. El visor offline con reconciliación sigue en el diseño de referencia. Los orígenes de publicación indicados abajo son opciones pendientes de autorización.
+
+```mermaid
+flowchart LR
+  W["AFORO Web · React/Vite"] --> API["AFORO API Core · Node.js / REST"]
+  S["AFORO Studio · React/Vite"] --> API
+  A["AFORO Access · TypeScript/Vite y cámara"] --> API
+  API --> PG[("PostgreSQL · transacciones, QR y medios")]
+  API -. "Cache-Aside opcional" .-> Redis[("Redis · catálogo")]
+  API -. "Correo, según entorno" .-> Mail["Resend / buzón de laboratorio"]
+  API -. "Propuestas opcionales" .-> AI["Gemini"]
+  S -. "Recinto manual disponible" .-> Maps["Google Maps opcional"]
+```
+
 **Sistema**: Plataforma de Descubrimiento, Venta y Validación de Entradas para Eventos y Conciertos en Vivo  
 **Documento**: `docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md`  
 **Versión**: `1.1.0` | **Fecha**: `2026-10-21`  
@@ -239,3 +255,32 @@ flowchart LR
 | **ADR-004** | **Idempotencia de Pagos y Webhooks** | Flujo con cabecera `Idempotency-Key` y adaptadores desacoplados para la verificación específica de firmas de webhook según el proveedor (Culqi, Niubiz, Stripe). |
 | **ADR-005** | **Criptografía Ed25519 para Entradas QR** | `API_CORE` custodia la clave privada para firmar boletos; `ACC_PWA` almacena la clave pública en `ACC_IDB` para validación local offline. |
 | **ADR-006** | **Persistencia e IndexedDB Offline en Access** | `ACC_IDB` modelado como almacenamiento local integrado dentro del cliente móvil `ACC_PWA`, con búsquedas B-Tree en $O(\log N)$. |
+
+## 5. Topología cloud objetivo · fase 012
+
+La topología propuesta para la evaluación conserva un único API Core y los tres clientes. El estado verificable se registra en el [expediente de despliegue](../../specs/012-azure-vercel-cloud/spec.md).
+
+```mermaid
+flowchart LR
+    Web["AFORO Web · Vercel"]
+    Studio["AFORO Studio · Vercel"]
+    Access["AFORO Access · Vercel"]
+    Core["AFORO API Core · Azure Container Apps · Consumption · West US"]
+    PG[("Neon · PostgreSQL · production")]
+    Redis[("Upstash · Redis auxiliar")]
+    Mail["Resend · correo de identidad"]
+    Web -->|HTTPS y proxy del mismo origen| Core
+    Studio -->|HTTPS y proxy del mismo origen| Core
+    Access -->|HTTPS y proxy del mismo origen| Core
+    Core -->|TLS · transacciones y multimedia| PG
+    Core -->|TLS · Cache-Aside del catálogo| Redis
+    Core -->|HTTPS · verificación y recuperación| Mail
+```
+
+Multimedia sigue en el adaptador PostgreSQL de Catalog. Azure Blob Storage queda sujeto a la implementación, migración y validación de su adaptador. La infraestructura de Railway se conserva como respaldo.
+
+### Estado verificado de la topología cloud (2 de diciembre de 2026)
+
+La topología de la sección 5 está desplegada. Web, Studio y Access están en Vercel. API Core está en Azure Container Apps West US y utiliza Neon y Upstash. La fase 012 registra el flujo probado y el alcance de la verificación de correo.
+
+La revisión pública confirmó las cuatro URLs y el flujo distribuido por los tres clientes sobre el único API Core. La evidencia de operación está en el [informe de recuperación](../../specs/012-azure-vercel-cloud/ops.md).

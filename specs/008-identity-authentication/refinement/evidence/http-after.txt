@@ -1,0 +1,2 @@
+http://127.0.0.1:4311 POST /api/v1/identity/register → 400 INVALID_INPUT
+http://127.0.0.1:4182 POST /api/v1/identity/register → 400 INVALID_INPUT

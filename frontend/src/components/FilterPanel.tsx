@@ -35,6 +35,7 @@ export function FilterPanel({ filters, onChange, pool, savedCount, showSort }: P
 
   return (
     <div className="filters">
+      <p className="event-demo">Precios y disponibilidad referenciales</p>
       <div className="filters__head">
         <h2 className="filters__title">Filtros {active > 0 && <span className="drawer__count">{active}</span>}</h2>
         {active > 0 && (

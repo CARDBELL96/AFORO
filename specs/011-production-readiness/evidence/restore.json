@@ -1,0 +1,8 @@
+{
+  "mode": "PostgreSQL local aislado",
+  "tables": 25,
+  "studioEvents": 1,
+  "tickets": 1,
+  "admissions": 1,
+  "signedTicketVerified": true
+}

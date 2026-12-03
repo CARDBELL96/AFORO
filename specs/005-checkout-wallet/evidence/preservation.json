@@ -1,0 +1,16 @@
+{
+  "baselineFiles": 516,
+  "preserved": 508,
+  "modified": [
+    "frontend/src/App.tsx",
+    "frontend/src/components/CartDrawer.tsx",
+    "frontend/src/components/EventQuickModal.tsx",
+    "frontend/src/components/TicketPicker.tsx",
+    "frontend/src/components/TicketsModal.tsx",
+    "frontend/src/lib/store.tsx",
+    "frontend/src/router.tsx",
+    "frontend/src/styles/index.css"
+  ],
+  "missing": [],
+  "existingTestFilesChanged": []
+}

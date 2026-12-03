@@ -1,0 +1,10 @@
+{
+  "frontend/src/styles/home.css": true,
+  "frontend/src/styles/base.css": true,
+  "frontend/src/styles/chrome.css": true,
+  "frontend/src/styles/editorial.css": true,
+  "frontend/src/styles/explore.css": true,
+  "frontend/src/styles/regression.test.ts": true,
+  "frontend/src/lib/store.tsx": true,
+  "docs/diagramas-exportados/aforo-enfoque-general.png": true
+}

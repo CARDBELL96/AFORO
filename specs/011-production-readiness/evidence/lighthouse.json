@@ -1,0 +1,28 @@
+[
+  {
+    "route": "home",
+    "version": "13.6.0",
+    "performance": 0.69,
+    "accessibility": 0.97,
+    "bestPractices": 1,
+    "seo": 0.66,
+    "lcpMs": 5297.6476,
+    "cls": 0,
+    "tbtMs": 445.5,
+    "accessibilityChecks": "target-size",
+    "runtimeError": null
+  },
+  {
+    "route": "event",
+    "version": "13.6.0",
+    "performance": 0.52,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 0.66,
+    "lcpMs": 5963.436100000001,
+    "cls": 0,
+    "tbtMs": 1455.4229250000003,
+    "accessibilityChecks": "label-content-name-mismatch",
+    "runtimeError": null
+  }
+]

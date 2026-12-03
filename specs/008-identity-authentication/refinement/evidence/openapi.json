@@ -1,0 +1,4028 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AFORO API Core",
+    "version": "0.1.0",
+    "description": "API del monolito modular académico. El pago es simulado. Los ejemplos son ilustrativos. Las solicitudes JSON admiten hasta 16384 bytes."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Catalog",
+      "description": "Lectura pública del catálogo y precios referenciales en céntimos."
+    },
+    {
+      "name": "Identity",
+      "description": "Emisión de sesiones JWT de demostración."
+    },
+    {
+      "name": "Reservations",
+      "description": "Bloqueo temporal de aforo y cuota por comprador."
+    },
+    {
+      "name": "Payments",
+      "description": "Pago simulado y entrega de los pases emitidos."
+    },
+    {
+      "name": "Tickets",
+      "description": "Emisión y verificación interna de boletos y consulta privada de Wallet."
+    },
+    {
+      "name": "Access",
+      "description": "Control de ingreso en línea con resultado de admisión."
+    },
+    {
+      "name": "System",
+      "description": "Salud de la API y documentación interactiva."
+    },
+    {
+      "name": "Observability",
+      "description": "Contadores de caché del proceso API."
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Identifier": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+      },
+      "Uuid": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$"
+      },
+      "Quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      },
+      "DemoRole": {
+        "type": "string",
+        "enum": [
+          "FAN",
+          "GATE_OPERATOR"
+        ]
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "card",
+          "yape",
+          "plin"
+        ]
+      },
+      "TicketToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,2000}$",
+        "description": "Pase firmado por AFORO. Se usa para validar el ingreso."
+      },
+      "CacheMetrics": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "misses": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "readFailures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "writeFailures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sourceLoads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coalesced": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "enabled",
+          "requests",
+          "hits",
+          "misses",
+          "readFailures",
+          "writeFailures",
+          "sourceLoads",
+          "coalesced"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "aforo-api-core"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "academic-demo"
+            ]
+          }
+        },
+        "required": [
+          "service",
+          "mode"
+        ]
+      },
+      "PublicSector": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priceCents": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "priceCents"
+        ]
+      },
+      "PublicEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicSector"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "sectors"
+        ]
+      },
+      "DemoSessionRequest": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/DemoRole"
+          },
+          "operatorKey": {
+            "type": "string",
+            "writeOnly": true,
+            "maxLength": 200,
+            "description": "Obligatoria para GATE_OPERATOR."
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "DemoSession": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT HS256 con sub, role y exp. Vigencia de una hora."
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "HoldRequest": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "sectorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          }
+        },
+        "required": [
+          "eventId",
+          "sectorId",
+          "quantity"
+        ]
+      },
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "buyerId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "eventId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "sectorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "unitCents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_PAYMENT",
+              "CONFIRMED",
+              "EXPIRED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "buyerId",
+          "eventId",
+          "sectorId",
+          "quantity",
+          "unitCents",
+          "expiresAt",
+          "status"
+        ]
+      },
+      "DemoPaymentRequest": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          }
+        },
+        "required": [
+          "reservationId",
+          "method"
+        ]
+      },
+      "PaidOrder": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "reservationId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "buyerId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "eventId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "sectorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "totalCents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          }
+        },
+        "required": [
+          "id",
+          "reservationId",
+          "buyerId",
+          "eventId",
+          "sectorId",
+          "quantity",
+          "totalCents",
+          "method"
+        ]
+      },
+      "SignedTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "eventId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "sectorId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "token": {
+            "$ref": "#/components/schemas/TicketToken"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "ordinal",
+          "eventId",
+          "sectorId",
+          "token"
+        ]
+      },
+      "DemoPayment": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/PaidOrder"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SignedTicket"
+            }
+          },
+          "simulation": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "order",
+          "tickets",
+          "simulation"
+        ]
+      },
+      "EntryRequest": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "$ref": "#/components/schemas/TicketToken"
+          },
+          "attemptId": {
+            "$ref": "#/components/schemas/Uuid"
+          }
+        },
+        "required": [
+          "token",
+          "attemptId"
+        ]
+      },
+      "Admission": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "admitted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ticketId",
+          "admitted"
+        ]
+      },
+      "WalletEntry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SignedTicket"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unitCents": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "issuedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "unitCents",
+              "issuedAt"
+            ]
+          }
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/DemoRole"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "role",
+          "verified"
+        ]
+      },
+      "Accepted": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "accepted"
+        ]
+      },
+      "Registration": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 512,
+            "writeOnly": true,
+            "description": "Mínimo 12 caracteres y máximo 512 bytes UTF-8."
+          }
+        },
+        "required": [
+          "email",
+          "name",
+          "password"
+        ]
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 1,
+            "maxLength": 512,
+            "writeOnly": true,
+            "description": "Máximo 512 bytes UTF-8."
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "EmailRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "Verification": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "code"
+        ]
+      },
+      "PasswordReset": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{43}$",
+            "writeOnly": true
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 512,
+            "writeOnly": true,
+            "description": "Mínimo 12 caracteres y máximo 512 bytes UTF-8."
+          }
+        },
+        "required": [
+          "token",
+          "password"
+        ]
+      },
+      "EmptyRequest": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "aforo_session",
+        "description": "Cookie HttpOnly establecida al iniciar sesión. Usa Swagger en el mismo sitio que la API."
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Usa el token de POST /api/v1/identity/demo-session con el rol indicado en cada operación."
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Identifier"
+        },
+        "description": "Identificador de reintento por comprador y operación. Usa una clave nueva para una operación nueva.",
+        "example": "75627d7a-bb50-4c26-b7ed-48bdf6568e25"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/identity/register": {
+      "post": {
+        "operationId": "registerAccount",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Solicitar registro",
+        "description": "Crea una cuenta FAN y solicita el correo OTP. Devuelve la misma respuesta para cuentas existentes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Registration"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "email": "fan@example.test",
+                    "name": "Ana",
+                    "password": "una-clave-de-ejemplo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitud aceptada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/login": {
+      "post": {
+        "operationId": "loginAccount",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Valida las credenciales y emite una cookie opaca.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "email": "fan@example.test",
+                    "password": "una-clave-de-ejemplo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Perfil de la cuenta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                },
+                "example": {
+                  "id": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                  "email": "fan@example.test",
+                  "name": "Ana",
+                  "role": "FAN",
+                  "verified": false
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sesión HttpOnly con SameSite=Lax y Secure en producción.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credenciales incorrectas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "credentials": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_CREDENTIALS",
+                        "message": "Correo o contraseña incorrectos."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/logout": {
+      "post": {
+        "operationId": "logoutAccount",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Cerrar sesión",
+        "description": "Revoca la sesión si existe y limpia la cookie. Se puede repetir sin sesión.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyRequest"
+              },
+              "examples": {
+                "example": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sesión cerrada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/renew": {
+      "post": {
+        "operationId": "renewAccount",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Renovar sesión",
+        "description": "Rota la cookie y revoca el identificador anterior. Vigencia de siete días.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyRequest"
+              },
+              "examples": {
+                "example": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Perfil de la cuenta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                },
+                "example": {
+                  "id": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                  "email": "fan@example.test",
+                  "name": "Ana",
+                  "role": "FAN",
+                  "verified": false
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sesión HttpOnly con SameSite=Lax y Secure en producción.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente, vencida o revocada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "session": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia sesión para continuar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/profile": {
+      "get": {
+        "operationId": "getProfile",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Obtener perfil",
+        "description": "Consulta la cuenta de la sesión activa, incluso si falta verificar el correo.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Perfil de la cuenta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                },
+                "example": {
+                  "id": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                  "email": "fan@example.test",
+                  "name": "Ana",
+                  "role": "FAN",
+                  "verified": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente, vencida o revocada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "session": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia sesión para continuar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/verify-email": {
+      "post": {
+        "operationId": "verifyEmail",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Verificar correo",
+        "description": "Exige la sesión de la cuenta. El OTP vence tras 10 minutos o cinco intentos y se consume al verificar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Verification"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "email": "fan@example.test",
+                    "code": "123456"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Correo verificado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos, código o enlace inválido, vencido o agotado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  },
+                  "challenge": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_CHALLENGE",
+                        "message": "El código o enlace es inválido o venció."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente, vencida o revocada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "session": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia sesión para continuar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "La sesión corresponde a otro correo o el origen no está autorizado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "otherAccount": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Verifica el correo de tu cuenta."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/resend-verification": {
+      "post": {
+        "operationId": "resendVerification",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Solicitar otro código",
+        "description": "Permite un envío por minuto. Un código nuevo invalida el anterior. Respuesta genérica.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "email": "fan@example.test"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitud aceptada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/forgot-password": {
+      "post": {
+        "operationId": "forgotPassword",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Solicitar recuperación",
+        "description": "Envía un enlace de recuperación de 15 minutos a cuentas verificadas. Respuesta genérica.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "email": "fan@example.test"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Solicitud aceptada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/reset-password": {
+      "post": {
+        "operationId": "resetPassword",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Restablecer contraseña",
+        "description": "Consume el enlace una vez, cambia la contraseña y revoca todas las sesiones.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordReset"
+              },
+              "examples": {
+                "example": {
+                  "value": {
+                    "token": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+                    "password": "una-clave-de-ejemplo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contraseña actualizada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                },
+                "example": {
+                  "accepted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos, código o enlace inválido, vencido o agotado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  },
+                  "challenge": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_CHALLENGE",
+                        "message": "El código o enlace es inválido o venció."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Se alcanzó el límite temporal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "limit": {
+                    "value": {
+                      "error": {
+                        "code": "RATE_LIMITED",
+                        "message": "Espera unos minutos antes de reintentar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Identity está deshabilitado en este entorno.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "disabled": {
+                    "value": {
+                      "error": {
+                        "code": "IDENTITY_UNAVAILABLE",
+                        "message": "El servicio de cuenta no está habilitado en esta API."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "System"
+        ],
+        "summary": "Comprobar disponibilidad",
+        "description": "Comprueba que PostgreSQL responde y que el esquema de inventario está accesible. Redis es auxiliar.",
+        "responses": {
+          "200": {
+            "description": "API disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "service": "aforo-api-core",
+                  "mode": "academic-demo"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "PostgreSQL o el esquema de inventario no están disponibles.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "database": {
+                    "value": {
+                      "error": {
+                        "code": "DATABASE_NOT_READY",
+                        "message": "Base de datos no disponible."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics/cache": {
+      "get": {
+        "operationId": "getCacheMetrics",
+        "tags": [
+          "Observability"
+        ],
+        "summary": "Consultar métricas de caché",
+        "description": "Contadores acumulados de Cache-Aside en este proceso. enabled indica si se configuró un adaptador de caché.",
+        "responses": {
+          "200": {
+            "description": "Contadores de catálogo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheMetrics"
+                },
+                "example": {
+                  "enabled": true,
+                  "requests": 2,
+                  "hits": 1,
+                  "misses": 1,
+                  "readFailures": 0,
+                  "writeFailures": 0,
+                  "sourceLoads": 1,
+                  "coalesced": 0
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "tags": [
+          "System"
+        ],
+        "summary": "Obtener el contrato OpenAPI",
+        "description": "Devuelve este documento OpenAPI en JSON. El ejemplo es un extracto.",
+        "responses": {
+          "200": {
+            "description": "Documento OpenAPI.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "openapi": "3.0.3",
+                  "info": {
+                    "title": "AFORO API Core",
+                    "version": "0.1.0"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docs": {
+      "get": {
+        "operationId": "showSwagger",
+        "tags": [
+          "System"
+        ],
+        "summary": "Abrir Swagger UI",
+        "description": "Interfaz HTML que utiliza /openapi.json y los recursos CSS y JavaScript de /docs.",
+        "responses": {
+          "200": {
+            "description": "Interfaz Swagger.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/events": {
+      "get": {
+        "operationId": "listEvents",
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "Listar eventos y sectores",
+        "description": "Catálogo público DEMO ordenado por slug. Incluye precios de sector en céntimos de sol. El aforo se decide en Reservations.",
+        "responses": {
+          "200": {
+            "description": "Eventos disponibles en el catálogo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicEvent"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "demo-f2-the-1975-aforo-sessions",
+                    "slug": "the-1975-aforo-sessions",
+                    "title": "The 1975 — AFORO Sessions",
+                    "sectors": [
+                      {
+                        "id": "general",
+                        "name": "General",
+                        "priceCents": 18000
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "403": {
+            "description": "Origen rechazado cuando se aplica la política CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identity/demo-session": {
+      "post": {
+        "operationId": "createDemoSession",
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Emitir una sesión de demostración",
+        "description": "Disponible si el servidor habilitó AFORO_DEMO_AUTH. GATE_OPERATOR requiere la clave del operador. Cada emisión asigna un nuevo identificador de sesión.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoSessionRequest"
+              },
+              "examples": {
+                "fan": {
+                  "value": {
+                    "role": "FAN"
+                  }
+                },
+                "operator": {
+                  "value": {
+                    "role": "GATE_OPERATOR",
+                    "operatorKey": "<clave de operador>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Credencial emitida, ejemplo ilustrativo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoSession"
+                },
+                "example": {
+                  "token": "<JWT>"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Clave de operador ausente o incorrecta, u origen rechazado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "operatorDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Clave de operador incorrecta."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Recurso no encontrado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservations/hold": {
+      "post": {
+        "operationId": "holdReservation",
+        "tags": [
+          "Reservations"
+        ],
+        "summary": "Crear una reserva temporal",
+        "description": "Requiere sesión FAN verificada o JWT FAN académico habilitado. Retiene aforo durante 600 s, con una cuota de 4 por comprador y evento. Repetir la selección con la misma clave y comprador devuelve la reserva existente y su estado actual. Cambiar la selección con esa clave da 409.",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-role": "FAN",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HoldRequest"
+              },
+              "examples": {
+                "selection": {
+                  "value": {
+                    "eventId": "demo-f2-the-1975-aforo-sessions",
+                    "sectorId": "general",
+                    "quantity": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reserva creada o recuperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reservation"
+                },
+                "example": {
+                  "eventId": "demo-f2-the-1975-aforo-sessions",
+                  "sectorId": "general",
+                  "quantity": 1,
+                  "id": "6c6a7794-cc9f-4a46-8bbb-f41bd76a8cb4",
+                  "buyerId": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                  "unitCents": 18000,
+                  "expiresAt": "2026-11-26T16:10:00Z",
+                  "status": "PENDING_PAYMENT"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos, clave o cantidad inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_QUANTITY",
+                        "message": "Selecciona entre una y cuatro entradas."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JWT ausente, inválido o expirado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missingSession": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia una sesión de demostración."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente, correo sin verificar u origen rechazado por CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "roleDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Permiso insuficiente."
+                      }
+                    }
+                  },
+                  "notVerified": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_NOT_VERIFIED",
+                        "message": "Verifica tu correo para continuar."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Recurso no encontrado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Aforo, cuota o clave incompatibles con la solicitud.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "capacity": {
+                    "value": {
+                      "error": {
+                        "code": "SECTOR_CAPACITY_EXCEEDED",
+                        "message": "Aforo insuficiente."
+                      }
+                    }
+                  },
+                  "quota": {
+                    "value": {
+                      "error": {
+                        "code": "QUOTA_EXCEEDED",
+                        "message": "Límite de cuatro entradas por comprador y evento."
+                      }
+                    }
+                  },
+                  "key": {
+                    "value": {
+                      "error": {
+                        "code": "IDEMPOTENCY_CONFLICT",
+                        "message": "La clave ya corresponde a otra selección."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservations": {
+      "post": {
+        "operationId": "holdReservationAlias",
+        "tags": [
+          "Reservations"
+        ],
+        "summary": "Crear una reserva mediante el alias EAC-02",
+        "description": "Alias compatible de POST /api/v1/reservations/hold usado en EAC-02. Comparte contrato y claves de idempotencia.",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-role": "FAN",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HoldRequest"
+              },
+              "examples": {
+                "selection": {
+                  "value": {
+                    "eventId": "demo-f2-the-1975-aforo-sessions",
+                    "sectorId": "general",
+                    "quantity": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reserva creada o recuperada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reservation"
+                },
+                "example": {
+                  "eventId": "demo-f2-the-1975-aforo-sessions",
+                  "sectorId": "general",
+                  "quantity": 1,
+                  "id": "6c6a7794-cc9f-4a46-8bbb-f41bd76a8cb4",
+                  "buyerId": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                  "unitCents": 18000,
+                  "expiresAt": "2026-11-26T16:10:00Z",
+                  "status": "PENDING_PAYMENT"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos, clave o cantidad inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_QUANTITY",
+                        "message": "Selecciona entre una y cuatro entradas."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JWT ausente, inválido o expirado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missingSession": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia una sesión de demostración."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente, correo sin verificar u origen rechazado por CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "roleDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Permiso insuficiente."
+                      }
+                    }
+                  },
+                  "notVerified": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_NOT_VERIFIED",
+                        "message": "Verifica tu correo para continuar."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Recurso no encontrado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Aforo, cuota o clave incompatibles con la solicitud.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "capacity": {
+                    "value": {
+                      "error": {
+                        "code": "SECTOR_CAPACITY_EXCEEDED",
+                        "message": "Aforo insuficiente."
+                      }
+                    }
+                  },
+                  "quota": {
+                    "value": {
+                      "error": {
+                        "code": "QUOTA_EXCEEDED",
+                        "message": "Límite de cuatro entradas por comprador y evento."
+                      }
+                    }
+                  },
+                  "key": {
+                    "value": {
+                      "error": {
+                        "code": "IDEMPOTENCY_CONFLICT",
+                        "message": "La clave ya corresponde a otra selección."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payments/demo": {
+      "post": {
+        "operationId": "approveDemoPayment",
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Aprobar el pago simulado y devolver los boletos",
+        "description": "Requiere una sesión FAN verificada o JWT FAN académico habilitado y una reserva propia vigente. El método es simulado. Repetir el mismo pago devuelve el pedido y los boletos ya emitidos.",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-role": "FAN",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoPaymentRequest"
+              },
+              "examples": {
+                "card": {
+                  "value": {
+                    "reservationId": "6c6a7794-cc9f-4a46-8bbb-f41bd76a8cb4",
+                    "method": "card"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pago simulado confirmado o recuperado, con sus boletos firmados.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoPayment"
+                },
+                "example": {
+                  "order": {
+                    "eventId": "demo-f2-the-1975-aforo-sessions",
+                    "sectorId": "general",
+                    "quantity": 1,
+                    "id": "a04ba83c-b0e3-48ce-b66c-04f25aa27a19",
+                    "reservationId": "6c6a7794-cc9f-4a46-8bbb-f41bd76a8cb4",
+                    "buyerId": "649c4744-0fb0-4e11-9861-dc5ff2a513c1",
+                    "totalCents": 18000,
+                    "method": "card"
+                  },
+                  "tickets": [
+                    {
+                      "id": "33b77123-9650-413c-8d16-8568b1d1b097",
+                      "orderId": "a04ba83c-b0e3-48ce-b66c-04f25aa27a19",
+                      "eventId": "demo-f2-the-1975-aforo-sessions",
+                      "sectorId": "general",
+                      "ordinal": 1,
+                      "token": "cGFzZS1kZW1v.ZmlybWEtZWplbXBsbw"
+                    }
+                  ],
+                  "simulation": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos o JSON inválidos.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JWT ausente, inválido o expirado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missingSession": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia una sesión de demostración."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente, correo sin verificar u origen rechazado por CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "roleDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Permiso insuficiente."
+                      }
+                    }
+                  },
+                  "notVerified": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_NOT_VERIFIED",
+                        "message": "Verifica tu correo para continuar."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Recurso no encontrado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reserva expirada, ya confirmada o incompatible con la clave.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "expired": {
+                    "value": {
+                      "error": {
+                        "code": "RESERVATION_EXPIRED",
+                        "message": "La reserva venció. Inicia una nueva compra."
+                      }
+                    }
+                  },
+                  "confirmed": {
+                    "value": {
+                      "error": {
+                        "code": "ALREADY_CONFIRMED",
+                        "message": "La reserva ya tiene un pago."
+                      }
+                    }
+                  },
+                  "key": {
+                    "value": {
+                      "error": {
+                        "code": "IDEMPOTENCY_CONFLICT",
+                        "message": "La clave o reserva ya corresponde a otro pago."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/mine": {
+      "get": {
+        "operationId": "listMyTickets",
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Listar mis boletos en Wallet",
+        "description": "Requiere sesión FAN verificada. Devuelve exclusivamente los pases emitidos a esa cuenta con su token QR.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "x-required-role": "FAN",
+        "responses": {
+          "200": {
+            "description": "Boletos de la cuenta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WalletEntry"
+                  }
+                },
+                "example": []
+              }
+            }
+          },
+          "401": {
+            "description": "Sesión ausente, vencida o revocada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "session": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia sesión para continuar."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente, correo sin verificar u origen rechazado por CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "roleDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Permiso insuficiente."
+                      }
+                    }
+                  },
+                  "notVerified": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_NOT_VERIFIED",
+                        "message": "Verifica tu correo para continuar."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missing": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Recurso no encontrado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/access/validate-entry": {
+      "post": {
+        "operationId": "validateEntry",
+        "tags": [
+          "Access"
+        ],
+        "summary": "Validar firma y registrar ingreso",
+        "description": "Requiere sesión GATE_OPERATOR verificada o JWT de operador académico habilitado. Tickets verifica la firma Ed25519 y Access registra el ingreso en forma atómica. Otro intento para un boleto ya utilizado responde 200 con admitted false.",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-role": "GATE_OPERATOR",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryRequest"
+              },
+              "examples": {
+                "scan": {
+                  "value": {
+                    "token": "cGFzZS1kZW1v.ZmlybWEtZWplbXBsbw",
+                    "attemptId": "30de2f8c-bacc-4914-a716-37297eaedb62"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado del control de ingreso.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Admission"
+                },
+                "examples": {
+                  "firstEntry": {
+                    "value": {
+                      "ticketId": "33b77123-9650-413c-8d16-8568b1d1b097",
+                      "admitted": true
+                    }
+                  },
+                  "alreadyUsed": {
+                    "value": {
+                      "ticketId": "33b77123-9650-413c-8d16-8568b1d1b097",
+                      "admitted": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campos inválidos, boleto desconocido o firma inválida.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_INPUT",
+                        "message": "Revisa los campos de la solicitud."
+                      }
+                    }
+                  },
+                  "invalidTicket": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_TICKET",
+                        "message": "Firma o boleto inválido."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "JWT ausente, inválido o expirado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missingSession": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Inicia una sesión de demostración."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rol insuficiente, correo sin verificar u origen rechazado por CORS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "roleDenied": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Permiso insuficiente."
+                      }
+                    }
+                  },
+                  "notVerified": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_NOT_VERIFIED",
+                        "message": "Verifica tu correo para continuar."
+                      }
+                    }
+                  },
+                  "originDenied": {
+                    "value": {
+                      "error": {
+                        "code": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origen no autorizado."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "El intento ya pertenece a otro boleto.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "key": {
+                    "value": {
+                      "error": {
+                        "code": "IDEMPOTENCY_CONFLICT",
+                        "message": "El intento pertenece a otro boleto."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo superior a 16384 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "tooLarge": {
+                    "value": {
+                      "error": {
+                        "code": "BODY_TOO_LARGE",
+                        "message": "Solicitud demasiado grande."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Se requiere Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "unsupported": {
+                    "value": {
+                      "error": {
+                        "code": "UNSUPPORTED_MEDIA_TYPE",
+                        "message": "Envía application/json."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno de la API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "internal": {
+                    "value": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "No se pudo completar la operación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

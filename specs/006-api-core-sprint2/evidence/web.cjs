@@ -1,0 +1,44 @@
+const sharp=require('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/sharp');
+const jsQR=require('../../../frontend/node_modules/jsqr');
+const {chromium}=require('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const {writeFileSync}=require('node:fs');
+const {join}=require('node:path');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  try {
+    const page=await browser.newPage({viewport:{width:1440,height:1000}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('http://127.0.0.1:4310/docs');
+    await page.locator('.opblock').first().waitFor();
+    await page.screenshot({path:join(__dirname,'swagger.png')});
+    await page.goto('http://127.0.0.1:4182/eventos/the-1975-aforo-sessions');
+    await page.getByRole('button',{name:/Agregar al carrito/}).click();
+    await page.getByRole('button',{name:/Continuar con la compra/}).click();
+    const held=page.waitForResponse(r=>r.url().endsWith('/reservations/hold')&&r.status()===200);
+    await page.getByRole('button',{name:'Iniciar reserva'}).click();
+    const hold=await (await held).json();
+    await page.getByLabel('Titular ficticio').fill('Asistente de prueba');
+    await page.locator('.reservation-clock').waitFor();
+    await page.screenshot({path:join(__dirname,'checkout-core.png')});
+    const payment=page.waitForResponse(r=>r.url().endsWith('/payments/demo')&&r.status()===200);
+    await page.getByRole('button',{name:'Confirmar pago simulado'}).click();
+    const result=await (await payment).json();
+    await page.getByRole('button',{name:'Abrir Mis entradas',exact:true}).click();
+    await page.locator('.digital-ticket .ticket-qr').waitFor();
+    assert.equal(result.tickets.length,1);
+    assert.equal(result.order.reservationId,hold.id);
+    assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('aforo.fusion.tickets.v1')).filter(t=>t.ticketId===id).length,result.tickets[0].id),1);
+    assert.deepEqual(errors,[]);
+    await page.getByRole('button',{name:'Ampliar QR',exact:true}).click();
+    const image=await page.locator('.wallet-qr-focus .ticket-qr').screenshot();
+    const pixels=await sharp(image).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+    const decoded=jsQR(new Uint8ClampedArray(pixels.data),pixels.info.width,pixels.info.height);
+    assert.equal(decoded?.data,result.tickets[0].token);
+    await page.locator('.wallet-dialog').screenshot({path:join(__dirname,'qr-core.png')});
+    await page.keyboard.press('Escape');
+    await page.locator('.wallet-dialog').screenshot({path:join(__dirname,'wallet-core.png')});
+    writeFileSync(join(__dirname,'web.json'),JSON.stringify({reservation:hold.id,order:result.order.id,tickets:result.tickets.length,qrDecoded:true,errors},null,2));
+  } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

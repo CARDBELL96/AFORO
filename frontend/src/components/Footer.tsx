@@ -1,4 +1,5 @@
 import { GENRES } from '../data/events';
+import { legalPages } from '../data/legal';
 import { Link } from '../router';
 import { DEFAULT_FILTERS, citiesWithCount, serializeFilters, upcoming } from '../lib/filters';
 import { useStore } from '../lib/store';
@@ -38,16 +39,23 @@ export function Footer() {
           <ul>
             <li><Link to="/">Portada & Programación en pulso</Link></li>
             <li><Link to="/eventos">Explorar todos los conciertos</Link></li>
+            <li><a href="/img/events/photography/final-credits.html">Créditos fotográficos</a></li>
             <li><Link to={`/eventos${serializeFilters({ ...DEFAULT_FILTERS, when: 'weekend' })}`}>Este fin de semana</Link></li>
             <li><Link to={`/eventos${serializeFilters({ ...DEFAULT_FILTERS, saved: true })}`}>Tus guardados</Link></li>
             <li>
               <button type="button" className="footer__btn-link" onClick={() => setTicketsOpen(true)}>
-                Mis Entradas (Billetera QR Demo)
+                Mis entradas · Wallet
               </button>
             </li>
           </ul>
         </div>
 
+        <nav className="footer__col" aria-label="Información legal">
+          <p className="footer__h">Información</p>
+          <ul>{Object.entries(legalPages).map(([id,page])=><li key={id}>
+            <Link to={'/legal/'+id}>{page.title}</Link>
+          </li>)}</ul>
+        </nav>
         <p className="footer__demo">
           <PulseGlyph size={22} className="footer__demo-glyph" />
           <span>

@@ -1,0 +1,54 @@
+/* Sprint F2: evolución localizada. Conserva las capas globales y el Hero F1. */
+.event-demo {
+  color: var(--text-secondary, var(--fg-2));
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.event-demo strong {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 0 .35rem;
+  margin-right: .35rem;
+  letter-spacing: .06em;
+}
+.hero__demo { color: var(--hero-secondary); font-family: var(--font-mono); font-size: .75rem; line-height: 1.5; margin: -8px 0 20px; }
+.detail__titleblock .event-demo { color: var(--cream); margin: 14px 0; }
+.poster { min-width: 0; }
+.poster__media, .rowcard__media { border-radius: 12px; }
+.poster__body { gap: 8px; }
+.poster__title, .rowcard__title, .aforo-event-card__title { overflow-wrap: anywhere; }
+.poster__price { border-top: 1px solid var(--hairline-strong); }
+.poster__act, .rowcard__act { border-radius: 999px; padding: 8px 12px; }
+.poster__actions, .rowcard__actions { flex-wrap: wrap; }
+.poster__date, .poster__status, .aforo-badge, .aforo-zone-chip, .aforo-event-card__city-tag { border-radius: 4px; }
+.aforo-event-card { border-radius: 12px; overflow: hidden; min-width: 0; }
+/* Dejar que el arte propio conserve sus tonos: sin aplicar el mismo tinte a veinte propuestas. */
+.aforo-event-card__media::after { display: none; }
+.aforo-event-card__scrim { background: linear-gradient(180deg, rgba(16,17,20,.26), transparent 40%, rgba(16,17,20,.3)); }
+.aforo-event-card__actions { flex-wrap: wrap; }
+.aforo-event-card__meta-row { flex-wrap: wrap; }
+.aforo-event-card__cta, .aforo-event-card__detail-link, .aforo-city-tab,
+.aforo-view-mode-btn, .aforo-catalog__explore-link, .aforo-control-group__select,
+.aforo-reset-btn, .aforo-cta-primary { border-radius: 999px; }
+.aforo-city-tab.is-active { text-decoration: underline; text-underline-offset: 4px; }
+.aforo-filter-deck { border-radius: 16px; border-color: var(--hairline); }
+.aforo-cat-card { border-radius: 12px; overflow: hidden; }
+.aforo-state-panel { border-radius: 16px; }
+.aforo-event-card__city-tag { background: rgba(16,17,20,.82); color: var(--cream); }
+.aforo-event-card__code { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .aforo-event-card__body { padding: 1rem; }
+  .aforo-event-card__actions { width: 100%; }
+  .aforo-filter-deck { padding: 1rem; }
+  .aforo-control-group { min-width: 0; max-width: 100%; }
+  .aforo-control-group__select { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .explore .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .explore .grid:not(.grid--3) .poster__title { font-size: 1.65rem; }
+  .explore .grid:not(.grid--3) .poster__price { font-size: .95rem; }
+  .rowcard__actions { gap: 6px; }
+}

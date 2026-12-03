@@ -1,3 +1,4 @@
+import { publicLabel } from '../lib/presentation';
 import { useState } from 'react';
 import { PERU_CITY_SCENES, type PeruCityScene } from '../data/editorial';
 import { Link } from '../router';
@@ -130,7 +131,7 @@ export function PeruDiscoverySection() {
                   <h4 className="aforo-peru__meta-title">ESPACIOS & RECINTOS CLAVE</h4>
                   <ul className="aforo-peru__meta-list">
                     {currentScene.keyVenues.map((venue) => (
-                      <li key={venue}>{venue}</li>
+                      <li key={venue}>{publicLabel(venue)}</li>
                     ))}
                   </ul>
                 </div>
@@ -148,7 +149,7 @@ export function PeruDiscoverySection() {
               {/* Eventos activos en la ciudad */}
               <div className="aforo-peru__city-events">
                 <span className="aforo-peru__meta-title">
-                  FECHAS PROGRAMADAS EN {currentScene.city.toUpperCase()} (DEMO):
+                  FECHAS PROGRAMADAS EN {currentScene.city.toUpperCase()}:
                 </span>
                 <div className="aforo-peru__mini-cards">
                   {cityEvents.map((ev) => {
@@ -161,11 +162,11 @@ export function PeruDiscoverySection() {
                           </span>
                           <h5 className="aforo-peru__mini-title">
                             <Link to={`/eventos/${ev.slug}`} newTab>
-                              {ev.title}
+                              {publicLabel(ev.title)}
                             </Link>
                           </h5>
                           <p className="aforo-peru__mini-venue">
-                            {ev.artist} · {ev.venue}
+                            {publicLabel(ev.artist)} · {publicLabel(ev.venue)}
                           </p>
                         </div>
                         <div className="aforo-peru__mini-actions">

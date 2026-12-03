@@ -11,13 +11,14 @@ interface PhotoProps {
   eager?: boolean;
   mode?: 'photo' | 'poster';
   duotone?: boolean;
+  variant?: 'hero';
 }
 
 /**
  * Imagen resiliente con respaldo en cadena:
- * 1. Intenta cargar la fotografía real (`image.photo` o `src`).
- * 2. Si falla o no hay red, conmuta automáticamente al póster ilustrado local (`image.poster`).
- * 3. Si ambos fallan, muestra el bloque de marca con el glifo de pulso.
+ * 1. Fotografía local verificada, cuando existe; variantes por formato.
+ * 2. SVG F2 original como respaldo. Sin foto, conserva la cadena SVG anterior.
+ * 3. Si también falla el respaldo, muestra el glifo y un texto alternativo honesto.
  */
 export function Photo({
   src,
@@ -28,11 +29,16 @@ export function Photo({
   eager,
   mode = 'photo',
   duotone = false,
+  variant,
 }: PhotoProps) {
-  const primary = image ? (mode === 'poster' ? image.poster : image.photo) : src ?? '';
-  const backup = image ? (mode === 'poster' ? image.photo : image.poster) : '';
-  const resolvedAlt = image?.alt ?? alt;
-  const resolvedPos = position ?? image?.position;
+  const photography = image?.photography;
+  const portrait = mode === 'poster';
+  const svg = image ? (portrait ? image.poster : image.photo) : src ?? '';
+  const primary = photography
+    ? (variant === 'hero' ? photography.hero ?? photography.src : portrait ? photography.portrait : photography.src)
+    : svg;
+  const backup = photography ? svg : image ? (portrait ? image.photo : image.poster) : '';
+  const resolvedPos = position ?? photography?.position ?? image?.position;
 
   const [stage, setStage] = useState<'primary' | 'backup' | 'failed'>('primary');
 
@@ -41,6 +47,11 @@ export function Photo({
   }, [primary, backup]);
 
   const currentSrc = stage === 'primary' ? primary : stage === 'backup' ? backup : '';
+  const photographic = Boolean(photography && stage === 'primary');
+  const resolvedAlt = photographic ? photography!.alt : image?.alt ?? alt;
+  const srcSet = photographic
+    ? variant === 'hero' ? photography!.heroSrcSet ?? photography!.srcSet : portrait ? photography!.portraitSrcSet : photography!.srcSet
+    : undefined;
 
   if (stage === 'failed' || !currentSrc) {
     return (
@@ -52,9 +63,12 @@ export function Photo({
 
   return (
     <img
-      className={`photo ${duotone ? 'photo--duotone' : ''} ${className}`}
+      className={`photo ${photographic ? 'photo--photographic' : ''} ${duotone && !photographic ? 'photo--duotone' : ''} ${className}`}
       src={currentSrc}
+      srcSet={srcSet}
+      sizes={srcSet ? (eager ? '(max-width: 760px) 100vw, 70vw' : '(max-width: 480px) 100vw, (max-width: 1000px) 50vw, 40vw') : undefined}
       alt={resolvedAlt}
+      title={photographic ? `${photography!.credit.author} · ${photography!.credit.license} · Foto de archivo; sin venta oficial` : undefined}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
@@ -68,4 +82,22 @@ export function Photo({
       }}
     />
   );
+}
+
+/** Atribución visible y enlace al registro completo, sin insinuar patrocinio. */
+export function PhotoCredit({ image, className = '' }: { image: EventImage; className?: string }) {
+  const photo = image.photography;
+  if (!photo) return null;
+  return (
+    <p className={`photo-credit ${className}`}>
+      {photo.kind === 'environment' ? 'Foto ambiental · No representa al artista' : 'Foto de archivo'}
+      {' · '}<a href={photo.credit.details}>Créditos de la fotografía ↗</a>
+    </p>
+  );
+}
+
+export function PhotoContext({ image }: { image: EventImage }) {
+  return image.photography?.kind === 'environment'
+    ? <p className="photo-context">Foto ambiental · No representa al artista</p>
+    : null;
 }

@@ -1,0 +1,177 @@
+.sim-checkout-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(216, 243, 106, 0.12);
+  border: 1px solid rgba(216, 243, 106, 0.45);
+  color: #f4f0e8;
+  margin-bottom: 1.25rem;
+}
+.sim-checkout-banner strong {
+  display: block;
+  color: #d8f36a;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.sim-checkout-banner span {
+  display: block;
+  font-size: 0.84rem;
+  color: rgba(244, 240, 232, 0.85);
+  margin-top: 0.2rem;
+}
+.sim-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.sim-method-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(244, 240, 232, 0.16);
+  background: #17191f;
+  color: #f4f0e8;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+.sim-method-card:hover:not(:disabled) {
+  border-color: rgba(255, 85, 56, 0.65);
+  transform: translateY(-1px);
+}
+.sim-method-card[aria-pressed='true'] {
+  border-color: #d8f36a;
+  background: rgba(216, 243, 106, 0.1);
+}
+.sim-method-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sim-method-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(244, 240, 232, 0.08);
+  color: #d8f36a;
+}
+.sim-method-card[data-method='yape'] .sim-method-icon { color: #d8f36a; }
+.sim-method-card[data-method='plin'] .sim-method-icon { color: #ff5538; }
+.sim-method-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.sim-method-sub {
+  font-size: 0.76rem;
+  color: rgba(244, 240, 232, 0.68);
+}
+.sim-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.sim-field--full {
+  grid-column: 1 / -1;
+}
+.sim-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #f4f0e8;
+}
+.sim-field input {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  background: #101114;
+  color: #f4f0e8;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 140ms ease;
+}
+.sim-field input:focus {
+  border-color: #d8f36a;
+}
+.sim-field input[aria-invalid='true'] {
+  border-color: #ff5538;
+}
+.sim-field-error {
+  font-size: 0.78rem;
+  color: #ff8a75;
+}
+.sim-demo-note {
+  margin: 0.75rem 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(244, 240, 232, 0.05);
+  border: 1px dashed rgba(244, 240, 232, 0.2);
+  font-size: 0.8rem;
+  color: rgba(244, 240, 232, 0.78);
+}
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.sim-sandbox-divider {
+  margin: 1.5rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.14);
+}
+.sim-sandbox-divider p {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: rgba(244, 240, 232, 0.78);
+}
+.sim-success-card {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(216, 243, 106, 0.1);
+  border: 1.5px solid #d8f36a;
+  color: #f4f0e8;
+  max-width: 640px;
+}
+.sim-success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #d8f36a;
+  color: #101114;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sim-success-card h2 {
+  margin: 0.75rem 0 0.4rem;
+  color: #f4f0e8;
+}
+.sim-success-meta {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.92rem;
+  color: rgba(244, 240, 232, 0.86);
+}
+@media (max-width: 640px) {
+  .sim-methods {
+    grid-template-columns: 1fr;
+  }
+  .sim-fields {
+    grid-template-columns: 1fr;
+  }
+}

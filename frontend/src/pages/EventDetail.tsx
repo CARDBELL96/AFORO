@@ -1,12 +1,13 @@
+import { publicLabel } from '../lib/presentation';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useRoute } from '../router';
 import { Icon } from '../components/Icon';
-import { EditorialCard, SaveButton, saleBadgeClass } from '../components/EventCard';
-import { Photo } from '../components/Photo';
+import { DemoNotice, EditorialCard, SaveButton, saleBadgeClass } from '../components/EventCard';
+import { Photo, PhotoCredit } from '../components/Photo';
 import { Marquee } from '../components/Marquee';
 import { ErrorState } from '../components/States';
 import { TicketPicker } from '../components/TicketPicker';
-import { VenueStageMap } from '../components/VenueStageMap';
+import { DeferredVenue } from '../components/DeferredVenue';
 import { useDocumentTitle } from '../lib/hooks';
 import { DEFAULT_FILTERS, filterEvents, genreLabel, isSoldOut, minPrice } from '../lib/filters';
 import { dayParts, formatLongDate, formatPrice, formatTime } from '../lib/format';
@@ -17,7 +18,7 @@ export function EventDetail({ slug }: { slug: string }) {
   const { eventsState, events, now, reload } = useStore();
   const { hash } = useRoute();
   const event = events.find((e) => e.slug === slug);
-  useDocumentTitle(event ? `${event.title} — ${event.city} · AFORO` : 'AFORO');
+  useDocumentTitle(event ? `${publicLabel(event.title)} — ${event.city} · AFORO` : 'AFORO');
 
   const [selectedTierId, setSelectedTierId] = useState<string>('');
   const entradasSectionRef = useRef<HTMLDivElement | null>(null);
@@ -75,7 +76,7 @@ export function EventDetail({ slug }: { slug: string }) {
       {/* Cabecera editorial proporcionada con imagen principal, metadatos y acceso directo a #entradas */}
       <header className="detail__hero">
         <div className="detail__media">
-          <Photo image={event.image} mode="poster" eager className="detail__img" />
+          <Photo image={event.image} mode="photo" eager className="detail__img" />
           <div className="detail__grade" aria-hidden="true" />
         </div>
         <div className="wrap detail__top">
@@ -85,19 +86,20 @@ export function EventDetail({ slug }: { slug: string }) {
             </Link>
             <div className="detail__top-badges">
               <span className={`aforo-badge ${saleBadgeClass(event.sale)}`}>
-                {event.saleLabel}
+                {publicLabel(event.saleLabel)}
               </span>
               <span className="aforo-badge aforo-badge--neutral">{event.code}</span>
-              <span className="aforo-badge aforo-badge--lime">ESCENARIO DEMO</span>
+              <span className="aforo-badge aforo-badge--lime">ESCENARIO REFERENCIAL</span>
             </div>
           </div>
 
           <div className="detail__titleblock">
             <p className="eyebrow eyebrow--lime">
-              {genreLabel(event.genre)} · {event.city} ({event.district}) · {event.artist}
+              {genreLabel(event.genre)} · {event.city} ({event.district}) · {publicLabel(event.artist)}
             </p>
-            <h1 className="detail__title">{event.title}</h1>
+            <h1 className="detail__title">{publicLabel(event.title)}</h1>
             <p className="detail__kicker">{event.kicker}</p>
+            <DemoNotice />
             <div className="detail__hero-actions">
               <a
                 href="#entradas"
@@ -113,7 +115,7 @@ export function EventDetail({ slug }: { slug: string }) {
                 <Icon name="arrow-right" size={18} />
               </a>
               <span className="detail__hero-meta">
-                {event.venue} · {event.doors}
+                {publicLabel(event.venue)} · {publicLabel(event.doors)}
               </span>
             </div>
           </div>
@@ -126,6 +128,7 @@ export function EventDetail({ slug }: { slug: string }) {
         </div>
       </header>
 
+      <div className="wrap"><PhotoCredit image={event.image} /></div>
       <div className="detail__strip" aria-hidden="true">
         <Marquee
           seconds={50}
@@ -144,14 +147,14 @@ export function EventDetail({ slug }: { slug: string }) {
               {formatLongDate(event.startsAt)}
               <br />
               <span>
-                {event.doors} · inicio {formatTime(event.startsAt)} h
+                {publicLabel(event.doors)} · inicio {formatTime(event.startsAt)} h
               </span>
             </dd>
           </div>
           <div className="facts__item">
             <dt>Recinto y Ubicación</dt>
             <dd>
-              {event.venue} ({event.district}, {event.city})
+              {publicLabel(event.venue)} ({event.district}, {event.city})
               <br />
               <span>
                 {event.address} · {event.coordinates}
@@ -161,9 +164,9 @@ export function EventDetail({ slug }: { slug: string }) {
           <div className="facts__item">
             <dt>Edad e Ingreso</dt>
             <dd>
-              {event.ageRule}
+              {publicLabel(event.ageRule)}
               <br />
-              <span>Control de acceso con DNI físico · Pases QR en modo DEMO</span>
+              <span>Control de acceso con DNI físico · Pases de demostración, sin validez de ingreso</span>
             </dd>
           </div>
           <div className="facts__item">
@@ -171,7 +174,7 @@ export function EventDetail({ slug }: { slug: string }) {
             <dd>
               {soldOut ? 'Aforo agotado' : `Desde ${formatPrice(minPrice(event))}`}
               <br />
-              <span>{event.editorialTag} · Simulación sin bloqueo real de inventario</span>
+              <span>{event.editorialTag} · Selección ilustrativa, sin reserva ni cobro</span>
             </dd>
           </div>
         </dl>
@@ -191,22 +194,22 @@ export function EventDetail({ slug }: { slug: string }) {
             <div className="detail__map-head">
               <div>
                 <span className="aforo-section__index">
-                  01 // PLANO ESPACIAL & DISTRIBUCIÓN DE SECTORES (DEMO)
+                  01 // ELIGE TU LUGAR
                 </span>
                 <h2 id="plano-h" className="display display--sm">
-                  Ubicación frente al escenario en {event.venue}
+                  Mapa del recinto
                 </h2>
               </div>
               {selectedTier && (
                 <div className="detail__active-tier-pill" aria-live="polite">
                   <span>SECTOR ACTIVO:</span>
                   <strong>
-                    {selectedTier.name} · {formatPrice(selectedTier.price)}
+                    {publicLabel(selectedTier.name)} · {formatPrice(selectedTier.price)}
                   </strong>
                 </div>
               )}
             </div>
-            <VenueStageMap
+            <DeferredVenue
               event={event}
               selectedTierId={selectedTierId}
               onSelectTier={setSelectedTierId}
@@ -222,7 +225,7 @@ export function EventDetail({ slug }: { slug: string }) {
               <p key={i}>{p}</p>
             ))}
             <div className="detail__acoustic-note">
-              <span className="aforo-mono-tag">ESPECIFICACIÓN ACÚSTICA DE SALA</span>
+              <span className="aforo-mono-tag">LA EXPERIENCIA</span>
               <p>{event.acoustic}</p>
             </div>
           </section>
@@ -230,19 +233,19 @@ export function EventDetail({ slug }: { slug: string }) {
           <section aria-labelledby="lineup-h">
             <span className="aforo-section__index">03 // CARTEL Y HORARIOS</span>
             <h2 id="lineup-h" className="display display--sm">
-              Line-up confirmado
+              Programación referencial · Sin confirmación
             </h2>
             <ol className="lineup">
               {event.lineup.map((l) => (
                 <li key={l.name} className={`lineup__row ${l.headliner ? 'is-head' : ''}`}>
-                  <span className="lineup__name">{l.name}</span>
+                  <span className="lineup__name">{publicLabel(l.name)}</span>
                   {l.time && <span className="lineup__time">{l.time}</span>}
                 </li>
               ))}
             </ol>
           </section>
 
-          <Actions slug={event.slug} title={event.title} event={event} />
+          <Actions slug={event.slug} title={publicLabel(event.title)} event={event} />
         </div>
 
         <aside className="detail__aside" aria-label="Selección y compra de entradas">
@@ -292,7 +295,7 @@ export function EventDetail({ slug }: { slug: string }) {
         </section>
       )}
 
-      <MobileBar event={event} />
+
     </article>
   );
 }
@@ -341,31 +344,6 @@ function Actions({
           No se pudo copiar. Copia el enlace desde la barra del navegador.
         </span>
       )}
-    </div>
-  );
-}
-
-/** Barra fija en móvil: lleva a la selección de entradas. */
-function MobileBar({ event }: { event: Parameters<typeof SaveButton>[0]['event'] }) {
-  const soldOut = isSoldOut(event);
-  return (
-    <div className="mobilebar">
-      <div>
-        <small>{soldOut ? 'Agotado' : 'Desde'}</small>
-        <strong>{soldOut ? '—' : formatPrice(minPrice(event))}</strong>
-      </div>
-      <a
-        href="#entradas"
-        className={`btn btn--accent ${soldOut ? 'is-disabled' : ''}`}
-        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-          e.preventDefault();
-          const el = document.getElementById('entradas');
-          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          el?.focus({ preventScroll: true });
-        }}
-      >
-        Elegir entradas <Icon name="arrow-right" size={18} />
-      </a>
     </div>
   );
 }

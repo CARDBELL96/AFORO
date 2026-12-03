@@ -1,0 +1,82 @@
+[
+  {
+    "mode": "postgres",
+    "status": 0,
+    "p50": 1.5236,
+    "p95": 2.3983,
+    "p99": 3.0724,
+    "httpRps": 100.09206595684772,
+    "requests": 801,
+    "failures": 0,
+    "dropped": 0,
+    "counters": {
+      "requests": 801,
+      "hits": 0,
+      "misses": 0,
+      "readFailures": 0,
+      "writeFailures": 0,
+      "sourceLoads": 801,
+      "coalesced": 0
+    }
+  },
+  {
+    "mode": "redis",
+    "status": 0,
+    "p50": 1.1806,
+    "p95": 1.6155,
+    "p99": 1.8868,
+    "httpRps": 100.10628638108963,
+    "requests": 801,
+    "failures": 0,
+    "dropped": 0,
+    "counters": {
+      "requests": 801,
+      "hits": 801,
+      "misses": 0,
+      "readFailures": 0,
+      "writeFailures": 0,
+      "sourceLoads": 0,
+      "coalesced": 0
+    }
+  },
+  {
+    "mode": "redis",
+    "status": 0,
+    "p50": 1.1854,
+    "p95": 2.6803,
+    "p99": 12.1193,
+    "httpRps": 100.10662042449007,
+    "requests": 801,
+    "failures": 0,
+    "dropped": 0,
+    "counters": {
+      "requests": 801,
+      "hits": 801,
+      "misses": 0,
+      "readFailures": 0,
+      "writeFailures": 0,
+      "sourceLoads": 0,
+      "coalesced": 0
+    }
+  },
+  {
+    "mode": "postgres",
+    "status": 0,
+    "p50": 1.4598,
+    "p95": 2.1006,
+    "p99": 2.4267,
+    "httpRps": 100.10730978701926,
+    "requests": 801,
+    "failures": 0,
+    "dropped": 0,
+    "counters": {
+      "requests": 801,
+      "hits": 0,
+      "misses": 0,
+      "readFailures": 0,
+      "writeFailures": 0,
+      "sourceLoads": 801,
+      "coalesced": 0
+    }
+  }
+]

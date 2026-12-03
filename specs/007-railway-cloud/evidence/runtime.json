@@ -1,0 +1,54 @@
+{
+  "schema": "deploy_f7aeae02f3fa46498a01960656de72c4",
+  "installed": "Migración 001 registrada.\nCatálogo DEMO conciliado: 20 propuestas.",
+  "reapplied": "Migración 001 ya aplicada.\nCatálogo DEMO conciliado: 20 propuestas.",
+  "online": {
+    "enabled": true,
+    "requests": 2,
+    "hits": 1,
+    "misses": 1,
+    "readFailures": 0,
+    "writeFailures": 0,
+    "sourceLoads": 1,
+    "coalesced": 0
+  },
+  "fallback": {
+    "enabled": true,
+    "requests": 1,
+    "hits": 0,
+    "misses": 1,
+    "readFailures": 1,
+    "writeFailures": 0,
+    "sourceLoads": 1,
+    "coalesced": 0
+  },
+  "flow": {
+    "routes": [
+      "/metrics/cache",
+      "/health",
+      "/api/v1/catalog/events",
+      "/api/v1/identity/demo-session",
+      "/api/v1/reservations/hold",
+      "/api/v1/reservations",
+      "/api/v1/payments/demo",
+      "/api/v1/access/validate-entry"
+    ],
+    "catalogProposals": 20,
+    "reservation": {
+      "id": "e2862c0a-a8e2-4acc-96e6-a2413b299fe7",
+      "status": "PENDING_PAYMENT",
+      "expiresAt": "2026-11-26T05:58:00.661Z",
+      "quantity": 2
+    },
+    "simulated": true,
+    "orderId": "d3d2884b-8905-4145-9c31-9d114f8bb904",
+    "totalCents": 36000,
+    "tickets": [
+      "2d2417ce-a6b6-49e1-a9a7-3bfca61a5c37",
+      "459caf69-9c00-4097-940f-96880315380d"
+    ],
+    "admission": true,
+    "repeatedAdmission": false,
+    "idempotent": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "studio": true,
+  "web": true,
+  "accessManual": true,
+  "duplicateRejected": true,
+  "admitted": 1,
+  "profilePersisted": true,
+  "sessionRevoked": true,
+  "viewports": [
+    1440,
+    768,
+    390
+  ],
+  "continuity": {
+    "publicExplore": true,
+    "privateRouteProtected": true,
+    "recoveryPanel": true,
+    "contextPreserved": true,
+    "keyboardAndCancel": true,
+    "registrationAndVerification": true,
+    "onlyOneHold": true,
+    "connectedPayment": true,
+    "walletAndOrders": true,
+    "sessionReload": true,
+    "logout": true,
+    "changedAvailability": true,
+    "changedPriceConfirmation": true,
+    "existingLoginContinuesCart": true,
+    "desktop": true,
+    "mobile": true
+  }
+}

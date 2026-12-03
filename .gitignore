@@ -52,3 +52,29 @@ Desktop.ini
 *.sln
 *.sw?
 
+
+# AFORO - Infraestructura privada y respaldos
+.vercel/
+private-azure.json
+*.dump
+*.bak
+*.clixml
+*.dpapi
+*.tfstate
+*.tfstate.*
+secrets/
+backups/
+AforoBackups/
+
+# AFORO - Infraestructura privada y respaldos
+.vercel/
+private-azure.json
+*.dump
+*.bak
+*.clixml
+*.dpapi
+*.tfstate
+*.tfstate.*
+secrets/
+backups/
+AforoBackups/

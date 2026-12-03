@@ -1,273 +1,54 @@
+import { publicLabel, ticketReference } from '../lib/presentation';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../router';
-import { formatPrice } from '../lib/format';
 import { useStore } from '../lib/store';
+import type { WalletTicket } from '../lib/commerce/contracts';
+import { walletSection, ticketEvent, ticketState } from '../lib/commerce/wallet';
+import { displayTier } from '../lib/venue';
+import { Photo } from './Photo';
+import { DigitalTicket, TicketQr } from './DigitalTicket';
 
-/**
- * Billetera local «Mis Entradas» con código QR verificable (de Gemini),
- * usando `<dialog closedby="any">` y fallback de light-dismiss.
- */
+import { groupTickets } from '../lib/commerce/wallet-presentation';
+
+type View = 'list'|'detail'|'qr'|'delete';
 export function TicketsModal() {
-  const { ticketsOpen: isOpen, setTicketsOpen, tickets, removeDemoTicket } = useStore();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [ticketQuery, setTicketQuery] = useState('');
-  const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
+  const {ticketsOpen,setTicketsOpen,tickets,removeDemoTicket,events,eventsState,reload,setCartOpen,setSearchOpen,closeQuickEvent,commerceError}=useStore();
+  const dialog=useRef<HTMLDialogElement>(null),detail=useRef<HTMLDivElement>(null);
+  const [section,setSection]=useState<'upcoming'|'history'>('upcoming'),[query,setQuery]=useState(''),[selectedId,setSelectedId]=useState(''),[view,setView]=useState<View>('list');
+  const previousOpen=useRef(false);
+  const close=()=>setTicketsOpen(false);
+  const filtered=(tickets as WalletTicket[]).filter(ticket=>walletSection(ticket,events,Date.now())===section && `${publicLabel(ticket.artist)} ${publicLabel(ticket.eventTitle)} ${ticket.city} ${ticket.holderName} ${ticket.zoneName} ${ticket.ticketId} ${ticketReference(ticket.ticketId)}`.toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>{const x=Date.parse(a.startsAt??a.createdAt)||0,y=Date.parse(b.startsAt??b.createdAt)||0;return section==='upcoming'?x-y:y-x;});
+  const groups=groupTickets(filtered);
+  const selected=filtered.find(t=>t.ticketId===selectedId)??filtered[0];
+  useEffect(()=>{
+    const el=dialog.current;if(!el)return;
+    if(ticketsOpen){
+      if(!previousOpen.current){setView('list');setQuery('');setSection('upcoming');}
+      setCartOpen(false);setSearchOpen(false);closeQuickEvent();
+      if(!el.open)el.showModal();
+    }else if(el.open)el.close();
+    previousOpen.current=ticketsOpen;
+  },[ticketsOpen,setCartOpen,setSearchOpen,closeQuickEvent]);
+  useEffect(()=>{if(!ticketsOpen)return;const prev=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=prev;};},[ticketsOpen]);
+  useEffect(()=>{if(view!=='list'&&ticketsOpen)detail.current?.focus();},[view,selectedId,ticketsOpen]);
+  const cancel=(e:React.SyntheticEvent)=>{e.preventDefault();if(view==='qr'||view==='delete'){setView('detail');return;}if(view==='detail'&&matchMedia('(max-width:767px)').matches){setView('list');return;}close();};
+  return <dialog ref={dialog} className="wallet-dialog" aria-labelledby="wallet-title" onCancel={cancel} onClose={close}>
+    <div className="wallet" data-view={view} data-ready={eventsState.status==='ready'}>
+      <header className="wallet-header"><div><span className="eyebrow">TUS NOCHES / EN UN SOLO LUGAR</span><h2 id="wallet-title">AFORO <em>Wallet.</em></h2></div><button className="wallet-close" onClick={close} aria-label="Cerrar Mis entradas">Cerrar ×</button></header>
+      <p className="wallet-demo">Simulación académica · Sin validez de ingreso.</p>
+      <div className="wallet-toolbar"><nav className="wallet-tabs" aria-label="Secciones de entradas"><button aria-pressed={section==='upcoming'} onClick={()=>{setSection('upcoming');setView('list');}}>Próximas <span>{tickets.filter(t=>walletSection(t,events,Date.now())==='upcoming').length}</span></button><button aria-pressed={section==='history'} onClick={()=>{setSection('history');setView('list');}}>Historial <span>{tickets.filter(t=>walletSection(t,events,Date.now())==='history').length}</span></button></nav></div>
+      {commerceError&&<p className="commerce-alert" role="alert">{commerceError}</p>}
+      {eventsState.status!=='ready'?<p role="status" className="wallet-muted">{eventsState.status==='error'?'No pudimos cargar el catálogo; tus pases siguen guardados. Vuelve a cargarlo para consultar tus entradas.':'Preparando tus entradas…'}{eventsState.status==='error'&&<button className="link-btn" onClick={reload}>Volver a cargar catálogo</button>}</p>:<div className="wallet-layout"><aside className="wallet-sidebar" inert={view==='qr'||view==='delete'}>
 
-  const onClose = () => setTicketsOpen(false);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (isOpen) {
-      if (tickets.length > 0 && !selectedTicketId) {
-        setSelectedTicketId(tickets[0]?.ticketId ?? null);
-      }
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [isOpen, tickets, selectedTicketId]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleClose = () => setTicketsOpen(false);
-    dialog.addEventListener('close', handleClose);
-
-    const handleClick = (e: MouseEvent) => {
-      if ('closedBy' in HTMLDialogElement.prototype) return;
-      if (e.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      const isDialogContent =
-        rect.top <= e.clientY &&
-        e.clientY <= rect.top + rect.height &&
-        rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width;
-      if (!isDialogContent) dialog.close();
-    };
-    dialog.addEventListener('click', handleClick);
-
-    return () => {
-      dialog.removeEventListener('close', handleClose);
-      dialog.removeEventListener('click', handleClick);
-    };
-  }, [setTicketsOpen]);
-
-  const filteredTickets = tickets.filter((tk) => {
-    const q = ticketQuery.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      tk.ticketId.toLowerCase().includes(q) ||
-      tk.eventTitle.toLowerCase().includes(q) ||
-      tk.city.toLowerCase().includes(q) ||
-      tk.pulseHash.toLowerCase().includes(q)
-    );
-  });
-
-  const activeTicket =
-    filteredTickets.find((t) => t.ticketId === selectedTicketId) ?? filteredTickets[0];
-
-  return (
-    <dialog
-      ref={dialogRef}
-      {...({ closedby: 'any' } as Record<string, unknown>)}
-      className="aforo-dialog"
-      aria-labelledby="tickets-modal-title"
-    >
-      <div className="aforo-modal aforo-modal--tickets">
-        <div className="aforo-modal__topbar">
-          <div className="aforo-modal__topbar-meta">
-            <span className="aforo-mono-tag">BILLETERA DE ENTRADAS · AFORO FUSION</span>
-            <span className="aforo-mono-muted">PASES DIGITALES CON QR (DEMO LOCAL)</span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="aforo-modal__close"
-            aria-label="Cerrar consulta de entradas"
-          >
-            <span>CERRAR [ESC]</span>
-          </button>
-        </div>
-
-        <div className="aforo-tickets-view">
-          <div className="aforo-tickets-view__sidebar">
-            <div className="aforo-tickets-view__search">
-              <label htmlFor="ticket-lookup-input" className="aforo-control-group__label">
-                BUSCAR POR CÓDIGO, EVENTO O CIUDAD
-              </label>
-              <input
-                id="ticket-lookup-input"
-                type="search"
-                value={ticketQuery}
-                onChange={(e) => setTicketQuery(e.target.value)}
-                placeholder="Ej. AFR-TK-9042, Cusco, Lima..."
-                className="aforo-modal__sim-input"
-              />
-            </div>
-
-            <div
-              className="aforo-tickets-view__list"
-              role="listbox"
-              aria-label="Lista de pases de demostración"
-            >
-              {filteredTickets.length === 0 ? (
-                <div className="aforo-tickets-view__empty">
-                  <p>No se encontraron entradas con ese criterio.</p>
-                </div>
-              ) : (
-                filteredTickets.map((tk) => {
-                  const isCurrent = activeTicket?.ticketId === tk.ticketId;
-                  return (
-                    <button
-                      key={tk.ticketId}
-                      type="button"
-                      role="option"
-                      aria-selected={isCurrent}
-                      onClick={() => setSelectedTicketId(tk.ticketId)}
-                      className={`aforo-ticket-stub ${isCurrent ? 'is-active' : ''}`}
-                    >
-                      <div className="aforo-ticket-stub__top">
-                        <span className="aforo-ticket-stub__code">{tk.ticketId}</span>
-                        <span className="aforo-ticket-stub__city">{tk.city.toUpperCase()}</span>
-                      </div>
-                      <strong className="aforo-ticket-stub__title">{tk.eventTitle}</strong>
-                      <span className="aforo-ticket-stub__meta">
-                        {tk.dateFormatted} · {tk.zoneName}
-                      </span>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          <div className="aforo-tickets-view__detail">
-            <h2 id="tickets-modal-title" className="sr-only">
-              Mis Entradas en AFORO
-            </h2>
-            {activeTicket ? (
-              <div className="aforo-pass-card">
-                <div className="aforo-pass-card__header">
-                  <div>
-                    <span className="aforo-badge aforo-badge--lime">
-                      PASE DEMOSTRATIVO LOCAL · {activeTicket.status}
-                    </span>
-                    <p className="aforo-pass-card__id">{activeTicket.ticketId}</p>
-                  </div>
-                  <div className="aforo-pass-card__brand">AFORO // ACCESS</div>
-                </div>
-
-                <div className="aforo-pass-card__body">
-                  <p className="aforo-pass-card__artist">{activeTicket.artist}</p>
-                  <h3 className="aforo-pass-card__title">{activeTicket.eventTitle}</h3>
-
-                  <div className="aforo-pass-card__grid">
-                    <div>
-                      <span>CIUDAD / RECINTO</span>
-                      <strong>
-                        {activeTicket.city} — {activeTicket.venue}
-                      </strong>
-                    </div>
-                    <div>
-                      <span>FECHA Y PUERTAS</span>
-                      <strong>
-                        {activeTicket.dateFormatted} ({activeTicket.doorsTime})
-                      </strong>
-                    </div>
-                    <div>
-                      <span>SECTOR / ZONA</span>
-                      <strong>{activeTicket.zoneName}</strong>
-                    </div>
-                    <div>
-                      <span>TITULAR REGISTRADO</span>
-                      <strong>{activeTicket.holderName}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="aforo-pass-card__perforation" aria-hidden="true" />
-
-                <div className="aforo-pass-card__qr-section">
-                  <div className="aforo-pass-card__qr-box" aria-label="Código QR de demostración">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 120 120"
-                      className="aforo-pass-card__qr-svg"
-                    >
-                      <rect width="120" height="120" fill="#F4F0E8" />
-                      <rect x="10" y="10" width="30" height="30" fill="#101114" />
-                      <rect x="16" y="16" width="18" height="18" fill="#F4F0E8" />
-                      <rect x="20" y="20" width="10" height="10" fill="#FF5538" />
-
-                      <rect x="80" y="10" width="30" height="30" fill="#101114" />
-                      <rect x="86" y="16" width="18" height="18" fill="#F4F0E8" />
-                      <rect x="90" y="20" width="10" height="10" fill="#101114" />
-
-                      <rect x="10" y="80" width="30" height="30" fill="#101114" />
-                      <rect x="16" y="86" width="18" height="18" fill="#F4F0E8" />
-                      <rect x="20" y="90" width="10" height="10" fill="#101114" />
-
-                      <rect x="48" y="14" width="8" height="8" fill="#101114" />
-                      <rect x="62" y="14" width="8" height="16" fill="#101114" />
-                      <rect x="48" y="30" width="16" height="8" fill="#101114" />
-                      <rect x="14" y="48" width="16" height="8" fill="#101114" />
-                      <rect x="38" y="48" width="24" height="12" fill="#101114" />
-                      <rect x="70" y="48" width="12" height="20" fill="#FF5538" />
-                      <rect x="90" y="48" width="20" height="8" fill="#101114" />
-                      <rect x="48" y="68" width="14" height="14" fill="#101114" />
-                      <rect x="72" y="76" width="20" height="8" fill="#101114" />
-                      <rect x="52" y="92" width="16" height="18" fill="#101114" />
-                      <rect x="76" y="92" width="12" height="18" fill="#101114" />
-                      <rect x="96" y="84" width="14" height="26" fill="#101114" />
-                    </svg>
-                  </div>
-
-                  <div className="aforo-pass-card__qr-meta">
-                    <span className="aforo-mono-tag">TOKEN DE PULSO (OFFLINE DEMO)</span>
-                    <code className="aforo-pass-card__hash">{activeTicket.pulseHash}</code>
-                    <p>
-                      Este código QR pertenece al entorno de demostración local de AFORO Fusion (<code>{activeTicket.status}</code>). No representa una reserva de inventario en servidor ni es válido para ingreso físico en recintos reales.
-                    </p>
-                    <div className="aforo-pass-card__actions">
-                      <span className="aforo-pass-card__price">
-                        Importe ref.: {formatPrice(activeTicket.pricePaid)}
-                      </span>
-                      <div className="aforo-pass-card__links">
-                        <Link
-                          to={`/eventos/${activeTicket.eventSlug}`}
-                          newTab
-                          onClick={onClose}
-                          className="aforo-link-reset"
-                        >
-                          Ver evento →
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => removeDemoTicket(activeTicket.ticketId)}
-                          className="aforo-link-reset"
-                        >
-                          Eliminar pase ×
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="aforo-state-panel">
-                <h3 className="aforo-state-panel__title">Sin entradas seleccionadas</h3>
-                <p className="aforo-state-panel__desc">
-                  Puedes generar un pase de demostración desde cualquier evento disponible en la
-                  cartelera o desde tu carrito.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </dialog>
-  );
+        <label className="wallet-search"><span className="sr-only">Buscar en mis entradas</span><input type="search" placeholder="Artista, ciudad o código…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+        <div className="wallet-list" aria-label="Tus boletos">{groups.map(group=>{const event=ticketEvent(group.ticket,events),image=group.ticket.image??event?.image;return <section className="wallet-group" key={group.key} aria-label={`${publicLabel(group.ticket.artist)}, ${group.tickets.length} entradas`}>
+          <header className="wallet-group-header">{image?<Photo image={image} mode="poster"/>:<span className="wallet-archive-thumb">AFR</span>}<div><strong>{publicLabel(group.ticket.artist)}</strong><small>{group.ticket.dateFormatted} · {group.ticket.city}</small><span>{group.tickets.length} {group.tickets.length===1?'entrada':'entradas'}</span></div></header>
+          {group.tickets.map((ticket,index)=><button key={ticket.ticketId} className={`wallet-list-item ${ticket.ticketId===selected?.ticketId?'is-active':''}`} aria-pressed={ticket.ticketId===selected?.ticketId} aria-label={`${ticketReference(ticket.ticketId)}, ${publicLabel(ticket.zoneName)}, ${publicLabel(ticket.holderName)}`} onClick={()=>{setSelectedId(ticket.ticketId);setView('detail');}}><div><strong>{publicLabel(ticket.zoneName)} <span>· {publicLabel(ticket.holderName)}</span></strong><small>Boleto {index+1} · {ticketReference(ticket.ticketId)}</small></div><span aria-hidden="true">↗</span></button>)}
+        </section>})}</div>
+        {!filtered.length&&<div className="wallet-empty"><strong>{section==='upcoming'?'Tu próxima gran noche está por venir.':'Aún no hay pases en este historial.'}</strong><p>{query?'Prueba con otro término.':section==='upcoming'?'Tus pases anteriores siguen en Historial. Elige una nueva experiencia para llenar tu Wallet.':'Las entradas utilizadas, antiguas o de fechas pasadas aparecerán aquí.'}</p><Link className="btn btn--accent" to="/eventos" onClick={close}>Explorar eventos →</Link></div>}
+      </aside><div ref={detail} className="wallet-detail" tabIndex={-1}>
+        {view==='qr'&&selected?<section className="wallet-qr-focus"><button className="link-btn" onClick={()=>setView('detail')}>← Volver al boleto</button><span className="eyebrow">AFORO / BOLETO DIGITAL</span><h3>{publicLabel(selected.artist)}</h3><TicketQr ticket={selected} large/><code className="ticket-id">{ticketReference(selected.ticketId)}</code><p>QR legible de demostración.<br/>No está firmado ni es válido para ingreso.</p></section>:view==='delete'&&selected?<section className="wallet-delete"><span className="eyebrow">ELIMINACIÓN LOCAL</span><h3>¿Eliminar este pase?</h3><p>{publicLabel(selected.artist)} · {displayTier(selected.zoneName)}</p><p>Se quitará de esta billetera. No representa una cancelación ni reembolso.</p><button className="btn btn--accent" onClick={()=>{removeDemoTicket(selected.ticketId);setSelectedId('');setView('list');}}>Sí, eliminar pase</button><button className="link-btn" onClick={()=>setView('detail')}>Conservar mi pase</button></section>:selected?<><button className="wallet-back link-btn" onClick={()=>setView('list')}>← Volver a mis entradas</button><DigitalTicket key={selected.ticketId} ticket={selected} events={events} onQr={()=>setView('qr')} onDelete={()=>setView('delete')} onClose={close}/></>:<div className="wallet-cover"><span>AFORO / WALLET</span><strong>La música<br/>también se<br/><em>guarda.</em></strong><p>Tus entradas y recuerdos, juntos.</p></div>}
+      </div></div>}
+    </div>
+  </dialog>;
 }

@@ -1,0 +1,2856 @@
+{
+  "viewports": [
+    {
+      "width": 360,
+      "home": {
+        "width": 360,
+        "scrollWidth": 360,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ],
+        "image": {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto.",
+          "naturalWidth": 360,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 440,
+            "top": 0,
+            "right": 360,
+            "bottom": 440,
+            "left": 0
+          }
+        },
+        "height": 1030.5625
+      },
+      "cartelera": {
+        "width": 360,
+        "scrollWidth": 360,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ]
+      },
+      "explore": {
+        "width": 360,
+        "scrollWidth": 360,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-portrait-480.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          }
+        ],
+        "initialLoading": [
+          "eager",
+          "eager",
+          "eager",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy"
+        ]
+      }
+    },
+    {
+      "width": 768,
+      "home": {
+        "width": 768,
+        "scrollWidth": 768,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ],
+        "image": {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto.",
+          "naturalWidth": 537,
+          "rect": {
+            "x": 138.234375,
+            "y": 0,
+            "width": 629.765625,
+            "height": 870.890625,
+            "top": 0,
+            "right": 768,
+            "bottom": 870.890625,
+            "left": 138.234375
+          }
+        },
+        "height": 870.890625
+      },
+      "cartelera": {
+        "width": 768,
+        "scrollWidth": 768,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ]
+      },
+      "explore": {
+        "width": 768,
+        "scrollWidth": 768,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-portrait-480.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          }
+        ],
+        "initialLoading": [
+          "eager",
+          "eager",
+          "eager",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy"
+        ]
+      }
+    },
+    {
+      "width": 1024,
+      "home": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ],
+        "image": {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto.",
+          "naturalWidth": 716,
+          "rect": {
+            "x": 430.078125,
+            "y": 0,
+            "width": 593.921875,
+            "height": 756,
+            "top": 0,
+            "right": 1024,
+            "bottom": 756,
+            "left": 430.078125
+          }
+        },
+        "height": 756
+      },
+      "cartelera": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-480.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ]
+      },
+      "explore": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-portrait-480.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-portrait-480.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          }
+        ],
+        "initialLoading": [
+          "eager",
+          "eager",
+          "eager",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "home": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-hero-1280.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ],
+        "image": {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-hero-1280.webp",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto.",
+          "naturalWidth": 1007,
+          "rect": {
+            "x": 604.796875,
+            "y": 0,
+            "width": 835.203125,
+            "height": 756,
+            "top": 0,
+            "right": 1440,
+            "bottom": 756,
+            "left": 604.796875
+          }
+        },
+        "height": 756
+      },
+      "cartelera": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-hero-1280.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          }
+        ]
+      },
+      "explore": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "broken": [],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+            "loading": "eager",
+            "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-portrait-800.webp",
+            "loading": "eager",
+            "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+          },
+          {
+            "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-portrait-800.webp",
+            "loading": "eager",
+            "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+          }
+        ],
+        "initialLoading": [
+          "eager",
+          "eager",
+          "eager",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy",
+          "lazy"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "width": 1440,
+      "slug": "the-1975-aforo-sessions",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-1280.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "cigarettes-after-sex",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "mustard-service",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "los-vaguens",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "coldplay-colors-experience",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "bad-bunny-urban-night",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+          "loading": "eager",
+          "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "feid-ferxxo-session",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "rufus-du-sol-after-dark",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-1280.webp",
+          "loading": "eager",
+          "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "martin-garrix-electronic-night",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+          "loading": "eager",
+          "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "mon-laferte-noche-de-autor",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "grupo-5-fiesta-nortena",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "corazon-serrano-en-vivo",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "armonia-10-noche-de-cumbia",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "daniela-darcourt-salsa-night",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "eva-ayllon-raices-del-peru",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "damaris-encuentro-andino",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "mar-de-copas-rock-peruano",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "slug": "festival-bandas-ayacuchanas",
+      "scrollWidth": 1440,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-1280.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "the-1975-aforo-sessions",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "cigarettes-after-sex",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "mustard-service",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "los-vaguens",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "coldplay-colors-experience",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "bad-bunny-urban-night",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+          "loading": "eager",
+          "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "feid-ferxxo-session",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/feid-ferxxo-session-wide-640.webp",
+          "loading": "eager",
+          "alt": "Feid: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "rufus-du-sol-after-dark",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+          "loading": "eager",
+          "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "martin-garrix-electronic-night",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/martin-garrix-electronic-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Martin Garrix: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/rufus-du-sol-after-dark-wide-640.webp",
+          "loading": "eager",
+          "alt": "RÜFÜS DU SOL: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "mon-laferte-noche-de-autor",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mon-laferte-noche-de-autor-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mon Laferte: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "grupo-5-fiesta-nortena",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "corazon-serrano-en-vivo",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "armonia-10-noche-de-cumbia",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "daniela-darcourt-salsa-night",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/daniela-darcourt-salsa-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Daniela Darcourt: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/bad-bunny-urban-night-wide-640.webp",
+          "loading": "eager",
+          "alt": "Bad Bunny: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "eva-ayllon-raices-del-peru",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/coldplay-colors-experience-wide-640.webp",
+          "loading": "eager",
+          "alt": "Coldplay: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "damaris-encuentro-andino",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/eva-ayllon-raices-del-peru-wide-640.webp",
+          "loading": "eager",
+          "alt": "Eva Ayllón: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/los-mirlos-psicodelia-amazonica-wide-640.webp",
+          "loading": "eager",
+          "alt": "Los Mirlos: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/corazon-serrano-en-vivo-wide-640.webp",
+          "loading": "eager",
+          "alt": "Corazón Serrano: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/armonia-10-noche-de-cumbia-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "mar-de-copas-rock-peruano",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mar-de-copas-rock-peruano-wide-640.webp",
+          "loading": "eager",
+          "alt": "Mar de Copas: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/cigarettes-after-sex-wide-640.webp",
+          "loading": "eager",
+          "alt": "Cigarettes After Sex: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/mustard-service-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "slug": "festival-bandas-ayacuchanas",
+      "scrollWidth": 360,
+      "broken": [],
+      "photos": [
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/festival-bandas-ayacuchanas-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/damaris-encuentro-andino-wide-640.webp",
+          "loading": "eager",
+          "alt": "Damaris: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/the-1975-aforo-sessions-wide-640.webp",
+          "loading": "eager",
+          "alt": "The 1975: fotografía de archivo, sin relación con el evento DEMO propuesto."
+        },
+        {
+          "src": "http://127.0.0.1:4180/img/events/photography/grupo-5-fiesta-nortena-wide-640.webp",
+          "loading": "eager",
+          "alt": "Fotografía ambiental de archivo; no representa al artista ni al evento DEMO."
+        }
+      ]
+    }
+  ],
+  "scenarios": {
+    "credits": true,
+    "heroSvgFallback": true,
+    "finalGlyph": true,
+    "dynamicSelection": {
+      "selected": "demo-f2-coldplay-colors-experience"
+    },
+    "institutionalFallback": true,
+    "crops": 60
+  },
+  "errors": [],
+  "photoFailures": []
+}

@@ -1,0 +1,130 @@
+{
+  "routes": [
+    {
+      "slug": "the-1975-aforo-sessions",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "cigarettes-after-sex",
+      "template": "auditorium",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "mustard-service",
+      "template": "auditorium",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "los-vaguens",
+      "template": "auditorium",
+      "disabled": 1,
+      "width": 1440
+    },
+    {
+      "slug": "coldplay-colors-experience",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "bad-bunny-urban-night",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "feid-ferxxo-session",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "rufus-du-sol-after-dark",
+      "template": "open-air",
+      "disabled": 1,
+      "width": 1440
+    },
+    {
+      "slug": "martin-garrix-electronic-night",
+      "template": "open-air",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "mon-laferte-noche-de-autor",
+      "template": "auditorium",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "grupo-5-fiesta-nortena",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "corazon-serrano-en-vivo",
+      "template": "open-air",
+      "disabled": 1,
+      "width": 1440
+    },
+    {
+      "slug": "armonia-10-noche-de-cumbia",
+      "template": "open-air",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "daniela-darcourt-salsa-night",
+      "template": "arena",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "eva-ayllon-raices-del-peru",
+      "template": "auditorium",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "pelo-dambrosio-sonidos-andinos",
+      "template": "auditorium",
+      "disabled": 1,
+      "width": 1440
+    },
+    {
+      "slug": "damaris-encuentro-andino",
+      "template": "auditorium",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "los-mirlos-psicodelia-amazonica",
+      "template": "open-air",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "mar-de-copas-rock-peruano",
+      "template": "open-air",
+      "disabled": 0,
+      "width": 1440
+    },
+    {
+      "slug": "festival-bandas-ayacuchanas",
+      "template": "open-air",
+      "disabled": 1,
+      "width": 1440
+    }
+  ],
+  "errors": [],
+  "mobile": {
+    "preserved": true,
+    "cart": true,
+    "total": "S/ 360"
+  }
+}
