@@ -97,3 +97,7 @@ Se decide adoptar la **Alternativa C**:
 - **Reglas de Negocio**: [`RN-05`](../03-reglas-de-negocio.md).
 - **Escenarios de Calidad**: [`EAC-04`](../../01-analisis-de-sistema/../01-analisis-de-sistema/08-escenarios-atributos-calidad.md).
 - **Constitution**: Principio II (Integridad Transaccional, Idempotencia de Pagos).
+
+## 8. Selección de proveedor para pruebas (2026-12-02)
+
+La dirección seleccionó Mercado Pago Checkout Pro vía Orders en Sandbox exclusivamente y descartó Culqi como integración académica por sus requisitos de afiliación comercial y cuenta bancaria. El adaptador simulado permanece disponible. El cambio de proveedor conserva la idempotencia, el control de concurrencia y la emisión por outbox tras confirmar el pago. El alcance y los criterios de aceptación se registran en [Spec Kit 006](../../../specs/006-api-core-sprint2/spec.md).

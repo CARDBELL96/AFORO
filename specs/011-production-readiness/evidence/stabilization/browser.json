@@ -1,0 +1,180 @@
+{
+  "studio": true,
+  "web": true,
+  "accessManual": true,
+  "virtualCamera": true,
+  "physicalCamera": false,
+  "duplicateRejected": true,
+  "admitted": 1,
+  "viewports": [
+    1440,
+    390
+  ],
+  "screens": {
+    "web": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "title": "AFORO · Encuentro de ensayo · AFORO",
+        "viewport": 1920,
+        "content": 1905,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "title": "AFORO · Encuentro de ensayo · AFORO",
+        "viewport": 1440,
+        "content": 1425,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "title": "AFORO · Encuentro de ensayo · AFORO",
+        "viewport": 1366,
+        "content": 1351,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "title": "AFORO · Encuentro de ensayo · AFORO",
+        "viewport": 768,
+        "content": 753,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "title": "AFORO · Encuentro de ensayo · AFORO",
+        "viewport": 390,
+        "content": 390,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      }
+    ],
+    "studio": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "title": "AFORO Studio — Tu escenario de control",
+        "viewport": 1920,
+        "content": 1905,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "title": "AFORO Studio — Tu escenario de control",
+        "viewport": 1440,
+        "content": 1425,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "title": "AFORO Studio — Tu escenario de control",
+        "viewport": 1366,
+        "content": 1351,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "title": "AFORO Studio — Tu escenario de control",
+        "viewport": 768,
+        "content": 753,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "title": "AFORO Studio — Tu escenario de control",
+        "viewport": 390,
+        "content": 390,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      }
+    ],
+    "access": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "title": "AFORO Access",
+        "viewport": 1920,
+        "content": 1920,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "title": "AFORO Access",
+        "viewport": 1440,
+        "content": 1425,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "title": "AFORO Access",
+        "viewport": 1366,
+        "content": 1351,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "title": "AFORO Access",
+        "viewport": 768,
+        "content": 768,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "title": "AFORO Access",
+        "viewport": 390,
+        "content": 390,
+        "landmarks": 1,
+        "h1": 1,
+        "horizontalOverflow": false
+      }
+    ]
+  },
+  "checks": {
+    "legalRoutes": 7,
+    "skipLink": true,
+    "accountRobots": "noindex, follow"
+  },
+  "navigation": {
+    "layoutShiftSum": 0.0015017378170052173,
+    "lcpMs": 11568
+  }
+}

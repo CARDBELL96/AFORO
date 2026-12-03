@@ -1,4 +1,4 @@
-# Comparativa medida
+    # Comparativa medida
 
 Windows, Node 22, PostgreSQL 16.15 local, k6 1.6.1, Redis 7.4.11 en port comunitario para Windows. Compose y CI están configurados con la imagen Redis 7.4. API, DB y generador comparten el host. Estas corridas breves miden el laboratorio.
 

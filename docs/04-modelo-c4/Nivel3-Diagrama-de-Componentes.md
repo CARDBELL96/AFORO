@@ -1,5 +1,24 @@
 # Modelo C4 — Nivel 3: Diagrama de Componentes de API Core (C3)
 
+## Corte conectado · Sprint 3
+
+```mermaid
+flowchart LR
+  REST["Adaptador REST con sesión"] --> I["Identity · rol y organización"]
+  REST --> C["Catalog · borrador y publicación"]
+  REST --> R["Reservations · aforo y hold"]
+  REST --> P["Payments · confirmación simulada"]
+  REST --> T["Tickets · emisión y Wallet"]
+  REST --> A["Access · asignación y admisión"]
+  C --> R
+  P --> R
+  P -->|"Outbox"| T
+  A -->|"Verificar QR y estado"| T
+  A -->|"Registro atómico"| PG[("PostgreSQL")]
+```
+
+La validación de cámara o entrada manual usa la misma operación de admisión. Redis conserva su función de caché de catálogo. La reconciliación desconectada continúa documentada como evolución.
+
 **Sistema**: Plataforma de Descubrimiento, Venta y Validación de Entradas para Eventos y Conciertos en Vivo  
 **Contenedor Analizado**: `API Core Backend` (Monolito Modular)  
 **Documento**: `docs/04-modelo-c4/Nivel3-Diagrama-de-Componentes.md`  

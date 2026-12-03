@@ -1,0 +1,296 @@
+[
+  {
+    "route": "home",
+    "version": "13.6.0",
+    "performance": 0.84,
+    "accessibility": 0.97,
+    "bestPractices": 1,
+    "seo": 0.66,
+    "lcpMs": 2682.2474,
+    "cls": 0.02683190578377917,
+    "tbtMs": 475,
+    "rootResponseMs": 11,
+    "lcpElement": "main#contenido > section#inicio > div.hero__media > img.photo",
+    "lcpDiscovery": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "lcpPhases": [
+      {
+        "subpart": "timeToFirstByte",
+        "label": "Time to first byte",
+        "duration": 15.004
+      },
+      {
+        "subpart": "resourceLoadDelay",
+        "label": "Resource load delay",
+        "duration": 18.173
+      },
+      {
+        "subpart": "resourceLoadDuration",
+        "label": "Resource load duration",
+        "duration": 119.984
+      },
+      {
+        "subpart": "elementRenderDelay",
+        "label": "Element render delay",
+        "duration": 629.532
+      }
+    ],
+    "scriptUnusedBytes": 48834.0,
+    "renderBlocking": [
+      {
+        "url": "http://127.0.0.1:15183/assets/index-BRsWzTBT.css",
+        "wastedMs": 366
+      }
+    ],
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "duration": 1691.512
+      },
+      {
+        "group": "scriptEvaluation",
+        "duration": 883.423999999998
+      },
+      {
+        "group": "other",
+        "duration": 385.79200000000105
+      },
+      {
+        "group": "paintCompositeRender",
+        "duration": 158.7479999999999
+      },
+      {
+        "group": "parseHTML",
+        "duration": 17.968
+      },
+      {
+        "group": "scriptParseCompile",
+        "duration": 4.175999999999999
+      }
+    ],
+    "largeResources": [
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/coldplay-colors-experience-spheres-portrait-800.webp",
+        "transferSize": 220498,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/the-1975-aforo-sessions-portrait-800.webp",
+        "transferSize": 138184,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/jetbrains-mono-medium.woff",
+        "transferSize": 128858,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/assets/index-D0eTjg2s.js",
+        "transferSize": 113424,
+        "resourceType": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/rufus-du-sol-after-dark-wide-1280.webp",
+        "transferSize": 79700,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-semibold.woff",
+        "transferSize": 53696,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-medium.woff",
+        "transferSize": 53504,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-display-extrabold.woff",
+        "transferSize": 53340,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-display-black.woff",
+        "transferSize": 51352,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-regular.woff",
+        "transferSize": 50100,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/lora-italic.woff",
+        "transferSize": 45544,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/big-shoulders-display-latin.woff2",
+        "transferSize": 35757,
+        "resourceType": "Font"
+      }
+    ],
+    "accessibilityChecks": [
+      "target-size"
+    ],
+    "runtimeError": null
+  },
+  {
+    "route": "event",
+    "version": "13.6.0",
+    "performance": 0.83,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 0.66,
+    "lcpMs": 4405.7438,
+    "cls": 0.000791389670530105,
+    "tbtMs": 162.5000000000001,
+    "rootResponseMs": 50,
+    "lcpElement": "article.detail > header.detail__hero > div.detail__media > img.photo",
+    "lcpDiscovery": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "lcpPhases": [
+      {
+        "subpart": "timeToFirstByte",
+        "label": "Time to first byte",
+        "duration": 54.31800012207031
+      },
+      {
+        "subpart": "resourceLoadDelay",
+        "label": "Resource load delay",
+        "duration": 27.794999877929687
+      },
+      {
+        "subpart": "resourceLoadDuration",
+        "label": "Resource load duration",
+        "duration": 78.818
+      },
+      {
+        "subpart": "elementRenderDelay",
+        "label": "Element render delay",
+        "duration": 264.496
+      }
+    ],
+    "scriptUnusedBytes": 49078.0,
+    "renderBlocking": [
+      {
+        "url": "http://127.0.0.1:15183/assets/index-BRsWzTBT.css",
+        "wastedMs": 328
+      }
+    ],
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "duration": 975.9320000000001
+      },
+      {
+        "group": "other",
+        "duration": 365.6000000000009
+      },
+      {
+        "group": "scriptEvaluation",
+        "duration": 344.7160000000005
+      },
+      {
+        "group": "paintCompositeRender",
+        "duration": 129.58400000000006
+      },
+      {
+        "group": "parseHTML",
+        "duration": 13.879999999999999
+      },
+      {
+        "group": "scriptParseCompile",
+        "duration": 6.648
+      }
+    ],
+    "largeResources": [
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/coldplay-colors-experience-spheres-wide-1280.webp",
+        "transferSize": 328888,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/the-1975-aforo-sessions-wide-1280.webp",
+        "transferSize": 288294,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/img/events/photography/cigarettes-after-sex-wide-1280.webp",
+        "transferSize": 170032,
+        "resourceType": "Image"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/jetbrains-mono-medium.woff",
+        "transferSize": 128858,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/assets/index-D0eTjg2s.js",
+        "transferSize": 113424,
+        "resourceType": "Script"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-semibold.woff",
+        "transferSize": 53696,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-medium.woff",
+        "transferSize": 53504,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-display-extrabold.woff",
+        "transferSize": 53340,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-display-black.woff",
+        "transferSize": 51352,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/inter-regular.woff",
+        "transferSize": 50100,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/lora-italic.woff",
+        "transferSize": 45544,
+        "resourceType": "Font"
+      },
+      {
+        "url": "http://127.0.0.1:15183/fonts/big-shoulders-display-latin.woff2",
+        "transferSize": 35757,
+        "resourceType": "Font"
+      }
+    ],
+    "accessibilityChecks": [],
+    "runtimeError": null
+  }
+]

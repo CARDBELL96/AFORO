@@ -1,5 +1,7 @@
 # Primera publicación de AFORO · Railway
 
+Para Sprint 3 usa el [runbook de estabilización](../011-production-readiness/SPRINT-3-READINESS.md). Reutiliza Postgres y Redis existentes de honest-mercy/production. Los pasos históricos de aprovisionamiento aplican a un entorno vacío.
+
 La fase 007 prepara un despliegue académico de API Core. La compra sigue usando datos ficticios y pago simulado. Reúne primero acceso autorizado a Railway, un presupuesto autorizado, el origen del frontend y una revisión de los cambios de `dev`. Railway solo puede seleccionar código publicado en su origen Git. Este trabajo permanece en la copia local.
 
 ## 1. Preparar los tres servicios

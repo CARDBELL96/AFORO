@@ -14,3 +14,21 @@
 - [x] T009 Auditar SOLID y patrones, segregar CatalogReader y SectorLookup.
 - [x] T010 Ejecutar Jest y Web, comprobar Swagger y flujo REST, medir catálogo A/B y repetir los seis escalones.
 - [x] T011 Publicar matrices, gráficos, evidencia, resultados pendientes y guía en closure/.
+
+## Revisión del contrato REST
+
+- [x] T012 Auditar rutas, consumidores, puertos y errores (S2-API-01, S2-API-02).
+- [x] T013 Publicar el contrato modular y compartir los puntos de entrada (S2-API-01, S2-API-02).
+- [x] T014 Comprobar contrato, permisos, ejemplos, compatibilidad y flujo real (S2-API-02, S2-API-03).
+- [x] T015 Registrar matriz, limitaciones y evidencias nuevas (S2-API-03).
+
+- Decisión histórica descartada el 2026-12-02. La tarea de Culqi TEST se sustituyó por Checkout Pro Sandbox.
+
+## Integración de Mercado Pago TEST
+
+- [x] Sustituir la selección de Culqi por Checkout Pro Sandbox y preparar validación local de la orden acreditada.
+- [ ] Implementar el puerto de Checkout Pro, el adaptador Orders API y el registro persistente de intentos.
+- [ ] Conectar webhook autenticado, conciliación y confirmación transaccional con el outbox existente.
+- [ ] Validar Checkout Pro con vendedor y comprador de prueba, pagos acreditados y rechazados, reintentos y regresión del flujo simulado.
+
+Evidencia local del 2026-12-02. Jest compiló API Core y registró 20 pruebas aprobadas, incluidas las 10 del validador Sandbox, y 15 omitidas. La verificación de Web aprobó 75 pruebas, tipos, compilación y metadatos. La validación contra Mercado Pago queda pendiente.

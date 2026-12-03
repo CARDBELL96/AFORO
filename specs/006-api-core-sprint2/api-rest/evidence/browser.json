@@ -1,0 +1,19 @@
+{
+  "swaggerTags": [
+    "Catalog",
+    "Identity",
+    "Reservations",
+    "Payments",
+    "Tickets",
+    "Access",
+    "System",
+    "Observability"
+  ],
+  "operations": 10,
+  "reservation": "26f271da-8ca4-4b18-b07d-2c3d5b2fa2f8",
+  "order": "a90ce4d8-3727-41c4-abc3-e54b3747e015",
+  "tickets": 1,
+  "walletMatches": true,
+  "errors": [],
+  "isolatedDatabaseReservation": "CONFIRMED"
+}

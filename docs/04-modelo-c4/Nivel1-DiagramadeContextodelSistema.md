@@ -106,3 +106,9 @@ El sistema central engloba las capacidades necesarias para el ciclo de vida de l
 - **ADR-001 (Monolito Modular)**: Delimita la plataforma como un sistema unificado con fronteras explícitas hacia usuarios y proveedores externos.
 - **ADR-004 (Idempotencia de Pagos)**: Establece el contrato de comunicación con la pasarela de pagos externa para evitar cobros dobles ante reintentos de red.
 - **ADR-005 (Criptografía QR Ed25519)**: Modela el intercambio de credenciales y verificación de boletos entre el emisor central y los operadores de acceso.
+
+## Despliegue de evaluación · fase 012
+
+Los compradores, organizadores y operadores conservan sus interacciones con AFORO. Neon y Upstash alojan las dependencias existentes de API Core en la topología objetivo. Vercel publica los tres clientes y Azure Container Apps aloja el mismo monolito. El correo de verificación queda a cargo del adaptador Resend de Identity. Consulta la evidencia operativa en la [fase 012](../../specs/012-azure-vercel-cloud/ops.md).
+
+Estado 2 de diciembre de 2026: el correo de verificación usa Resend con remitente esend.dev (solo entrega al titular de la cuenta). Un dominio verificado queda pendiente para el registro público.

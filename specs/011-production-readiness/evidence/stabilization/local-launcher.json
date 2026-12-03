@@ -1,0 +1,9 @@
+{
+  "http": {
+    "core": 200,
+    "web": 200,
+    "studio": 200,
+    "access": 200
+  },
+  "redis": "not-configured"
+}

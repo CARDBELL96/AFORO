@@ -1,0 +1,627 @@
+[
+  {
+    "title": "Grupo 5 — Fiesta Norteña",
+    "artist": "Grupo 5",
+    "startsOn": "2026-11-27",
+    "venue": "Escenario DEMO — Trujillo",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 7000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 11000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 14000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Pelo D'Ambrosio — Sonidos Andinos",
+    "artist": "Pelo D'Ambrosio",
+    "startsOn": "2026-12-05",
+    "venue": "Escenario DEMO — Huancayo",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 5500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 9500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Cigarettes After Sex",
+    "artist": "Cigarettes After Sex",
+    "startsOn": "2026-11-28",
+    "venue": "Escenario DEMO — Arequipa",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 15000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 19000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 22000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "The 1975 — AFORO Sessions",
+    "artist": "The 1975",
+    "startsOn": "2026-11-27",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 18000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 22000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 25000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Bad Bunny — Urban Night",
+    "artist": "Bad Bunny",
+    "startsOn": "2026-12-06",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 22000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 26000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 29000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Festival de Bandas Ayacuchanas",
+    "artist": "Festival de Bandas Ayacuchanas",
+    "startsOn": "2026-12-19",
+    "venue": "Escenario DEMO — Ayacucho",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 3500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 7500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Mar de Copas — Rock Peruano",
+    "artist": "Mar de Copas",
+    "startsOn": "2026-12-18",
+    "venue": "Escenario DEMO — Arequipa",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 8000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 12000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 15000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Los Vaguens",
+    "artist": "Los Vaguens",
+    "startsOn": "2026-12-04",
+    "venue": "Escenario DEMO — Ayacucho",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 4500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 8500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "RÜFÜS DU SOL — After Dark",
+    "artist": "RÜFÜS DU SOL",
+    "startsOn": "2026-12-12",
+    "venue": "Escenario DEMO — Cusco",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 17000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 21000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Damaris — Encuentro Andino",
+    "artist": "Damaris",
+    "startsOn": "2026-12-06",
+    "venue": "Escenario DEMO — Ayacucho",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 5000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 9000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 12000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Martin Garrix — Electronic Night",
+    "artist": "Martin Garrix",
+    "startsOn": "2026-12-13",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 18000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 22000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 25000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Coldplay — Colors Experience",
+    "artist": "Coldplay",
+    "startsOn": "2026-12-05",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 24000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 28000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 31000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Mon Laferte — Noche de Autor",
+    "artist": "Mon Laferte",
+    "startsOn": "2026-12-04",
+    "venue": "Escenario DEMO — Cusco",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 11000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 15000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 18000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Armonía 10 — Noche de Cumbia",
+    "artist": "Armonía 10",
+    "startsOn": "2026-11-29",
+    "venue": "Escenario DEMO — Arequipa",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 6000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 10000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 13000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Feid — Ferxxo Session",
+    "artist": "Feid",
+    "startsOn": "2026-12-11",
+    "venue": "Escenario DEMO — Arequipa",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 16000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 20000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 23000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Daniela Darcourt — Salsa Night",
+    "artist": "Daniela Darcourt",
+    "startsOn": "2026-12-11",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 9000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 13000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 16000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Los Mirlos — Psicodelia Amazónica",
+    "artist": "Los Mirlos",
+    "startsOn": "2026-12-12",
+    "venue": "Escenario DEMO — Iquitos",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 6500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 10500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 13500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Eva Ayllón — Raíces del Perú",
+    "artist": "Eva Ayllón",
+    "startsOn": "2026-11-28",
+    "venue": "Escenario DEMO — Lima",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 10000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 14000,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 17000,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Mustard Service",
+    "artist": "Mustard Service",
+    "startsOn": "2026-11-29",
+    "venue": "Escenario DEMO — Trujillo",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 8500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 12500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "panoramica",
+        "name": "Panorámica DEMO",
+        "priceCents": 15500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  },
+  {
+    "title": "Corazón Serrano — En Vivo",
+    "artist": "Corazón Serrano",
+    "startsOn": "2026-11-28",
+    "venue": "Escenario DEMO — Huancayo",
+    "sectors": [
+      {
+        "id": "general",
+        "name": "General DEMO",
+        "priceCents": 6500,
+        "capacity": 100,
+        "available": 100
+      },
+      {
+        "id": "preferente",
+        "name": "Preferente DEMO",
+        "priceCents": 10500,
+        "capacity": 100,
+        "available": 100
+      }
+    ],
+    "mediaSlots": [
+      "cover",
+      "banner"
+    ]
+  }
+]

@@ -15,3 +15,29 @@ Alcance de la exposición: compra integrada de un sector por pedido, pago simula
 ## Cierre de 05 y 06
 
 Ver los [criterios de aceptación del cierre](closure/acceptance.md) y el [informe final](closure/report.md).
+
+## Revisión del contrato REST · 26 de noviembre de 2026
+
+- S2-API-01. Las operaciones HTTP publicadas se agrupan por responsabilidad y describen los cuerpos, permisos, códigos de respuesta e idempotencia observables.
+- S2-API-02. La revisión conserva las rutas, formatos y reglas que consumen Web y los escenarios del Sprint 2. El inventario distingue las operaciones de negocio, el soporte de Swagger y las capacidades internas sin ruta.
+- S2-API-03. La matriz vincula cada operación con código, requisito y pruebas. Se valida el contrato publicado y se vuelve a ejecutar el flujo con PostgreSQL, incluidas las comprobaciones existentes de concurrencia.
+
+[Informe de auditoría](api-rest/report.md) · [Matriz endpoint–módulo–SDD–prueba](api-rest/traceability.md).
+
+## Decisión histórica · Culqi Sandbox descartado el 2 de diciembre de 2026
+
+Reutilizar Payments. Culqi Checkout tokeniza en Web con llave pública TEST. El adaptador de salida de Core usa la llave secreta TEST, valida moneda PEN, importe desde la reserva y referencia de orden. Debe persistir idempotencia y estado confirmado antes de ordenar la emisión. Registrar una transacción de proveedor una vez y verificar contra su API cualquier notificación antes de cambiar el estado. Conservar el flujo académico simulado como respaldo. Probar respuestas aprobadas, rechazadas y comunicaciones ambiguas antes de publicar.
+
+[Checkout de Culqi](https://docs.culqi.com/es/documentacion/checkout/v4).
+
+## Mercado Pago Checkout Pro Sandbox · decisión del 2 de diciembre de 2026
+
+Mercado Pago sustituye la propuesta Culqi para este ensayo. Se conserva el adaptador simulado. Checkout Pro vía Orders API se planifica como adaptador secundario de Payments, deshabilitado inicialmente. El navegador obtiene solo la URL de Checkout Pro.
+
+- Core calcula importe PEN desde el hold, registra un intento único por reserva y conserva una clave UUID para reintentar la creación de la orden, incluso ante timeout. Guarda la referencia de AFORO, la cuenta vendedora esperada y el identificador Sandbox de Mercado Pago.
+- Core verifica la firma HMAC del webhook orders_v2 con x-signature, x-request-id y el identificador del recurso según el formato oficial. Rechaza entradas inválidas. Consulta la orden en Mercado Pago con credenciales de prueba y compara identificadores, vendedor, país, moneda, monto total y monto pagado. Solo processed/accredited permite confirmar.
+- Un pago tardío o una reserva ya cerrada debe quedar en conciliación, sin reabrir aforo ni emitir automáticamente. Un pago aprobado y válido confirma la reserva y persiste orden y outbox en una sola transacción. Los reintentos no pueden emitir dos veces.
+- El flujo de retorno presenta el estado obtenido de Core. La URL de retorno y el cuerpo de la notificación carecen de autoridad para emitir.
+- Las credenciales proceden de la sección de pruebas de Mercado Pago. El prefijo del token no se usa como evidencia de entorno. Antes de habilitar el adaptador se comprueba la identidad vendedora de prueba y se rechazan órdenes fuera de Sandbox.
+
+[Crear una orden de Checkout Pro](https://www.mercadopago.com.pe/developers/en/docs/checkout-pro-orders/create-order) · [Notificaciones](https://www.mercadopago.com.pe/developers/es/docs/checkout-pro-orders/notifications) · [Estados](https://www.mercadopago.com.pe/developers/es/docs/checkout-pro-orders/payment-management/status/order-status).

@@ -1,0 +1,66 @@
+{
+  "schema": "deploy_10b2c66e700040febdf6d76b9416fa1c",
+  "installed": "Migraciones registradas.\nCatálogo DEMO conciliado: 20 propuestas.",
+  "reapplied": "Migraciones ya aplicadas.\nCatálogo DEMO conciliado: 20 propuestas.",
+  "online": {
+    "enabled": true,
+    "requests": 2,
+    "hits": 1,
+    "misses": 1,
+    "readFailures": 0,
+    "writeFailures": 0,
+    "sourceLoads": 1,
+    "coalesced": 0
+  },
+  "fallback": {
+    "enabled": true,
+    "requests": 1,
+    "hits": 0,
+    "misses": 1,
+    "readFailures": 1,
+    "writeFailures": 0,
+    "sourceLoads": 1,
+    "coalesced": 0
+  },
+  "flow": {
+    "routes": [
+      "/api/v1/identity/register",
+      "/api/v1/identity/login",
+      "/api/v1/identity/logout",
+      "/api/v1/identity/renew",
+      "/api/v1/identity/profile",
+      "/api/v1/identity/verify-email",
+      "/api/v1/identity/resend-verification",
+      "/api/v1/identity/forgot-password",
+      "/api/v1/identity/reset-password",
+      "/health",
+      "/metrics/cache",
+      "/openapi.json",
+      "/docs",
+      "/api/v1/catalog/events",
+      "/api/v1/identity/demo-session",
+      "/api/v1/reservations/hold",
+      "/api/v1/reservations",
+      "/api/v1/payments/demo",
+      "/api/v1/tickets/mine",
+      "/api/v1/access/validate-entry"
+    ],
+    "catalogProposals": 20,
+    "reservation": {
+      "id": "3170549f-fcbb-4617-9287-fe7de1135e07",
+      "status": "PENDING_PAYMENT",
+      "expiresAt": "2026-11-27T04:03:05.772Z",
+      "quantity": 2
+    },
+    "simulated": true,
+    "orderId": "16e2e661-66fb-4b1e-ad02-f1d97ca0c852",
+    "totalCents": 36000,
+    "tickets": [
+      "1605f4f0-6168-4615-8256-9290236412bb",
+      "f1201d78-a4df-420e-8ab3-6907cf863b94"
+    ],
+    "admission": true,
+    "repeatedAdmission": false,
+    "idempotent": true
+  }
+}

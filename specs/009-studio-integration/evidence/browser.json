@@ -1,0 +1,11 @@
+{
+  "studio": true,
+  "web": true,
+  "accessManual": true,
+  "duplicateRejected": true,
+  "admitted": 1,
+  "viewports": [
+    1440,
+    390
+  ]
+}
