@@ -14,6 +14,7 @@ WORKDIR /app/backend
 COPY backend/package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY backend/schema.sql ./
+COPY backend/migrations ./migrations
 COPY --from=build /app/backend/dist ./dist
 USER node
 CMD ["node","dist/server.js"]

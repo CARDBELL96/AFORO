@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "description": "AFORO — Plataforma integral de gestión y venta de entradas. Repositorio raíz y orquestación.",
   "scripts": {
+    "dev:studio": "npm --prefix studio run dev",
+    "dev:access": "node frontend/node_modules/vite/bin/vite.js access --config access/vite.config.mjs",
+    "test:access": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test access/tests/*.test.mjs",
+    "build:access": "node frontend/node_modules/vite/bin/vite.js build access --config access/vite.config.mjs",
+    "check:access": "node frontend/node_modules/typescript/bin/tsc -p access/tsconfig.json && npm run test:access && npm run build:access",
+    "build:clients": "npm --prefix frontend run build && npm --prefix studio run build && npm run build:access",
     "dev:web": "npm --prefix frontend run dev",
     "test:web": "npm --prefix frontend run test",
     "typecheck:web": "npm --prefix frontend run typecheck",

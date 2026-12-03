@@ -34,7 +34,13 @@ jobs:
           node-version: '22'
       - run: npm ci --prefix frontend
       - run: npm ci --prefix backend
+      - run: npm ci --prefix studio
       - run: npm run check
+      - run: npm --prefix studio test
+      - run: npm --prefix studio run build
+        env:
+          VITE_AFORO_STUDIO_CORE: '1'
+      - run: npm run check:access
       - run: npm --prefix backend test
       - uses: actions/upload-artifact@v4
         with:
