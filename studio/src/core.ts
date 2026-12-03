@@ -10,7 +10,8 @@ export class CoreRequestError extends Error {
 export const StudioOrganization=createContext<Organization | undefined>(undefined);
 type StudioOrder=NonNullable<EventData['connectedOrders']>[number];
 interface RecordDto<T> {
-  id:string; details:T; publishedEventId?:string; revenueCents?:number; admitted?:number; rejected?:number;
+  id:string; details:T; publishedEventId?:string; lifecycleStatus?:'active'|'archived'|'cancelled';
+  revenueCents?:number; admitted?:number; rejected?:number;
   inventory?:{id:string;capacity:number;sold:number;held:number}[];
   payments?:Omit<StudioOrder,'state'>[]; holds?:Omit<StudioOrder,'state'>[];
 }
@@ -27,7 +28,10 @@ export async function loadWorkspace(organizationId:string) {
   return {
     venues:dto.venues.map(row=>({...row.details,id:row.id})),
     events:dto.events.map(row=>({...row.details,id:row.id,publishedEventId:row.publishedEventId,
-      status:row.publishedEventId?'En venta' as const:'Borrador' as const,
+      lifecycleStatus:row.lifecycleStatus??'active',
+      status:row.lifecycleStatus==='cancelled'?'Cancelado' as const
+        :row.lifecycleStatus==='archived'?'Finalizado' as const
+        :row.publishedEventId?'En venta' as const:'Borrador' as const,
       sold:row.inventory?.reduce((total,sector)=>total+sector.sold,0)??0,
       pending:row.inventory?.reduce((total,sector)=>total+sector.held,0)??0,
       revenue:(row.revenueCents??0)/100,admitted:row.admitted??0,

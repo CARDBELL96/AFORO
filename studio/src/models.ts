@@ -13,6 +13,7 @@ export type Sector = {
 export type EventData = {
   id: string;
   publishedEventId?: string;
+  lifecycleStatus?: "active" | "archived" | "cancelled";
   name: string;
   date: string;
   place: string;

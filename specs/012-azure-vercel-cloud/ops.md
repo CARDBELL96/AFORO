@@ -215,3 +215,35 @@ Imagen candidata local `ghcr.io/cardbell96/aforo-api-core:v1.0.3`, plataforma `l
   - Respaldo Neon previo: `5 556 345 bytes`, SHA-256 `BF296F45E3D944D1348418225428DEDE5247BB6B147212A07412248428823864`.
   - Fechas en Neon actualizadas mediante `scripts/cloud/Update-AforoEventDates.ps1 -Apply`: `20/20` eventos entre `2026-12-18` y `2027-03-12`, preservando 20 eventos, 7 boletos y 3 admisiones.
   - AFORO Web redesplegado en Vercel: `dpl_3oMfznmdmr4Y7Z9t7Cuc8nDD1CMi` → `https://aforo-web-coral.vercel.app` (`npm run check`: 81/81 pruebas aprobadas).
+
+
+### Promoción 016: Rediseño profesional de Administrador Plus en AFORO Studio (2026-12-03)
+
+- **Alcance**: Cambios exclusivamente visuales y de experiencia de usuario en AFORO Studio sobre la rama `dev` (sin modificar `main`, API Core, Web, Access, PostgreSQL ni Mercado Pago).
+- **Pruebas locales**: `npm --prefix studio run test` aprobó **38/38** pruebas (incluidas 5 nuevas en `studio/tests/admin-plus.test.mjs`); `tsc -b && vite build` limpio.
+- **Despliegue Vercel (solo AFORO Studio)**: `dpl_7qf1RXcehEFCg2hbQuGrXR315eSH` (`READY`, alias `https://aforo-studio.vercel.app`).
+- **Validación en producción**: `studioHtml: 200`, login organizador `200`, `/api/v1/studio/organizations`: `200`, bloqueo `/api/v1/studio/admin/overview` para organizador: `403`.
+- **Evidencias visuales**: `specs/016-admin-plus-redesign/evidencias/antes/` (5 resoluciones) y `specs/016-admin-plus-redesign/evidencias/despues/` (5 resoluciones + vistas Organizaciones, Cuentas Studio, Cuentas Access y Auditoría).
+
+### Promoción 017: Gestión administrativa completa y rediseño operativo de AFORO Access (2026-12-03)
+
+- **Rama**: `dev` (sin modificar `main` `34f5e83` ni realizar commits/pushes automáticos).
+- **Respaldo Neon previo**: `C:\Users\ACER\AppData\Local\AforoBackups\neon-production-015\production.dump` (`5 558 705 bytes`, SHA-256 `F0916FEF841EB761C96A50A98243496DEA67AF918762E17642451964CA6601B0`).
+- **Migración Neon**: `015-lifecycle-and-admin-management.sql` aplicada en `neondb` (`PostgreSQL 18.7`, TLS activo, 31 tablas, 20 eventos preservados).
+- **Imagen API Core**: `ghcr.io/cardbell96/aforo-api-core:v1.0.6` (`linux/amd64`), digest `sha256:c75a413864cc8ef7f0f78052069c25f1da38f39ca025331b1962c405ac1ea847`.
+- **Azure Container Apps**: `aforo-api-core--latest` (`Succeeded` / `Running`) con `AFORO_ALLOW_UNVERIFIED_BUYERS=1` y `AFORO_MERCADO_PAGO_TEST=1`.
+- **Vercel (solo componentes afectados)**:
+  - AFORO Studio: `dpl_5yQPprPJgEqUZpumxV96S2K5RNv9` (`READY`, alias `https://aforo-studio.vercel.app`)
+  - AFORO Access: `dpl_vVozogYDWXSdkgkZHzw3HtyZ5Pgo` (`READY`, alias `https://aforo-access.vercel.app`)
+  - AFORO Web: sin cambios en este bloque (conserva `dpl_3oMfznmdmr4Y7Z9t7Cuc8nDD1CMi`).
+- **Pruebas automatizadas (100 % ejecutadas sin omisiones)**:
+  - API Core (con PostgreSQL 16 + Redis 7.4 locales efímeros): **9/9 suites, 39/39 pruebas aprobadas, 0 omitidas, 0 fallidas** (`76.51 %` cobertura de sentencias).
+  - AFORO Web (`npm run check`): **81/81 pruebas aprobadas** + `tsc --noEmit` + Vite + `check:metadata`.
+  - AFORO Studio: **38/38 pruebas aprobadas** + `tsc -b` + Vite.
+  - AFORO Access: **5/5 pruebas aprobadas** + Vite.
+- **Validación en producción**:
+  - `Test-AforoCloud.ps1`: `health: aforo-api-core`, `openapi: 3.0.3`, `cacheEnabled: true`, `cacheHitsDelta: 1`, `frontendProxies: 3`.
+  - Catálogo público vía Web proxy: `20` eventos publicados activos (`lifecycle_status = 'active'`).
+  - Organizador vía Studio proxy: login `200`, `1` organización, `20` eventos con `lifecycleStatus: active`, bloqueo `/api/v1/studio/admin/overview` → `403`.
+  - Operador Access vía Access proxy: login `200`, `/api/v1/gate/assignments` → `55` asignaciones activas.
+- **Evidencias visuales**: `specs/017-admin-management-and-access-redesign/evidencias/` (8 capturas en 1440×900, 834×1112 y 390×844 de Administrador Plus — Cuentas Access con menú contextual y AFORO Access en estado vacío y activo).

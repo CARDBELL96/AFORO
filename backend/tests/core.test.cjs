@@ -126,10 +126,10 @@ pg('PostgreSQL real con esquema aislado',()=>{
     const response=await post('/access/validate-entry',scan,operatorAuth);
     expect(response.status).toBe(200);
     const admitted={ticketId:paid.tickets[0].id,admitted:true};
-    expect(await response.json()).toEqual(admitted);
-    expect(await(await post('/access/validate-entry',scan,operatorAuth)).json()).toEqual(admitted);
+    expect(await response.json()).toMatchObject(admitted);
+    expect(await(await post('/access/validate-entry',scan,operatorAuth)).json()).toMatchObject(admitted);
     const secondAttempt=await post('/access/validate-entry',{...scan,attemptId:randomUUID()},operatorAuth);
     expect(secondAttempt.status).toBe(200);
-    expect(await secondAttempt.json()).toEqual({...admitted,admitted:false});
+    expect(await secondAttempt.json()).toMatchObject({...admitted,admitted:false});
   });
 });

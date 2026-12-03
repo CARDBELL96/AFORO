@@ -2,10 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { BusinessError, conflict, missing, type Sql, type Transaction } from '../../../shared';
 
 export interface StudioSector { id: string; name: string; priceCents: number; capacity: number }
-export interface StudioRecord { id: string; details: Record<string, unknown>; publishedEventId?: string }
+export type EventLifecycleAction = 'archive' | 'restore' | 'cancel' | 'delete';
+export interface StudioRecord { id: string; details: Record<string, unknown>; publishedEventId?: string; lifecycleStatus?: 'active' | 'archived' | 'cancelled' }
 export interface StudioCatalogStore {
-  adminEvents():Promise<{published:number;recent:{organizationId:string;title:string;published:boolean}[]}>;
+  adminEvents():Promise<{published:number;recent:{id:string;organizationId:string;title:string;published:boolean;publishedEventId?:string;lifecycleStatus?:string;sectors?:{id:string;name:string}[]}[]}>;
   eventName(organization:string,id:string):Promise<string|undefined>;
+  lifecycle?(organization:string,id:string,action:EventLifecycleAction):Promise<{status:string;deleted?:boolean}>;
   saveMedia(id:string,organization:string,type:string,content:Buffer):Promise<boolean>;
   media(id:string,organization?:string):Promise<{type:string;content:Buffer}|undefined>;
   ownsMedia(organization:string,ids:string[]):Promise<boolean>;
@@ -26,6 +28,12 @@ export class StudioCatalog {
   list(organization: string) { return this.store.list(organization); }
   adminEvents() { return this.store.adminEvents(); }
   eventName(organization:string,id:string) { return this.store.eventName(organization,id); }
+  async setLifecycle(organization:string,id:string,action:EventLifecycleAction) {
+    if (!this.store.lifecycle) throw new BusinessError(503,'FEATURE_UNAVAILABLE','Ciclo de vida de eventos no disponible.');
+    const result = await this.tx(db => this.storeIn(db).lifecycle!(organization,id,action));
+    await this.invalidate().catch(() => undefined);
+    return result;
+  }
   async uploadMedia(organization:string,type:unknown,encoded:unknown) {
     if (typeof encoded!=='string' || encoded.length>2796204 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
       throw new BusinessError(422,'INVALID_IMAGE','Imagen no válida.');

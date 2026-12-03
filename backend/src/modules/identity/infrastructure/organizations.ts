@@ -105,6 +105,95 @@ export class PgOrganizations implements OrganizationStore {
       return {email:String(updated.email),name:String(updated.display_name)};
     });
   }
+  async updateManagedAccount(actor:string,target:string,input:{name:string;email?:string}){
+    await this.tx(async db=>{
+      await db.query("SELECT pg_advisory_xact_lock(hashtext('aforo:global-administration'))");
+      const admin=await db.query(`SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id
+        WHERE a.user_id=$1 AND u.verified_at IS NOT NULL AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[actor]);
+      if(!admin.rowCount)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+      const current=await db.query('SELECT email FROM identity_users WHERE id=$1 AND deleted_at IS NULL FOR UPDATE',[target]);
+      if(!current.rowCount)throw new BusinessError(404,'ADMIN_TARGET_UNAVAILABLE','La cuenta no está disponible.');
+      const emailChanged=Boolean(input.email && input.email!==current.rows[0].email);
+      if(emailChanged){
+        const clash=await db.query('SELECT 1 FROM identity_users WHERE email=$1 AND id<>$2',[input.email,target]);
+        if(clash.rowCount)throw new BusinessError(409,'EMAIL_IN_USE','Ese correo ya pertenece a otra cuenta.');
+        await db.query('UPDATE identity_users SET display_name=$2,email=$3,verified_at=NULL WHERE id=$1',[target,input.name,input.email]);
+      }else{
+        await db.query('UPDATE identity_users SET display_name=$2 WHERE id=$1',[target,input.name]);
+      }
+      await db.query('INSERT INTO identity_global_audit(actor_id,action,target_id) VALUES ($1,$2,$3)',[actor,'updateManagedAccount',target]);
+    });
+  }
+  async deleteManagedAccount(actor:string,target:string){
+    return this.tx(async db=>{
+      await db.query("SELECT pg_advisory_xact_lock(hashtext('aforo:global-administration'))");
+      const admin=await db.query(`SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id
+        WHERE a.user_id=$1 AND u.verified_at IS NOT NULL AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[actor]);
+      if(!admin.rowCount)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+      if(actor===target)throw new BusinessError(409,'CANNOT_DELETE_SELF','No puedes eliminar tu propia cuenta administrativa.');
+      const lastAdmin=await db.query(`SELECT 1 FROM identity_global_administrators target
+        WHERE target.user_id=$1 AND NOT EXISTS (SELECT 1 FROM identity_global_administrators a
+          JOIN identity_users u ON u.id=a.user_id WHERE a.user_id<>$1
+            AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL AND u.verified_at IS NOT NULL)`,[target]);
+      if(lastAdmin.rowCount)throw new BusinessError(409,'LAST_ADMIN','Debe quedar al menos un Administrador Plus activo.');
+      const lastOwner=await db.query(`SELECT 1 FROM identity_organization_owners target
+        WHERE target.user_id=$1 AND NOT EXISTS (SELECT 1 FROM identity_organization_owners o
+          JOIN identity_users u ON u.id=o.user_id JOIN identity_memberships m USING (organization_id,user_id)
+          WHERE o.organization_id=target.organization_id AND o.user_id<>$1 AND u.verified_at IS NOT NULL
+            AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL AND m.suspended_at IS NULL AND m.revoked_at IS NULL)`,[target]);
+      if(lastOwner.rowCount)throw new BusinessError(409,'LAST_OWNER','Debe quedar al menos un propietario activo en cada organización.');
+      const updated=await db.query(`UPDATE identity_users
+        SET deleted_at=statement_timestamp(),administrative_suspended_at=COALESCE(administrative_suspended_at,statement_timestamp()),
+            must_change_password=false,temporary_password_expires_at=NULL,password_hash='!deleted'
+        WHERE id=$1 AND deleted_at IS NULL RETURNING id`,[target]);
+      if(!updated.rowCount)throw new BusinessError(404,'ADMIN_TARGET_UNAVAILABLE','La cuenta no está disponible.');
+      await db.query('DELETE FROM identity_sessions WHERE user_id=$1',[target]);
+      await db.query('DELETE FROM identity_challenges WHERE user_id=$1',[target]);
+      await db.query('DELETE FROM identity_global_administrators WHERE user_id=$1',[target]);
+      await db.query('DELETE FROM identity_organization_owners WHERE user_id=$1',[target]);
+      await db.query('UPDATE identity_memberships SET suspended_at=COALESCE(suspended_at,statement_timestamp()),revoked_at=COALESCE(revoked_at,statement_timestamp()) WHERE user_id=$1',[target]);
+      await db.query('UPDATE access_gate_assignments SET revoked_at=statement_timestamp(),revoked_by=$2 WHERE user_id=$1 AND revoked_at IS NULL',[target,actor]);
+      await db.query('INSERT INTO identity_global_audit(actor_id,action,target_id) VALUES ($1,$2,$3)',[actor,'deleteManagedAccount',target]);
+      return {mode:'logical_delete' as const};
+    });
+  }
+  async organizationImpact(actor:string,organization:string){
+    const admin=await this.sql.query(`SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id
+      WHERE a.user_id=$1 AND u.verified_at IS NOT NULL AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[actor]);
+    if(!admin.rowCount)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    const {rows:[row]}=await this.sql.query(`SELECT
+      (SELECT count(*)::int FROM catalog_studio_events WHERE organization_id=$1) AS events,
+      (SELECT count(*)::int FROM identity_memberships WHERE organization_id=$1 AND revoked_at IS NULL) AS members,
+      (SELECT count(*)::int FROM identity_organization_invitations WHERE organization_id=$1) AS invitations,
+      (SELECT count(*)::int FROM access_gate_assignments WHERE organization_id=$1) AS assignments,
+      (SELECT count(*)::int FROM tickets t JOIN catalog_studio_events e ON e.published_event_id=t.event_id WHERE e.organization_id=$1) AS tickets`,[organization]);
+    const impact={
+      events:Number(row.events),members:Number(row.members),invitations:Number(row.invitations),
+      assignments:Number(row.assignments),tickets:Number(row.tickets),
+    };
+    return {...impact,canDelete:impact.events===0 && impact.invitations===0 && impact.assignments===0 && impact.tickets===0};
+  }
+  async deleteOrganization(actor:string,organization:string){
+    await this.tx(async db=>{
+      await db.query("SELECT pg_advisory_xact_lock(hashtext('aforo:global-administration'))");
+      const admin=await db.query(`SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id
+        WHERE a.user_id=$1 AND u.verified_at IS NOT NULL AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[actor]);
+      if(!admin.rowCount)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+      const {rows:[deps]}=await db.query(`SELECT
+        (SELECT count(*)::int FROM catalog_studio_events WHERE organization_id=$1) AS events,
+        (SELECT count(*)::int FROM catalog_venues WHERE organization_id=$1) AS venues,
+        (SELECT count(*)::int FROM identity_organization_invitations WHERE organization_id=$1) AS invitations,
+        (SELECT count(*)::int FROM access_gate_assignments WHERE organization_id=$1) AS assignments,
+        (SELECT count(*)::int FROM tickets t JOIN catalog_studio_events e ON e.published_event_id=t.event_id WHERE e.organization_id=$1) AS tickets`,[organization]);
+      if(Number(deps.events)>0 || Number(deps.venues)>0 || Number(deps.invitations)>0 || Number(deps.assignments)>0 || Number(deps.tickets)>0)
+        throw new BusinessError(409,'ORGANIZATION_HAS_DEPENDENCIES','La organización tiene eventos, recintos o historial asociado. Usa suspender en su lugar.');
+      await db.query('DELETE FROM identity_organization_owners WHERE organization_id=$1',[organization]);
+      await db.query('DELETE FROM identity_memberships WHERE organization_id=$1',[organization]);
+      const deleted=await db.query('DELETE FROM identity_organizations WHERE id=$1',[organization]);
+      if(!deleted.rowCount)throw new BusinessError(404,'ORGANIZATION_NOT_FOUND','Organización no encontrada.');
+      await db.query('INSERT INTO identity_global_audit(actor_id,action,target_id) VALUES ($1,$2,$3)',[actor,'deleteOrganization',organization]);
+    });
+  }
   async globalOverview(actor:string){
     const {rows:[row]}=await this.sql.query(`SELECT
       (SELECT count(*)::int FROM identity_organizations) AS organizations,
@@ -121,8 +210,15 @@ export class PgOrganizations implements OrganizationStore {
         u.administratively_activated_at IS NOT NULL AS "administrativelyActivated",
         u.must_change_password AS "mustChangePassword",
         EXISTS (SELECT 1 FROM identity_global_administrators a WHERE a.user_id=u.id) AS admin,
-        ARRAY(SELECT DISTINCT m.role FROM identity_memberships m WHERE m.user_id=u.id AND m.revoked_at IS NULL AND m.suspended_at IS NULL) AS roles
-        FROM identity_users u ORDER BY u.display_name,u.id LIMIT 100) item) AS accounts,
+        ARRAY(SELECT DISTINCT m.role FROM identity_memberships m WHERE m.user_id=u.id AND m.revoked_at IS NULL AND m.suspended_at IS NULL) AS roles,
+        COALESCE((SELECT json_agg(json_build_object('id',o.id,'name',o.name,'role',m.role) ORDER BY o.name)
+          FROM identity_memberships m JOIN identity_organizations o ON o.id=m.organization_id
+          WHERE m.user_id=u.id AND m.revoked_at IS NULL AND m.suspended_at IS NULL),'[]'::json) AS organizations,
+        COALESCE((SELECT json_agg(json_build_object('id',g.id,'organizationId',g.organization_id,'eventId',g.studio_event_id,
+          'eventName',e.details->>'name','gate',g.gate,'sectorId',g.sector_id) ORDER BY g.gate,g.id)
+          FROM access_gate_assignments g JOIN catalog_studio_events e ON e.id=g.studio_event_id
+          WHERE g.user_id=u.id AND g.revoked_at IS NULL),'[]'::json) AS assignments
+        FROM identity_users u WHERE u.deleted_at IS NULL ORDER BY u.display_name,u.id LIMIT 100) item) AS accounts,
       (SELECT json_agg(item) FROM (SELECT id,actor_id AS actor,action,target_id AS target,occurred_at AS at
         FROM identity_global_audit ORDER BY id DESC LIMIT 30) item) AS audit
       WHERE EXISTS (SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id

@@ -59,6 +59,6 @@ integration('migración concurrente y seed repetido preservan catálogo y ventas
         {version:'004-identity-profile'},{version:'005-organization-member-status'},{version:'006-identity-avatar'},
         {version:'007-organization-revocation'},{version:'008-organization-contact'},{version:'009-access-assignment-revocation'},
         {version:'010-organization-invitations'},{version:'011-global-administration'},{version:'012-administration-controls'},
-        {version:'013-mercado-pago-test'}]);
+        {version:'013-mercado-pago-test'},{version:'014-admin-accounts-and-password-rotation'},{version:'015-lifecycle-and-admin-management'}]);
   } finally {await pool.end();await admin.end();}
 });

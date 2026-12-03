@@ -179,6 +179,25 @@ export default function App({
     setVenues(data.venues);
   };
   const inform=(error:unknown)=>setToast(error instanceof Error?error.message:"Error de API Core");
+  const runEventLifecycle=async(event:EventData,action:'archive'|'restore'|'cancel'|'delete')=>{
+    if (!organizationCore) return;
+    const promptText = action==='delete'
+      ? `¿Eliminar definitivamente "${event.name}"? Solo se permite si no tiene reservas, boletos ni asignaciones.`
+      : action==='cancel'
+        ? `¿Cancelar el evento "${event.name}"? Se retirará de la cartelera pública y se conservará su historial.`
+        : action==='archive'
+          ? `¿Archivar "${event.name}"? Se ocultará de la cartelera pública conservando sus registros.`
+          : `¿Restaurar "${event.name}" a estado activo?`;
+    if (!confirm(promptText)) return;
+    try {
+      await api('/studio/events/lifecycle',{organizationId:organizationCore.id,id:event.id,action});
+      await refreshWorkspace();
+      if (action==='delete') go('eventos');
+      setToast(action==='delete'?'Evento eliminado.':action==='cancel'?'Evento cancelado y retirado de la cartelera.':action==='archive'?'Evento archivado.':'Evento restaurado.');
+    } catch (error) {
+      inform(error);
+    }
+  };
   const visible = events.filter(
     (e) =>
       (filter === "Todos" || e.status === filter) &&
@@ -601,7 +620,28 @@ export default function App({
               onEdit={() => open("editar/" + current.id)}
               onPreview={() => open("previa/" + current.id)}
               stateControl={
-                organizationCore ? <span>{current.status}</span> : <label>
+                organizationCore ? (
+                  <>
+                    <span className="pill">{current.status}</span>
+                    {current.lifecycleStatus === 'active' || !current.lifecycleStatus ? (
+                      <>
+                        <button type="button" className="secondary" onClick={() => void runEventLifecycle(current, 'archive')}>
+                          Archivar
+                        </button>
+                        <button type="button" className="secondary" onClick={() => void runEventLifecycle(current, 'cancel')}>
+                          Cancelar evento
+                        </button>
+                      </>
+                    ) : (
+                      <button type="button" className="secondary" onClick={() => void runEventLifecycle(current, 'restore')}>
+                        Restaurar
+                      </button>
+                    )}
+                    <button type="button" className="secondary" onClick={() => void runEventLifecycle(current, 'delete')}>
+                      Eliminar
+                    </button>
+                  </>
+                ) : <label>
                   Estado{" "}
                   <select
                     aria-label="Cambiar estado"
