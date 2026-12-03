@@ -1,10 +1,14 @@
 import { generateKeyPairSync, sign, verify } from 'node:crypto';
 import type { Sql } from '../../../shared';
-import type { Ticket, TicketPort, TicketSigner } from '../application/facade';
+import type { Ticket, TicketPort, TicketSigner, TicketWalletPort } from '../application/facade';
 
 const map=(r:Record<string,unknown>):Ticket=>({id:String(r.id),orderId:String(r.order_id),ordinal:Number(r.ordinal),
   eventId:String(r.event_id),sectorId:String(r.sector_id),token:String(r.token)});
 export class PgTickets implements TicketPort {
+  async revoked(id:string) {
+    const {rowCount}=await this.db.query('SELECT 1 FROM ticket_revocations WHERE ticket_id=$1',[id]);
+    return rowCount===1;
+  }
   constructor(private db:Sql) {}
   async issue(t:Ticket) {
     await this.db.query('INSERT INTO tickets VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT(order_id,ordinal) DO NOTHING',
@@ -16,6 +20,35 @@ export class PgTickets implements TicketPort {
   async find(id:string) {
     const {rows:[row]}=await this.db.query('SELECT * FROM tickets WHERE id=$1',[id]);
     return row && map(row);
+  }
+}
+export class PgTicketWallet implements TicketWalletPort {
+  constructor(private db:Sql) {}
+  async studioPage(event:string,sector:string,query:string,page:number) {
+    const {rows}=await this.db.query(`SELECT t.id,t.order_id AS "orderId",t.sector_id AS "sectorId",
+      w.issued_at AS "issuedAt", w.unit_cents AS "unitCents", (r.ticket_id IS NOT NULL) AS revoked
+      FROM tickets t LEFT JOIN ticket_wallet_entries w ON w.ticket_id=t.id
+      LEFT JOIN ticket_revocations r ON r.ticket_id=t.id
+      WHERE t.event_id=$1 AND ($2='' OR t.sector_id=$2)
+        AND ($3='' OR strpos(t.id::text,$3)>0 OR strpos(t.order_id::text,$3)>0)
+      ORDER BY t.id LIMIT 26 OFFSET $4`,[event,sector,query,page*25]);
+    return {rows:rows.slice(0,25),hasMore:rows.length>25};
+  }
+  async studioBuyers(event:string) {
+    const {rows}=await this.db.query(`SELECT t.sector_id AS "sectorId",count(DISTINCT w.buyer_id)::int AS buyers,
+      count(*)::int AS issued
+      FROM tickets t LEFT JOIN ticket_wallet_entries w ON w.ticket_id=t.id
+      WHERE t.event_id=$1 GROUP BY GROUPING SETS ((t.sector_id),())`,[event]);
+    return rows;
+  }
+  async record(ticket:Ticket,buyerId:string,unitCents:number) {
+    await this.db.query(`INSERT INTO ticket_wallet_entries(ticket_id,buyer_id,unit_cents)
+      VALUES ($1,$2,$3) ON CONFLICT (ticket_id) DO NOTHING`,[ticket.id,buyerId,unitCents]);
+  }
+  async list(buyerId:string) {
+    const {rows}=await this.db.query(`SELECT t.*,w.unit_cents,w.issued_at FROM ticket_wallet_entries w
+      JOIN tickets t ON t.id=w.ticket_id WHERE w.buyer_id=$1 ORDER BY w.issued_at DESC,t.ordinal`,[buyerId]);
+    return rows.map(row=>({...map(row),unitCents:Number(row.unit_cents),issuedAt:row.issued_at as Date}));
   }
 }
 export class EventSigner implements TicketSigner {

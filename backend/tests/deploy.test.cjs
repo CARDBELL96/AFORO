@@ -54,6 +54,9 @@ integration('migración concurrente y seed repetido preservan catálogo y ventas
     expect(await migrate(pool)).toBe(false);
     expect((await pool.query('SELECT sold_count FROM sector_inventory')).rows[0].sold_count).toBe(3);
     expect((await pool.query('SELECT price_cents FROM catalog_sectors')).rows[0].price_cents).toBe(150);
-    expect((await pool.query('SELECT version FROM aforo_schema_migrations')).rows).toEqual([{version:'001-sprint2-baseline'}]);
+    expect((await pool.query('SELECT version FROM aforo_schema_migrations ORDER BY version')).rows)
+      .toEqual([{version:'001-sprint2-baseline'},{version:'002-identity'},{version:'003-ecosystem'},
+        {version:'004-identity-profile'},{version:'005-organization-member-status'},{version:'006-identity-avatar'},
+        {version:'007-organization-revocation'},{version:'008-organization-contact'}]);
   } finally {await pool.end();await admin.end();}
 });

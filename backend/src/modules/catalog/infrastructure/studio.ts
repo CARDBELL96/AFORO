@@ -1,0 +1,75 @@
+import type { Sql } from '../../../shared';
+import type { StudioCatalogStore, StudioRecord, StudioSector } from '../application/studio';
+
+function map(row: Record<string, unknown>): StudioRecord {
+  return { id: String(row.id), details: row.details as Record<string, unknown>,
+    publishedEventId: typeof row.published_event_id === 'string' ? row.published_event_id : undefined };
+}
+export class PgStudioCatalog implements StudioCatalogStore {
+  constructor(private readonly db: Sql) {}
+  async eventName(organization:string,id:string) {
+    const {rows:[row]}=await this.db.query(`SELECT details->>'name' AS name FROM catalog_studio_events
+      WHERE organization_id=$1 AND id=$2`,[organization,id]);
+    return typeof row?.name==='string'?row.name:undefined;
+  }
+  async saveMedia(id:string,organization:string,type:string,content:Buffer) {
+    await this.db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['studio-media:'+organization]);
+    const result=await this.db.query(`INSERT INTO catalog_media(id,organization_id,media_type,content)
+      SELECT $1,$2,$3,$4 WHERE (
+        SELECT count(*)<256 AND COALESCE(sum(octet_length(content)),0)+$5<=134217728
+        FROM catalog_media WHERE organization_id=$2
+      )`,[id,organization,type,content,content.length]);
+    return result.rowCount===1;
+  }
+  async ownsMedia(organization:string,ids:string[]) {
+    if (!ids.length) return true;
+    const {rowCount}=await this.db.query('SELECT id FROM catalog_media WHERE organization_id=$1 AND id=ANY($2::uuid[])',[organization,ids]);
+    return rowCount===ids.length;
+  }
+  async media(id:string,organization?:string) {
+    const {rows:[row]}=await this.db.query(organization
+      ? 'SELECT media_type,content FROM catalog_media WHERE id=$1 AND organization_id=$2'
+      : `SELECT media_type,content FROM catalog_media m WHERE m.id=$1 AND EXISTS(
+          SELECT 1 FROM catalog_studio_events e WHERE e.organization_id=m.organization_id
+          AND e.published_event_id IS NOT NULL AND m.id::text IN (e.details->'images'->>'cover',e.details->'images'->>'banner'))`,
+      organization?[id,organization]:[id]);
+    return row && {type:String(row.media_type),content:row.content as Buffer};
+  }
+  async published() {
+    const {rows}=await this.db.query(`SELECT e.published_event_id AS id,e.details,e.venue_snapshot AS venue
+      FROM catalog_studio_events e
+      WHERE e.published_event_id IS NOT NULL ORDER BY e.published_event_id`);
+    return rows;
+  }
+  async list(organization: string) {
+    const venues = await this.db.query('SELECT id,details FROM catalog_venues WHERE organization_id=$1 ORDER BY id',[organization]);
+    const events = await this.db.query('SELECT id,details,published_event_id FROM catalog_studio_events WHERE organization_id=$1 ORDER BY id',[organization]);
+    return { venues: venues.rows.map(map), events: events.rows.map(map) };
+  }
+  async saveVenue(organization: string, id: string, details: Record<string, unknown>) {
+    const result = await this.db.query(`INSERT INTO catalog_venues VALUES ($1,$2,$3)
+      ON CONFLICT (id) DO UPDATE SET details=EXCLUDED.details WHERE catalog_venues.organization_id=$2`,[id,organization,details]);
+    return result.rowCount === 1;
+  }
+  async saveEvent(organization: string, id: string, venueId: string | null, details: Record<string, unknown>) {
+    const result = await this.db.query(`INSERT INTO catalog_studio_events(id,organization_id,venue_id,details)
+      SELECT $1,$2,$3,$4 WHERE $3::uuid IS NULL OR EXISTS (
+        SELECT 1 FROM catalog_venues WHERE id=$3 AND organization_id=$2
+      ) ON CONFLICT (id) DO UPDATE SET details=EXCLUDED.details,venue_id=EXCLUDED.venue_id
+        WHERE catalog_studio_events.organization_id=$2 AND catalog_studio_events.published_event_id IS NULL`,
+      [id,organization,venueId,details]);
+    return result.rowCount === 1;
+  }
+  async lockEvent(organization: string, id: string) {
+    const { rows: [row] } = await this.db.query('SELECT id,details,published_event_id FROM catalog_studio_events WHERE id=$1 AND organization_id=$2 FOR UPDATE',[id,organization]);
+    return row && map(row);
+  }
+  async publish(organization: string, id: string, event: string, slug: string, title: string, sectors: StudioSector[]) {
+    await this.db.query('INSERT INTO catalog_events(id,slug,title) VALUES ($1,$2,$3)',[event,slug,title]);
+    for (const sector of sectors)
+      await this.db.query('INSERT INTO catalog_sectors VALUES ($1,$2,$3,$4)',[event,sector.id,sector.name,sector.priceCents]);
+    await this.db.query(`UPDATE catalog_studio_events e SET published_event_id=$3,venue_snapshot=v.details
+      FROM catalog_venues v WHERE e.organization_id=$1 AND e.id=$2 AND v.organization_id=$1 AND v.id=e.venue_id`,
+      [organization,id,event]);
+  }
+}

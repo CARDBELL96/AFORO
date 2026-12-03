@@ -18,6 +18,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@node-rs/argon2": "2.2.2",
     "pg": "^8.23.1",
     "redis": "^5.12.4",
     "swagger-ui-dist": "^5.36.0"

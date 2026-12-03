@@ -8,6 +8,28 @@ function map(row: Record<string, unknown>): Reservation {
 }
 export class PgReservations implements ReservationPort {
   constructor(private db: Sql) {}
+  async availabilityForEvents(events: string[]) {
+    if (!events.length) return [];
+    const {rows}=await this.db.query(`SELECT event_id AS "eventId",sector_id AS id,capacity,sold_count AS sold,
+      active_holds_count AS held FROM sector_inventory WHERE event_id=ANY($1::text[]) ORDER BY event_id,sector_id`,[events]);
+    return rows.map(r=>({eventId:String(r.eventId),id:String(r.id),capacity:Number(r.capacity),sold:Number(r.sold),held:Number(r.held)}));
+  }
+  async availability(event: string) {
+    const {rows}=await this.db.query(`SELECT sector_id AS id,capacity,sold_count AS sold,
+      active_holds_count AS held FROM sector_inventory WHERE event_id=$1 ORDER BY sector_id`,[event]);
+    return rows.map(r=>({id:String(r.id),capacity:Number(r.capacity),sold:Number(r.sold),held:Number(r.held)}));
+  }
+  async studioHolds(event:string) {
+    const {rows}=await this.db.query(`SELECT id,sector_id AS "sectorId",quantity,0 AS cents,
+      expires_at-make_interval(secs=>$2) AS at FROM reservations
+      WHERE event_id=$1 AND status='PENDING_PAYMENT' AND expires_at>statement_timestamp()
+      ORDER BY expires_at DESC,id LIMIT 1000`,[event,TTL_SECONDS]);
+    return rows;
+  }
+  async initializeCapacity(event: string, sectors: readonly { id: string; capacity: number }[]) {
+    for (const { id, capacity } of sectors)
+      await this.db.query('INSERT INTO sector_inventory(event_id,sector_id,capacity) VALUES ($1,$2,$3)', [event,id,capacity]);
+  }
   async lockBuyer(buyer:string,key:string,event:string) {
     for (const value of [`hold-key:${buyer}:${key}`,`buyer-event:${buyer}:${event}`])
       await this.db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[value]);
@@ -22,6 +44,16 @@ export class PgReservations implements ReservationPort {
   async find(id:string) {
     const {rows:[row]}=await this.db.query('SELECT * FROM reservations WHERE id=$1',[id]);
     return row && map(row);
+  }
+  async quoteStock(event:string,sector:string,buyer:string) {
+    const {rows:[row]}=await this.db.query(`SELECT i.capacity, i.sold_count AS sold,
+      (SELECT COALESCE(sum(quantity),0) FROM reservations r WHERE r.event_id=$1 AND r.sector_id=$2
+        AND r.status='PENDING_PAYMENT' AND r.expires_at>statement_timestamp()) AS held,
+      (SELECT COALESCE(sum(quantity),0) FROM reservations r WHERE r.event_id=$1 AND r.buyer_id=$3
+        AND (r.status='CONFIRMED' OR (r.status='PENDING_PAYMENT' AND r.expires_at>statement_timestamp()))) AS owned
+      FROM sector_inventory i WHERE i.event_id=$1 AND i.sector_id=$2`,[event,sector,buyer]);
+    if (!row) throw missing();
+    return {capacity:Number(row.capacity),sold:Number(row.sold),held:Number(row.held),owned:Number(row.owned)};
   }
   async lockSector(event:string,sector:string) {
     const {rows:[row]}=await this.db.query('SELECT * FROM sector_inventory WHERE event_id=$1 AND sector_id=$2 FOR UPDATE',[event,sector]);

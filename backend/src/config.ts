@@ -18,8 +18,9 @@ export function readConfig(env: NodeJS.ProcessEnv=process.env) {
     throw new Error('PORT debe ser un entero entre 1 y 65535.');
   const secret=env.AFORO_JWT_SECRET??'';
   const operatorKey=env.AFORO_OPERATOR_KEY;
+  const demoAuth=env.AFORO_DEMO_AUTH==='1';
   if (Buffer.byteLength(secret)<32) throw new Error('AFORO_JWT_SECRET requiere al menos 32 bytes.');
-  if (production && (!operatorKey || Buffer.byteLength(operatorKey)<24 || operatorKey===secret))
+  if (production && ((demoAuth && !operatorKey) || (operatorKey && (Buffer.byteLength(operatorKey)<24 || operatorKey===secret))))
     throw new Error('AFORO_OPERATOR_KEY requiere un secreto distinto de al menos 24 bytes en producción.');
   const host=env.AFORO_HOST??(production?'0.0.0.0':'127.0.0.1');
   if (!['127.0.0.1','0.0.0.0','::'].includes(host) || (production && host==='127.0.0.1'))
@@ -35,5 +36,26 @@ export function readConfig(env: NodeJS.ProcessEnv=process.env) {
     origins.add(origin);
   }
   if (production && !allowed.length) throw new Error('AFORO_CORS_ORIGINS requiere el origen HTTPS del frontend.');
-  return { production,databaseUrl,port,host,secret,operatorKey,origins };
+  const identitySecret=env.AFORO_IDENTITY_SECRET;
+  if (env.AFORO_IDENTITY_ENABLED==='1' && !identitySecret)
+    throw new Error('Identity requiere AFORO_IDENTITY_SECRET cuando AFORO_IDENTITY_ENABLED=1.');
+  const webOrigin=env.AFORO_WEB_ORIGIN;
+  const resendKey=env.RESEND_API_KEY;
+  const sender=env.AFORO_MAIL_FROM;
+  const outbox=env.AFORO_MAIL_OUTBOX;
+  if (identitySecret) {
+    if (Buffer.byteLength(identitySecret)<32 || identitySecret===secret || identitySecret===operatorKey)
+      throw new Error('AFORO_IDENTITY_SECRET requiere un secreto distinto de al menos 32 bytes.');
+    let origin: URL;
+    try { origin=new URL(webOrigin??''); } catch { throw new Error('Configura AFORO_WEB_ORIGIN.'); }
+    if (origin.origin!==webOrigin || (origin.protocol!=='https:' &&
+      (production || origin.protocol!=='http:' || !['127.0.0.1','localhost'].includes(origin.hostname))))
+      throw new Error('AFORO_WEB_ORIGIN requiere un origen exacto HTTPS o local para desarrollo.');
+    if (production && !allowed.includes(origin.origin)) throw new Error('Autoriza AFORO_WEB_ORIGIN en CORS.');
+    if ((outbox && (production || resendKey || sender)) || (!outbox && (!resendKey || !sender)))
+      throw new Error('Configura Resend o un buzón de archivo exclusivo para desarrollo.');
+    origins.add(origin.origin);
+  }
+  const account=identitySecret && webOrigin ? { secret:identitySecret, webOrigin,resendKey,sender,outbox } : undefined;
+  return { production,databaseUrl,port,host,secret,operatorKey,origins,demoAuth,account };
 }

@@ -5,24 +5,36 @@ import { Pool } from 'pg';
 import { invalidateConfiguredCatalog } from '../modules/catalog/infrastructure/redis';
 
 type SeedEvent={id:string;slug:string;title:string;sectors:{id:string;name:string;priceCents:number;capacity:number}[]};
-const migrationId='001-sprint2-baseline';
-
 export async function migrate(pool:Pool, schemaPath=resolve(__dirname,'../../schema.sql')) {
-  const sql=readFileSync(schemaPath,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
-  const checksum=createHash('sha256').update(sql).digest('hex');
+  const migrations = [
+    ['001-sprint2-baseline', schemaPath],
+    ['002-identity', resolve(__dirname,'../../migrations/002-identity.sql')],
+    ['003-ecosystem', resolve(__dirname,'../../migrations/003-ecosystem.sql')],
+    ['004-identity-profile', resolve(__dirname,'../../migrations/004-identity-profile.sql')],
+    ['005-organization-member-status', resolve(__dirname,'../../migrations/005-organization-member-status.sql')],
+    ['006-identity-avatar', resolve(__dirname,'../../migrations/006-identity-avatar.sql')],
+    ['007-organization-revocation', resolve(__dirname,'../../migrations/007-organization-revocation.sql')],
+    ['008-organization-contact', resolve(__dirname,'../../migrations/008-organization-contact.sql')],
+  ];
   return transaction(pool,async db=>{
     await db.query("SELECT pg_advisory_xact_lock(hashtextextended('aforo.schema-migration',0))");
     await db.query(`CREATE TABLE IF NOT EXISTS aforo_schema_migrations (
       version text PRIMARY KEY, checksum text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now()
     )`);
-    const stored=await db.query('SELECT checksum FROM aforo_schema_migrations WHERE version=$1',[migrationId]);
-    if (stored.rows[0]) {
-      if (stored.rows[0].checksum!==checksum) throw new Error('La migración 001 ya aplicada tiene otra huella. Agrega una nueva versión.');
-      return false;
+    let changed=false;
+    for (const [version,path] of migrations) {
+      const sql=readFileSync(path,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
+      const checksum=createHash('sha256').update(sql).digest('hex');
+      const stored=await db.query('SELECT checksum FROM aforo_schema_migrations WHERE version=$1',[version]);
+      if (stored.rows[0]) {
+        if (stored.rows[0].checksum!==checksum) throw new Error('La migración '+version+' ya aplicada tiene otra huella.');
+        continue;
+      }
+      await db.query(sql);
+      await db.query('INSERT INTO aforo_schema_migrations(version,checksum) VALUES ($1,$2)',[version,checksum]);
+      changed=true;
     }
-    await db.query(sql);
-    await db.query('INSERT INTO aforo_schema_migrations(version,checksum) VALUES ($1,$2)',[migrationId,checksum]);
-    return true;
+    return changed;
   });
 }
 
@@ -64,7 +76,7 @@ async function main() {
   const events=withSeed?JSON.parse(readFileSync(resolve(__dirname,'../demo-catalog.json'),'utf8')) as SeedEvent[]:[];
   const pool=new Pool({connectionString:process.env.DATABASE_URL,connectionTimeoutMillis:5000,max:1});
   try {
-    console.log(await migrate(pool)?'Migración 001 registrada.':'Migración 001 ya aplicada.');
+    console.log(await migrate(pool)?'Migraciones registradas.':'Migraciones ya aplicadas.');
     if (withSeed) {
       await seed(pool,events);
       try {await invalidateConfiguredCatalog();}

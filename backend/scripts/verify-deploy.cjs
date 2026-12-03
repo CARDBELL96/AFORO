@@ -15,7 +15,7 @@ async function main() {
   source.searchParams.set('options','-c search_path='+schema);
   const env={...process.env,DATABASE_URL:source.href,NODE_ENV:'production',PORT:String(port),
     AFORO_JWT_SECRET:randomBytes(32).toString('hex'),AFORO_OPERATOR_KEY:operatorKey,
-    AFORO_CORS_ORIGINS:'https://web.example.test',AFORO_PUBLIC_ORIGIN:'https://api.example.test',
+    AFORO_CORS_ORIGINS:'https://web.example.test',AFORO_PUBLIC_ORIGIN:'https://api.example.test',AFORO_DEMO_AUTH:'1',
     REDIS_CATALOG_NAMESPACE:schema};
   delete env.AFORO_HOST;
   const api='http://127.0.0.1:'+port;
@@ -48,8 +48,8 @@ async function main() {
     await admin.query('CREATE SCHEMA '+schema);
     const installed=command(['dist/db/deploy.js','deploy'],{...env,AFORO_SEED_DEMO:'1'});
     const reapplied=command(['dist/db/deploy.js','deploy'],{...env,AFORO_SEED_DEMO:'1'});
-    assert.match(installed,/registrada/);
-    assert.match(reapplied,/ya aplicada/);
+    assert.match(installed,/registradas/);
+    assert.match(reapplied,/ya aplicadas/);
     const child=await start(env);
     let online;
     try {
