@@ -188,7 +188,7 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
     expect(report.status).toBe(200);
     expect(report.data.tickets.rows).toMatchObject([{id:wallet.data[0].id,used:true,revoked:false}]);
     expect(report.data.tickets.rows[0]).not.toHaveProperty('token');
-    expect(report.data.buyers).toContainEqual({sectorId:'general',buyers:1,issued:1});
+    expect(report.data.buyers).toContainEqual({sectorId:'general',buyers:1,issued:1,admitted:1});
     expect(report.data.activity.sectors).toEqual([{sectorId:'general',admitted:1,rejected:1}]);
     const settings={name:'Nombre editado',contactEmail:'contact@example.test',logoId:media.id};
     expect((await call('/studio/settings',{...scope,settings},other.cookie)).status).toBe(403);

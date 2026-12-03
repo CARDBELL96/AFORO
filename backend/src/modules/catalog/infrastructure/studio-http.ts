@@ -118,6 +118,41 @@ export async function studioRoute(
       raw=>accounts.hashPassword(raw),
     )};
   }
+  if(resource==='admin/accounts/update'){
+    const rawEmail=typeof input.email==='string'?label(input.email).toLowerCase():undefined;
+    if(rawEmail!==undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail))throw bad();
+    await accounts.limit('updateManagedAccount',account.id);
+    return {status:200,data:await organizations.updateManagedAccount(account.id,uuid(input.target),{name:label(input.name),email:rawEmail})};
+  }
+  if(resource==='admin/accounts/delete'){
+    await accounts.limit('deleteManagedAccount',account.id);
+    return {status:200,data:await organizations.deleteManagedAccount(account.id,uuid(input.target))};
+  }
+  if(resource==='admin/organizations/impact'){
+    return {status:200,data:await organizations.organizationImpact(account.id,uuid(input.organizationId))};
+  }
+  if(resource==='admin/organizations/delete'){
+    await accounts.limit('deleteOrganization',account.id);
+    return {status:200,data:await organizations.deleteOrganization(account.id,uuid(input.organizationId))};
+  }
+  if(resource==='admin/assignments/create' && gates){
+    if(!await organizations.globalOverview(account.id))throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    const orgId=uuid(input.organizationId);
+    const memberId=uuid(input.memberId);
+    const eventId=uuid(input.eventId);
+    const sectorId=label(input.sectorId);
+    const gateName=label(input.gate);
+    if(!identifierPattern.test(sectorId))throw bad();
+    const role=await organizations.list(memberId);
+    if(!role.some(m=>m.id===orgId && m.role==='GATE_OPERATOR'))
+      throw new BusinessError(422,'OPERATOR_UNAVAILABLE','La cuenta no es un operador activo en esa organización.');
+    const created=await gates.create(orgId,memberId,eventId,gateName,sectorId);
+    return {status:201,data:created};
+  }
+  if(resource==='admin/assignments/revoke' && gates){
+    if(!await organizations.globalOverview(account.id))throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    return {status:200,data:await gates.revoke(uuid(input.organizationId),uuid(input.assignmentId),account.id)};
+  }
   if(resource==='admin/invitations'){
     const email=label(input.email).toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (input.role!=='ORGANIZER'&&input.role!=='GATE_OPERATOR'))throw bad();
@@ -191,6 +226,11 @@ export async function studioRoute(
     const details = record(input.details);
     label(record(details.location).name);
     return { status:200,data:await studio.saveVenue(org,uuid(input.id,true),details) };
+  }
+  if (resource === 'events/lifecycle') {
+    const action=input.action;
+    if (action!=='archive' && action!=='restore' && action!=='cancel' && action!=='delete') throw bad();
+    return { status:200, data:await studio.setLifecycle(org,uuid(input.eventId),action) };
   }
   if (resource === 'events') {
     const details = record(input.details);

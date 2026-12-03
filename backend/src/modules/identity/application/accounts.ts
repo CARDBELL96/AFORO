@@ -211,6 +211,7 @@ export class Accounts {
   }
 
   private async deliver(email: string, purpose: Purpose, secret: string) {
+    if (/(?:\.example|@aforo\.example)$/i.test(email.trim())) return;
     try { await this.mail.send(email, purpose, secret); }
     catch { console.warn('Correo de identidad no entregado por el adaptador.'); }
   }

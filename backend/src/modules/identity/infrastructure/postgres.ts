@@ -17,10 +17,10 @@ class PgIdentityStore implements IdentityStore {
   constructor(private sql: Sql) {}
 
   async byEmail(email: string) {
-    return account((await this.sql.query('SELECT * FROM identity_users WHERE email=$1 AND administrative_suspended_at IS NULL',[email])).rows[0]);
+    return account((await this.sql.query('SELECT * FROM identity_users WHERE email=$1 AND administrative_suspended_at IS NULL AND deleted_at IS NULL',[email])).rows[0]);
   }
   async lockUser(id: string) {
-    return account((await this.sql.query('SELECT * FROM identity_users WHERE id=$1 AND administrative_suspended_at IS NULL FOR UPDATE',[id])).rows[0]);
+    return account((await this.sql.query('SELECT * FROM identity_users WHERE id=$1 AND administrative_suspended_at IS NULL AND deleted_at IS NULL FOR UPDATE',[id])).rows[0]);
   }
   async insert(user: Account) {
     return (await this.sql.query(`INSERT INTO identity_users(id,email,display_name,password_hash)
@@ -49,7 +49,7 @@ class PgIdentityStore implements IdentityStore {
   }
   async session(digest: string) {
     return account((await this.sql.query(`SELECT u.* FROM identity_sessions s JOIN identity_users u ON u.id=s.user_id
-      WHERE s.digest=$1 AND s.expires_at>statement_timestamp() AND u.administrative_suspended_at IS NULL`,[digest])).rows[0]);
+      WHERE s.digest=$1 AND s.expires_at>statement_timestamp() AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[digest])).rows[0]);
   }
   async revoke(digest: string) {
     return (await this.sql.query('DELETE FROM identity_sessions WHERE digest=$1 AND expires_at>statement_timestamp()',[digest])).rowCount===1;

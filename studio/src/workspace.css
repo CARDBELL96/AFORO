@@ -419,3 +419,46 @@
     display: none;
   }
 }
+
+
+/* Pulido de controles nativos en vistas de acceso, perfil y selector de organizaciones */
+.studio-entry-content select,
+.studio-entry-content input[type="search"],
+.studio-entry-content input[type="tel"],
+.studio-entry-content input[type="email"],
+.studio-entry-content input[type="password"],
+.studio-entry-content input[type="text"] {
+  min-height: 40px;
+  border-radius: 10px;
+  background: #101114;
+  border: 1px solid rgba(244, 240, 232, 0.18);
+  color: #f4f0e8;
+  padding: 0.55rem 0.85rem;
+}
+
+.studio-entry-content select:focus,
+.studio-entry-content input:focus {
+  outline: none;
+  border-color: #d8f36a;
+}
+
+.studio-entry-content input[type="file"] {
+  font-size: 0.84rem;
+  color: rgba(244, 240, 232, 0.78);
+}
+
+.studio-entry-content input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  background: #1c1f26;
+  color: #f4f0e8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-entry-content input[type="file"]::file-selector-button:hover {
+  border-color: #d8f36a;
+  color: #d8f36a;
+}

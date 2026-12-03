@@ -159,8 +159,10 @@ export default function CoreWorkspace() {
     setNotice(message);
   }
 
-  if(admin&&adminView)return <AdminOverview data={admin} name={accountName} busy={loading} error={error}
-    refresh={()=>void run(refresh)} exit={()=>void run(()=>signOut())}
+  if(admin&&adminView)return <AdminOverview data={admin} name={accountName} email={email} avatar={accountAvatar} busy={loading} error={error}
+    refresh={()=>void run(refresh)}
+    switchAccount={()=>void run(()=>signOut('Inicia sesión con otra cuenta.'))}
+    exit={()=>void run(()=>signOut('Sesión cerrada correctamente.'))}
     profile={()=>void run(async()=>{setProfile(await api<Profile>('/identity/profile'));setAdminView(false);})}/>;
   if (selected && workspace && !team) return <StudioOrganization.Provider value={selected}>
     <App key={selected.id} organizationCore={selected} initialWorkspace={workspace} leaveWorkspace={leave}
@@ -319,6 +321,7 @@ export default function CoreWorkspace() {
             autoComplete={mode === 'register' ? 'new-password' : 'current-password'} /></label>}
           <button className="primary" disabled={loading}>{loading ? 'Procesando…' : mode === 'forgot' ? 'Enviar enlace' : titles[mode]}<ArrowRight size={18} aria-hidden="true" /></button>
         </form>
+        {mode === 'forgot' && <p className="studio-notice" style={{marginTop:'0.75rem'}}>Las cuentas administradas de Studio y Access pueden solicitar una contraseña provisional a su responsable autorizado o Administrador Plus.</p>}
         <div className="studio-entry-links">
           {mode === 'login' ? <>
             <button disabled={loading} type="button" onClick={() => switchMode('register')}>Crear cuenta</button>

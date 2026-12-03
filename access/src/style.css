@@ -117,3 +117,117 @@ li strong[data-admitted=false]{color:#ff9c88}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
+
+
+/* Estado sin asignaciones y tarjetas de eventos asignados (AFORO Access) */
+.gate-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.gate-greeting {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: rgba(244, 240, 232, 0.72);
+}
+.recovery-hint {
+  font-size: 0.84rem;
+  color: rgba(244, 240, 232, 0.78);
+  margin: 0 0 0.75rem;
+}
+.empty-gate {
+  max-width: 680px;
+  margin: 1.25rem auto;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid rgba(216, 243, 106, 0.25);
+  background: #16181e;
+}
+.empty-gate-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(216, 243, 106, 0.14);
+  color: #d8f36a;
+  border: 1px solid rgba(216, 243, 106, 0.35);
+}
+.empty-gate h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  color: #f4f0e8;
+}
+.empty-gate-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.empty-gate-metrics > div {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: #101114;
+  border: 1px solid rgba(244, 240, 232, 0.1);
+}
+.empty-gate-metrics span {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(244, 240, 232, 0.64);
+}
+.empty-gate-metrics strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+  color: #f4f0e8;
+}
+.empty-gate-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(244, 240, 232, 0.78);
+}
+.empty-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+.assigned-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.assigned-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #16181e;
+  border: 1.5px solid rgba(244, 240, 232, 0.14);
+  color: #f4f0e8;
+  text-align: left;
+  cursor: pointer;
+}
+.assigned-card[aria-pressed="true"] {
+  border-color: #d8f36a;
+  background: rgba(216, 243, 106, 0.1);
+}
+.assigned-card strong {
+  font-size: 0.92rem;
+}
+.assigned-card span {
+  font-size: 0.78rem;
+  color: rgba(244, 240, 232, 0.68);
+}
+@media (max-width: 640px) {
+  .empty-gate-metrics {
+    grid-template-columns: 1fr;
+  }
+}

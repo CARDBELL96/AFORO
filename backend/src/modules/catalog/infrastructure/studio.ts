@@ -1,20 +1,27 @@
-import type { Sql } from '../../../shared';
+import { BusinessError, type Sql } from '../../../shared';
 import type { StudioCatalogStore, StudioRecord, StudioSector } from '../application/studio';
 
 function map(row: Record<string, unknown>): StudioRecord {
   return { id: String(row.id), details: row.details as Record<string, unknown>,
-    publishedEventId: typeof row.published_event_id === 'string' ? row.published_event_id : undefined };
+    publishedEventId: typeof row.published_event_id === 'string' ? row.published_event_id : undefined,
+    lifecycleStatus: typeof row.lifecycle_status === 'string' ? row.lifecycle_status as StudioRecord['lifecycleStatus'] : 'active' };
 }
 export class PgStudioCatalog implements StudioCatalogStore {
   constructor(private readonly db: Sql) {}
   async adminEvents(){
     const [count,list]=await Promise.all([
-      this.db.query('SELECT count(*)::int AS published FROM catalog_studio_events WHERE published_event_id IS NOT NULL'),
-      this.db.query(`SELECT organization_id AS "organizationId",details->>'name' AS title,published_event_id IS NOT NULL AS published
+      this.db.query("SELECT count(*)::int AS published FROM catalog_studio_events WHERE published_event_id IS NOT NULL AND lifecycle_status='active'"),
+      this.db.query(`SELECT id,organization_id AS "organizationId",details->>'name' AS title,
+        published_event_id IS NOT NULL AS published, published_event_id AS "publishedEventId",
+        lifecycle_status AS "lifecycleStatus", details->'sectors' AS sectors
         FROM catalog_studio_events ORDER BY id LIMIT 100`),
     ]);
     return {published:Number(count.rows[0].published),recent:list.rows.map(row=>({
+      id:String(row.id),
       organizationId:String(row.organizationId),title:String(row.title),published:Boolean(row.published),
+      publishedEventId:typeof row.publishedEventId==='string'?row.publishedEventId:undefined,
+      lifecycleStatus:typeof row.lifecycleStatus==='string'?row.lifecycleStatus:'active',
+      sectors:Array.isArray(row.sectors)?(row.sectors as Record<string,unknown>[]).map(s=>({id:String(s.id??''),name:String(s.name??s.id??'')})).filter(s=>s.id):[],
     }))};
   }
   async eventName(organization:string,id:string) {
@@ -48,13 +55,47 @@ export class PgStudioCatalog implements StudioCatalogStore {
   async published() {
     const {rows}=await this.db.query(`SELECT e.published_event_id AS id,e.details,e.venue_snapshot AS venue
       FROM catalog_studio_events e
-      WHERE e.published_event_id IS NOT NULL ORDER BY e.published_event_id`);
+      WHERE e.published_event_id IS NOT NULL AND e.lifecycle_status='active' ORDER BY e.published_event_id`);
     return rows;
   }
   async list(organization: string) {
     const venues = await this.db.query('SELECT id,details FROM catalog_venues WHERE organization_id=$1 ORDER BY id',[organization]);
-    const events = await this.db.query('SELECT id,details,published_event_id FROM catalog_studio_events WHERE organization_id=$1 ORDER BY id',[organization]);
+    const events = await this.db.query('SELECT id,details,published_event_id,lifecycle_status FROM catalog_studio_events WHERE organization_id=$1 ORDER BY id',[organization]);
     return { venues: venues.rows.map(map), events: events.rows.map(map) };
+  }
+  async lifecycle(organization:string,id:string,action:'archive'|'restore'|'cancel'|'delete') {
+    const {rows:[event]}=await this.db.query(
+      'SELECT id,published_event_id,lifecycle_status FROM catalog_studio_events WHERE id=$1 AND organization_id=$2 FOR UPDATE',
+      [id,organization],
+    );
+    if(!event)throw new BusinessError(404,'NOT_FOUND','Evento no encontrado en esta organización.');
+    const publicId=typeof event.published_event_id==='string'?event.published_event_id:null;
+    if(action==='delete'){
+      const {rows:[deps]}=await this.db.query(`SELECT
+        (SELECT count(*)::int FROM access_gate_assignments WHERE studio_event_id=$1) AS assignments,
+        CASE WHEN $2::text IS NULL THEN 0 ELSE (SELECT count(*)::int FROM reservations WHERE event_id=$2) END AS reservations,
+        CASE WHEN $2::text IS NULL THEN 0 ELSE (SELECT count(*)::int FROM tickets WHERE event_id=$2) END AS tickets`,
+        [id,publicId]);
+      if(Number(deps.assignments)>0 || Number(deps.reservations)>0 || Number(deps.tickets)>0)
+        throw new BusinessError(409,'EVENT_HAS_HISTORY','El evento tiene ventas, reservas o asignaciones registradas. Usa archivar o cancelar para conservar el historial.');
+      await this.db.query('DELETE FROM catalog_studio_events WHERE id=$1 AND organization_id=$2',[id,organization]);
+      if(publicId){
+        await this.db.query('DELETE FROM sector_inventory WHERE event_id=$1',[publicId]);
+        await this.db.query('DELETE FROM catalog_sectors WHERE event_id=$1',[publicId]);
+        await this.db.query('DELETE FROM catalog_events WHERE id=$1',[publicId]);
+      }
+      return {status:'deleted',deleted:true};
+    }
+    if(action==='archive'){
+      await this.db.query("UPDATE catalog_studio_events SET lifecycle_status='archived',archived_at=statement_timestamp() WHERE id=$1 AND organization_id=$2",[id,organization]);
+      return {status:'archived'};
+    }
+    if(action==='cancel'){
+      await this.db.query("UPDATE catalog_studio_events SET lifecycle_status='cancelled',cancelled_at=statement_timestamp() WHERE id=$1 AND organization_id=$2",[id,organization]);
+      return {status:'cancelled'};
+    }
+    await this.db.query("UPDATE catalog_studio_events SET lifecycle_status='active',archived_at=NULL WHERE id=$1 AND organization_id=$2 AND lifecycle_status='archived'",[id,organization]);
+    return {status:'active'};
   }
   async saveVenue(organization: string, id: string, details: Record<string, unknown>) {
     const result = await this.db.query(`INSERT INTO catalog_venues VALUES ($1,$2,$3)

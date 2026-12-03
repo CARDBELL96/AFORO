@@ -220,7 +220,7 @@ integration('Identity y Wallet sobre PostgreSQL',()=>{
     expect(paid.tickets).toHaveLength(2);
     expect((await call('/tickets/mine')).status).toBe(401);
     expect(await (await call('/tickets/mine',undefined,cookie)).json()).toEqual(
-      paid.tickets.map(ticket=>({...ticket,unitCents:12000,issuedAt:expect.any(String)})));
+      paid.tickets.map(ticket=>({...ticket,unitCents:12000,issuedAt:expect.any(String),admittedAt:null,revoked:false})));
     const otherEmail='other@example.test';
     await id('register',{email:otherEmail,name:'Otra persona',password});
     const other=readCookie(await id('login',{email:otherEmail,password}));

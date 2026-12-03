@@ -19,16 +19,30 @@ app.innerHTML=`<header class="masthead"><div class="brand">AFORO <span>ACCESS</s
 <form id="login"><h1>Inicia sesión</h1><p>Acceso exclusivo para personal autorizado.</p><label>Correo<input name="email" type="email" required autocomplete="username"></label>
 <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><button>Iniciar sesión</button>
 <button type="button" id="recovery-open" class="subtle">Olvidé mi contraseña</button></form>
-<form id="recovery" hidden><h1>Recupera tu acceso</h1><label>Correo<input name="email" type="email" required autocomplete="email"></label>
+<form id="recovery" hidden><h1>Recupera tu acceso</h1><p class="recovery-hint">Las cuentas administradas de AFORO Access pueden solicitar una contraseña provisional a su organizador o Administrador Plus.</p><label>Correo<input name="email" type="email" required autocomplete="email"></label>
 <button>Enviar enlace</button><button type="button" id="recovery-close" class="subtle">Volver</button></form>
 <form id="force-password" hidden><h1>Cambia tu contraseña temporal</h1><p>Tu cuenta tiene una contraseña temporal. Define una nueva contraseña personal (mínimo 12 caracteres) para operar AFORO Access.</p>
 <label>Contraseña temporal actual<input name="currentPassword" type="password" required autocomplete="current-password"></label>
 <label>Nueva contraseña<input name="password" type="password" required minlength="12" autocomplete="new-password"></label>
 <button>Guardar nueva contraseña</button></form>
 <output id="message" aria-live="polite"><span id="message-icon" aria-hidden="true"></span><span id="message-text"></span></output></div></div>
-<section id="gate" hidden aria-label="Puesto de acceso"><div class="gate-heading"><h1>Control de ingreso</h1></div>
-<nav class="tabs" aria-label="Puesto"><button data-tab="scan" aria-pressed="true">${scanIcon} Escanear</button><button data-tab="history" aria-pressed="false">${historyIcon} Historial</button><button data-tab="profile" aria-pressed="false">${profileIcon} Perfil</button></nav>
-<div class="operator-grid">
+<section id="gate" hidden aria-label="Puesto de acceso">
+<div class="gate-heading"><div><h1>Control de ingreso</h1><p id="gate-greeting" class="gate-greeting"></p></div><button type="button" id="sync-assignments" class="subtle">Actualizar asignaciones</button></div>
+<section id="empty-gate" class="empty-gate card" hidden aria-live="polite">
+  <span class="empty-gate-badge">AFORO ACCESS · PUESTO EN ESPERA</span>
+  <h2 id="empty-greeting">Hola</h2>
+  <p>Todavía no tienes eventos ni puertas asignados a tu cuenta.</p>
+  <div class="empty-gate-metrics"><div><span>Eventos asignados</span><strong>0</strong></div><div><span>Puertas autorizadas</span><strong>0</strong></div><div><span>Estado de conexión</span><strong id="empty-network">Comprobando…</strong></div></div>
+  <p class="empty-gate-hint">Solicita a tu organizador o Administrador Plus que te asigne un evento, sector y puerta desde AFORO Studio. Cuando la asignación esté lista, pulsa <strong>Actualizar asignaciones</strong>.</p>
+  <div class="empty-gate-actions">
+    <button type="button" id="empty-refresh">Actualizar asignaciones</button>
+    <button type="button" id="empty-profile" class="subtle">Mi perfil</button>
+    <button type="button" id="empty-logout" class="subtle">Cerrar sesión</button>
+  </div>
+</section>
+<nav id="gate-tabs" class="tabs" aria-label="Puesto"><button data-tab="scan" aria-pressed="true">${scanIcon} Escanear</button><button data-tab="history" aria-pressed="false">${historyIcon} Historial</button><button data-tab="profile" aria-pressed="false">${profileIcon} Perfil</button></nav>
+<div id="event-cards" class="assigned-cards" hidden aria-label="Eventos asignados"></div>
+<div id="operator-grid" class="operator-grid">
 <aside class="operator-context"><section class="card event-card" aria-labelledby="event-heading"><img id="event-photo" hidden alt=""><div class="event-body"><p class="eyebrow">Evento activo</p><h2 id="event-heading">Sin evento asignado</h2><p id="event-meta" hidden></p>
 <div class="scope"><label>Evento<select id="event"></select></label><label>Puerta y sector<select id="assignment"></select></label></div></div></section>
 <section class="card activity"><p class="eyebrow">Puesto seleccionado</p><strong id="admitted">—</strong><p>Ingresos confirmados</p><h2>Actividad reciente</h2><ul id="recent"></ul></section></aside>
@@ -147,8 +161,11 @@ function playOutcome(admitted:boolean){
   });
 }
 function network(){
-  el('network').textContent=!navigator.onLine?'Sin red':coreState==='reachable'?'API Core conectado':coreState==='unavailable'?'API Core no disponible':'Comprobando API Core';
+  const label=!navigator.onLine?'Sin red':coreState==='reachable'?'API Core conectado':coreState==='unavailable'?'API Core no disponible':'Comprobando API Core';
+  el('network').textContent=label;
   el('network').dataset.online=String(navigator.onLine && coreState==='reachable');
+  const emptyNet=document.getElementById('empty-network');
+  if(emptyNet)emptyNet.textContent=label;
   updateControls();
 }
 window.addEventListener('online',network);
@@ -209,6 +226,11 @@ async function assignments(){
   showAvatar(profile.avatar);
   el('account-name').textContent=profile.name;
   el('account-initial').textContent=profile.name.trim().charAt(0).toUpperCase() || 'A';
+  const firstName=profile.name.trim().split(/\s+/)[0] || 'Operador';
+  el('empty-greeting').textContent=`Hola, ${firstName}`;
+  el('gate-greeting').textContent=rows.length
+    ? `Hola, ${firstName} · ${new Set(rows.map(r=>r.eventId)).size} ${new Set(rows.map(r=>r.eventId)).size===1?'evento':'eventos'} · ${rows.length} ${rows.length===1?'puerta':'puertas'}`
+    : `Hola, ${firstName} · Sin puestos asignados`;
   assignedRows=rows;
   const names=new Map(rows.map(row=>[row.eventId,row.eventName ?? row.eventId.slice(0,8)]));
   events.replaceChildren(...Array.from(names,([id,name])=>new Option(name,id)));
@@ -218,7 +240,12 @@ async function assignments(){
   el('account-menu').hidden=false;
   el('recovery').hidden=true;
   gate.hidden=false;
-  el('feedback-slot').append(message);
+  const hasAssignments=rows.length>0;
+  el('empty-gate').hidden=hasAssignments;
+  el('operator-grid').hidden=!hasAssignments;
+  el('event-cards').hidden=!hasAssignments;
+  el('gate-tabs').hidden=!hasAssignments;
+  if(hasAssignments)el('feedback-slot').append(message);
   void api<PublishedEvent[]>('/catalog/published').then(catalog=>{
     if (assignedRows!==rows || gate.hidden) return;
     published=catalog;
@@ -228,9 +255,29 @@ async function assignments(){
       const row=rows.find(item=>item.id===option.value);
       if(row)option.textContent=row.gate+' · '+(selected?.sectors?.find(sector=>sector.id===row.sectorId)?.name??row.sectorId);
     }
+    const cards=el('event-cards');
+    cards.replaceChildren(...Array.from(names,([eventId,fallbackName])=>{
+      const ev=published.find(item=>item.id===eventId || item.id==='studio-'+eventId);
+      const evRows=rows.filter(r=>r.eventId===eventId);
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className='assigned-card';
+      btn.setAttribute('aria-pressed',String(events.value===eventId));
+      const title=document.createElement('strong');
+      title.textContent=ev?.title || fallbackName;
+      const meta=document.createElement('span');
+      meta.textContent=[ev?.startsOn,ev?.venue?.name,`${evRows.length} ${evRows.length===1?'puerta':'puertas'}`].filter(Boolean).join(' · ');
+      btn.append(title,meta);
+      btn.onclick=()=>{
+        events.value=eventId;
+        selectEvent();
+        for(const c of cards.querySelectorAll('button'))c.setAttribute('aria-pressed',String(c===btn));
+        void history().catch(report);
+      };
+      return btn;
+    }));
   }).catch(()=>undefined);
-  if (!rows.length) announce('Esta cuenta no tiene puertas asignadas.',true);
-  else await history();
+  if (hasAssignments) await history();
 }
 async function history(){
   const id=assignment.value;
@@ -486,8 +533,21 @@ el('logout').onclick=()=>void api('/identity/logout',{}).then(()=>{
 }).catch(report);
 el('account-profile').onclick=()=>{
   el<HTMLDetailsElement>('account-menu').open=false;
+  el('empty-gate').hidden=true;
+  el('operator-grid').hidden=false;
+  el('gate-tabs').hidden=false;
   gate.querySelector<HTMLButtonElement>('[data-tab="profile"]')?.click();
 };
+el('empty-profile').onclick=()=>el('account-profile').click();
+el('empty-logout').onclick=()=>el('logout').click();
+const syncAssignments=()=>{
+  if(gate.hidden || busy)return;
+  void assignments().catch(()=>undefined);
+};
+el('sync-assignments').onclick=syncAssignments;
+el('empty-refresh').onclick=syncAssignments;
+window.addEventListener('focus',()=>{if(!gate.hidden && navigator.onLine)syncAssignments();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible' && !gate.hidden && navigator.onLine)syncAssignments();});
 el('account-exit').onclick=()=>el('logout').click();
 el<HTMLFormElement>('profile-edit').onsubmit=async event=>{
   event.preventDefault();

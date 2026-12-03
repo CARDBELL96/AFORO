@@ -23,6 +23,10 @@ export interface OrganizationStore {
   administer(actor:string,input:{action:AdministrationAction;target:string;organization?:string;name?:string}):Promise<void>;
   createManagedAccount?(input:ManagedAccountInput):Promise<void>;
   resetTemporaryPassword?(actor:string,target:string,passwordHash:string,expiresAt:Date):Promise<{email:string;name:string}>;
+  updateManagedAccount?(actor:string,target:string,input:{name:string;email?:string}):Promise<void>;
+  deleteManagedAccount?(actor:string,target:string):Promise<{mode:'logical_delete'}>;
+  organizationImpact?(actor:string,organization:string):Promise<{events:number;members:number;invitations:number;assignments:number;tickets:number;canDelete:boolean}>;
+  deleteOrganization?(actor:string,organization:string):Promise<void>;
   globalOverview(actor:string):Promise<Record<string,unknown>|undefined>;
   isGlobalAdministrator(actor:string):Promise<boolean>;
   invite(input:{id:string;organization:string;actor:string;email:string;name:string;role:OrganizationRole;digest:string;global:boolean}):Promise<void>;
@@ -88,6 +92,32 @@ export class Organizations {
       id:target,email:info.email,name:info.name,
       temporaryPassword,temporaryPasswordExpiresAt:expiresAt.toISOString(),mustChangePassword:true as const,
     };
+  }
+  async updateManagedAccount(actor:string,target:string,input:{name:string;email?:string}){
+    if(!this.store.updateManagedAccount)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Edición administrativa no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    await this.store.updateManagedAccount(actor,target,input);
+    return {accepted:true};
+  }
+  async deleteManagedAccount(actor:string,target:string){
+    if(!this.store.deleteManagedAccount)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Eliminación administrativa no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    return this.store.deleteManagedAccount(actor,target);
+  }
+  async organizationImpact(actor:string,organization:string){
+    if(!this.store.organizationImpact)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Consulta de impacto no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    return this.store.organizationImpact(actor,organization);
+  }
+  async deleteOrganization(actor:string,organization:string){
+    if(!this.store.deleteOrganization)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Eliminación de organización no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    await this.store.deleteOrganization(actor,organization);
+    return {accepted:true};
   }
   async globalOverview(actor:string) {
     const overview=await this.store.globalOverview(actor);
