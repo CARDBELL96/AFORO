@@ -4,6 +4,7 @@ import { BusinessError, conflict, missing, type Sql, type Transaction } from '..
 export interface StudioSector { id: string; name: string; priceCents: number; capacity: number }
 export interface StudioRecord { id: string; details: Record<string, unknown>; publishedEventId?: string }
 export interface StudioCatalogStore {
+  adminEvents():Promise<{published:number;recent:{organizationId:string;title:string;published:boolean}[]}>;
   eventName(organization:string,id:string):Promise<string|undefined>;
   saveMedia(id:string,organization:string,type:string,content:Buffer):Promise<boolean>;
   media(id:string,organization?:string):Promise<{type:string;content:Buffer}|undefined>;
@@ -23,6 +24,7 @@ export class StudioCatalog {
     private readonly invalidate: () => Promise<void>,
   ) {}
   list(organization: string) { return this.store.list(organization); }
+  adminEvents() { return this.store.adminEvents(); }
   eventName(organization:string,id:string) { return this.store.eventName(organization,id); }
   async uploadMedia(organization:string,type:unknown,encoded:unknown) {
     if (typeof encoded!=='string' || encoded.length>2796204 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))

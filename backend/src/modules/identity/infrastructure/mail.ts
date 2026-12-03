@@ -16,11 +16,20 @@ export function renderMail(purpose: Purpose, secret: string, origin: string) {
 }
 
 export class ResendMail implements IdentityMail {
-  constructor(private key: string, private from: string, private origin: string) {}
+  constructor(private key: string, private from: string, private origin: string, private studioOrigin?:string) {}
   async send(email: string, purpose: Purpose, secret: string) {
+    await this.dispatch(email,renderMail(purpose,secret,this.origin));
+  }
+  async sendInvitation(email:string,token:string){
+    if(!this.studioOrigin)throw new Error('Origen de Studio sin configurar.');
+    const link=this.studioOrigin+'/#invitation='+encodeURIComponent(token);
+    await this.dispatch(email,{subject:'Invitación a AFORO Studio',text:
+      'Te invitaron a colaborar en AFORO. Inicia sesión con este correo verificado para aceptar. El enlace vence en 24 horas.\n\n'+link});
+  }
+  private async dispatch(email:string,content:{subject:string;text:string;html?:string}) {
     const response=await fetch('https://api.resend.com/emails',{
       method:'POST',headers:{Authorization:'Bearer '+this.key,'Content-Type':'application/json'},
-      body:JSON.stringify({from:this.from,to:[email],...renderMail(purpose,secret,this.origin)}),
+      body:JSON.stringify({from:this.from,to:[email],...content}),
       signal:AbortSignal.timeout(5000),
     });
     if (!response.ok) throw new Error('Correo no aceptado por el proveedor.');

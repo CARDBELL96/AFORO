@@ -15,3 +15,11 @@ Compartir el inventario de rutas y las restricciones sintácticas entre el adapt
 ## Preparación de Checkout Pro Sandbox
 
 Primero validar el contrato de liquidación con respuestas de prueba. Después implementar registro de intentos y consulta de órdenes por un puerto secundario. Conectar el webhook a conciliación en Payments y completar comprobación de escenarios vencidos, repetidos y rechazados antes de activar el adaptador. Conservar el modo simulado y las fachadas de Reservations y Tickets.
+
+## Implementación de Checkout Pro Orders Sandbox
+
+- El caso de uso de Payments orquesta la creación y la conciliación mediante puertos. Los adaptadores secundarios consumen Orders y persisten el intento en PostgreSQL mediante la migración aditiva 013.
+- Las rutas bajo `/api/v1/payments/mercado-pago` exponen disponibilidad, inicio, estado y webhook. Inicio y estado se limitan al comprador autenticado. El webhook verifica `x-signature`, `x-request-id` y `data.id`, y luego consulta la orden directamente en Mercado Pago.
+- El mismo intento aporta la referencia externa y la clave de idempotencia. La acreditación utiliza la operación transaccional de Payments y su Outbox existente. La ventana de Checkout es de cinco minutos y requiere al menos 330 segundos de reserva al iniciar.
+- En el portal de Mercado Pago, registrar la URL HTTPS de webhook en modo Prueba y seleccionar **Order (Mercado Pago)**. API Core requiere `MERCADO_PAGO_TEST_ACCESS_TOKEN`, `MERCADO_PAGO_TEST_SELLER_ID`, `MERCADO_PAGO_WEBHOOK_SECRET` y `AFORO_WEB_ORIGIN` cuando se activa la modalidad. Las credenciales se entregan mediante el almacén protegido.
+- Para validar externamente, verificar el vendedor, crear una orden, completar el checkout con los medios oficiales de prueba y confirmar entrega de webhook firmado, acreditación, Wallet, admisión y rechazo del ingreso duplicado. Publicar únicamente tras superar la validación.

@@ -7,6 +7,16 @@ function map(row: Record<string, unknown>): StudioRecord {
 }
 export class PgStudioCatalog implements StudioCatalogStore {
   constructor(private readonly db: Sql) {}
+  async adminEvents(){
+    const [count,list]=await Promise.all([
+      this.db.query('SELECT count(*)::int AS published FROM catalog_studio_events WHERE published_event_id IS NOT NULL'),
+      this.db.query(`SELECT organization_id AS "organizationId",details->>'name' AS title,published_event_id IS NOT NULL AS published
+        FROM catalog_studio_events ORDER BY id LIMIT 100`),
+    ]);
+    return {published:Number(count.rows[0].published),recent:list.rows.map(row=>({
+      organizationId:String(row.organizationId),title:String(row.title),published:Boolean(row.published),
+    }))};
+  }
   async eventName(organization:string,id:string) {
     const {rows:[row]}=await this.db.query(`SELECT details->>'name' AS name FROM catalog_studio_events
       WHERE organization_id=$1 AND id=$2`,[organization,id]);

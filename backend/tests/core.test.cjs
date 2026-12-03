@@ -24,6 +24,7 @@ pg('PostgreSQL real con esquema aislado',()=>{
   beforeAll(async()=>{
     await management.query('CREATE SCHEMA '+schema);
     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+    await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12500),('concert','vip','Preferente',15000)");
     await pool.query("INSERT INTO sector_inventory(event_id,sector_id,capacity) VALUES ('concert','general',5),('concert','vip',5)");

@@ -19,9 +19,12 @@ import { PgOrganizations } from './modules/identity/infrastructure/organizations
 import { StudioCatalog } from './modules/catalog/application/studio';
 import { PgStudioCatalog } from './modules/catalog/infrastructure/studio';
 import { PgGateAssignments } from './modules/access/infrastructure/assignments';
+import { MercadoPagoSandbox, type SandboxGateway } from './modules/payments/application/mercado-pago-sandbox';
+import { PgSandboxOrders } from './modules/payments/infrastructure/mercado-pago-postgres';
 
 export function createCore(pool:Pool, secret:string, operatorKey?:string, cache?:CatalogCachePort & {invalidate?():Promise<void>},
-  accountConfig?: { secret: string; mail: IdentityMail }) {
+  accountConfig?: { secret: string; mail: IdentityMail },
+  mercadoConfig?: {gateway:SandboxGateway;webhookSecret:string}) {
   const tx:Transaction=async run=>{
     const db=await pool.connect();
     try {
@@ -44,12 +47,21 @@ export function createCore(pool:Pool, secret:string, operatorKey?:string, cache?
   const identityRepository=accountConfig && new PgIdentityRepository(pool,tx);
   const accounts=identityRepository && accountConfig && new Accounts(identityRepository,new AccountCrypto(accountConfig.secret),accountConfig.mail);
   const dispatch=(id:string)=>tx(db=>new PgPayments(db).publish(id,order=>tickets(db).issue(order)));
-  const organizations = new Organizations(new PgOrganizations(pool,tx));
+  const mercadoPago=mercadoConfig && {secret:mercadoConfig.webhookSecret,checkout:new MercadoPagoSandbox(
+    tx,db=>new PgSandboxOrders(db),(db,id,buyer)=>reservations.pendingForPayment(db,id,buyer),
+    mercadoConfig.gateway,async attempt=>{
+      const order=await payments.approve(attempt.buyerId,'mercado-pago:'+attempt.attemptId,
+        attempt.reservationId,'card',attempt.attemptId);
+      await dispatch(order.id);
+      return order.id;
+    },
+  )};
+  const organizations = new Organizations(new PgOrganizations(pool,tx),accountConfig?.mail.sendInvitation?.bind(accountConfig.mail));
   const studioStore = new PgStudioCatalog(pool);
   const studio = new StudioCatalog(studioStore,tx,db=>new PgStudioCatalog(db),
     (db,event,sectors)=>new PgReservations(db).initializeCapacity(event,sectors),
     async ()=>{ await cache?.invalidate?.(); });
-  return {identity,accounts,catalog,reservations,access,organizations,studio,gates:new PgGateAssignments(pool),
+  return {identity,accounts,catalog,reservations,access,organizations,studio,mercadoPago,gates:new PgGateAssignments(pool),
     async studioOperations(organization:string,event:string,publicId:string,sector:string,query:string,page:number) {
       const wallet=new PgTicketWallet(pool);
       const gates=new PgGateAssignments(pool);

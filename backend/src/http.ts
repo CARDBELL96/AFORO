@@ -8,6 +8,7 @@ import { identifierPattern, jsonBodyMaxBytes, operatorKeyMaxLength, routeKey, ro
 import { accountRoute, sessionToken } from './modules/identity/infrastructure/http';
 import type { Role } from './modules/identity/application/facade';
 import { studioRoute } from './modules/catalog/infrastructure/studio-http';
+import { validMercadoPagoSignature } from './modules/payments/infrastructure/mercado-pago-order';
 
 const swaggerRoot=require('swagger-ui-dist').getAbsoluteFSPath() as string;
 const invalid=()=>new BusinessError(400,'INVALID_INPUT','Revisa los campos de la solicitud.');
@@ -43,16 +44,20 @@ interface HttpPolicy {
   production?: boolean;
   ready?: () => Promise<void>;
   demoAuth?: boolean;
+  allowUnverifiedBuyers?: boolean;
 }
 type HttpCore = Pick<Core, 'catalog' | 'identity' | 'accounts' | 'reservations' | 'approve' | 'wallet' | 'access'>
-  & Partial<Pick<Core, 'organizations' | 'studio' | 'gates' | 'published' | 'studioMetrics' | 'studioOperations'>>;
+  & Partial<Pick<Core, 'organizations' | 'studio' | 'gates' | 'published' | 'studioMetrics' | 'studioOperations' | 'mercadoPago'>>;
 export function httpServer(core:HttpCore, spec:unknown, policy:HttpPolicy={}) {
   const authorize=async (req:IncomingMessage,role:Role) => {
     const token=sessionToken(req);
     if (token && core.accounts) {
       const profile=await core.accounts.current(token);
+      if (profile.mustChangePassword)
+        throw new BusinessError(403,'PASSWORD_CHANGE_REQUIRED','Debes cambiar tu contraseña temporal antes de continuar.');
       if (profile.role!==role) throw new BusinessError(403,'FORBIDDEN','Permiso insuficiente.');
-      if (!profile.verified) throw new BusinessError(403,'EMAIL_NOT_VERIFIED','Verifica tu correo para continuar.');
+      if (!profile.verified && !(role==='FAN' && policy.allowUnverifiedBuyers===true))
+        throw new BusinessError(403,'EMAIL_NOT_VERIFIED','Verifica tu correo para continuar.');
       return profile.id;
     }
     if (policy.demoAuth===true) return core.identity.authorize(req.headers.authorization,role);
@@ -151,6 +156,32 @@ export function httpServer(core:HttpCore, spec:unknown, policy:HttpPolicy={}) {
           if (route===routeKey('quoteReservation')) return send(res,200,await core.reservations.quote(buyer,input));
           const key=value(req.headers['idempotency-key'],identifierPattern);
           return send(res,200,await core.reservations.hold(buyer,key,input));
+        }
+        case routeKey('getMercadoPagoTest'):
+          return send(res,200,{enabled:Boolean(core.mercadoPago)});
+        case routeKey('startMercadoPagoTest'):
+        case routeKey('checkMercadoPagoTest'): {
+          if(!core.mercadoPago || !core.accounts)throw missing();
+          const buyer=await authorize(req,'FAN');
+          const token=sessionToken(req);
+          if(!token)throw new BusinessError(401,'UNAUTHORIZED','Inicia sesión para continuar.');
+          const data=await body(req);
+          const id=value(data.reservationId,uuidPattern);
+          await core.accounts.limit(route,buyer);
+          const result=route===routeKey('startMercadoPagoTest')
+            ? await core.mercadoPago.checkout.start(id,buyer,(await core.accounts.current(token)).email)
+            : await core.mercadoPago.checkout.status(id,buyer);
+          return send(res,200,result);
+        }
+        case routeKey('receiveMercadoPagoWebhook'): {
+          if(!core.mercadoPago)throw missing();
+          const params=new URL(req.url!,'http://localhost').searchParams;
+          const ids=params.getAll('data.id');
+          if(ids.length!==1 || !validMercadoPagoSignature(core.mercadoPago.secret,ids[0],
+            req.headers['x-request-id'],req.headers['x-signature']))
+            throw new BusinessError(403,'INVALID_WEBHOOK_SIGNATURE','No se pudo autenticar la notificación.');
+          req.resume();
+          return send(res,200,await core.mercadoPago.checkout.notify(ids[0]));
         }
         case routeKey('approveDemoPayment'): {
           const buyer=await authorize(req,'FAN');

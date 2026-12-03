@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { coreRequest } from '../lib/commerce/core-client';
-import type { Profile } from '../lib/identity/session';
+import { canOperateAsBuyer, type Profile } from '../lib/identity/session';
 import { formatLongDate, formatPrice } from '../lib/format';
 import { useStore } from '../lib/store';
 import { accountPath } from '../lib/identity/context';
@@ -10,8 +10,9 @@ interface Entry { orderId:string; eventId:string; sectorId:string; unitCents:num
 export function PurchaseHistory({profile}: {profile:Profile}) {
   const { events } = useStore();
   const [result, setResult] = useState<{ owner:string; entries:Entry[] | null }>();
+  const allowed=canOperateAsBuyer(profile);
   useEffect(()=>{
-    if (!profile.verified || profile.role!=='FAN') return;
+    if (!allowed || profile.role!=='FAN') return;
     let active=true;
     coreRequest<Entry[]>('/tickets/mine').then(entries=>{
       if (active) setResult({owner:profile.id,entries});
@@ -19,9 +20,9 @@ export function PurchaseHistory({profile}: {profile:Profile}) {
       if (active) setResult({owner:profile.id,entries:null});
     });
     return ()=>{ active=false; };
-  },[profile.id,profile.role,profile.verified]);
+  },[profile.id,profile.role,allowed]);
   if (profile.role!=='FAN') return <p>El historial de compras está disponible para cuentas de comprador.</p>;
-  if (!profile.verified) return <Link to={accountPath('verificar','/cuenta/perfil?vista=compras',true)}>Verifica tu correo</Link>;
+  if (!allowed) return <Link to={accountPath('verificar','/cuenta/perfil?vista=compras',true)}>Verifica tu correo</Link>;
   if (result?.owner!==profile.id) return <p role="status">Cargando compras…</p>;
   if (!result.entries) return <p role="alert">No pudimos cargar tus compras. Vuelve a intentarlo al recargar.</p>;
   const orders = new Map<string, Entry[]>();

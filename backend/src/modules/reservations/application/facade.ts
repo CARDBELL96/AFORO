@@ -28,6 +28,13 @@ export interface IReservationsModuleFacade {
 }
 export class Reservations implements IReservationsModuleFacade {
   constructor(private tx: Transaction, private repository: (db:Sql)=>ReservationPort, private catalog: (db:Sql)=>SectorLookup) {}
+  async pendingForPayment(db:Sql,id:string,buyer:string) {
+    const reservation=await this.repository(db).find(id);
+    if(!reservation || reservation.buyerId!==buyer)throw missing();
+    if(reservation.status!=='PENDING_PAYMENT' || reservation.expiresAt.getTime()<=Date.now())
+      throw conflict('RESERVATION_UNAVAILABLE','La reserva ya no permite iniciar un pago.');
+    return reservation;
+  }
   async quote(buyer: string, input: HoldInput) {
     assertQuantity(input.quantity);
     return this.tx(async db => {

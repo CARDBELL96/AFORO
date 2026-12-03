@@ -8,16 +8,19 @@ export interface PaymentPort {
   lock(buyer:string,key:string,reservationId:string):Promise<void>;
   previous(buyer:string,key:string,reservationId:string):Promise<PaidOrder[]>;
   record(order:PaidOrder,key:string):Promise<void>;
+  sandboxAttempt?(reservationId:string):Promise<string|undefined>;
 }
 export interface IPaymentsModuleFacade {
   approve(buyer:string, key:string, reservationId:string, method:Method):Promise<PaidOrder>;
 }
 export class Payments implements IPaymentsModuleFacade {
   constructor(private tx:Transaction,private repository:(db:Sql)=>PaymentPort,private reservations:IReservationsModuleFacade) {}
-  async approve(buyer:string,key:string,reservationId:string,method:Method) {
+  async approve(buyer:string,key:string,reservationId:string,method:Method,sandboxAttempt?:string) {
     const result=await this.tx(async db=>{
       const repo=this.repository(db);
       await repo.lock(buyer,key,reservationId);
+      if(await repo.sandboxAttempt?.(reservationId)!==sandboxAttempt)
+        throw conflict('PAYMENT_CHANNEL_LOCKED','Esta reserva pertenece a otro canal de pago.');
       const previous=await repo.previous(buyer,key,reservationId);
       if (previous.length) {
         const [old]=previous;

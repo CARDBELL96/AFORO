@@ -58,7 +58,8 @@ export async function studioRoute(
   if (!accounts || !organizations || !studio)
     throw new BusinessError(503,'STUDIO_UNAVAILABLE','Studio no está habilitado.');
   const account = await accounts.current(token);
-  if (!account.verified) throw new BusinessError(403,'EMAIL_NOT_VERIFIED','Verifica tu correo para continuar.');
+  if (!account.verified && !account.administrativelyActivated) throw new BusinessError(403,'EMAIL_NOT_VERIFIED','Verifica tu correo para continuar.');
+  if (account.mustChangePassword) throw new BusinessError(403,'PASSWORD_CHANGE_REQUIRED','Debes cambiar tu contraseña temporal antes de continuar.');
   if (inAccess && gates) {
     const route = path!.slice('/api/v1/gate/'.length);
     if (method === 'GET' && route === 'assignments') {
@@ -75,18 +76,78 @@ export async function studioRoute(
     const scope = await gates.scope(account.id,uuid(data.assignmentId));
     await organizations.require(scope.organizationId,account.id,'GATE_OPERATOR');
     if (route === 'history') return {status:200,data:await gates.history(scope.id)};
-    if (typeof data.token !== 'string' || !ticketTokenPattern.test(data.token)) throw bad();
+    if (typeof data.token !== 'string' || !ticketTokenPattern.test(data.token))
+      throw new BusinessError(422,'INVALID_TICKET','Este código no corresponde a una entrada válida de AFORO.');
     return {status:200,data:await core.access.scan(data.token,uuid(data.attemptId),scope)};
   }
   const resource = path!.slice(prefix.length);
+  if(method==='GET' && resource==='admin/overview'){
+    const identity=await organizations.globalOverview(account.id);
+    return {status:200,data:{...identity,events:await studio.adminEvents()}};
+  }
   if (method === 'GET' && resource === 'organizations')
     return { status:200, data:await organizations.list(account.id) };
   if (method !== 'POST') throw missing();
   const input = await body();
+  if(resource==='admin/action'){
+    const action=input.action;
+    if(action!=='createOrganization' && action!=='suspendOrganization' && action!=='resumeOrganization' && action!=='renameOrganization' &&
+      action!=='suspendAccount' && action!=='resumeAccount' && action!=='addOwner' && action!=='removeOwner' &&
+      action!=='grantAdmin' && action!=='revokeAdmin' && action!=='revokeSessions')throw bad();
+    const target=uuid(input.target);
+    const organization=action==='addOwner'||action==='removeOwner'?uuid(input.organizationId):undefined;
+    const name=action==='renameOrganization'||action==='createOrganization'?label(input.name):undefined;
+    return {status:200,data:await organizations.administer(account.id,{action,target,organization,name})};
+  }
+  if(resource==='admin/accounts/create'){
+    const email=label(input.email).toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (input.role!=='ORGANIZER'&&input.role!=='GATE_OPERATOR'))throw bad();
+    await accounts.limit('createManagedAccount',account.id);
+    const activateAdministratively=input.activateAdministratively!==false && input.activateAdministratively!=='false';
+    return {status:201,data:await organizations.createManagedAccount(
+      account.id,
+      {organizationId:uuid(input.organizationId),name:label(input.name),email,role:input.role,activateAdministratively},
+      raw=>accounts.hashPassword(raw),
+    )};
+  }
+  if(resource==='admin/accounts/reset-password'){
+    await accounts.limit('resetTemporaryPassword',account.id);
+    return {status:200,data:await organizations.resetTemporaryPassword(
+      account.id,
+      uuid(input.target),
+      raw=>accounts.hashPassword(raw),
+    )};
+  }
+  if(resource==='admin/invitations'){
+    const email=label(input.email).toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (input.role!=='ORGANIZER'&&input.role!=='GATE_OPERATOR'))throw bad();
+    await accounts.limit('globalInvitation',account.id);
+    return {status:201,data:await organizations.invite(uuid(input.organizationId),account.id,email,label(input.name),input.role,true)};
+  }
+  if(resource==='team/invitations/accept') {
+    if(typeof input.token!=='string' || !/^[A-Za-z0-9_-]{43}$/.test(input.token))throw bad();
+    await accounts.limit('acceptInvitation',account.id);
+    return {status:200,data:await organizations.acceptInvitation(input.token,account.id,account.email)};
+  }
   if (resource === 'organizations')
     return { status:201, data:await organizations.create(account.id,label(input.name)) };
   const org = uuid(input.organizationId);
   await organizations.require(org,account.id,'ORGANIZER');
+  if(resource==='team/invitations') return {status:200,data:await organizations.invitations(org,account.id)};
+  if(resource==='team/invitations/create') {
+    const email=label(input.email).toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (input.role!=='ORGANIZER'&&input.role!=='GATE_OPERATOR'))throw bad();
+    await accounts.limit('createInvitation',account.id);
+    return {status:201,data:await organizations.invite(org,account.id,email,label(input.name),input.role)};
+  }
+  if(resource==='team/invitations/cancel')
+    return {status:200,data:await organizations.cancelInvitation(org,uuid(input.invitationId),account.id)};
+  if(resource==='team/invitations/renew'){
+    await accounts.limit('renewInvitation',account.id);
+    return {status:201,data:await organizations.renewInvitation(org,uuid(input.invitationId),account.id)};
+  }
+  if(resource==='assignments/list' && gates) return {status:200,data:await gates.organizationAssignments(org)};
+  if(resource==='assignments/revoke' && gates) return {status:200,data:await gates.revoke(org,uuid(input.assignmentId),account.id)};
   if(resource==='settings') {
     if(input.settings===undefined) return {status:200,data:await organizations.settings(org,account.id)};
     const settings=record(input.settings);

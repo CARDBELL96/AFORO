@@ -64,6 +64,7 @@ integration('PostgreSQL autoriza con precio vigente y mantiene la compra con Red
   try {
     await admin.query('CREATE SCHEMA '+id);
     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+    await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
     await pool.query("INSERT INTO catalog_events VALUES ('test','test','Evento')");
     await pool.query("INSERT INTO catalog_sectors VALUES ('test','general','General',100)");
     await pool.query("INSERT INTO sector_inventory(event_id,sector_id,capacity) VALUES ('test','general',1)");

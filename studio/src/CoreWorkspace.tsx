@@ -1,20 +1,22 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Building2, ScanLine, ShieldCheck } from 'lucide-react';
 import App from './App';
-import { api, loadWorkspace, StudioOrganization, type Organization } from './core';
+import { api, CoreRequestError, loadWorkspace, StudioOrganization, type Organization } from './core';
+import AdminOverview, {type GlobalOverview} from './pages/AdminOverview';
 import './workspace.css';
 
-type Mode = 'login' | 'register' | 'verify' | 'forgot';
+type Mode = 'login' | 'register' | 'verify' | 'forgot' | 'changePassword';
 type Workspace = Awaited<ReturnType<typeof loadWorkspace>>;
-type Profile = { email: string; verified: boolean; name: string; phone?: string; avatar?: string };
+type Profile = { email: string; verified: boolean; administrativelyActivated?: boolean; mustChangePassword?: boolean; name: string; phone?: string; avatar?: string };
 type Member = { id:string; name:string; email:string; role:'ORGANIZER'|'GATE_OPERATOR'; suspended:boolean; revoked:boolean };
 const memberStatus=(member:Member)=>member.revoked?'Revocado':member.suspended?'Suspendido':'Activo';
 
 const titles: Record<Mode, string> = {
-  login: 'Inicia sesión', register: 'Crea tu cuenta', verify: 'Verifica tu correo', forgot: 'Recupera tu acceso',
+  login: 'Inicia sesión', register: 'Crea tu cuenta', verify: 'Verifica tu correo', forgot: 'Recupera tu acceso', changePassword: 'Cambia tu contraseña temporal',
 };
 
 export default function CoreWorkspace() {
+  const [invite,setInvite]=useState(()=>new URLSearchParams(location.hash.slice(1)).get('invitation')??'');
   const [organizations, setOrganizations] = useState<Organization[]>();
   const [selected, setSelected] = useState<Organization>();
   const [workspace, setWorkspace] = useState<Workspace>();
@@ -25,19 +27,43 @@ export default function CoreWorkspace() {
   const [eventId, setEventId] = useState('');
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
+  const [accountName, setAccountName] = useState('');
   const [profile, setProfile] = useState<Profile>();
   const [accountAvatar, setAccountAvatar] = useState<string>();
   const [organizationQuery, setOrganizationQuery] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
-  const refresh = async () => setOrganizations((await api<Organization[]>('/studio/organizations')).filter(org => org.role === 'ORGANIZER'));
+  const [admin,setAdmin]=useState<GlobalOverview>();
+  const [adminView,setAdminView]=useState(true);
+  const refresh = async () => {
+    try{
+      setAdmin(await api<GlobalOverview>('/studio/admin/overview'));
+      setAdminView(true);
+      setOrganizations([]);
+    }catch(reason){
+      if(reason instanceof CoreRequestError&&reason.status===401){
+        leave();
+        setAdmin(undefined);
+        setOrganizations(undefined);
+        setProfile(undefined);
+        switchMode('login');
+        return;
+      }
+      if(!(reason instanceof CoreRequestError)||reason.status!==403)throw reason;
+      setAdmin(undefined);
+      setOrganizations((await api<Organization[]>('/studio/organizations')).filter(org=>org.role==='ORGANIZER'));
+    }
+  };
 
   useEffect(() => {
+    if(invite)history.replaceState(null,'',location.pathname+location.search);
     void api<Profile>('/identity/profile').then(profile => {
       setEmail(profile.email);
+      setAccountName(profile.name);
       setAccountAvatar(profile.avatar);
-      if (profile.verified) return refresh();
+      if (profile.mustChangePassword) { setMode('changePassword'); return; }
+      if (profile.verified || profile.administrativelyActivated) return refresh();
       setMode('verify');
     }).catch(() => undefined);
   }, []);
@@ -71,14 +97,28 @@ export default function CoreWorkspace() {
     } else if (mode === 'forgot') {
       await api('/identity/forgot-password', input);
       setNotice('Si la cuenta está verificada, recibirás un enlace para cambiar la contraseña.');
+    } else if (mode === 'changePassword') {
+      const currentPassword = String(input.currentPassword ?? '');
+      const password = String(input.password ?? '');
+      await api('/identity/change-password', { currentPassword, password });
+      const next = await api<Profile>('/identity/login', { email, password });
+      setEmail(next.email);
+      setAccountName(next.name);
+      setAccountAvatar(next.avatar);
+      if (next.verified || next.administrativelyActivated) await refresh();
+      else switchMode('verify');
     } else if (mode === 'verify') {
       await api('/identity/verify-email', {...input, email});
       await refresh();
     } else {
       const profile = await api<Profile>('/identity/login', input);
       setEmail(profile.email);
+      setAccountName(profile.name);
       setAccountAvatar(profile.avatar);
-      if (profile.verified) await refresh();
+      if (profile.mustChangePassword) {
+        switchMode('changePassword');
+        setNotice('Por seguridad, define una contraseña personal (mínimo 12 caracteres) antes de acceder.');
+      } else if (profile.verified || profile.administrativelyActivated) await refresh();
       else switchMode('verify');
     }
   }
@@ -101,28 +141,36 @@ export default function CoreWorkspace() {
     setMembers(await api<Member[]>('/studio/team',{organizationId:org.id}));
   }
   async function openTeam(org: Organization) {
-    await refreshMembers(org);
+    location.hash = 'operaciones/equipo';
     await open(org);
-    setTeam(true);
   }
 
-  async function signOut() {
+  async function signOut(message = 'Sesión cerrada correctamente.') {
     await api('/identity/logout', {});
     leave();
     setOrganizations(undefined);
+    setAdmin(undefined);
     setProfile(undefined);
     setAccountAvatar(undefined);
+    setAccountName('');
     setEmail('');
     setOrganizationQuery('');
     switchMode('login');
+    setNotice(message);
   }
 
+  if(admin&&adminView)return <AdminOverview data={admin} name={accountName} busy={loading} error={error}
+    refresh={()=>void run(refresh)} exit={()=>void run(()=>signOut())}
+    profile={()=>void run(async()=>{setProfile(await api<Profile>('/identity/profile'));setAdminView(false);})}/>;
   if (selected && workspace && !team) return <StudioOrganization.Provider value={selected}>
     <App key={selected.id} organizationCore={selected} initialWorkspace={workspace} leaveWorkspace={leave}
-      openTeam={() => void run(() => openTeam(selected))}
+      openTeam={() => { location.hash = 'operaciones/equipo'; }}
       openProfile={() => {leave();void run(async () => setProfile(await api<Profile>('/identity/profile')));}}
+      accountName={accountName}
+      accountEmail={email}
       accountAvatar={accountAvatar}
-      signOut={() => {leave();void run(signOut);}} />
+      switchAccount={() => {leave();void run(() => signOut('Inicia sesión con otra cuenta.'));}}
+      signOut={() => {leave();void run(() => signOut('Sesión cerrada correctamente.'));}} />
   </StudioOrganization.Provider>;
 
   const published = workspace?.events.filter(event => event.publishedEventId) ?? [];
@@ -191,6 +239,13 @@ export default function CoreWorkspace() {
         </form> : <p>Publica un evento con sectores para asignar un puesto.</p>}
       </> : organizations ? <>
         <h2>Organizaciones</h2>
+        {admin&&<button className="secondary" onClick={()=>setAdminView(true)}>Volver a Administrador Plus</button>}
+        {invite&&<button className="primary" disabled={loading} onClick={()=>void run(async()=>{
+          await api('/studio/team/invitations/accept',{token:invite});
+          setInvite('');
+          await refresh();
+          setNotice('Invitación aceptada. Si recibiste un rol de operador, inicia sesión en AFORO Access.');
+        })}>Aceptar invitación</button>}
         <button className="secondary" disabled={loading} onClick={() => void run(async () => {
           setProfile(profile ? undefined : await api<Profile>('/identity/profile'));
         })}>{profile ? 'Cerrar perfil' : 'Mi perfil'}</button>
@@ -245,13 +300,20 @@ export default function CoreWorkspace() {
           <label>Nombre de organización<input name="name" required maxLength={120} /></label>
           <button className="primary" disabled={loading}>Crear organización</button>
         </form>
-        <button className="secondary" disabled={loading} onClick={() => void run(signOut)}>Cambiar cuenta o cerrar sesión</button>
+        <div className="studio-session-actions">
+          <button type="button" className="secondary" disabled={loading} onClick={() => void run(() => signOut('Inicia sesión con otra cuenta.'))}>Cambiar cuenta</button>
+          <button type="button" className="danger-button" disabled={loading} onClick={() => void run(() => signOut('Sesión cerrada correctamente.'))}>Cerrar sesión</button>
+        </div>
       </> : <>
         <h2>{titles[mode]}</h2>
         <form onSubmit={event => submit(event, authenticate)}>
           {mode === 'register' && <label>Nombre<input name="name" required maxLength={100} autoComplete="name" /></label>}
           {mode === 'verify' ? <><p>Introduce el código enviado a {email}.</p>
             <label>Código<input name="code" required pattern="[0-9]{6}" autoComplete="one-time-code" inputMode="numeric" /></label>
+          </> : mode === 'changePassword' ? <>
+            <p>Tu cuenta ({email}) tiene una contraseña temporal. Cámbiala ahora para habilitar el acceso.</p>
+            <label>Contraseña temporal actual<input name="currentPassword" type="password" required autoComplete="current-password" /></label>
+            <label>Nueva contraseña (mínimo 12 caracteres)<input name="password" type="password" required minLength={12} autoComplete="new-password" /></label>
           </> : <label>Correo<input name="email" type="email" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="username" /></label>}
           {(mode === 'login' || mode === 'register') && <label>Contraseña<input name="password" type="password" required minLength={mode === 'register' ? 12 : undefined}
             autoComplete={mode === 'register' ? 'new-password' : 'current-password'} /></label>}

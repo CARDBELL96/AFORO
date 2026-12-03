@@ -1,9 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import { navigate, useRoute } from '../../router';
-import { coreRequest, identityEnabled } from '../commerce/core-client';
+import { coreRequest, identityEnabled, unverifiedBuyerMode } from '../commerce/core-client';
 import { accountPath, type AccountScreen } from './context';
 
 export interface Profile { id: string; name: string; email: string; role: string; verified: boolean }
+export function canOperateAsBuyer(profile: Profile | null | undefined, allowUnverified = unverifiedBuyerMode): boolean {
+  return Boolean(profile && (profile.verified || (allowUnverified && profile.role === 'FAN')));
+}
 export type PromptScreen = Extract<AccountScreen, 'ingresar' | 'registro' | 'verificar' | 'recuperar'>;
 interface Prompt { id: number; screen: PromptScreen; verified: boolean; location: string }
 interface Auth {
@@ -70,7 +73,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
   }, [setProfile,start]);
   const openAccount = useCallback((screen: PromptScreen) => start(screen), [start]);
   const requireAccount = useCallback((resume?: () => void, verified = false, screen: PromptScreen = 'ingresar') => {
-    if (!identityEnabled || (profile && (!verified || profile.verified))) return true;
+    if (!identityEnabled || (profile && (!verified || canOperateAsBuyer(profile)))) return true;
     start(profile ? 'verificar' : screen, verified, resume);
     return false;
   }, [profile, start]);
@@ -78,7 +81,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     const operation = pending.current;
     if (!operation || operation.prompt.id !== id || operation.prompt.location !== currentLocation()) return;
     setProfile(user);
-    if (operation.prompt.verified && !user.verified) {
+    if (operation.prompt.verified && !canOperateAsBuyer(user)) {
       operation.prompt = { ...operation.prompt, screen:'verificar' };
       setPrompt(operation.prompt);
       return;
@@ -88,7 +91,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
   }, [closeAccount, setProfile]);
   const complete = useCallback((user: Profile, returnTo?: string, verified = false) => {
     setProfile(user);
-    if (verified && !user.verified) {
+    if (verified && !canOperateAsBuyer(user)) {
       navigate(accountPath('verificar', returnTo, true), { replace:true });
       return;
     }

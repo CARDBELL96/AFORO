@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
-import { cameraConstraints, createScanSession, parseScanOutcome } from '../src/scan-session.ts';
+import { cameraConstraints, classifyScanError, createScanSession, looksLikeAforoToken, parseScanOutcome } from '../src/scan-session.ts';
 
 const require = createRequire(new URL('../../frontend/package.json',import.meta.url));
 test('un fallo de red conserva el intento y bloquea otro boleto o puerta',()=>{
@@ -46,4 +46,18 @@ test('el decodificador de software lee un QR generado para el ensayo',()=>{
       image.fill(0,(y*width+x)*4,(y*width+x)*4+3);
   }
   assert.equal(decode(image,width,width)?.data,'aforo.fixture.not-a-ticket');
+});
+
+
+test('rechaza QR de Yape/Plin, URLs y texto arbitrario y clasifica alertas diferenciadas',()=>{
+  assert.equal(looksLikeAforoToken('00020101021139320010pe.yape.qr0114+519999999995204599953036045802PE5904YAPE6004LIMA6304ABCD'),false);
+  assert.equal(looksLikeAforoToken('https://example.com/phishing?ticket=123'),false);
+  assert.equal(looksLikeAforoToken('hola mundo texto libre'),false);
+  assert.equal(looksLikeAforoToken('eyJ0aWQiOiIxMjM0NTY3OCIsImVpZCI6ImV2LTEifQ.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'),true);
+
+  assert.equal(classifyScanError('INVALID_TICKET',true).title,'QR NO VÁLIDO');
+  assert.equal(classifyScanError('OTHER_EVENT',true).title,'EVENTO INCORRECTO');
+  assert.equal(classifyScanError('SECTOR_FORBIDDEN',true).title,'SECTOR O PUERTA INCORRECTOS');
+  assert.equal(classifyScanError('TICKET_REVOKED',true).title,'ENTRADA CANCELADA');
+  assert.equal(classifyScanError(undefined,false).title,'SIN CONEXIÓN');
 });

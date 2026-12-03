@@ -1,8 +1,8 @@
 import { BusinessError } from '../../../shared';
 import type { Role } from './facade';
 
-export interface Profile { id: string; email: string; name: string; role: Role; verified: boolean; phone?: string; avatar?: string }
-export interface Account extends Profile { passwordHash: string }
+export interface Profile { id: string; email: string; name: string; role: Role; verified: boolean; administrativelyActivated?: boolean; mustChangePassword?: boolean; phone?: string; avatar?: string }
+export interface Account extends Profile { passwordHash: string; temporaryPasswordExpiresAt?: Date }
 export type Purpose = 'verify' | 'reset';
 export interface Challenge { digest: string; issuedAt: Date; expiresAt: Date; attempts: number }
 export interface IdentityStore {
@@ -36,12 +36,18 @@ export interface IdentityCrypto {
 }
 export interface IdentityMail {
   send(email: string, purpose: Purpose, secret: string): Promise<void>;
+  sendInvitation?(email:string,token:string):Promise<void>;
 }
 
 const receipt = { accepted: true } as const;
 export const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const nowPlus = (seconds: number) => new Date(Date.now() + seconds * 1000);
-const profile = ({ id, email, name, verified, role, phone, avatar }: Account): Profile => ({ id, email, name, verified, role, phone, avatar });
+const profile = ({ id, email, name, verified, role, administrativelyActivated, mustChangePassword, phone, avatar }: Account): Profile => ({
+  id, email, name, verified, role,
+  ...(administrativelyActivated ? { administrativelyActivated: true } : {}),
+  ...(mustChangePassword ? { mustChangePassword: true } : {}),
+  phone, avatar,
+});
 const unauthorized = () => new BusinessError(401, 'UNAUTHORIZED', 'Inicia sesión para continuar.');
 const invalidCode = () => new BusinessError(400, 'INVALID_CHALLENGE', 'El código o enlace es inválido o venció.');
 
@@ -73,12 +79,18 @@ export class Accounts {
     const user = await this.repo.transaction(store => store.byEmail(email));
     const valid = await this.crypto.check(password, user?.passwordHash);
     if (!user || !valid) throw new BusinessError(401, 'INVALID_CREDENTIALS', 'Correo o contraseña incorrectos.');
+    if (user.mustChangePassword && user.temporaryPasswordExpiresAt && user.temporaryPasswordExpiresAt.getTime() <= Date.now())
+      throw new BusinessError(401, 'TEMPORARY_PASSWORD_EXPIRED', 'La contraseña temporal venció. Solicita una nueva al administrador.');
     return this.repo.transaction(async store => {
       const current = await store.lockUser(user.id);
       if (!current || current.passwordHash !== user.passwordHash) throw unauthorized();
       await store.audit(current.id, 'login');
       return this.issue(store, current);
     });
+  }
+
+  hashPassword(password: string) {
+    return this.crypto.hash(password);
   }
 
   async current(token: string) {

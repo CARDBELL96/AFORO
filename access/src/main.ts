@@ -1,5 +1,5 @@
 import './style.css';
-import { cameraConstraints, createScanSession, parseScanOutcome, type ScanOutcome } from './scan-session';
+import { cameraConstraints, classifyScanError, createScanSession, looksLikeAforoToken, parseScanOutcome, type ScanAlert, type ScanOutcome } from './scan-session';
 
 interface Assignment {id:string;gate:string;eventId:string;eventName?:string;sectorId:string}
 interface PublishedEvent {id:string;title:string;startsOn:string;venue?:{name?:string;city?:string};images?:{cover?:string;banner?:string};sectors?:{id:string;name:string}[]}
@@ -21,6 +21,10 @@ app.innerHTML=`<header class="masthead"><div class="brand">AFORO <span>ACCESS</s
 <button type="button" id="recovery-open" class="subtle">Olvidé mi contraseña</button></form>
 <form id="recovery" hidden><h1>Recupera tu acceso</h1><label>Correo<input name="email" type="email" required autocomplete="email"></label>
 <button>Enviar enlace</button><button type="button" id="recovery-close" class="subtle">Volver</button></form>
+<form id="force-password" hidden><h1>Cambia tu contraseña temporal</h1><p>Tu cuenta tiene una contraseña temporal. Define una nueva contraseña personal (mínimo 12 caracteres) para operar AFORO Access.</p>
+<label>Contraseña temporal actual<input name="currentPassword" type="password" required autocomplete="current-password"></label>
+<label>Nueva contraseña<input name="password" type="password" required minlength="12" autocomplete="new-password"></label>
+<button>Guardar nueva contraseña</button></form>
 <output id="message" aria-live="polite"><span id="message-icon" aria-hidden="true"></span><span id="message-text"></span></output></div></div>
 <section id="gate" hidden aria-label="Puesto de acceso"><div class="gate-heading"><h1>Control de ingreso</h1></div>
 <nav class="tabs" aria-label="Puesto"><button data-tab="scan" aria-pressed="true">${scanIcon} Escanear</button><button data-tab="history" aria-pressed="false">${historyIcon} Historial</button><button data-tab="profile" aria-pressed="false">${profileIcon} Perfil</button></nav>
@@ -55,7 +59,7 @@ let published:PublishedEvent[]=[];
 let coreState='pending';
 const message=el<HTMLOutputElement>('message');
 const tokenField=scan.elements.namedItem('token') as HTMLInputElement;
-type Profile={name:string;email:string;phone?:string;avatar?:string};
+type Profile={name:string;email:string;phone?:string;avatar?:string;mustChangePassword?:boolean;verified?:boolean;administrativelyActivated?:boolean};
 function showAvatar(value?:string){
   const photo=el<HTMLImageElement>('profile-avatar');
   const badge=el<HTMLImageElement>('account-avatar');
@@ -90,11 +94,33 @@ async function api<T>(path:string,data?:unknown) {
     throw error;
   }
 }
+let lastCameraCode='';
+let lastCameraAt=0;
 function announce(text:string,error=false){
-  el('message-icon').textContent=error?'⚠':text.includes('ingreso confirmado')?'✓':'ⓘ';
+  el('message-icon').textContent=error?'✕':text.includes('ACCESO AUTORIZADO')?'✓':'ⓘ';
   el('message-text').textContent=text;
   message.dataset.error=String(error);
-  message.dataset.kind=error?'error':text.includes('ingreso confirmado')?'success':'info';
+  message.dataset.kind=error?'error':text.includes('ACCESO AUTORIZADO')?'success':'info';
+  message.dataset.active='true';
+}
+function announceAlert(alert:ScanAlert){
+  const text=el('message-text');
+  text.replaceChildren();
+  const title=document.createElement('strong');
+  title.textContent=alert.title;
+  const detail=document.createElement('span');
+  detail.textContent=' · '+alert.detail;
+  text.append(title,detail);
+  if(alert.meta){
+    const meta=document.createElement('small');
+    meta.style.display='block';
+    meta.style.marginTop='0.25rem';
+    meta.textContent=alert.meta;
+    text.append(meta);
+  }
+  el('message-icon').textContent=alert.kind==='success'?'✓':alert.kind==='error'?'✕':'ⓘ';
+  message.dataset.error=String(alert.kind==='error');
+  message.dataset.kind=alert.kind;
   message.dataset.active='true';
 }
 function report(error:unknown){announce(error instanceof RequestError?error.message:'Sin confirmación de API Core. Comprueba la conexión.',true);}
@@ -105,15 +131,20 @@ function enableAudio(){
 }
 function playOutcome(admitted:boolean){
   if(feedback?.state!=='running')return;
-  const tone=feedback.createOscillator();
-  const volume=feedback.createGain();
   const now=feedback.currentTime;
-  tone.frequency.value=admitted?720:250;
-  volume.gain.setValueAtTime(.075,now);
-  volume.gain.exponentialRampToValueAtTime(.001,now+.18);
-  tone.connect(volume).connect(feedback.destination);
-  tone.start(now);
-  tone.stop(now+.18);
+  const tones=admitted?[660,880]:[320,200];
+  tones.forEach((freq,idx)=>{
+    const start=now+idx*0.12;
+    const tone=feedback!.createOscillator();
+    const volume=feedback!.createGain();
+    tone.type=admitted?'sine':'triangle';
+    tone.frequency.value=freq;
+    volume.gain.setValueAtTime(.085,start);
+    volume.gain.exponentialRampToValueAtTime(.001,start+.13);
+    tone.connect(volume).connect(feedback!.destination);
+    tone.start(start);
+    tone.stop(start+.13);
+  });
 }
 function network(){
   el('network').textContent=!navigator.onLine?'Sin red':coreState==='reachable'?'API Core conectado':coreState==='unavailable'?'API Core no disponible':'Comprobando API Core';
@@ -162,7 +193,19 @@ function finishSelection(){
 el<HTMLImageElement>('event-photo').onload=()=>{el('event-photo').hidden=false;};
 el<HTMLImageElement>('event-photo').onerror=()=>{el('event-photo').hidden=true;};
 async function assignments(){
-  const [rows,profile]=await Promise.all([api<Assignment[]>('/gate/assignments'),api<Profile>('/identity/profile')]);
+  const profile=await api<Profile>('/identity/profile');
+  if(profile.mustChangePassword){
+    login.hidden=true;
+    el('recovery').hidden=true;
+    el('force-password').hidden=false;
+    el('auth-shell').hidden=false;
+    gate.hidden=true;
+    el('force-password').after(message);
+    announce('Debes cambiar tu contraseña temporal antes de continuar.');
+    return;
+  }
+  const rows=await api<Assignment[]>('/gate/assignments');
+  el('force-password').hidden=true;
   showAvatar(profile.avatar);
   el('account-name').textContent=profile.name;
   el('account-initial').textContent=profile.name.trim().charAt(0).toUpperCase() || 'A';
@@ -213,10 +256,24 @@ async function history(){
   }
 }
 async function validate(token:string){
-  if(busy || !assignment.value || !token)return;
-  if(!navigator.onLine){announce('Sin conexión. El ingreso no está confirmado.',true);return;}
+  const trimmed=token.trim();
+  if(busy || !assignment.value || !trimmed)return;
+  if(!navigator.onLine){
+    announceAlert(classifyScanError(undefined,false));
+    navigator.vibrate?.([120,60,120]);
+    playOutcome(false);
+    return;
+  }
+  if(!looksLikeAforoToken(trimmed)){
+    // Rechazo inmediato de QR ajenos (Yape/Plin, URLs, texto libre) sin abrir enlaces ni almacenar contenido ajeno
+    announceAlert(classifyScanError('INVALID_TICKET',true));
+    navigator.vibrate?.([120,60,120]);
+    playOutcome(false);
+    tokenField.value='';
+    return;
+  }
   const id=assignment.value;
-  const pending=scans.begin(id,token);
+  const pending=scans.begin(id,trimmed);
   if(!pending){
     announce('Reintenta primero el código pendiente para confirmar el resultado.',true);return;
   }
@@ -224,18 +281,41 @@ async function validate(token:string){
   assignment.disabled=true;
   events.disabled=true;
   updateControls();
-  announce('Consultando API Core…');
+  announce('Verificando entrada con API Core…');
   try {
     const result=parseScanOutcome(await api<unknown>('/gate/scan',pending));
     scans.finish();
-    announce(result.admitted?'Entrada válida · ingreso confirmado':'Entrada previamente utilizada',!result.admitted);
+    const selectedAssignment=assignedRows.find(row=>row.id===id);
+    const eventTitle=el('event-heading').textContent||'Evento';
+    const sectorGate=assignment.selectedOptions[0]?.text||selectedAssignment?.gate||'';
+    if(result.admitted){
+      const time=new Date(result.admittedAt??Date.now()).toLocaleTimeString('es-PE');
+      announceAlert({
+        kind:'success',
+        title:'ACCESO AUTORIZADO',
+        detail:'Entrada canjeada correctamente.',
+        meta:`${eventTitle} · ${sectorGate} · ${time}`,
+      });
+    }else{
+      const firstTime=result.firstAdmittedAt?new Date(result.firstAdmittedAt).toLocaleString('es-PE'):'';
+      const metaParts=[firstTime?`Primer ingreso: ${firstTime}`:'',result.firstGate?`Puerta: ${result.firstGate}`:''].filter(Boolean);
+      announceAlert({
+        kind:'error',
+        title:'ACCESO DENEGADO',
+        detail:'Esta entrada ya fue canjeada.',
+        meta:metaParts.join(' · ')||undefined,
+      });
+    }
     navigator.vibrate?.(result.admitted?90:[120,60,120]);
     playOutcome(result.admitted);
     tokenField.value='';
     void history().catch(()=>undefined);
   }catch(error){
-    scans.failure(error instanceof RequestError?error.code:undefined);
-    report(error);
+    const code=error instanceof RequestError?error.code:undefined;
+    scans.failure(code);
+    announceAlert(classifyScanError(code,navigator.onLine));
+    navigator.vibrate?.([120,60,120]);
+    playOutcome(false);
   }finally{busy=false;assignment.disabled=false;events.disabled=false;updateControls();}
 }
 function stop(){
@@ -288,7 +368,15 @@ async function camera(){
       try{
         const code=await decodeFrame();
         if(current!==generation)return;
-        if(code){stop();tokenField.value=code;await validate(code);return;}
+        if(code){
+          const now=Date.now();
+          if(code===lastCameraCode && now-lastCameraAt<3500){
+            window.setTimeout(()=>void frame(),250);
+            return;
+          }
+          lastCameraCode=code;lastCameraAt=now;
+          stop();tokenField.value=code;await validate(code);return;
+        }
         window.setTimeout(()=>void frame(),100);
       }catch{stop();announce('No se pudo leer con la cámara. Puedes introducir el código.',true);}
     };
@@ -323,6 +411,19 @@ el('recovery-close').onclick=()=>{
   login.after(message);
   delete message.dataset.active;
   el('recovery-open').focus();
+};
+el<HTMLFormElement>('force-password').onsubmit=event=>{
+  event.preventDefault();
+  const form=event.currentTarget as HTMLFormElement;
+  const button=form.querySelector('button')!;
+  button.disabled=true;
+  void api('/identity/change-password',Object.fromEntries(new FormData(form))).then(()=>{
+    form.reset();
+    form.hidden=true;
+    login.hidden=false;
+    login.after(message);
+    announce('Contraseña actualizada. Inicia sesión con tu nueva contraseña.');
+  }).catch(report).finally(()=>{button.disabled=false;});
 };
 recovery.onsubmit=event=>{
   event.preventDefault();

@@ -15,6 +15,12 @@ export async function migrate(pool:Pool, schemaPath=resolve(__dirname,'../../sch
     ['006-identity-avatar', resolve(__dirname,'../../migrations/006-identity-avatar.sql')],
     ['007-organization-revocation', resolve(__dirname,'../../migrations/007-organization-revocation.sql')],
     ['008-organization-contact', resolve(__dirname,'../../migrations/008-organization-contact.sql')],
+    ['009-access-assignment-revocation', resolve(__dirname,'../../migrations/009-access-assignment-revocation.sql')],
+    ['010-organization-invitations', resolve(__dirname,'../../migrations/010-organization-invitations.sql')],
+    ['011-global-administration', resolve(__dirname,'../../migrations/011-global-administration.sql')],
+    ['012-administration-controls', resolve(__dirname,'../../migrations/012-administration-controls.sql')],
+    ['013-mercado-pago-test', resolve(__dirname,'../../migrations/013-mercado-pago-test.sql')],
+    ['014-admin-accounts-and-password-rotation', resolve(__dirname,'../../migrations/014-admin-accounts-and-password-rotation.sql')],
   ];
   return transaction(pool,async db=>{
     await db.query("SELECT pg_advisory_xact_lock(hashtextextended('aforo.schema-migration',0))");

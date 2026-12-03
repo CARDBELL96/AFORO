@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet('REDIS_URL','RESEND_API_KEY','AFORO_MAIL_FROM','GHCR_WRITE_TOKEN','GHCR_READ_TOKEN','AZURE_BUDGET_EMAIL','CULQI_PUBLIC_KEY','CULQI_SECRET_KEY')]
+    [ValidateSet('REDIS_URL','RESEND_API_KEY','AFORO_MAIL_FROM','GHCR_WRITE_TOKEN','GHCR_READ_TOKEN','AZURE_BUDGET_EMAIL','CULQI_PUBLIC_KEY','CULQI_SECRET_KEY','MERCADO_PAGO_TEST_ACCESS_TOKEN','MERCADO_PAGO_WEBHOOK_SECRET','MERCADO_PAGO_TEST_SELLER_ID')]
     [string[]]$Name,
     [switch]$ProductionMail,
     [switch]$SelfTest,
@@ -50,6 +50,15 @@ function Normalize-SecretInput([string]$Key, [string]$Raw) {
 
 function Get-EntryError([string]$Key, [string]$Value, [bool]$RequireProductionMail) {
     switch ($Key) {
+        'MERCADO_PAGO_TEST_ACCESS_TOKEN' {
+            if ($Value -notmatch '^(TEST|APP_USR)-[A-Za-z0-9-]{20,}$') { return 'Pega el Access Token de la cuenta vendedora de prueba.' }
+        }
+        'MERCADO_PAGO_WEBHOOK_SECRET' {
+            if ($Value -notmatch '^[A-Za-z0-9_-]{16,256}$') { return 'Pega la firma secreta configurada para Webhooks de prueba.' }
+        }
+        'MERCADO_PAGO_TEST_SELLER_ID' {
+            if ($Value -notmatch '^[1-9][0-9]{5,19}$') { return 'Pega el ID numérico de la cuenta vendedora de prueba.' }
+        }
         'CULQI_PUBLIC_KEY' {
             if ($Value -notmatch '^pk_test_[A-Za-z0-9_-]+$') { return 'Pega una llave pública Culqi TEST.' }
         }

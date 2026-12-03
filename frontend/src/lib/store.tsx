@@ -25,7 +25,7 @@ import { demoCommerce, cartSignature } from './commerce/demo';
 import { mergeTickets } from './commerce/wallet';
 import type { DemoOrder } from './commerce/contracts';
 import { CoreError,coreRequest,identityEnabled } from './commerce/core-client';
-import { useSession } from './identity/session';
+import { canOperateAsBuyer, useSession } from './identity/session';
 import { formatLongDate,formatTime } from './format';
 import { navigate } from '../router';
 import { confirmSelection,type PricedSelection } from './commerce/selection';
@@ -347,14 +347,14 @@ export function StoreProvider({ children }: PropsWithChildren) {
 
   const events = eventsState.status === 'ready' ? eventsState.events : EMPTY;
   useEffect(()=>{
-    if (!identityEnabled || !profile?.verified) {
+    if (!identityEnabled || !canOperateAsBuyer(profile)) {
       setAccountTickets(null);
       if (identityEnabled && !profile) setWalletOpen(false);
       return;
     }
     if (!ticketsOpen || events.length===0) return;
     let active=true;
-    coreRequest<{id:string;eventId:string;sectorId:string;orderId:string;token:string;unitCents:number;issuedAt:string}[]>('/tickets/mine')
+    coreRequest<{id:string;eventId:string;sectorId:string;orderId:string;token:string;unitCents:number;issuedAt:string;admittedAt?:string|null;revoked?:boolean}[]>('/tickets/mine')
       .then(rows=>{
         if (!active) return;
         const entries=rows.flatMap<WalletTicket>(row=>{
@@ -364,16 +364,16 @@ export function StoreProvider({ children }: PropsWithChildren) {
             city:event.city,venue:event.venue,dateFormatted:formatLongDate(event.startsAt)+' · '+formatTime(event.startsAt),
             startsAt:event.startsAt,image:event.image,doorsTime:event.doors,
             zoneName:event.tiers.find(tier=>tier.id===row.sectorId)?.name??row.sectorId,
-            seatOrAccess:'Entrada académica',holderName:profile.name,pricePaid:row.unitCents/100,
-            status:'ACTIVA_DEMO',pulseHash:row.id,demoToken:row.token,orderId:row.orderId,createdAt:row.issuedAt}];
+            seatOrAccess:row.revoked?'Entrada anulada':'Entrada académica',holderName:profile!.name,pricePaid:row.unitCents/100,
+            status:row.admittedAt?'USADA_DEMO':'ACTIVA_DEMO',pulseHash:row.id,demoToken:row.token,orderId:row.orderId,createdAt:row.issuedAt}];
         });
-        setAccountTickets({owner:profile.id,entries});
+        setAccountTickets({owner:profile!.id,entries});
         setCommerceError(null);
       }).catch(()=>{if(active) setCommerceError('No pudimos cargar tus entradas. Cierra y vuelve a abrir Wallet.');});
     return ()=>{active=false;};
   },[profile,ticketsOpen,events]);
   const visibleTickets=useMemo(()=>identityEnabled
-    ? (profile?.verified&&accountTickets?.owner===profile.id
+    ? (canOperateAsBuyer(profile)&&accountTickets&&accountTickets.owner===profile?.id
       ? accountTickets.entries.filter(ticket=>!hiddenTickets.has(ticket.ticketId)):[])
     : tickets,[accountTickets,hiddenTickets,profile,tickets]);
 

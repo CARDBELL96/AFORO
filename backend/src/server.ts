@@ -5,6 +5,7 @@ import { createCore } from './core';
 import { readConfig } from './config';
 import { httpServer } from './http';
 import { LocalMail, ResendMail } from './modules/identity/infrastructure/mail';
+import { MercadoPagoOrders } from './modules/payments/infrastructure/mercado-pago-order';
 
 async function main() {
   const config=readConfig();
@@ -13,11 +14,14 @@ async function main() {
   const cache=configuredCache();
   const account=config.account;
   const mail=account && (account.outbox ? new LocalMail(account.outbox,account.webOrigin)
-    : new ResendMail(account.resendKey!,account.sender!,account.webOrigin));
-  const core=createCore(pool,config.secret,config.operatorKey,cache,account && mail ? {secret:account.secret,mail} : undefined);
+    : new ResendMail(account.resendKey!,account.sender!,account.webOrigin,account.studioOrigin));
+  const mercado=config.mercadoPago;
+  const core=createCore(pool,config.secret,config.operatorKey,cache,account && mail ? {secret:account.secret,mail} : undefined,
+    mercado?{gateway:new MercadoPagoOrders(mercado),webhookSecret:mercado.webhookSecret}:undefined);
   void cache?.connect().catch(() => console.warn('Conexión de caché cerrada. PostgreSQL sigue disponible.'));
-  const requiredTables=['sector_inventory','catalog_studio_events','catalog_media','access_gate_assignments',
-    ...(account?['identity_users','identity_sessions']:[])];
+  const requiredTables=['sector_inventory','catalog_studio_events','catalog_media','access_gate_assignments','payment_sandbox_orders',
+    ...(account?['identity_users','identity_sessions','identity_global_administrators',
+      'identity_global_audit','identity_organization_owners','identity_organization_invitations']:[])];
   const readinessQuery={text:'SELECT bool_and(to_regclass(name) IS NOT NULL) AS ready FROM unnest($1::text[]) AS names(name)',
     values:[requiredTables],query_timeout:1500};
   const server=httpServer(core,spec,{...config,ready:async()=>{

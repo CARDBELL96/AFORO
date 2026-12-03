@@ -5,6 +5,8 @@ import Builder from "./pages/Builder";
 import Operations from "./pages/Operations";
 import ConnectedOperations from "./pages/ConnectedOperations";
 import OrganizationSettings from "./pages/OrganizationSettings";
+import TeamManagement from "./pages/TeamManagement";
+import AccountMenu, { initialsFor } from "./components/AccountMenu";
 import { modules, slug, readLocal } from "./demo";
 import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
@@ -70,10 +72,24 @@ interface AppProps {
   leaveWorkspace?: () => void;
   openTeam?: () => void;
   openProfile?: () => void;
+  switchAccount?: () => void;
   signOut?: () => void;
+  accountName?: string;
+  accountEmail?: string;
   accountAvatar?: string;
 }
-export default function App({organizationCore,initialWorkspace,leaveWorkspace,openTeam,openProfile,signOut,accountAvatar}: AppProps) {
+export default function App({
+  organizationCore,
+  initialWorkspace,
+  leaveWorkspace,
+  openTeam,
+  openProfile,
+  switchAccount,
+  signOut,
+  accountName,
+  accountEmail,
+  accountAvatar,
+}: AppProps) {
   const [route, setRoute] = useState(readRoute);
   const [events, setEvents] = useState<EventData[]>(() => {
     if (initialWorkspace) return initialWorkspace.events;
@@ -206,7 +222,7 @@ export default function App({organizationCore,initialWorkspace,leaveWorkspace,op
           </span>
         </a>
       <button className="workspace" onClick={() => organizationCore?leaveWorkspace?.():setModal("workspace")}>
-          <span className="workspace-avatar">P</span>
+          <span className="workspace-avatar">{initialsFor(organization, "AF").slice(0, 1)}</span>
           <span>
             {organization}
             <small>Espacio de trabajo</small>
@@ -283,12 +299,19 @@ export default function App({organizationCore,initialWorkspace,leaveWorkspace,op
               Estamos para ayudarte <Headphones size={15} />
             </button>
           </div>
-          {organizationCore ? <details className="studio-account-menu">
-            <summary className="profile"><span className="avatar" aria-hidden="true">{accountAvatar ? <img src={accountAvatar} alt=""/> : 'A'}</span><span>Mi cuenta</span><ChevronDown size={15}/></summary>
-            <button type="button" onClick={openProfile}>Mi perfil</button>
-            <button type="button" onClick={leaveWorkspace}>Cambiar organización</button>
-            <button type="button" onClick={signOut}>Cambiar cuenta o cerrar sesión</button>
-          </details> : <button className="profile" onClick={() => setModal("workspace")}>
+          {organizationCore ? (
+            <AccountMenu
+              placement="sidebar"
+              name={accountName}
+              email={accountEmail}
+              roleLabel="Organizador"
+              avatar={accountAvatar}
+              onProfile={openProfile}
+              onSwitchOrganization={leaveWorkspace}
+              onSwitchAccount={switchAccount ?? signOut}
+              onSignOut={signOut}
+            />
+          ) : <button className="profile" onClick={() => setModal("workspace")}>
             <span className="avatar">{organizer.initials}</span>
             <span>
               {organizer.name}
@@ -362,33 +385,101 @@ export default function App({organizationCore,initialWorkspace,leaveWorkspace,op
               <i />
             </button>
             <span className="top-divider" />
-            <span className="avatar small">{organizer.initials}</span>
+            {organizationCore ? (
+              <AccountMenu
+                placement="topbar"
+                name={accountName}
+                email={accountEmail}
+                roleLabel="Organizador"
+                avatar={accountAvatar}
+                onProfile={openProfile}
+                onSwitchOrganization={leaveWorkspace}
+                onSwitchAccount={switchAccount ?? signOut}
+                onSignOut={signOut}
+              />
+            ) : (
+              <span className="avatar small">{organizer.initials}</span>
+            )}
           </div>
         </header>
         <main>
-          {organizationCore && <section aria-label="Espacio conectado">
-            <button className="secondary" onClick={leaveWorkspace}>Cambiar organización</button>{" "}
-            <button className="secondary" onClick={()=>void refreshWorkspace().catch(inform)}>Actualizar datos</button>
-            {route.page==="detalle" && activeEvent?.publishedEventId && <p>Ventas simuladas: {activeEvent.sold} ·
-              Reservas: {activeEvent.pending} · Admisiones confirmadas: {activeEvent.admitted} ·
-              Recaudación simulada: S/ {activeEvent.revenue.toFixed(2)}</p>}
-            {route.page==="detalle" && activeEvent && !activeEvent.publishedEventId && <button className="primary" onClick={()=>{
-              void api("/studio/publish",{organizationId:organizationCore.id,id:activeEvent.id})
-                .then(refreshWorkspace).then(()=>setToast("Evento publicado")).catch(inform);
-            }}>Publicar evento</button>}
-            {route.page==="detalle" && activeEvent?.publishedEventId && <form onSubmit={event=>{
-              event.preventDefault();
-              const data=new FormData(event.currentTarget);
-              void api("/studio/assignments",{organizationId:organizationCore.id,eventId:activeEvent.id,
-                email:data.get("email"),gate:data.get("gate"),sectorId:data.get("sector")})
-                .then(()=>setToast("Puerta asignada")).catch(inform);
-            }}>
-              <label>Operador <input name="email" type="email" required/></label>
-              <label>Puerta <input name="gate" required/></label>
-              <label>Sector <select name="sector" required>{activeEvent.sectors?.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
-              <button className="secondary">Asignar puerta</button>
-            </form>}
-          </section>}
+          {organizationCore && route.page === "detalle" && activeEvent && (
+            <section className="beta-panel connected-detail-bar" aria-label="Acciones conectadas del evento">
+              <div className="connected-detail-top">
+                <div className="connected-detail-actions">
+                  <button type="button" className="secondary" onClick={() => void refreshWorkspace().catch(inform)}>
+                    Actualizar datos
+                  </button>
+                  {!activeEvent.publishedEventId && (
+                    <button
+                      type="button"
+                      className="primary"
+                      onClick={() => {
+                        void api("/studio/publish", { organizationId: organizationCore.id, id: activeEvent.id })
+                          .then(refreshWorkspace)
+                          .then(() => setToast("Evento publicado"))
+                          .catch(inform);
+                      }}
+                    >
+                      Publicar evento
+                    </button>
+                  )}
+                </div>
+                {activeEvent.publishedEventId && (
+                  <p className="connected-detail-metrics">
+                    Ventas simuladas: <strong>{activeEvent.sold}</strong> · Reservas:{" "}
+                    <strong>{activeEvent.pending}</strong> · Admisiones:{" "}
+                    <strong>{activeEvent.admitted}</strong> · Recaudación simulada:{" "}
+                    <strong>S/ {activeEvent.revenue.toFixed(2)}</strong>
+                  </p>
+                )}
+              </div>
+              {activeEvent.publishedEventId && (
+                <form
+                  className="ops-toolbar connected-inline-assign"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const form = event.currentTarget;
+                    const data = new FormData(form);
+                    void api("/studio/assignments", {
+                      organizationId: organizationCore.id,
+                      eventId: activeEvent.id,
+                      email: data.get("email"),
+                      gate: data.get("gate"),
+                      sectorId: data.get("sector"),
+                    })
+                      .then(() => {
+                        form.reset();
+                        setToast("Puerta asignada");
+                      })
+                      .catch(inform);
+                  }}
+                >
+                  <label>
+                    Operador
+                    <input name="email" type="email" required placeholder="operador@ejemplo.com" />
+                  </label>
+                  <label>
+                    Puerta
+                    <input name="gate" required placeholder="Puerta Principal" />
+                  </label>
+                  <label>
+                    Sector
+                    <select name="sector" className="studio-select" required>
+                      {activeEvent.sectors?.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button type="submit" className="secondary">
+                    Asignar puerta
+                  </button>
+                </form>
+              )}
+            </section>
+          )}
           {route.page === "recintos" && <VenueLibrary venues={venues} events={events} onEvent={(id) => go("detalle", id)}
             organizationId={organizationCore?.id} onSave={async (venue) => {
               if (organizationCore) {
@@ -409,13 +500,32 @@ export default function App({organizationCore,initialWorkspace,leaveWorkspace,op
               onOrganization={setOrganization}
             />
           )}
-          {organizationCore && section!=="Ventas" && route.page==="operaciones" && <section>
-            {section==="Equipo" && <h2>{section}</h2>}
-            {section==="Equipo" && <button className="secondary" onClick={openTeam}>Asignar operadores</button>}
-            {section==="Configuración" && <OrganizationSettings organizationId={organizationCore.id}/>}
+          {organizationCore && section!=="Ventas" && route.page==="operaciones" && <>
+            {section==="Equipo" && (
+              <TeamManagement
+                organizationId={organizationCore.id}
+                organizationName={organization}
+                events={events}
+                onRefreshWorkspace={refreshWorkspace}
+              />
+            )}
+            {section==="Configuración" && (
+              <OrganizationSettings
+                organizationId={organizationCore.id}
+                organizationName={organization}
+                eventsCount={events.length}
+                publishedCount={events.filter((e) => Boolean((e as EventData & { publishedEventId?: string }).publishedEventId)).length}
+                venuesCount={venues.length}
+                accountName={accountName}
+                accountEmail={accountEmail}
+                accountAvatar={accountAvatar}
+                onOrganizationRenamed={setOrganization}
+                onOpenProfile={openProfile}
+              />
+            )}
             {(section==="Entradas" || section==="Audiencia" || section==="Accesos") &&
               <ConnectedOperations key={section} section={section} organizationId={organizationCore.id} events={events} openTeam={openTeam}/>}
-          </section>}
+          </>}
           {(route.page === "crear" || (current && ["editar", "previa"].includes(route.page))) && (
             <Builder
               key={route.page + route.id}

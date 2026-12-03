@@ -6,6 +6,9 @@ function account(row: Row | undefined): Account | undefined {
   if (!row) return;
   return { id: String(row.id), email: String(row.email), name: String(row.display_name),
     role: row.role as Account['role'], verified: Boolean(row.verified_at), passwordHash: String(row.password_hash),
+    administrativelyActivated: Boolean(row.administratively_activated_at),
+    mustChangePassword: Boolean(row.must_change_password),
+    temporaryPasswordExpiresAt: row.temporary_password_expires_at instanceof Date ? row.temporary_password_expires_at : (typeof row.temporary_password_expires_at === 'string' ? new Date(row.temporary_password_expires_at) : undefined),
     phone: typeof row.phone === 'string' ? row.phone : undefined,
     avatar: typeof row.avatar === 'string' ? row.avatar : undefined };
 }
@@ -14,10 +17,10 @@ class PgIdentityStore implements IdentityStore {
   constructor(private sql: Sql) {}
 
   async byEmail(email: string) {
-    return account((await this.sql.query('SELECT * FROM identity_users WHERE email=$1',[email])).rows[0]);
+    return account((await this.sql.query('SELECT * FROM identity_users WHERE email=$1 AND administrative_suspended_at IS NULL',[email])).rows[0]);
   }
   async lockUser(id: string) {
-    return account((await this.sql.query('SELECT * FROM identity_users WHERE id=$1 FOR UPDATE',[id])).rows[0]);
+    return account((await this.sql.query('SELECT * FROM identity_users WHERE id=$1 AND administrative_suspended_at IS NULL FOR UPDATE',[id])).rows[0]);
   }
   async insert(user: Account) {
     return (await this.sql.query(`INSERT INTO identity_users(id,email,display_name,password_hash)
@@ -46,7 +49,7 @@ class PgIdentityStore implements IdentityStore {
   }
   async session(digest: string) {
     return account((await this.sql.query(`SELECT u.* FROM identity_sessions s JOIN identity_users u ON u.id=s.user_id
-      WHERE s.digest=$1 AND s.expires_at>statement_timestamp()`,[digest])).rows[0]);
+      WHERE s.digest=$1 AND s.expires_at>statement_timestamp() AND u.administrative_suspended_at IS NULL`,[digest])).rows[0]);
   }
   async revoke(digest: string) {
     return (await this.sql.query('DELETE FROM identity_sessions WHERE digest=$1 AND expires_at>statement_timestamp()',[digest])).rowCount===1;
@@ -55,7 +58,7 @@ class PgIdentityStore implements IdentityStore {
     await this.sql.query('UPDATE identity_users SET verified_at=statement_timestamp() WHERE id=$1',[id]);
   }
   async resetPassword(id: string, hash: string) {
-    await this.sql.query('UPDATE identity_users SET password_hash=$2 WHERE id=$1',[id,hash]);
+    await this.sql.query('UPDATE identity_users SET password_hash=$2, must_change_password=false, temporary_password_expires_at=NULL WHERE id=$1',[id,hash]);
     await this.sql.query('DELETE FROM identity_sessions WHERE user_id=$1',[id]);
   }
   async audit(id: string, action: string) {

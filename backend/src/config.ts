@@ -56,6 +56,21 @@ export function readConfig(env: NodeJS.ProcessEnv=process.env) {
       throw new Error('Configura Resend o un buzón de archivo exclusivo para desarrollo.');
     origins.add(origin.origin);
   }
-  const account=identitySecret && webOrigin ? { secret:identitySecret, webOrigin,resendKey,sender,outbox } : undefined;
-  return { production,databaseUrl,port,host,secret,operatorKey,origins,demoAuth,account };
+  const studioOrigin=env.AFORO_STUDIO_ORIGIN;
+  if(studioOrigin && !origins.has(studioOrigin))throw new Error('Autoriza AFORO_STUDIO_ORIGIN en CORS.');
+  const account=identitySecret && webOrigin ? { secret:identitySecret, webOrigin,studioOrigin,resendKey,sender,outbox } : undefined;
+  const mercadoMode=env.AFORO_MERCADO_PAGO_TEST;
+  if(mercadoMode!==undefined && !['0','1'].includes(mercadoMode))throw new Error('AFORO_MERCADO_PAGO_TEST admite 0 o 1.');
+  const unverifiedBuyersMode=env.AFORO_ALLOW_UNVERIFIED_BUYERS;
+  if(unverifiedBuyersMode!==undefined && !['0','1'].includes(unverifiedBuyersMode))
+    throw new Error('AFORO_ALLOW_UNVERIFIED_BUYERS admite 0 o 1.');
+  const allowUnverifiedBuyers=unverifiedBuyersMode==='1';
+  const token=env.MERCADO_PAGO_TEST_ACCESS_TOKEN??'';
+  const sellerId=env.MERCADO_PAGO_TEST_SELLER_ID??'';
+  const webhookSecret=env.MERCADO_PAGO_WEBHOOK_SECRET??'';
+  if(mercadoMode==='1' && (!account || !webOrigin?.startsWith('https://') ||
+    !/^(TEST|APP_USR)-[A-Za-z0-9-]{20,}$/.test(token) || !/^[1-9][0-9]{5,19}$/.test(sellerId) ||
+    !/^[A-Za-z0-9_-]{16,256}$/.test(webhookSecret)))throw new Error('Mercado Pago requiere credenciales de prueba, vendedor, firma y origen HTTPS de Web.');
+  const mercadoPago=mercadoMode==='1' && webOrigin ? {token,sellerId,webhookSecret,webOrigin} : undefined;
+  return { production,databaseUrl,port,host,secret,operatorKey,origins,demoAuth,account,mercadoPago,allowUnverifiedBuyers };
 }

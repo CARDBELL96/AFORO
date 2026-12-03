@@ -232,3 +232,7 @@ En cumplimiento estricto de [`ADR-005`](../complementos/adrs/ADR-005-criptografi
 | **ADR-004** | **Idempotencia de Pagos** | `PaymentsController` exige `Idempotency-Key` y persiste estados en PostgreSQL. El flujo de emisión desacoplado se protege mediante Transactional Outbox. |
 | **ADR-005** | **Criptografía Ed25519** | Puerto `ISignatureService` implementado por `Ed25519SignatureAdapter`, custodiando la clave privada en backend y publicando claves públicas hacia `AccessGateController`. |
 | **ADR-006** | **Persistencia Offline y Reconciliación** | `AccessGateController` y `ReconcileGateLogsUseCase` procesan bitácoras de molinete con auditoría forense para reconciliación post-evento. |
+
+### Administración global e invitaciones (fase 014)
+
+AFORO Studio utiliza su sesión Identity para consultar el resumen de Administrador Plus. La autorización global es independiente de las asignaciones operativas. Identity gestiona invitaciones organizacionales mediante tokens de uso único y membresías persistidas. Access sigue autorizado por membresía y puesto individual. La gestión global de cuentas y propietarios permanece pendiente.

@@ -54,3 +54,5 @@ La migración aditiva 007 registra fecha de revocación y distingue la acción e
 - POST /api/v1/studio/operations devuelve inventario, actividad de los últimos 100 intentos y una página de hasta 25 boletos. Acepta organización, evento, sector, prefijo o fragmento de UUID y número de página.
 - POST /api/v1/studio/settings lee o guarda nombre, correo y logotipo de una organización. La actualización se audita. El logotipo es un medio privado de la organización.
 - CSV de Entradas exporta la página visible. Audiencia exporta únicamente agregados, con compradores únicos por evento o sector. El histórico de compradores omite boletos sin registro en Wallet.
+
+POST /api/v1/studio/assignments/list recibe organizationId. POST /api/v1/studio/assignments/revoke agrega assignmentId. Ambas operaciones requieren organizador de la misma organización. La reasignación del mismo puesto revocado devuelve conflicto.

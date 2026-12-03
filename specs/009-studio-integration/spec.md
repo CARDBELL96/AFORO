@@ -26,3 +26,7 @@ Solo un organizador activo de la misma organización puede revocar una membresí
 ## Operación de eventos publicados
 
 Entradas consulta boletos y disponibilidad reales. Audiencia muestra compradores únicos del Wallet y admisiones registradas por sector. Accesos presenta asignaciones, aforo e intentos registrados. Configuración modifica nombre, correo y logotipo de la organización. Las consultas requieren un organizador de la organización propietaria.
+
+### Revocación individual de puestos
+
+El organizador consulta los puestos de su organización y puede revocar uno sin modificar la membresía ni eliminar el historial. Una asignación revocada deja de autorizar historial y escaneo.

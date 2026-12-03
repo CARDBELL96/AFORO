@@ -32,3 +32,12 @@
 - [ ] Validar Checkout Pro con vendedor y comprador de prueba, pagos acreditados y rechazados, reintentos y regresión del flujo simulado.
 
 Evidencia local del 2026-12-02. Jest compiló API Core y registró 20 pruebas aprobadas, incluidas las 10 del validador Sandbox, y 15 omitidas. La verificación de Web aprobó 75 pruebas, tipos, compilación y metadatos. La validación contra Mercado Pago queda pendiente.
+
+## Checkout Pro Orders Sandbox
+
+- [x] Integrar los puertos y adaptadores de Orders Sandbox, la migración 013, el webhook firmado y la consulta autenticada de estado.
+- [x] Integrar retorno de Checkout al flujo de compra y preservación del flujo simulado.
+- [x] Verificar localmente contratos, firma, acreditación idempotente, Wallet y Access con proveedor controlado. API Core: 38 pruebas aprobadas de 38, con PostgreSQL y Redis locales, cobertura de líneas 84,13 %. Web: 75 pruebas aprobadas de 75 y build correcto.
+- [x] Validar las credenciales protegidas y acreditar una compra en Checkout Pro Sandbox (2026-12-02). El API confirmó vendedor de prueba de Perú. El adaptador creó la orden `ORDTST` en PEN con HTTP 201, rechazó la acreditación inicial de la orden impaga y aceptó la orden tras completar el pago en el navegador con tarjeta oficial de prueba. No se usó una tarjeta real. Esta prueba externa se ejecutó de forma aislada del inventario de AFORO.
+- [ ] Confirmar una entrega externa firmada y el recorrido completo con una reserva AFORO. El webhook público actual devuelve HTTP 404. Firma, idempotencia, emisión, Wallet y validación con rechazo del segundo ingreso se verificaron localmente mediante un proveedor controlado. El navegador sin interfaz recibió HTTP 403 del checkout, mientras que Chrome en modo incógnito con interfaz mostró y acreditó el pago.
+- [ ] Publicar y verificar la revisión tras superar la prueba externa.

@@ -1,6 +1,7 @@
 ﻿param(
     [Parameter(Mandatory)][string]$ApiOrigin,
-    [Parameter(Mandatory)][string]$OutputRoot
+    [Parameter(Mandatory)][string]$OutputRoot,
+    [switch]$AllowUnverifiedBuyers
 )
 $ErrorActionPreference = 'Stop'
 $origin = [uri]$ApiOrigin
@@ -24,6 +25,7 @@ try {
     $env:VITE_AFORO_STUDIO_CORE = '1'
     $env:VITE_AFORO_INDEXABLE = '0'
     $env:VITE_AFORO_API_ORIGIN = ''
+    $env:VITE_AFORO_UNVERIFIED_BUYER_MODE = if ($AllowUnverifiedBuyers) { '1' } else { '0' }
     foreach ($client in $clients) {
         $buildArgs = $client.Command
         & npm.cmd @buildArgs

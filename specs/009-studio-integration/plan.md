@@ -30,3 +30,5 @@ La migración 007 agrega revoked_at y la marca de auditoría. El adaptador aplic
 ## Proyecciones operativas
 
 API Core compone proyecciones propias de Tickets, Reservations y Access. La vista no entrega tokens QR ni datos nominales de compradores. La migración aditiva 008 registra correo de contacto y referencia de logotipo en Identity. El logotipo se valida con el contrato existente de medios de Studio. Web y Access no requieren cambios para estos contratos.
+
+La migración aditiva 009 agrega fecha y actor de revocación. Access verifica el puesto dentro de la transacción de admisión para serializar el escaneo con la revocación.

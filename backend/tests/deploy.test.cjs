@@ -57,6 +57,8 @@ integration('migración concurrente y seed repetido preservan catálogo y ventas
     expect((await pool.query('SELECT version FROM aforo_schema_migrations ORDER BY version')).rows)
       .toEqual([{version:'001-sprint2-baseline'},{version:'002-identity'},{version:'003-ecosystem'},
         {version:'004-identity-profile'},{version:'005-organization-member-status'},{version:'006-identity-avatar'},
-        {version:'007-organization-revocation'},{version:'008-organization-contact'}]);
+        {version:'007-organization-revocation'},{version:'008-organization-contact'},{version:'009-access-assignment-revocation'},
+        {version:'010-organization-invitations'},{version:'011-global-administration'},{version:'012-administration-controls'},
+        {version:'013-mercado-pago-test'}]);
   } finally {await pool.end();await admin.end();}
 });

@@ -41,3 +41,9 @@ Mercado Pago sustituye la propuesta Culqi para este ensayo. Se conserva el adapt
 - Las credenciales proceden de la sección de pruebas de Mercado Pago. El prefijo del token no se usa como evidencia de entorno. Antes de habilitar el adaptador se comprueba la identidad vendedora de prueba y se rechazan órdenes fuera de Sandbox.
 
 [Crear una orden de Checkout Pro](https://www.mercadopago.com.pe/developers/en/docs/checkout-pro-orders/create-order) · [Notificaciones](https://www.mercadopago.com.pe/developers/es/docs/checkout-pro-orders/notifications) · [Estados](https://www.mercadopago.com.pe/developers/es/docs/checkout-pro-orders/payment-management/status/order-status).
+
+## Extensión Sandbox de Checkout Pro Orders (Perú)
+
+Con `AFORO_MERCADO_PAGO_TEST=1`, un comprador verificado puede abrir Checkout Pro para pagar una reserva vigente con los medios de prueba de Mercado Pago. AFORO conserva el flujo simulado como opción separada. Una reserva asociada a un intento de Mercado Pago se procesa únicamente por ese intento.
+
+API Core emite boletos tras verificar la orden con la API de Orders y confirmar que pertenece al vendedor peruano configurado, corresponde a la reserva, está acreditada y coincide en importe PEN. Solo acepta identificadores de orden de prueba `ORDTST`. Las notificaciones requieren firma HMAC válida. Reintentos y notificaciones repetidas reutilizan la identidad de la operación. Una reserva vencida se conserva como vencida aunque la acreditación llegue tarde.

@@ -4,6 +4,9 @@ import { createContext } from 'react';
 
 export const connected = import.meta.env?.VITE_AFORO_STUDIO_CORE === '1';
 export interface Organization { id:string; name:string; role:'ORGANIZER'|'GATE_OPERATOR' }
+export class CoreRequestError extends Error {
+  constructor(message:string,readonly status:number){super(message);}
+}
 export const StudioOrganization=createContext<Organization | undefined>(undefined);
 type StudioOrder=NonNullable<EventData['connectedOrders']>[number];
 interface RecordDto<T> {
@@ -16,7 +19,7 @@ export async function api<T>(path:string, input?:unknown):Promise<T> {
     method:input===undefined?'GET':'POST', headers:input===undefined?{}:{'Content-Type':'application/json'},
     body:input===undefined?undefined:JSON.stringify(input)});
   const result=await response.json();
-  if(!response.ok) throw new Error(result.error?.message??'No se pudo conectar con API Core.');
+  if(!response.ok) throw new CoreRequestError(result.error?.message??'No se pudo conectar con API Core.',response.status);
   return result;
 }
 export async function loadWorkspace(organizationId:string) {

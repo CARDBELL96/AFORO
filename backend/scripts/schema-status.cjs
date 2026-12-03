@@ -7,7 +7,12 @@ const versions=[['001-sprint2-baseline','schema.sql'],['002-identity','migration
   ['003-ecosystem','migrations/003-ecosystem.sql'],['004-identity-profile','migrations/004-identity-profile.sql'],
   ['005-organization-member-status','migrations/005-organization-member-status.sql'],['006-identity-avatar','migrations/006-identity-avatar.sql'],
   ['007-organization-revocation','migrations/007-organization-revocation.sql'],
-  ['008-organization-contact','migrations/008-organization-contact.sql']];
+  ['008-organization-contact','migrations/008-organization-contact.sql'],
+  ['009-access-assignment-revocation','migrations/009-access-assignment-revocation.sql'],
+  ['010-organization-invitations','migrations/010-organization-invitations.sql'],
+  ['011-global-administration','migrations/011-global-administration.sql'],
+  ['012-administration-controls','migrations/012-administration-controls.sql'],
+  ['013-mercado-pago-test','migrations/013-mercado-pago-test.sql']];
 async function inspect() {
   const url=new URL(process.env.DATABASE_URL??'');
   if(!['postgres:','postgresql:'].includes(url.protocol))throw new Error('INVALID_URL');

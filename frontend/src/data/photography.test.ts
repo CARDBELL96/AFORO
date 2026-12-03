@@ -21,9 +21,10 @@ const manifest = JSON.parse(fs.readFileSync(path.join(publicDir, 'img/events/pho
 test('F2.1: conserva exactamente los veinte artistas, datos y recursos SVG aprobados', () => {
   assert.equal(EVENTS.length, 20);
   EVENTS.forEach((event, index) => {
-    const { image, ...data } = event;
-    const { image: previousImage, ...previousData } = before[index]!;
+    const { image, startsAt, ...data } = event;
+    const { image: previousImage, startsAt: _previousStartsAt, ...previousData } = before[index]!;
     assert.deepEqual(data, previousData);
+    assert.ok(startsAt >= '2026-12-15T00:00:00-05:00');
     const { photography: _photo, ...fallback } = image;
     assert.deepEqual(fallback, previousImage);
   });

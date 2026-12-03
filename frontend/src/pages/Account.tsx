@@ -1,8 +1,8 @@
 import { useEffect,useRef,useState,type FormEvent } from 'react';
 import { Link,navigate,useRoute } from '../router';
-import { coreRequest,identityEnabled } from '../lib/commerce/core-client';
+import { coreRequest,identityEnabled,unverifiedBuyerMode } from '../lib/commerce/core-client';
 import { accountPath,safeReturn,type AccountScreen } from '../lib/identity/context';
-import { useSession,type Profile } from '../lib/identity/session';
+import { canOperateAsBuyer,useSession,type Profile } from '../lib/identity/session';
 import { AuthLayout } from '../components/AuthLayout';
 import { PasswordField } from '../components/PasswordField';
 import { PurchaseHistory } from '../components/PurchaseHistory';
@@ -14,7 +14,9 @@ export const accountTitles: Record<AccountScreen,string> = {
 };
 export const accountCopy: Record<AccountScreen,string> = {
   ingresar:'Guarda eventos y encuentra tus entradas en un solo lugar.',
-  registro:'Usa un correo al que tengas acceso. Tendrás que verificarlo antes de reservar.',
+  registro:unverifiedBuyerMode
+    ?'Crea tu cuenta de comprador con contraseña segura. En modo académico temporal puedes comprar sin código de verificación; el correo permanece sin verificar.'
+    :'Usa un correo al que tengas acceso. Tendrás que verificarlo antes de reservar.',
   verificar:'Escribe el código de seis dígitos que recibiste. Vence en 10 minutos.',
   recuperar:'Si tu correo está asociado a una cuenta verificada, recibirás un enlace de recuperación.',
   restablecer:'Elige una contraseña de al menos 12 caracteres.',
@@ -87,7 +89,7 @@ export function AccountForm({screen,destination,verified=false,hash='',purchases
         try {
           const user=await coreRequest<Profile>('/identity/login',{email:fields.email,password:fields.password});
           if(active()) {
-            if(user.verified) { onComplete(user); return; }
+            if(canOperateAsBuyer(user)) { onComplete(user); return; }
             auth.setProfile(user);
           }
         }
@@ -102,7 +104,9 @@ export function AccountForm({screen,destination,verified=false,hash='',purchases
       if (screen==='restablecer') auth.setProfile(null);
       setDone(true);
       const notices = {
-        registro:'Si el correo puede registrarse, recibirás un código de verificación.',
+        registro:unverifiedBuyerMode
+          ?'Si la cuenta ya existía o no pudo iniciarse automáticamente, inicia sesión con tu correo y contraseña.'
+          :'Si el correo puede registrarse, recibirás un código de verificación.',
         verificar:'Correo verificado. Inicia sesión para continuar.',
         recuperar:'Si corresponde, recibirás un enlace. Revisa también el correo no deseado.',
         restablecer:'Contraseña actualizada. Inicia sesión con tu nueva contraseña.',
@@ -122,8 +126,8 @@ export function AccountForm({screen,destination,verified=false,hash='',purchases
       :screen==='perfil'?auth.loading?<p role="status">Cargando perfil…</p>:auth.profile?
         purchases?<PurchaseHistory profile={auth.profile}/>:<div className="account-profile">
           <dl><dt>Nombre</dt><dd>{auth.profile.name}</dd><dt>Correo</dt><dd>{auth.profile.email}</dd>
-            <dt>Estado</dt><dd>{auth.profile.verified?'Verificado':'Pendiente de verificación'}</dd></dl>
-          {!auth.profile.verified&&<Link className="btn btn--accent" to={target('verificar')}>Verificar correo</Link>}
+            <dt>Estado</dt><dd>{auth.profile.verified?'Verificado':unverifiedBuyerMode?'Sin verificar (modo académico comprador)':'Pendiente de verificación'}</dd></dl>
+          {!auth.profile.verified&&!unverifiedBuyerMode&&<Link className="btn btn--accent" to={target('verificar')}>Verificar correo</Link>}
           <button type="button" className="btn btn--outline" disabled={busy} onClick={()=>void run(async()=>{
             auth.setProfile(await coreRequest<Profile>('/identity/renew',{}));setStatus('Sesión renovada.');
           })}>Renovar sesión</button>
@@ -132,9 +136,9 @@ export function AccountForm({screen,destination,verified=false,hash='',purchases
           })}>Cerrar sesión</button>
         </div>:<button className="btn btn--accent" type="button" onClick={()=>auth.requireAccount()}>Iniciar sesión</button>
       :done?<div className="account-profile">
-        {screen!=='recuperar'&&action(screen==='registro'?'verificar':'ingresar',
-          screen==='registro'?'Ingresar código':'Iniciar sesión','btn btn--accent')}
-        {screen==='registro'&&action('ingresar','Ya tengo cuenta')}
+        {screen!=='recuperar'&&action(screen==='registro'&&!unverifiedBuyerMode?'verificar':'ingresar',
+          screen==='registro'&&!unverifiedBuyerMode?'Ingresar código':'Iniciar sesión','btn btn--accent')}
+        {screen==='registro'&&!unverifiedBuyerMode&&action('ingresar','Ya tengo cuenta')}
         </div>
       :screen==='restablecer'&&!resetToken?<Link className="btn btn--outline" to={target('recuperar')}>Solicitar un enlace</Link>
       :screen==='verificar'&&!auth.profile?action('ingresar','Iniciar sesión para verificar','btn btn--outline')

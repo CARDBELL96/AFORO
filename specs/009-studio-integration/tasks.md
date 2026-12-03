@@ -33,3 +33,8 @@ Revocación histórica y búsqueda implementadas en Equipo. Quedan pendientes in
 - [x] Verificar las vistas de Entradas, Audiencia, Accesos y Configuración con datos de PostgreSQL.
 - [ ] Completar invitaciones, ampliación de roles, preferencias, seguridad y estado de integraciones.
 - [ ] Verificar respaldo, restauración, migración, publicación y reversión de producción.
+
+- [x] Verificar consulta, revocación por puesto y bloqueo en Access mediante integración REST.
+- [ ] Validar invitación, activación, roles y último propietario antes de promover esta revisión.
+
+Integración de la migración 009 y revocación individual: 37 pruebas API Core aprobadas (0 omitidas), 75 Web y compilación de Studio.

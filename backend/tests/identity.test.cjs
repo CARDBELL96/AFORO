@@ -10,6 +10,11 @@ const {readConfig}=require('../dist/config');
 test('el arranque requerido falla con configuración incompleta y una API sin Identity responde 503',async()=>{
   const env={DATABASE_URL:'postgresql://local/aforo',AFORO_JWT_SECRET:'x'.repeat(32),AFORO_IDENTITY_ENABLED:'1'};
   expect(()=>readConfig(env)).toThrow('AFORO_IDENTITY_SECRET');
+  const baseEnv={DATABASE_URL:'postgresql://local/aforo',AFORO_JWT_SECRET:'x'.repeat(32)};
+  expect(readConfig(baseEnv).allowUnverifiedBuyers).toBe(false);
+  expect(readConfig({...baseEnv,AFORO_ALLOW_UNVERIFIED_BUYERS:'0'}).allowUnverifiedBuyers).toBe(false);
+  expect(readConfig({...baseEnv,AFORO_ALLOW_UNVERIFIED_BUYERS:'1'}).allowUnverifiedBuyers).toBe(true);
+  expect(()=>readConfig({...baseEnv,AFORO_ALLOW_UNVERIFIED_BUYERS:'true'})).toThrow('AFORO_ALLOW_UNVERIFIED_BUYERS');
   const server=httpServer({},spec);
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   try {
@@ -19,6 +24,49 @@ test('el arranque requerido falla con configuración incompleta y una API sin Id
     expect((await result.json()).error.code).toBe('IDENTITY_UNAVAILABLE');
     expect(spec.paths['/api/v1/identity/register'].post.responses[503]).toBeDefined();
   } finally {await new Promise(resolve=>server.close(resolve));}
+});
+
+test('modo académico temporal habilita solo a compradores (FAN) sin verificar y bloquea privilegios',async()=>{
+  const unverifiedFan={id:randomUUID(),email:'buyer@example.test',name:'Buyer',role:'FAN',verified:false};
+  const unverifiedOp={id:randomUUID(),email:'op@example.test',name:'Op',role:'GATE_OPERATOR',verified:false};
+  const fanToken='A'.repeat(43);
+  const opToken='B'.repeat(43);
+  const fakeCore={
+    accounts:{current:async t=>t===fanToken?unverifiedFan:unverifiedOp},
+    organizations:{},
+    studio:{},
+    gates:{},
+    reservations:{quote:async()=>({unitCents:5000})},
+    wallet:async()=>[],
+    access:{scan:async()=>({admitted:true})},
+  };
+  const strictServer=httpServer(fakeCore,spec,{allowUnverifiedBuyers:false});
+  const academicServer=httpServer(fakeCore,spec,{allowUnverifiedBuyers:true});
+  await Promise.all([
+    new Promise(r=>strictServer.listen(0,'127.0.0.1',r)),
+    new Promise(r=>academicServer.listen(0,'127.0.0.1',r)),
+  ]);
+  try {
+    const sBase='http://127.0.0.1:'+strictServer.address().port+'/api/v1';
+    const aBase='http://127.0.0.1:'+academicServer.address().port+'/api/v1';
+    const post=(b,p,t,body)=>fetch(b+p,{method:'POST',headers:{'Content-Type':'application/json',cookie:'aforo_session='+t},body:JSON.stringify(body)});
+    const get=(b,p,t)=>fetch(b+p,{headers:{cookie:'aforo_session='+t}});
+    // Por defecto (deshabilitado), un comprador sin verificar es rechazado
+    expect((await post(sBase,'/reservations/quote',fanToken,{eventId:'e1',sectorId:'s1',quantity:1})).status).toBe(403);
+    expect((await get(sBase,'/tickets/mine',fanToken)).status).toBe(403);
+    // En modo académico temporal, el comprador FAN sin verificar puede cotizar y consultar Wallet
+    expect((await post(aBase,'/reservations/quote',fanToken,{eventId:'e1',sectorId:'s1',quantity:1})).status).toBe(200);
+    expect((await get(aBase,'/tickets/mine',fanToken)).status).toBe(200);
+    // Pero nunca obtiene privilegios de Studio, Access ni Administrador Plus
+    expect((await get(aBase,'/studio/organizations',fanToken)).status).toBe(403);
+    expect((await get(aBase,'/gate/assignments',fanToken)).status).toBe(403);
+    expect((await post(aBase,'/access/validate-entry',opToken,{token:'t'.repeat(20),attemptId:randomUUID()})).status).toBe(403);
+  } finally {
+    await Promise.all([
+      new Promise(r=>strictServer.close(r)),
+      new Promise(r=>academicServer.close(r)),
+    ]);
+  }
 });
 
 test('el adaptador Resend construye correo HTML y texto sin realizar llamadas externas',async()=>{

@@ -128,7 +128,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-27T20:00:00-05:00",
+    "startsAt": "2026-12-18T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -199,7 +199,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Arequipa",
     "address": "Ubicación ficticia de demostración — Arequipa",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-28T20:00:00-05:00",
+    "startsAt": "2026-12-19T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -270,7 +270,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Trujillo",
     "address": "Ubicación ficticia de demostración — Trujillo",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-29T20:00:00-05:00",
+    "startsAt": "2026-12-20T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -341,7 +341,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Ayacucho",
     "address": "Ubicación ficticia de demostración — Ayacucho",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-04T20:00:00-05:00",
+    "startsAt": "2026-12-26T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -412,7 +412,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-05T20:00:00-05:00",
+    "startsAt": "2027-01-09T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -483,7 +483,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-06T20:00:00-05:00",
+    "startsAt": "2027-01-15T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -554,7 +554,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Arequipa",
     "address": "Ubicación ficticia de demostración — Arequipa",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-11T20:00:00-05:00",
+    "startsAt": "2027-01-22T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -625,7 +625,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Cusco",
     "address": "Ubicación ficticia de demostración — Cusco",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-12T20:00:00-05:00",
+    "startsAt": "2027-01-29T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -696,7 +696,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-13T20:00:00-05:00",
+    "startsAt": "2027-01-30T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -767,7 +767,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Cusco",
     "address": "Ubicación ficticia de demostración — Cusco",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-04T20:00:00-05:00",
+    "startsAt": "2027-02-05T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -838,7 +838,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Trujillo",
     "address": "Ubicación ficticia de demostración — Trujillo",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-27T20:00:00-05:00",
+    "startsAt": "2026-12-27T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -909,7 +909,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Huancayo",
     "address": "Ubicación ficticia de demostración — Huancayo",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-28T20:00:00-05:00",
+    "startsAt": "2027-01-16T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -980,7 +980,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Arequipa",
     "address": "Ubicación ficticia de demostración — Arequipa",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-29T20:00:00-05:00",
+    "startsAt": "2027-01-23T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1051,7 +1051,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-11T20:00:00-05:00",
+    "startsAt": "2027-02-06T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1122,7 +1122,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Lima",
     "address": "Ubicación ficticia de demostración — Lima",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-11-28T20:00:00-05:00",
+    "startsAt": "2027-02-12T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1193,7 +1193,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Huancayo",
     "address": "Ubicación ficticia de demostración — Huancayo",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-05T20:00:00-05:00",
+    "startsAt": "2027-02-19T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1264,7 +1264,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Ayacucho",
     "address": "Ubicación ficticia de demostración — Ayacucho",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-06T20:00:00-05:00",
+    "startsAt": "2027-02-20T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1335,7 +1335,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Iquitos",
     "address": "Ubicación ficticia de demostración — Iquitos",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-12T20:00:00-05:00",
+    "startsAt": "2027-02-27T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1406,7 +1406,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Arequipa",
     "address": "Ubicación ficticia de demostración — Arequipa",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-18T20:00:00-05:00",
+    "startsAt": "2027-03-05T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [
@@ -1477,7 +1477,7 @@ const DEMO_EVENTS: AforoEvent[] = [
     "venue": "Escenario DEMO — Ayacucho",
     "address": "Ubicación ficticia de demostración — Ayacucho",
     "coordinates": "Sin coordenadas de un recinto real · DEMO",
-    "startsAt": "2026-12-19T20:00:00-05:00",
+    "startsAt": "2027-03-12T20:00:00-05:00",
     "doors": "Puertas DEMO 19:00",
     "ageRule": "Referencia DEMO: mayores de 18 años.",
     "description": [

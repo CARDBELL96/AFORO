@@ -66,7 +66,7 @@ test('F2: TOP estable con selección F1, tres destacados y transición temporal'
   assert.equal(selectFeaturedEvent(EVENTS, now)?.artist, 'The 1975');
   assert.equal(selectFeaturedEvent([...EVENTS].reverse(), now)?.artist, 'The 1975');
   assert.deepEqual(EVENTS.filter((e) => e.featured).map((e) => e.artist), ['The 1975', 'Coldplay', 'RÜFÜS DU SOL']);
-  assert.equal(selectFeaturedEvent(EVENTS, new Date('2026-11-29T12:00:00-05:00'))?.artist, 'Coldplay');
+  assert.equal(selectFeaturedEvent(EVENTS, new Date('2026-12-20T12:00:00-05:00'))?.artist, 'Coldplay');
   assert.equal(selectFeaturedEvent(EVENTS, new Date('2030-01-01')), undefined);
 });
 

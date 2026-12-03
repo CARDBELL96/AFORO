@@ -1,5 +1,6 @@
 export const coreEnabled=import.meta.env?.VITE_AFORO_CORE==='1';
 export const identityEnabled=coreEnabled && import.meta.env?.VITE_AFORO_IDENTITY!=='0';
+export const unverifiedBuyerMode=identityEnabled && import.meta.env?.VITE_AFORO_UNVERIFIED_BUYER_MODE==='1';
 const configuredOrigin=String(import.meta.env?.VITE_AFORO_API_ORIGIN??'').trim();
 export function apiOrigin() {
   if (!configuredOrigin) return '';

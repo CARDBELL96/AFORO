@@ -139,3 +139,79 @@ Se autorizó publicar los artefactos de API Core, Studio y Access. Conservar los
 - **Pruebas de humo sobre las cuatro URLs públicas**:
   - `Test-AforoCloud.ps1`: `health=aforo-api-core`, `openapi=3.0.3`, `cacheEnabled=true`, `cacheHitsDelta=1`, `frontendProxies=3` (proxies y CORS 204 verificados).
   - Prueba funcional sin escritura sobre proxies: `/health` 200, `/docs` 200, homes 200 en Web/Studio/Access (confirmando `index-BsHdNdcy.js` en Studio e `index-09NznIYN.js` en Access), `20` eventos en `/api/v1/catalog/published`, inicio de sesión y lectura de Wallet (`1` boleto), Studio (`3` organizaciones, `20` eventos) y Access (`55` asignaciones) con las cuentas académicas existentes.
+
+## Publicación de rediseño UX de AFORO Studio · fase 013 (2026-12-02)
+
+- **Alcance**: Publicación exclusiva de **AFORO Studio** en Vercel (`cardbell/aforo-studio`) con las mejoras de [013-studio-ux-redesign](../013-studio-ux-redesign/spec.md). Sin cambios en API Core, Neon, Upstash, Resend, AFORO Web, AFORO Access ni Railway.
+- **Pruebas previas al despliegue**: `npm --prefix studio run test` (`33/33` pasando, incluyendo `studio/tests/studio-ux.test.mjs`), `npm --prefix studio run build` (`index-CfBU0xNe.js`, `index-Dq-PJ-Q8.css`, código 0) y `npm run check` (`75/75` pasando, código 0).
+- **Despliegue en Vercel**: `Stage-AforoVercel.ps1` + `Publish-AforoVercel.ps1 -Clients @('studio') -Publish` → `https://aforo-studio.vercel.app` (`dpl_GxucfuddUVRAiog4BegfS4nkgFkN`, estado `READY`).
+- **Verificación en producción**:
+  - `Test-AforoCloud.ps1`: `health=aforo-api-core`, `openapi=3.0.3`, `cacheEnabled=true`, `cacheHitsDelta=1`, `frontendProxies=3`.
+  - Navegador autenticado (Playwright, cuenta organizador sobre `AFORO Demo Académico`): capturas comparativas guardadas en `specs/013-studio-ux-redesign/evidencias/antes/` y `specs/013-studio-ux-redesign/evidencias/despues/` cubriendo escritorio (1440×900), tablet (834×1112) y móvil (390×844).
+
+- La solicitud posterior incorporó cambios adicionales de Equipo y condicionó la publicación a su validación. El respaldo anterior está verificado; al reanudar, actualizarlo antes de aplicar la nueva cadena de migraciones. No se han aplicado migraciones ni publicado revisiones en esta ejecución.
+
+- Azure CLI 2.94.0 recuperada. La sesión confirmó Azure for Students habilitada. La promoción y las migraciones remotas permanecen pendientes.
+
+### Promoción de administración global
+
+- Respaldo privado actualizado en %LOCALAPPDATA%/AforoBackups/neon-production-20261202-210734/production.dump. SHA-256 1E4ADB5C00EB3B1A2402FE3C55546929E190281B8C9FE951B9ECD4927820EAA3, 5 531 617 bytes. Restaurado en PostgreSQL 18 sin red. Recuentos: 20 eventos, 3 usuarios, 3 organizaciones y 1 boleto.
+- Revisión previa de Azure registrada: aforo-api-core--latest, digest sha256:8cad9301cb95f9f0c976d276642c1828635d80708cdb1f0f0e8471c655fd04e5. Reservada para reversión. Imagen local v1.0.2: sha256:3bd1645f036deea19331b1e30ce85d4481c3447fe5afe700949e66d86c8f60de.
+- Validación local antes de promoción: 37 pruebas de API Core, 33 Studio, 4 Access y 75 Web aprobadas. Chrome autenticado verificó operación administrativa, invitación, asignación e ingreso con rechazo del duplicado.
+- GHCR publicó y verificó v1.0.2 con digest sha256:3bd1645f036deea19331b1e30ce85d4481c3447fe5afe700949e66d86c8f60de. El contenedor ejecutó la migración de ensayo sobre la copia restaurada y conservó los 20 conciertos.
+- Neon production confirmó versiones 001 a 012 después de migrate sin seed, con 20 eventos. Despliegues de Vercel anteriores para reversión: Studio dpl_GxucfuddUVRAiog4BegfS4nkgFkN y Access dpl_WJwbxdWH7b8CG8nuDhYaRDCMdEuZ.
+- Azure Express confirmó aforo-api-core--latest con digest sha256:3bd1645f036deea19331b1e30ce85d4481c3447fe5afe700949e66d86c8f60de. ARM requirió omitir el sufijo personalizado. La URL devuelve el nuevo contrato de administración.
+- Vercel Studio dpl_6u7SSw9bk7jvs4Ghox8X3Bni8one y Access dpl_6rDqSnSykkNvS7LvyhAQpjahMVEt quedaron READY en sus alias previos. Web conservó su despliegue.
+- Se registró la cuenta designada para la inicialización global con contraseña aleatoria cifrada en el almacén protegido. Login HTTP 200. La cuenta debe verificar su correo antes de conceder el permiso global.
+- Humo público confirmado: health 200, OpenAPI 3.0.3 y rutas de administración nuevas, acierto adicional de Redis, CORS 204 y tres proxys operativos. Los tres alias entregaron los 20 eventos. Studio sirvió index-DDz0GPe1.js y Access index-09NznIYN.js. Con las tres cuentas académicas se verificaron autenticación, acceso al recurso permitido, rechazo de administración global y revocación de sesión. No se añadieron eventos de prueba a producción.
+- Resend respondió HTTP 200 a la consulta de dominios. Tiene cero dominios verificados, usa remitente de prueba y no registra un envío reciente al destinatario de la cuenta inicial. No se omitió la verificación de correo ni se concedieron permisos globales a una cuenta no verificada.
+- Reversión específica para Azure Express: la aplicación activa usa la revisión aforo-api-core--latest. Para volver al binario previo, actualizar la misma aplicación con el digest sha256:8cad9301cb95f9f0c976d276642c1828635d80708cdb1f0f0e8471c655fd04e5 y verificar health, CORS y el catálogo. Si se revierten los clientes, promover los identificadores Vercel anteriores registrados arriba. Mantener las migraciones aditivas y los datos nuevos.
+
+- Resend con resend.dev entregó el código al propietario institucional del proveedor. El destinatario personal fue retirado preservando su registro. La activación global depende de confirmar el código permitido por Identity.
+
+- Activación global completada con el correo institucional verificado. Humo de Studio en producción: login 200, Administrador Plus 200, 20 eventos publicados, logout 200 y rechazo 401 con la sesión revocada. Cuenta personal retirada: login 401. No se cambió la clave Resend.
+
+### Verificación externa de Checkout Pro Sandbox
+
+El 2026-12-02 se verificaron las credenciales DPAPI y se acreditó una orden de prueba de 50 PEN mediante el checkout oficial. La consulta a Orders confirmó acreditación. Se repitieron la suite de API Core con PostgreSQL y Redis locales (38/38) y `npm run check` de Web (75/75). El POST de prueba a la ruta pública del webhook devuelve HTTP 404 en la revisión existente. Queda pendiente entregar una notificación externa firmada a una instancia de validación con la integración habilitada. No se modificó producción.
+
+Imagen candidata local `ghcr.io/cardbell96/aforo-api-core:v1.0.3`, plataforma `linux/amd64`, ID local `sha256:1737c96b23e2afde08d5b25bf1637b7253030052d59c1368f08fd8d239ed652c`. En un entorno Docker aislado se verificaron dos ejecuciones de las migraciones, `/health`, OpenAPI y aciertos de Redis. No se publicó en GHCR ni se aplicó la migración a Neon.
+
+
+### Promoción 014: Modo académico temporal para compradores sin verificación de correo (2026-12-02)
+
+- **Alcance**: Configuración temporal opt-in (`AFORO_ALLOW_UNVERIFIED_BUYERS=1` en API Core y `VITE_AFORO_UNVERIFIED_BUYER_MODE=1` en AFORO Web; ambos deshabilitados por defecto con `0`), aplicable exclusivamente al rol comprador (`FAN`). No modifica `identity_users.verified_at` ni marca correos como verificados. Conserva íntegramente Resend, rate limiting, contraseñas mínimas de 12 caracteres (Argon2id), sesiones `HttpOnly` con CSRF/Origin, bloqueo de recuperación (`forgot-password`) para correos no verificados y exigencia obligatoria de correo verificado en Studio, Access y Administrador Plus.
+- **Validación local previa**: `npm run check` aprobó 77/77 pruebas unitarias, `tsc --noEmit`, `vite build` y `check:metadata`. `npm --prefix backend run test` aprobó 8/8 suites ejecutadas (23 pruebas pasando, 16 omitidas de integración PG local, 0 fallidas), incluyendo casos específicos de `AFORO_ALLOW_UNVERIFIED_BUYERS` en `backend/tests/identity.test.cjs`.
+- **Migración Neon**: `Invoke-AforoNeon.ps1 -Apply` registró `013-mercado-pago-test` en Neon `production` (`neondb`, PostgreSQL 18.7) preservando 30 tablas y los 20 eventos de catálogo.
+- **Imagen API Core**: `ghcr.io/cardbell96/aforo-api-core:v1.0.4` (`linux/amd64`), digest verificado `sha256:ade7f1d2d0723cfc417f80ce3b719ce0b676f7fe12a05d935125b50db1f2fbf2`.
+- **Despliegue Azure Container Apps**: `aforo-api-core` (`westus`, revisión `aforo-api-core--latest`, `Succeeded` / `Running`) actualizado con `AFORO_ALLOW_UNVERIFIED_BUYERS=1` y `AFORO_STUDIO_ORIGIN=https://aforo-studio.vercel.app`.
+- **Despliegue Vercel**: Únicamente `aforo-web` redeployado (`dpl_Ea9ofk32mMEz6HnHE6M3bMUSBKqA`, `READY`, alias `https://aforo-web-coral.vercel.app`) con `VITE_AFORO_UNVERIFIED_BUYER_MODE=1`. Studio y Access no fueron redesplegados.
+- **Validación en producción**:
+  - `Test-AforoCloud.ps1`: `health: aforo-api-core`, `openapi: 3.0.3`, `cacheEnabled: true`, `cacheHitsDelta: 1`, `frontendProxies: 3`.
+  - Flujo E2E comprador no verificado: `POST /api/v1/identity/register` -> `202 {"accepted":true}`; `POST /api/v1/identity/login` y `GET /api/v1/identity/profile` -> `200` con `role: "FAN"`, `verified: false`; aislamiento verificado con `403 EMAIL_NOT_VERIFIED` en `/api/v1/studio/organizations`, `/api/v1/gate/assignments` y `/api/v1/studio/admin/overview`; `POST /api/v1/identity/forgot-password` -> `202` sin filtrar ni habilitar reseteo; catálogo (20 eventos), `/reservations/quote` (`200`), `/reservations/hold` (`200`), `/payments/mercado-pago` (`enabled: false` en Azure), `/payments/demo` (`200`, boleto emitido `d0464e6f-7f84-4c11-8a1b-d4cb03fe1742`), Wallet `/tickets/mine` (`200`, boleto presente).
+  - Validación en Access (`https://aforo-access.vercel.app/api/v1/gate/scan`) con operador académico verificado (`assignmentId: c095bd3e-5562-4fb2-9b83-fb53a7e69074`, sector `panoramica`): primer escaneo `200 { admitted: true }`, segundo escaneo `200 { admitted: false }`.
+  - Verificación visual en navegador sobre `https://aforo-web-coral.vercel.app/cuenta/registro`: carga HTTP 200 sin errores de consola; muestra el aviso de modo académico temporal sin exigir código de verificación de 6 dígitos y mantiene explícito que el correo permanece sin verificar.
+- **Reversión**: Para desactivar esta excepción temporal en cuanto se verifique un dominio en Resend, redesplegar Azure sin `-AllowUnverifiedBuyers` (`AFORO_ALLOW_UNVERIFIED_BUYERS=0`) y redesplegar AFORO Web con `Stage-AforoVercel.ps1` sin `-AllowUnverifiedBuyers` (`VITE_AFORO_UNVERIFIED_BUYER_MODE=0`). Las cuentas creadas durante el modo académico conservarán `verified_at = NULL` y deberán verificar su correo al revertir.
+
+
+### Promoción 015: Estabilización final — Administrador Plus, validación integral QR y Mercado Pago Sandbox (2026-12-02)
+
+- **Respaldo previo a migración 014**: `%LOCALAPPDATA%\AforoBackups\neon-production-014-final\production.dump`, `5 552 678 bytes`, SHA-256 `F691AB81BCD16072FFEFEF2ED8AE6B0353896355C1AE87866720452620422713`.
+- **Migración Neon**: `014-admin-accounts-and-password-rotation` aplicada en `neondb` (`PostgreSQL 18.7`, 31 tablas, 20 eventos preservados).
+- **Imagen API Core**: `ghcr.io/cardbell96/aforo-api-core:v1.0.5` (`linux/amd64`), digest `sha256:9b3af77ce9779890ef80a1e0f76f023bf1f4774e6d5ccfd77836164d35fef153`.
+- **Azure Container Apps**: `aforo-api-core--latest` (`Succeeded` / `Running`) con `AFORO_ALLOW_UNVERIFIED_BUYERS=1` y `AFORO_MERCADO_PAGO_TEST=1` (secretos protegidos DPAPI).
+- **Vercel (3 clientes actualizados)**:
+  - AFORO Web: `dpl_FkruZszfXTNxZ8CfNoSLspZaSvFU` → `https://aforo-web-coral.vercel.app`
+  - AFORO Studio: `dpl_82i9dx8nqJQaiHZzkFfUV5Nez29a` → `https://aforo-studio.vercel.app`
+  - AFORO Access: `dpl_FX58o5o7mLTeMCLtNs6SBe916Hv5` → `https://aforo-access.vercel.app`
+- **Validación en producción**:
+  - `Test-AforoCloud.ps1`: `health: aforo-api-core`, `openapi: 3.0.3`, `cacheEnabled: true`, `cacheHitsDelta: 1`, `frontendProxies: 3`.
+  - Comprador académico: registro `202`, login `200` (`verified: false`), aislamiento `403` en Studio/Access/Admin Plus.
+  - Administrador Plus (`frank.cardenas.27@unsch.edu.pe` intacto): login `200`, overview `200`, creación directa de organizador (`201`) y operador (`201`) con `verified: false` y `mustChangePassword: true`; bloqueo `403 PASSWORD_CHANGE_REQUIRED` antes de cambiar contraseña; cambio obligatorio (`200`) y operación habilitada (`200`); cuentas temporales suspendidas al finalizar.
+  - Mercado Pago Sandbox: `/api/v1/payments/mercado-pago` → `enabled: true`; `/api/v1/payments/mercado-pago/start` → `200` con redirección oficial Sandbox (`https://www.mercadopago.com.pe/checkout/v1/redirect`).
+  - Validación QR en Access: rechazo de Yape (`422 INVALID_TICKET`), URL (`422 INVALID_TICKET`), texto arbitrario (`422 INVALID_TICKET`), firma falsificada (`400 INVALID_TICKET`), otro evento (`409 OTHER_EVENT`), otro sector (`403 SECTOR_FORBIDDEN`); escaneo concurrente de 2 operadores sobre la misma entrada → exactamente 1 admitido y 1 denegado; segundo escaneo desde otra sesión → `admitted: false` con `firstAdmittedAt` y `firstGate: "Puerta Principal"`; Wallet sincronizado (`admittedAt` presente) e historial Access actualizado (`admitted: 1`).
+
+- **Actualización de cierre (checkout simulado + fechas ≥ 15 dic 2026)**:
+  - Respaldo Neon previo: `5 556 345 bytes`, SHA-256 `BF296F45E3D944D1348418225428DEDE5247BB6B147212A07412248428823864`.
+  - Fechas en Neon actualizadas mediante `scripts/cloud/Update-AforoEventDates.ps1 -Apply`: `20/20` eventos entre `2026-12-18` y `2027-03-12`, preservando 20 eventos, 7 boletos y 3 admisiones.
+  - AFORO Web redesplegado en Vercel: `dpl_3oMfznmdmr4Y7Z9t7Cuc8nDD1CMi` → `https://aforo-web-coral.vercel.app` (`npm run check`: 81/81 pruebas aprobadas).

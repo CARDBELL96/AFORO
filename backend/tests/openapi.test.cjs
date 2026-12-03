@@ -36,7 +36,7 @@ test('OpenAPI resuelve sus referencias y declara permisos, alias e idempotencia'
 
   const byId=Object.fromEntries(operations.map(operation=>[operation.operationId,operation]));
   const roles={quoteReservation:'FAN',holdReservation:'FAN',holdReservationAlias:'FAN',approveDemoPayment:'FAN',validateEntry:'GATE_OPERATOR',listMyTickets:'FAN'};
-  const cookieOnly=new Set(['getProfile','updateProfile','changePassword','renewAccount','verifyEmail','listMyTickets']);
+  const cookieOnly=new Set(['getProfile','updateProfile','changePassword','renewAccount','verifyEmail','listMyTickets','startMercadoPagoTest','checkMercadoPagoTest']);
   for(const operation of operations)
     if(/^\/api\/v1\/(studio|gate)\//.test(operation.path))cookieOnly.add(operation.operationId);
   const cookie=[{sessionCookie:[]}];

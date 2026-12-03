@@ -6,26 +6,26 @@ Todos los títulos visibles incorporarán contexto DEMO. Se crearán tres sector
 
 | # | Propuesta aprobada | Clasificación / género existente | Ciudad DEMO | Fecha DEMO propuesta | Desde DEMO (PEN) | Dirección visual propuesta |
 |---|---|---|---|---|---|---|
-|1|The 1975 — AFORO Sessions|TOP; `rock-indie` (Indie / Alternative)|Lima|27/11/2026|180|Monocromo, negativo fotográfico/escénico o arte tipográfico original; contraste editorial. Paleta final después de aprobar portada.|
-|2|Cigarettes After Sex|`rock-indie` (Dream Pop / Slowcore)|Arequipa|28/11/2026|150|Monocromático atmosférico y melancólico; textura neblina, sin imitar una portada protegida.|
-|3|Mustard Service|`rock-indie` (Indie Rock / Zest Pop)|Trujillo|29/11/2026|85|Retro cálido y analógico, ocre y crema, composición distinta de CAS.|
-|4|Los Vaguens|`rock-indie` (Indie / Alternativo)|Ayacucho|04/12/2026|45|Underground/editorial; verificar identidad y referencias de la propuesta antes de atribuir imágenes. Sin foto, arte DEMO tipográfico.|
-|5|Coldplay — Colors Experience|Destacado; `rock-indie` (Pop Rock)|Lima|05/12/2026|240|Luz escénica controlada y campos de color; sin apropiarse de campañas oficiales.|
-|6|Bad Bunny — Urban Night|Popular; `urbana`|Lima|06/12/2026|220|Escena nocturna y contraste urbano, composición sobria con fotografía autorizada o arte DEMO.|
-|7|Feid — Ferxxo Session|Popular; `urbana` (Reguetón)|Arequipa|11/12/2026|160|Acento verde moderado y textura nocturna; no usar logo ni material oficial sin permiso.|
-|8|RÜFÜS DU SOL — After Dark|Destacado; `electronica`|Cusco|12/12/2026|170|Paisaje atmosférico/escenario, azul profundo y luz ámbar; sin patrones circulares repetidos.|
-|9|Martin Garrix — Electronic Night|Popular; `electronica` (EDM)|Lima|13/12/2026|180|Geometría lumínica de escenario y contraste cian discreto, composición propia.|
-|10|Mon Laferte — Noche de Autor|Editorial; `rock-indie` (Alternativo)|Cusco|04/12/2026|110|Retrato autorizado o ilustración editorial original, luz cálida y granate.|
-|11|Grupo 5 — Fiesta Norteña|Nacional; `cumbia-chicha`|Trujillo|27/11/2026|70|Cumbia norteña, gráfica escénica cálida, sin sustituir a la banda por otra foto.|
-|12|Corazón Serrano — En Vivo|Nacional; `cumbia-chicha`|Huancayo|28/11/2026|65|Gráfica tropical coral y crema, fotografía autorizada o arte DEMO propio.|
-|13|Armonía 10 — Noche de Cumbia|Nacional; `cumbia-chicha`|Arequipa|29/11/2026|60|Tipografía rítmica y ámbar oscuro; estructura visual diferente a Grupo 5.|
-|14|Daniela Darcourt — Salsa Night|Nacional; `fiestas` (Salsa)|Lima|11/12/2026|90|Luz teatral y ritmo salsero; detalles cálidos con fondo neutro.|
-|15|Eva Ayllón — Raíces del Perú|Cultural; `cultura` (Música criolla)|Lima|28/11/2026|100|Editorial criollo, textura de papel y luz íntima; evitar clichés o atribuciones fotográficas falsas.|
-|16|Pelo D'Ambrosio — Sonidos Andinos|Regional; `cultura` (Andino)|Huancayo|05/12/2026|55|Montaje original inspirado en paisaje andino, tonos tierra y aire tipográfico.|
-|17|Damaris — Encuentro Andino|Cultural; `cultura` (Fusión andina)|Ayacucho|06/12/2026|50|Textura/ilustración cultural original y acentos contenidos; imagen auténtica solo con procedencia.|
-|18|Los Mirlos — Psicodelia Amazónica|Regional; `cumbia-chicha` (Cumbia amazónica)|Iquitos|12/12/2026|65|Vegetación/psicodelia editorial original, verdes y amarillo moderados; sin fondo de concierto repetido.|
-|19|Mar de Copas — Rock Peruano|Nacional; `rock-indie` (Rock)|Arequipa|18/12/2026|80|Rock editorial, luz lateral y duotono desaturado; composición propia.|
-|20|Festival de Bandas Ayacuchanas|Regional; `festivales` (Multigénero)|Ayacucho|19/12/2026|35|Afiche colectivo original, jerarquía de festival sin inventar nombres de bandas confirmadas.|
+|1|The 1975 — AFORO Sessions|TOP; `rock-indie` (Indie / Alternative)|Lima| 18/12/2026 |180|Monocromo, negativo fotográfico/escénico o arte tipográfico original; contraste editorial. Paleta final después de aprobar portada.|
+|2|Cigarettes After Sex|`rock-indie` (Dream Pop / Slowcore)|Arequipa| 19/12/2026 |150|Monocromático atmosférico y melancólico; textura neblina, sin imitar una portada protegida.|
+|3|Mustard Service|`rock-indie` (Indie Rock / Zest Pop)|Trujillo| 20/12/2026 |85|Retro cálido y analógico, ocre y crema, composición distinta de CAS.|
+|4|Los Vaguens|`rock-indie` (Indie / Alternativo)|Ayacucho| 26/12/2026 |45|Underground/editorial; verificar identidad y referencias de la propuesta antes de atribuir imágenes. Sin foto, arte DEMO tipográfico.|
+|5|Coldplay — Colors Experience|Destacado; `rock-indie` (Pop Rock)|Lima| 09/01/2027 |240|Luz escénica controlada y campos de color; sin apropiarse de campañas oficiales.|
+|6|Bad Bunny — Urban Night|Popular; `urbana`|Lima| 15/01/2027 |220|Escena nocturna y contraste urbano, composición sobria con fotografía autorizada o arte DEMO.|
+|7|Feid — Ferxxo Session|Popular; `urbana` (Reguetón)|Arequipa| 22/01/2027 |160|Acento verde moderado y textura nocturna; no usar logo ni material oficial sin permiso.|
+|8|RÜFÜS DU SOL — After Dark|Destacado; `electronica`|Cusco| 29/01/2027 |170|Paisaje atmosférico/escenario, azul profundo y luz ámbar; sin patrones circulares repetidos.|
+|9|Martin Garrix — Electronic Night|Popular; `electronica` (EDM)|Lima| 30/01/2027 |180|Geometría lumínica de escenario y contraste cian discreto, composición propia.|
+|10|Mon Laferte — Noche de Autor|Editorial; `rock-indie` (Alternativo)|Cusco| 05/02/2027 |110|Retrato autorizado o ilustración editorial original, luz cálida y granate.|
+|11|Grupo 5 — Fiesta Norteña|Nacional; `cumbia-chicha`|Trujillo| 27/12/2026 |70|Cumbia norteña, gráfica escénica cálida, sin sustituir a la banda por otra foto.|
+|12|Corazón Serrano — En Vivo|Nacional; `cumbia-chicha`|Huancayo| 16/01/2027 |65|Gráfica tropical coral y crema, fotografía autorizada o arte DEMO propio.|
+|13|Armonía 10 — Noche de Cumbia|Nacional; `cumbia-chicha`|Arequipa| 23/01/2027 |60|Tipografía rítmica y ámbar oscuro; estructura visual diferente a Grupo 5.|
+|14|Daniela Darcourt — Salsa Night|Nacional; `fiestas` (Salsa)|Lima| 06/02/2027 |90|Luz teatral y ritmo salsero; detalles cálidos con fondo neutro.|
+|15|Eva Ayllón — Raíces del Perú|Cultural; `cultura` (Música criolla)|Lima| 12/02/2027 |100|Editorial criollo, textura de papel y luz íntima; evitar clichés o atribuciones fotográficas falsas.|
+|16|Pelo D'Ambrosio — Sonidos Andinos|Regional; `cultura` (Andino)|Huancayo| 19/02/2027 |55|Montaje original inspirado en paisaje andino, tonos tierra y aire tipográfico.|
+|17|Damaris — Encuentro Andino|Cultural; `cultura` (Fusión andina)|Ayacucho| 20/02/2027 |50|Textura/ilustración cultural original y acentos contenidos; imagen auténtica solo con procedencia.|
+|18|Los Mirlos — Psicodelia Amazónica|Regional; `cumbia-chicha` (Cumbia amazónica)|Iquitos| 27/02/2027 |65|Vegetación/psicodelia editorial original, verdes y amarillo moderados; sin fondo de concierto repetido.|
+|19|Mar de Copas — Rock Peruano|Nacional; `rock-indie` (Rock)|Arequipa| 05/03/2027 |80|Rock editorial, luz lateral y duotono desaturado; composición propia.|
+|20|Festival de Bandas Ayacuchanas|Regional; `festivales` (Multigénero)|Ayacucho| 12/03/2027 |35|Afiche colectivo original, jerarquía de festival sin inventar nombres de bandas confirmadas.|
 
 ## Reglas de interpretación
 

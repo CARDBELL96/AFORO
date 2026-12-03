@@ -1,7 +1,18 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { BusinessError } from '../../../shared';
 
 export type OrganizationRole = 'ORGANIZER' | 'GATE_OPERATOR';
+export type AdministrationAction='createOrganization'|'suspendOrganization'|'resumeOrganization'|'renameOrganization'|
+  'suspendAccount'|'resumeAccount'|'addOwner'|'removeOwner'|'grantAdmin'|'revokeAdmin'|'revokeSessions';
+export interface ManagedAccountInput {
+  id:string;organizationId:string;actor:string;name:string;email:string;role:OrganizationRole;
+  passwordHash:string;activateAdministratively:boolean;expiresAt:Date;
+}
+export interface ManagedAccountReceipt {
+  id:string;name:string;email:string;role:OrganizationRole;organizationId:string;
+  temporaryPassword:string;temporaryPasswordExpiresAt:string;
+  administrativelyActivated:boolean;verified:false;mustChangePassword:true;
+}
 export interface OrganizationSettings { name:string; contactEmail:string|null; logoId:string|null }
 export interface Membership {
   id: string;
@@ -9,6 +20,16 @@ export interface Membership {
   role: OrganizationRole;
 }
 export interface OrganizationStore {
+  administer(actor:string,input:{action:AdministrationAction;target:string;organization?:string;name?:string}):Promise<void>;
+  createManagedAccount?(input:ManagedAccountInput):Promise<void>;
+  resetTemporaryPassword?(actor:string,target:string,passwordHash:string,expiresAt:Date):Promise<{email:string;name:string}>;
+  globalOverview(actor:string):Promise<Record<string,unknown>|undefined>;
+  isGlobalAdministrator(actor:string):Promise<boolean>;
+  invite(input:{id:string;organization:string;actor:string;email:string;name:string;role:OrganizationRole;digest:string;global:boolean}):Promise<void>;
+  invitations(organization:string):Promise<unknown[]>;
+  cancelInvitation(organization:string,id:string,actor:string):Promise<boolean>;
+  renewInvitation(organization:string,id:string,actor:string,replacement:string,digest:string):Promise<string|undefined>;
+  acceptInvitation(digest:string,account:string,email:string):Promise<boolean>;
   settings(organization:string):Promise<OrganizationSettings>;
   saveSettings(organization:string,actor:string,input:OrganizationSettings):Promise<void>;
   members(organization: string, actor: string): Promise<Member[]>;
@@ -27,8 +48,95 @@ export interface Member {
   revoked: boolean;
 }
 export class Organizations {
-  constructor(private readonly store: OrganizationStore) {}
+  constructor(private readonly store: OrganizationStore,private readonly deliverInvitation?:(email:string,token:string)=>Promise<void>) {}
   list(user: string) { return this.store.list(user); }
+  async administer(actor:string,input:Parameters<OrganizationStore['administer']>[1]){
+    await this.store.administer(actor,input);
+    return {accepted:true};
+  }
+  async createManagedAccount(
+    actor:string,
+    input:{organizationId:string;name:string;email:string;role:OrganizationRole;activateAdministratively:boolean},
+    hashPassword:(password:string)=>Promise<string>,
+  ):Promise<ManagedAccountReceipt>{
+    if(!this.store.createManagedAccount)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Gestión directa no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    const temporaryPassword=generateTemporaryPassword();
+    const passwordHash=await hashPassword(temporaryPassword);
+    const id=randomUUID();
+    const expiresAt=new Date(Date.now()+24*60*60*1000);
+    await this.store.createManagedAccount({
+      id,organizationId:input.organizationId,actor,name:input.name,email:input.email,role:input.role,
+      passwordHash,activateAdministratively:input.activateAdministratively,expiresAt,
+    });
+    return {
+      id,name:input.name,email:input.email,role:input.role,organizationId:input.organizationId,
+      temporaryPassword,temporaryPasswordExpiresAt:expiresAt.toISOString(),
+      administrativelyActivated:input.activateAdministratively,verified:false,mustChangePassword:true,
+    };
+  }
+  async resetTemporaryPassword(actor:string,target:string,hashPassword:(password:string)=>Promise<string>){
+    if(!this.store.resetTemporaryPassword)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Restablecimiento temporal no disponible.');
+    if(!await this.store.isGlobalAdministrator(actor))
+      throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    const temporaryPassword=generateTemporaryPassword();
+    const passwordHash=await hashPassword(temporaryPassword);
+    const expiresAt=new Date(Date.now()+24*60*60*1000);
+    const info=await this.store.resetTemporaryPassword(actor,target,passwordHash,expiresAt);
+    return {
+      id:target,email:info.email,name:info.name,
+      temporaryPassword,temporaryPasswordExpiresAt:expiresAt.toISOString(),mustChangePassword:true as const,
+    };
+  }
+  async globalOverview(actor:string) {
+    const overview=await this.store.globalOverview(actor);
+    if(!overview)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere autorización de Administrador Plus.');
+    return overview;
+  }
+  async invite(organization:string, actor:string, email:string, name:string, role:OrganizationRole, global=false) {
+    if(global){
+      if(!await this.store.isGlobalAdministrator(actor))
+        throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
+    }else await this.require(organization,actor,'ORGANIZER');
+    const token=randomBytes(32).toString('base64url');
+    const id=randomUUID();
+    await this.store.invite({id,organization,actor,email,name,role,digest:invitationDigest(token),global});
+    return this.invitationReceipt(id,email,token);
+  }
+  async invitations(organization:string,actor:string) {
+    await this.require(organization,actor,'ORGANIZER');
+    return this.store.invitations(organization);
+  }
+  async cancelInvitation(organization:string,id:string,actor:string) {
+    await this.require(organization,actor,'ORGANIZER');
+    if(!await this.store.cancelInvitation(organization,id,actor))
+      throw new BusinessError(404,'INVITATION_UNAVAILABLE','Invitación pendiente no disponible.');
+    return {accepted:true};
+  }
+  async renewInvitation(organization:string,id:string,actor:string) {
+    await this.require(organization,actor,'ORGANIZER');
+    const token=randomBytes(32).toString('base64url');
+    const replacement=randomUUID();
+    const email=await this.store.renewInvitation(organization,id,actor,replacement,invitationDigest(token));
+    if(!email)
+      throw new BusinessError(404,'INVITATION_UNAVAILABLE','No se puede renovar esta invitación.');
+    return this.invitationReceipt(replacement,email,token);
+  }
+  private async invitationReceipt(id:string,email:string,token:string){
+    if(this.deliverInvitation){
+      try{
+        await this.deliverInvitation(email,token);
+        return {id,token,expiresIn:86400,delivery:'accepted_by_provider'};
+      }catch{ /* Se conserva un enlace válido para entrega privada. */ }
+    }
+    return {id,token,expiresIn:86400,delivery:'manual'};
+  }
+  async acceptInvitation(token:string,account:string,email:string) {
+    if(!await this.store.acceptInvitation(invitationDigest(token),account,email))
+      throw new BusinessError(409,'INVITATION_UNAVAILABLE','La invitación no está disponible para esta cuenta.');
+    return {accepted:true};
+  }
   async settings(organization:string,actor:string,input?:OrganizationSettings) {
     await this.require(organization,actor,'ORGANIZER');
     if(input) await this.store.saveSettings(organization,actor,input);
@@ -59,4 +167,10 @@ export class Organizations {
     if (!operatorId) throw new BusinessError(422, 'OPERATOR_UNAVAILABLE', 'La cuenta no está disponible para esta asignación.');
     return operatorId;
   }
+}
+const invitationDigest=(token:string)=>createHash('sha256').update(token).digest('hex');
+function generateTemporaryPassword():string {
+  // Contraseña temporal criptográficamente segura (18 caracteres) con alta entropía
+  const body = randomBytes(12).toString('base64url').slice(0, 14);
+  return `Af!${body}9`;
 }

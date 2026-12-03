@@ -136,6 +136,12 @@ async function browser(camera){
     const organizer=await account('organizer'), buyer=await account('buyer'), operator=await account('operator');
     const {data:org}=await call('/studio/organizations',{name:'Organización de ensayo'},organizer.cookie);
     const scope={organizationId:org.id};
+    const adminScenario=process.env.AFORO_ADMIN_E2E==='1';
+    const adminUser=adminScenario?await account('admin-plus'):null;
+    if(adminUser)await pool.query('INSERT INTO identity_global_administrators SELECT id FROM identity_users WHERE email=$1',[adminUser.email]);
+    const invitation=adminScenario?(await call('/studio/team/invitations/create',{
+      ...scope,email:operator.email,name:'Operador de ensayo',role:'GATE_OPERATOR',
+    },organizer.cookie)).data:null;
     const captureAccess=process.env.AFORO_ACCESS_VISUAL==='1';
     const image=captureAccess ? (await call('/studio/media',{...scope,type:'image/webp',
       content:(await readFile(join(root,'frontend','public','img','events','voces-del-rio.webp'))).toString('base64')},organizer.cookie)).data : null;
@@ -158,6 +164,30 @@ async function browser(camera){
     const continuity=process.env.AFORO_BROWSER_CONTINUITY==='1';
     assert(!(continuity&&virtualCamera),'Ejecuta la cámara virtual por separado del escenario de registro.');
     tab=await browser(virtualCamera?await fakeCamera(paid.tickets[0].token):undefined);
+    if(adminUser&&invitation){
+      const studioOrigin=domain+':'+ports.studio;
+      await tab.changeSession(adminUser.cookie);
+      await tab.send('Page.navigate',{url:studioOrigin+'/'});
+      await tab.visible('Resumen global');
+      if(process.env.AFORO_ADMIN_CONTROLS==='1'){
+        await tab.evaluate(`const form=document.querySelector('form.connected-settings');
+          const target=form.elements.target;
+          target.value=Array.from(target.options).find(option=>option.textContent.includes('buyer@example.test')).value;
+          form.elements.name.value='Organización administrativa de ensayo';
+          form.querySelector('input[type=checkbox]').checked=true;
+          form.requestSubmit();`);
+        await tab.visible('Operación registrada.');
+        await tab.visible('Organización administrativa de ensayo');
+        await tab.visible('createOrganization');
+      }
+      await tab.screenshot('studio-administrador-plus');
+      await tab.changeSession(operator.cookie);
+      await tab.send('Page.navigate',{url:studioOrigin+'/?onboarding=1#invitation='+encodeURIComponent(invitation.token)});
+      await tab.visible('Aceptar invitación');
+      await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Aceptar invitación').click()");
+      await tab.visible('Invitación aceptada.');
+      await tab.screenshot('studio-invitacion-aceptada');
+    }
     const continuityResult=continuity?await require('../008-identity-authentication/continuity/browser.cjs')({
       tab,waitFor,pool,eventId:offer.eventId,webOrigin:domain+':'+ports.web,eventName:name,messages,
     }):null;

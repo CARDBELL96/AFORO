@@ -24,6 +24,10 @@ export class PgPayments implements PaymentPort {
       WHERE p.buyer_id=$1 AND (p.idempotency_key=$2 OR p.reservation_id=$3)`,[buyer,key,reservationId]);
     return rows.map(row=>row.payload as PaidOrder);
   }
+  async sandboxAttempt(reservationId:string) {
+    const {rows:[row]}=await this.db.query('SELECT attempt_id FROM payment_sandbox_orders WHERE reservation_id=$1',[reservationId]);
+    return row?.attempt_id as string|undefined;
+  }
   async record(order:PaidOrder,key:string) {
     await this.db.query('INSERT INTO payments(id,reservation_id,buyer_id,idempotency_key,method,total_cents) VALUES ($1,$2,$3,$4,$5,$6)',
       [order.id,order.reservationId,order.buyerId,key,order.method,order.totalCents]);

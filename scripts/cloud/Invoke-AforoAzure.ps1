@@ -8,6 +8,9 @@
     [switch]$Evaluation,
     [switch]$Bootstrap,
     [switch]$AllowProductionUpdate,
+    [switch]$AllowUnverifiedBuyers,
+    [switch]$EnableMercadoPagoTest,
+    [string]$StudioOrigin = 'https://aforo-studio.vercel.app',
     [string]$AzureCli = 'az'
 )
 $ErrorActionPreference = 'Stop'
@@ -260,9 +263,27 @@ if (!$Bootstrap) {
     )
     $settings += @(
         @{name='AFORO_IDENTITY_ENABLED';value='1'},@{name='AFORO_WEB_ORIGIN';value=$WebOrigin},
+        @{name='AFORO_STUDIO_ORIGIN';value=$StudioOrigin},
+        @{name='AFORO_ALLOW_UNVERIFIED_BUYERS';value=$(if ($AllowUnverifiedBuyers) { '1' } else { '0' })},
         @{name='AFORO_MAIL_FROM';value=$sender},@{name='REDIS_URL';secretRef='redis-url'},
         @{name='AFORO_IDENTITY_SECRET';secretRef='identity-secret'},@{name='RESEND_API_KEY';secretRef='resend-key'}
     )
+    if ($EnableMercadoPagoTest) {
+        $mpToken = Secret 'MERCADO_PAGO_TEST_ACCESS_TOKEN'
+        $mpSeller = Secret 'MERCADO_PAGO_TEST_SELLER_ID'
+        $mpWebhook = Secret 'MERCADO_PAGO_WEBHOOK_SECRET'
+        if (!$mpToken -or !$mpSeller -or !$mpWebhook) { throw 'Faltan secretos de Mercado Pago Sandbox en el almacén local.' }
+        $secrets += @(
+            @{name='mp-test-token';value=$mpToken},
+            @{name='mp-webhook-secret';value=$mpWebhook}
+        )
+        $settings += @(
+            @{name='AFORO_MERCADO_PAGO_TEST';value='1'},
+            @{name='MERCADO_PAGO_TEST_ACCESS_TOKEN';secretRef='mp-test-token'},
+            @{name='MERCADO_PAGO_TEST_SELLER_ID';value=$mpSeller},
+            @{name='MERCADO_PAGO_WEBHOOK_SECRET';secretRef='mp-webhook-secret'}
+        )
+    }
 }
 $config = @{activeRevisionsMode='Single';ingress=@{external=(!$Bootstrap);targetPort=4310;transport='auto';allowInsecure=$false};secrets=$secrets}
 $registryToken = Secret 'GHCR_READ_TOKEN'
