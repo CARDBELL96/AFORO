@@ -1,6 +1,7 @@
-export const coreEnabled=import.meta.env.VITE_AFORO_CORE==='1';
-const configuredOrigin=String(import.meta.env.VITE_AFORO_API_ORIGIN??'').trim();
-function apiOrigin() {
+export const coreEnabled=import.meta.env?.VITE_AFORO_CORE==='1';
+export const identityEnabled=coreEnabled && import.meta.env?.VITE_AFORO_IDENTITY!=='0';
+const configuredOrigin=String(import.meta.env?.VITE_AFORO_API_ORIGIN??'').trim();
+export function apiOrigin() {
   if (!configuredOrigin) return '';
   try {
     const url=new URL(configuredOrigin);
@@ -17,7 +18,7 @@ export async function coreRequest<T>(path:string, data?:unknown, token?:string, 
   if (token) headers.set('Authorization','Bearer '+token);
   if (key) headers.set('Idempotency-Key',key);
   if (data!==undefined) headers.set('Content-Type','application/json');
-  const response=await fetch(apiOrigin()+'/api/v1'+path,{method:data===undefined?'GET':'POST',headers,
+  const response=await fetch(apiOrigin()+'/api/v1'+path,{method:data===undefined?'GET':'POST',headers,credentials:'include',
     body:data===undefined?undefined:JSON.stringify(data)});
   if (!response.headers.get('content-type')?.includes('application/json'))
     throw new Error('API Core no disponible. Comprueba la conexión al servidor.');

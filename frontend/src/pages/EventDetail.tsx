@@ -7,7 +7,7 @@ import { Photo, PhotoCredit } from '../components/Photo';
 import { Marquee } from '../components/Marquee';
 import { ErrorState } from '../components/States';
 import { TicketPicker } from '../components/TicketPicker';
-import { VenueStageMap } from '../components/VenueStageMap';
+import { DeferredVenue } from '../components/DeferredVenue';
 import { useDocumentTitle } from '../lib/hooks';
 import { DEFAULT_FILTERS, filterEvents, genreLabel, isSoldOut, minPrice } from '../lib/filters';
 import { dayParts, formatLongDate, formatPrice, formatTime } from '../lib/format';
@@ -209,7 +209,7 @@ export function EventDetail({ slug }: { slug: string }) {
                 </div>
               )}
             </div>
-            <VenueStageMap
+            <DeferredVenue
               event={event}
               selectedTierId={selectedTierId}
               onSelectTier={setSelectedTierId}

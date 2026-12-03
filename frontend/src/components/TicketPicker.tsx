@@ -8,6 +8,7 @@ import { Icon } from './Icon';
 import { useDialog } from '../lib/hooks';
 import { displayTier, sectorColor } from '../lib/venue';
 import { Stepper } from './Stepper';
+import { identityEnabled } from '../lib/commerce/core-client';
 
 interface TicketPickerProps {
   event: AforoEvent;
@@ -21,7 +22,7 @@ interface TicketPickerProps {
  * y el desglose de selección existente; la emisión pertenece al checkout F4.
  */
 export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPickerProps) {
-  const { addToCart, setCartOpen } = useStore();
+  const { selectTickets, selectionState } = useStore();
   const firstAvailable = event.tiers.find((t) => t.status !== 'sold_out');
   const [qty, setQty] = useState<Record<string, number>>(() =>
     firstAvailable ? { [firstAvailable.id]: 1 } : {},
@@ -44,7 +45,7 @@ export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPick
     if (!tier || tier.status === 'sold_out') return;
     setQty((prev) => {
       if ((prev[selectedTierId] ?? 0) > 0) return prev;
-      return { ...prev, [selectedTierId]: 1 };
+      return identityEnabled ? { [selectedTierId]: 1 } : { ...prev, [selectedTierId]: 1 };
     });
   }, [selectedTierId, event.tiers]);
 
@@ -52,11 +53,9 @@ export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPick
   const total = chosen.reduce((sum, t) => sum + t.price * (qty[t.id] ?? 0), 0);
   const count = chosen.reduce((n, t) => n + (qty[t.id] ?? 0), 0);
 
-  const handleAddToCart = () => {
-    if (count === 0) return;
-    chosen.forEach((t) => addToCart(event.id, t.id, qty[t.id] ?? 0));
-    setPanelOpen(false);
-    setCartOpen(true);
+  const submit = (action:'add'|'reserve') => {
+    selectTickets(chosen.map(tier=>({line:{eventId:event.id,tierId:tier.id,qty:qty[tier.id]??0},
+      unitCents:Math.round(tier.price*100)})),action,()=>setPanelOpen(false));
   };
 
 
@@ -117,10 +116,10 @@ export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPick
               ) : (
                 <Stepper
                   value={qty[t.id] ?? 0}
-                  max={MAX_PER_TIER}
+                  max={identityEnabled?4:MAX_PER_TIER}
                   onChange={(v) => {
                     onSelectTier?.(t.id);
-                    setQty((q) => ({ ...q, [t.id]: v }));
+                    setQty((q) => identityEnabled ? { [t.id]:v } : { ...q, [t.id]: v });
                   }}
                   label={`${displayTier(t.name)} de ${publicLabel(event.title)}`}
                 />
@@ -131,7 +130,7 @@ export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPick
       </ul>
 
       <div className="stub__rules" aria-label="Condiciones de compra">
-        <span>Máx. {MAX_PER_TIER} entradas por sector</span>
+        <span>Máx. {identityEnabled?4:MAX_PER_TIER} entradas por sector</span>
         <span>·</span>
         <span>{publicLabel(event.ageRule)}</span>
         <span>·</span>
@@ -181,16 +180,19 @@ export function TicketPicker({ event, selectedTierId, onSelectTier }: TicketPick
           </div>
         </div>
 
+        {selectionState.error&&<p className="commerce-alert" role="alert">{selectionState.error}</p>}
         <div className="stub__actions">
           <button
             type="button"
             className="btn btn--solid btn--block"
-            disabled={count === 0}
-            onClick={handleAddToCart}
+            disabled={count === 0 || selectionState.busy}
+            onClick={()=>submit('add')}
           >
             {firstAvailable ? 'Agregar al carrito' : 'Entradas agotadas'}{' '}
             <Icon name="arrow-right" size={18} />
           </button>
+          {identityEnabled && firstAvailable && <button className="btn btn--outline btn--block" type="button"
+            disabled={count===0 || selectionState.busy} onClick={()=>submit('reserve')}>Reservar</button>}
 
         </div>
 

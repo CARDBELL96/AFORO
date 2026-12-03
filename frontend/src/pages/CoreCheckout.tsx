@@ -3,22 +3,45 @@ import { useStore } from '../lib/store';
 import { resolveLines } from '../lib/cart';
 import { formatPrice,formatLongDate,formatTime } from '../lib/format';
 import { publicLabel } from '../lib/presentation';
-import { coreRequest, CoreError } from '../lib/commerce/core-client';
+import { coreRequest, CoreError, identityEnabled } from '../lib/commerce/core-client';
+import { useSession } from '../lib/identity/session';
+import { confirmSelection } from '../lib/commerce/selection';
 import { Photo, PhotoCredit } from '../components/Photo';
 
 interface Hold {id:string;unitCents:number;expiresAt:string;status:string;}
 interface Result {order:{id:string;totalCents:number};tickets:{id:string;token:string}[];}
-interface LocalAttempt {selection:string;holdKey:string;paymentKey:string;method?:string;}
+interface LocalAttempt {selection:string;holdKey:string;paymentKey:string;method?:string;expectedUnitCents?:number;}
 const sessionKey='aforo.core.session';
 const attemptKey='aforo.core.checkout';
 function loadAttempt():LocalAttempt|null {
   try {return JSON.parse(sessionStorage.getItem(attemptKey)??'null');} catch {return null;}
 }
 export function CoreCheckout() {
-  const {lines,events,eventsState,setCartOpen,removeFromCart,addDemoTicket,setTicketsOpen}=useStore();
+  const auth=useSession();
+  const prompted=useRef(false);
+  const blocked=identityEnabled && !auth.profile?.verified;
+  const {requireAccount}=auth;
+  useEffect(()=>{
+    if (blocked && !auth.loading && !prompted.current) {
+      prompted.current=true;
+      requireAccount(undefined,true,'registro');
+    }
+    if (!blocked) prompted.current=false;
+  },[blocked,auth.loading,requireAccount]);
+  if (blocked) return <div className="commerce-page checkout">
+    <div className="commerce-heading"><h1>Continúa con tu compra.</h1></div>
+    {auth.loading?<p role="status">Comprobando sesión…</p>:<button className="btn btn--accent"
+      onClick={()=>requireAccount(undefined,true)}>Acceder a mi cuenta</button>}
+  </div>;
+  return <CheckoutSession key={auth.profile?.id??'demo'} />;
+}
+
+function CheckoutSession() {
+  const auth=useSession();
+  const {lines,events,eventsState,setCartOpen,removeFromCart,addDemoTicket,setTicketsOpen,checkoutIntent,clearCheckoutIntent,cartUnitCents}=useStore();
   const selection=resolveLines(lines,events)[0];
   const eligible=lines.length===1 && selection && selection.line.qty<=4;
-  const fingerprint=eligible?JSON.stringify(selection.line):'';
+  const fingerprint=eligible?JSON.stringify(identityEnabled?[auth.profile?.id??null,selection.line]:selection.line):'';
   const [attempt,setAttempt]=useState(loadAttempt);
   const [hold,setHold]=useState<Hold|null>(null);
   const [order,setOrder]=useState<Result|null>(null);
@@ -33,57 +56,78 @@ export function CoreCheckout() {
     return ()=>clearInterval(timer);
   },[]);
   const activeAttempt=attempt?.selection===fingerprint?attempt:null;
-  async function reserve() {
+  async function reserve(acceptedPrice?:number) {
     if (!eligible || guard.current) return;
     guard.current=true;setBusy(true);setError('');
     try {
-      let token=sessionStorage.getItem(sessionKey);
-      if (!token) {
+      let token=identityEnabled?null:sessionStorage.getItem(sessionKey);
+      if (!identityEnabled && !token) {
         token=(await coreRequest<{token:string}>('/identity/demo-session',{role:'FAN'})).token;
         sessionStorage.setItem(sessionKey,token);
       }
       const existing=activeAttempt;
-      const next=existing??{selection:fingerprint,holdKey:crypto.randomUUID(),paymentKey:crypto.randomUUID()};
+      const checked=existing?existing.expectedUnitCents:acceptedPrice??(identityEnabled
+        ? await confirmSelection({line:selection.line,unitCents:cartUnitCents(selection.line,Math.round(selection.tier.price*100))}) : undefined);
+      if (checked===null) return;
+      const next=existing??{selection:fingerprint,holdKey:crypto.randomUUID(),paymentKey:crypto.randomUUID(),expectedUnitCents:checked};
       sessionStorage.setItem(attemptKey,JSON.stringify(next));
       setAttempt(next);
       if (next.method) setMethod(next.method);
-      const catalog=await coreRequest<{id:string;sectors:{id:string}[]}[]>('/catalog/events');
-      if (!catalog.some(item=>item.id===selection.event.id && item.sectors.some(sector=>sector.id===selection.tier.id)))
-        throw new Error('El sector no está disponible en el catálogo del servidor.');
       const current=await coreRequest<Hold>('/reservations/hold',{
-        eventId:selection.line.eventId,sectorId:selection.line.tierId,quantity:selection.line.qty
-      },token,next.holdKey);
+        eventId:selection.line.eventId,sectorId:selection.line.tierId,quantity:selection.line.qty,expectedUnitCents:next.expectedUnitCents
+      },token??undefined,next.holdKey);
       setNow(Date.now());
       setHold(current);
     } catch (failure) {
       if (failure instanceof CoreError && failure.code==='UNAUTHORIZED') {
-        sessionStorage.removeItem(sessionKey);sessionStorage.removeItem(attemptKey);setAttempt(null);
+        if (identityEnabled) auth.setProfile(null);
+        else {
+          sessionStorage.removeItem(sessionKey);sessionStorage.removeItem(attemptKey);setAttempt(null);
+        }
+      }
+      if (failure instanceof CoreError && ['PRICE_CHANGED','QUOTA_EXCEEDED','SECTOR_CAPACITY_EXCEEDED','NOT_FOUND'].includes(failure.code)) {
+        sessionStorage.removeItem(attemptKey);setAttempt(null);setHold(null);
       }
       setError(failure instanceof Error?failure.message:'No se pudo reservar.');
     } finally {guard.current=false;setBusy(false);}
   }
+  useEffect(()=>{
+    if (!checkoutIntent || eventsState.status!=='ready') return;
+    clearCheckoutIntent();
+    if (eligible && checkoutIntent.line.eventId===selection.line.eventId &&
+      checkoutIntent.line.tierId===selection.line.tierId && checkoutIntent.line.qty===selection.line.qty)
+      void reserve(checkoutIntent.unitCents);
+    else setError('Tu carrito cambió antes de reservar. Revisa la selección.');
+  },[checkoutIntent,eventsState.status,eligible]);
+
   async function pay(event:FormEvent) {
     event.preventDefault();
-    if (!eligible || !activeAttempt || !hold || !holder.trim() || guard.current) return;
+    const attendee=identityEnabled?auth.profile?.name:holder.trim();
+    if (!eligible || !activeAttempt || !hold || !attendee || guard.current) return;
+    if (!auth.requireAccount(undefined,true)) return;
     guard.current=true;setBusy(true);setError('');
     try {
-      const token=sessionStorage.getItem(sessionKey);
-      if (!token) throw new Error('Vuelve a iniciar la sesión.');
+      const token=identityEnabled?undefined:sessionStorage.getItem(sessionKey)??undefined;
+      if (!identityEnabled&&!token) throw new Error('Vuelve a iniciar la sesión.');
       const next={...activeAttempt,method:activeAttempt.method??method};
       sessionStorage.setItem(attemptKey,JSON.stringify(next));setAttempt(next);
       const result=await coreRequest<Result>('/payments/demo',{reservationId:hold.id,method:next.method},token,next.paymentKey);
       const item=selection.event;
       for (const ticket of result.tickets) {
+        if (identityEnabled) break;
         addDemoTicket({ticketId:ticket.id,eventId:item.id,eventSlug:item.slug,eventTitle:item.title,artist:item.artist,
           city:item.city,venue:item.venue,dateFormatted:formatLongDate(item.startsAt)+' · '+formatTime(item.startsAt),
           startsAt:item.startsAt,image:item.image,doorsTime:item.doors,zoneName:selection.tier.name,seatOrAccess:'Entrada académica',
-          holderName:holder.trim(),pricePaid:hold.unitCents/100,status:'ACTIVA_DEMO',pulseHash:ticket.id,demoToken:ticket.token,
+          holderName:attendee,pricePaid:hold.unitCents/100,status:'ACTIVA_DEMO',pulseHash:ticket.id,demoToken:ticket.token,
           orderId:result.order.id,createdAt:new Date().toISOString()});
       }
       removeFromCart(item.id,selection.tier.id);
       sessionStorage.removeItem(attemptKey);
       setOrder(result);
-    } catch(failure) {setError(failure instanceof Error?failure.message:'No se pudo confirmar.');}
+    } catch(failure) {
+      if (identityEnabled && failure instanceof CoreError && failure.code==='UNAUTHORIZED') auth.setProfile(null);
+      setError(failure instanceof Error?failure.message:'No se pudo confirmar.');
+    }
     finally {guard.current=false;setBusy(false);}
   }
   const remaining=hold?Math.min(600,Math.max(0,Math.ceil((Date.parse(hold.expiresAt)-now)/1000))):0;
@@ -102,13 +146,14 @@ export function CoreCheckout() {
       expired?<><p>La reserva venció. Los cupos se liberan en el servidor.</p>
         <button className="btn btn--accent" onClick={()=>{sessionStorage.removeItem(attemptKey);setAttempt(null);setHold(null);}}>Volver a reservar</button></>:
       <form onSubmit={pay}><fieldset disabled={busy}><legend>Pago de demostración</legend>
-        <div className="form-grid"><label>Titular ficticio<input required maxLength={100} value={holder} onChange={e=>setHolder(e.target.value)}/></label>
+        <div className="form-grid"><label>Titular ficticio<input required maxLength={100} readOnly={identityEnabled}
+          value={identityEnabled?auth.profile?.name??'':holder} onChange={e=>setHolder(e.target.value)}/></label>
         <label>Método simulado<select disabled={Boolean(activeAttempt.method)} value={method} onChange={e=>setMethod(e.target.value)}>
           <option value="card">Tarjeta</option><option value="yape">Yape</option><option value="plin">Plin</option>
         </select></label></div></fieldset><button className="btn btn--accent" disabled={busy}>Confirmar pago simulado</button></form>}
     </div><aside className="purchase-summary"><Photo image={selection.event.image}/><PhotoCredit image={selection.event.image}/><h2>{selection.event.artist}</h2>
       <p>{selection.line.qty} × {publicLabel(selection.tier.name)}</p>
-      <strong>{formatPrice(selection.line.qty*(hold?hold.unitCents/100:selection.tier.price))}</strong>
+      <strong>{formatPrice(selection.line.qty*((hold?.unitCents??activeAttempt?.expectedUnitCents??cartUnitCents(selection.line,Math.round(selection.tier.price*100)))/100))}</strong>
       {hold?.status==='PENDING_PAYMENT' && <p className="reservation-clock">Sesión temporal · {remaining} s</p>}
     </aside></div>}
   </div>;

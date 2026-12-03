@@ -73,6 +73,8 @@ function mountStoreProviderInstance(tabWindow: ReturnType<ReturnType<typeof crea
     cleanup?: void | (() => void);
     dirty: boolean;
   }> = [];
+  const refs: { current: unknown }[] = [];
+  let refCursor = 0;
   const memos: Array<{ val: unknown; deps?: readonly unknown[] }> = [];
   let stateCursor = 0;
   let effectCursor = 0;
@@ -86,6 +88,9 @@ function mountStoreProviderInstance(tabWindow: ReturnType<ReturnType<typeof crea
   };
 
   const dispatcher = {
+    useRef<T>(initial: T) {
+      return (refs[refCursor++] ??= { current: initial }) as { current: T };
+    },
     useState<T>(init: T | (() => T)): [T, (next: T | ((prev: T) => T)) => void] {
       const idx = stateCursor++;
       if (!mounted && !(idx in states)) {
@@ -143,6 +148,7 @@ function mountStoreProviderInstance(tabWindow: ReturnType<ReturnType<typeof crea
     stateCursor = 0;
     effectCursor = 0;
     memoCursor = 0;
+    refCursor = 0;
     try {
       const providerEl = StoreProvider({ children: null }) as ReactElement<{ value: Store }>;
       currentContextValue = providerEl.props.value;

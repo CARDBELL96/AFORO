@@ -17,6 +17,7 @@ export type IconName =
   | 'list'
   | 'clock'
   | 'alert'
+  | 'user'
   | 'ticket';
 
 const PATHS: Record<IconName, string> = {
@@ -38,6 +39,7 @@ const PATHS: Record<IconName, string> = {
   list: 'M4 6h16M4 12h16M4 18h16',
   clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM12 8v4l3 2',
   alert: 'M12 4 2.5 20h19L12 4ZM12 10v4M12 17v.5',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2',
   ticket: 'M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Zm6-2v12',
 };
 

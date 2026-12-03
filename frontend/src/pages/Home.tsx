@@ -64,7 +64,7 @@ function Hero() {
       <div className="hero__media">
         {featured ? (
           <Photo key={featured.id} image={featured.image} mode="photo" variant="hero" eager className="hero__img" />
-        ) : (
+        ) : !loading && (
           <Photo key="institutional" src={HERO_IMAGE.src} alt={HERO_IMAGE.alt} eager className="hero__img" />
         )}
         <div className="hero__grade" aria-hidden="true" />

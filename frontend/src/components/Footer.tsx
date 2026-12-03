@@ -1,4 +1,5 @@
 import { GENRES } from '../data/events';
+import { legalPages } from '../data/legal';
 import { Link } from '../router';
 import { DEFAULT_FILTERS, citiesWithCount, serializeFilters, upcoming } from '../lib/filters';
 import { useStore } from '../lib/store';
@@ -49,6 +50,12 @@ export function Footer() {
           </ul>
         </div>
 
+        <nav className="footer__col" aria-label="Información legal">
+          <p className="footer__h">Información</p>
+          <ul>{Object.entries(legalPages).map(([id,page])=><li key={id}>
+            <Link to={'/legal/'+id}>{page.title}</Link>
+          </li>)}</ul>
+        </nav>
         <p className="footer__demo">
           <PulseGlyph size={22} className="footer__demo-glyph" />
           <span>

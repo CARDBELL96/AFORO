@@ -1,30 +1,39 @@
-import { CoreCheckout } from './pages/CoreCheckout';
 import { coreEnabled } from './lib/commerce/core-client';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { Header } from './components/Chrome';
-import { EventQuickModal } from './components/EventQuickModal';
 import { Footer } from './components/Footer';
 import { SearchOverlay } from './components/SearchOverlay';
-import { TicketsModal } from './components/TicketsModal';
 import { EventDetail } from './pages/EventDetail';
 import { Events } from './pages/Events';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
-import { Checkout } from './pages/Checkout';
-import { Confirmation } from './pages/Confirmation';
+import { Legal } from './pages/Legal';
+import { PageMetadata } from './lib/seo';
 import { matchRoute, useRoute } from './router';
 import { useScrolled } from './lib/hooks';
 import { useStore } from './lib/store';
+import { useSession } from './lib/identity/session';
+
+const Checkout=lazy(()=>import('./pages/Checkout').then(module=>({default:module.Checkout})));
+const CoreCheckout=lazy(()=>import('./pages/CoreCheckout').then(module=>({default:module.CoreCheckout})));
+const Confirmation=lazy(()=>import('./pages/Confirmation').then(module=>({default:module.Confirmation})));
+const AccountDialog=lazy(()=>import('./components/AccountDialog').then(module=>({default:module.AccountDialog})));
+const AccountPage=lazy(()=>import('./pages/Account').then(module=>({default:module.AccountPage})));
+const TicketsModal=lazy(()=>import('./components/TicketsModal').then(module=>({default:module.TicketsModal})));
+const EventQuickModal=lazy(()=>import('./components/EventQuickModal').then(module=>({default:module.EventQuickModal})));
 
 export function App() {
   const { path } = useRoute();
   const route = matchRoute(path);
   const scrolled = useScrolled(40);
-  const { setSearchOpen } = useStore();
+  const { prompt } = useSession();
+  const { setSearchOpen, ticketsOpen, quickEvent } = useStore();
+  const credentialScreen = route.name === 'account' && route.screen !== 'perfil';
 
   // Atajo "/" para buscar (salvo si ya se está escribiendo en un campo).
   useEffect(() => {
+    if (credentialScreen || prompt) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       const typing =
@@ -40,27 +49,37 @@ export function App() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [setSearchOpen]);
+  }, [credentialScreen, prompt, setSearchOpen]);
 
   const overHero = route.name === 'home' || route.name === 'event';
 
   return (
     <>
       <a href="#contenido" className="skip">Saltar al contenido</a>
-      <Header solid={scrolled || !overHero} />
+      {!credentialScreen && <Header solid={scrolled || !overHero} />}
       <main id="contenido" tabIndex={-1}>
+        <Suspense fallback={<p className="wrap legal-page" role="status">Cargando página…</p>}>
         {route.name === 'home' && <Home />}
         {route.name === 'events' && <Events />}
         {route.name === 'event' && <EventDetail slug={route.slug} />}
         {route.name === 'checkout' && (coreEnabled ? <CoreCheckout /> : <Checkout />)}
+        {route.name === 'account' && <AccountPage key={route.screen} screen={route.screen} />}
+        {route.name === 'legal' && <Legal id={route.id} />}
         {route.name === 'confirmation' && <Confirmation orderId={route.orderId} />}
         {route.name === 'notfound' && <NotFound />}
+        </Suspense>
       </main>
-      <Footer />
-      <SearchOverlay />
-      <CartDrawer />
-      <EventQuickModal />
-      <TicketsModal />
+      <PageMetadata route={route} />
+      {!credentialScreen && <>
+        <Footer />
+        <SearchOverlay />
+        <CartDrawer />
+        {quickEvent && <Suspense fallback={<span className="sr-only" role="status">Abriendo ficha del evento…</span>}><EventQuickModal /></Suspense>}
+        {prompt && <Suspense fallback={<span role="status" className="sr-only">Abriendo autenticación…</span>}>
+          <AccountDialog key={prompt.id} id={prompt.id} initial={prompt.screen} />
+        </Suspense>}
+        {ticketsOpen && <Suspense fallback={<span className="sr-only" role="status">Abriendo mis entradas…</span>}><TicketsModal /></Suspense>}
+      </>}
     </>
   );
 }

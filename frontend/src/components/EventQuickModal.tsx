@@ -22,8 +22,8 @@ export function EventQuickModal() {
   const {
     quickEvent: event,
     closeQuickEvent: onClose,
-    addToCart,
-    setCartOpen,
+    selectTickets,
+    selectionState,
   } = useStore();
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -78,9 +78,7 @@ export function EventQuickModal() {
 
   const handleAddToCart = () => {
     if (!event || !selectedTier || !canBook) return;
-    addToCart(event.id, selectedTier.id, quantity);
-    onClose();
-    setCartOpen(true);
+    selectTickets([{line:{eventId:event.id,tierId:selectedTier.id,qty:quantity},unitCents:Math.round(selectedTier.price*100)}],'add',onClose);
   };
 
 
@@ -287,8 +285,10 @@ export function EventQuickModal() {
                       </strong>
                     </div>
                     <div className="aforo-modal__sim-buttons">
+                      {selectionState.error&&<p className="commerce-alert" role="alert">{selectionState.error}</p>}
                       <button
                         type="button"
+                        disabled={selectionState.busy}
                         onClick={handleAddToCart}
                         className="aforo-cta-secondary"
                       >

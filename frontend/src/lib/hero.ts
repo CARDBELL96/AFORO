@@ -1,6 +1,8 @@
 import type { AforoEvent } from '../data/events';
 import { effectiveEnd } from './format';
 
+export const DEMO_REFERENCE_DATE = '2026-10-20T18:00:00-05:00';
+
 /** El repositorio actual no expone publicación ni prioridad editorial numérica. */
 export function selectFeaturedEvent(events: readonly AforoEvent[], now: Date): AforoEvent | undefined {
   const reference = now.getTime();
