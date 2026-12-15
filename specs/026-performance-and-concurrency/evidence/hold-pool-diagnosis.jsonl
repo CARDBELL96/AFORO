@@ -1,0 +1,2 @@
+{"name":"hundred","samples":12,"acquireTimeouts":3299,"acquireMaxMs":5039.311081999913,"queryMaxMs":632.7954979999922,"poolWaitingMax":4941,"activeMax":4989,"lagP95PeakMs":34.734079}
+{"name":"last","samples":13,"acquireTimeouts":1536,"acquireMaxMs":5011.03775899997,"queryMaxMs":395.6206939998083,"poolWaitingMax":4487,"activeMax":4742,"lagP95PeakMs":34.865151}

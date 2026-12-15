@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://aforo-web-coral.vercel.app",
+    "status": 200,
+    "tlsValidated": true,
+    "server": "Vercel",
+    "cache": "MISS",
+    "cors": "*",
+    "hsts": "max-age=63072000; includeSubDomains; preload",
+    "assets": [
+      "/assets/index-O2kjMrDD.js",
+      "/assets/index-ob7q4Ec9.css"
+    ]
+  },
+  {
+    "url": "https://aforo-studio.vercel.app",
+    "status": 200,
+    "tlsValidated": true,
+    "server": "Vercel",
+    "cache": "HIT",
+    "cors": "*",
+    "hsts": "max-age=63072000; includeSubDomains; preload",
+    "assets": [
+      "/assets/index-9ZoBo2pO.js",
+      "/assets/index-BQFBXbPN.css"
+    ]
+  },
+  {
+    "url": "https://aforo-access.vercel.app",
+    "status": 200,
+    "tlsValidated": true,
+    "server": "Vercel",
+    "cache": "HIT",
+    "cors": "*",
+    "hsts": "max-age=63072000; includeSubDomains; preload",
+    "assets": [
+      "/assets/index-D0KNUu1g.js",
+      "/assets/index-Trlvp2AT.css"
+    ]
+  },
+  {
+    "url": "https://aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io/health",
+    "status": 200,
+    "tlsValidated": true,
+    "server": "",
+    "cache": "",
+    "cors": "https://aforo-studio.vercel.app",
+    "hsts": "max-age=31536000",
+    "assets": []
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "domContentLoaded": 846,
+    "firstPaint": 1424,
+    "observed": 3504,
+    "resources": 72
+  },
+  {
+    "domContentLoaded": 328,
+    "firstPaint": 612,
+    "observed": 870,
+    "resources": 71
+  },
+  {
+    "domContentLoaded": 629,
+    "firstPaint": 920,
+    "observed": 1075,
+    "resources": 69
+  },
+  {
+    "domContentLoaded": 397,
+    "firstPaint": 688,
+    "observed": 902,
+    "resources": 72
+  },
+  {
+    "domContentLoaded": 545,
+    "firstPaint": 836,
+    "observed": 1050,
+    "resources": 71
+  }
+]

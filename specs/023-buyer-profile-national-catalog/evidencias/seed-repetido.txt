@@ -1,0 +1,6 @@
+
+> aforo-api-core@1.0.0 db:seed:national
+> tsx scripts/seed-national.ts
+
+{"active":200,"inserted":0,"target":200}
+La proyección publicada conservó sus filas, fechas, sectores y disponibilidad.

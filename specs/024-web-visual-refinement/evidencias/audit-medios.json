@@ -1,0 +1,22 @@
+{
+  "publicationCount": 200,
+  "validationStatus": {
+    "Fotografía del artista verificada": 40,
+    "Fotografía del concierto verificada": 58,
+    "Fotografía referencial del espectáculo": 102,
+    "Pendiente de material autorizado": 0
+  },
+  "types": {
+    "illustration": 0,
+    "aiGenerated": 0,
+    "artist": 98,
+    "environment": 102,
+    "pending": 0
+  },
+  "temporaryReferentialForChechito": 5,
+  "missingFiles": 0,
+  "missingLicense": 0,
+  "youtubeCCFramesEvents": 16,
+  "visuallyInspected": true,
+  "productOwnerReviewRequired": true
+}

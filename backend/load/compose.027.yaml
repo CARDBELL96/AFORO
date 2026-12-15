@@ -1,0 +1,20 @@
+services:
+  postgres:
+    ports: !override ["127.0.0.1:57726:5432"]
+  redis:
+    ports: !reset []
+  api-c1:
+    environment: &database
+      DATABASE_URL: postgresql://aforo_lab:fixture026@postgres:5432/${AFORO_LAB_027_DB:-aforo_national_test}
+      REDIS_CATALOG_NAMESPACE: ${AFORO_LAB_027_DB:-aforo_national_test}
+  api-c2:
+    environment: *database
+  proxy-c:
+    networks: [default, fixture-ingress]
+    ports: ["127.0.0.1:44327:4310"]
+    environment:
+      AFORO_LAB_PHASE: "027"
+  k6:
+    volumes:
+      - ../../test-results/027-fixtures:/fixtures:ro
+      - ../../specs/027-sustained-capacity/evidence:/evidence

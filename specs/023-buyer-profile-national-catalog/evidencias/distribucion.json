@@ -1,0 +1,48 @@
+{
+  "total": 200,
+  "unidades": {
+    "Lima Metropolitana": 36,
+    "Cusco": 15,
+    "Arequipa": 15,
+    "La Libertad": 18,
+    "Piura": 8,
+    "Ayacucho": 9,
+    "Puno": 11,
+    "Ica": 9,
+    "Lambayeque": 4,
+    "Junín": 10,
+    "Cajamarca": 6,
+    "Callao": 6,
+    "Áncash": 6,
+    "Loreto": 7,
+    "Lima Provincias": 1,
+    "San Martín": 4,
+    "Tacna": 4,
+    "Huánuco": 5,
+    "Ucayali": 4,
+    "Amazonas": 4,
+    "Apurímac": 5,
+    "Moquegua": 2,
+    "Tumbes": 4,
+    "Huancavelica": 3,
+    "Pasco": 2,
+    "Madre de Dios": 2
+  },
+  "categorias": {
+    "cumbia-chicha": 35,
+    "urbana": 25,
+    "electronica": 20,
+    "metal-punk": 10,
+    "fiestas": 15,
+    "folclore": 30,
+    "festivales": 17,
+    "rock-indie": 35,
+    "jazz-acustica": 10,
+    "cultura": 3
+  },
+  "ejemplo": {
+    "ciudad": "Juliaca",
+    "recinto": "Coliseo Altiplano",
+    "sha256": "364f17a7fc2ac61beaf7fd74443e68efc2b5afc4eb948e3d79569c56cc7d5570"
+  }
+}

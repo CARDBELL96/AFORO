@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-15T15:46:23.732Z",
+  "candidateImage": "aforo-api-core:v1.1.1",
+  "auditNote": "Revalidacion critica post-reorganizacion y endurecimiento atomico de Reservations.hold() (Fase 040)",
+  "environment": {
+    "os": "linux 6.6.87.2-microsoft-standard-WSL2 (x64)",
+    "nodeVersion": "v22.24.0",
+    "cpus": 8,
+    "replicas": 4,
+    "pgPoolPerReplica": 20,
+    "loadWorkers": 4,
+    "isolatedSchema": "exp040_e44678515c"
+  },
+  "scenarios": {
+    "A_5000_catalog": {
+      "requests": 5000,
+      "serverReceived": 5000,
+      "txSpreadMs": 377,
+      "rxSpreadMs": 745,
+      "durationMs": 2070,
+      "throughputReqPerSec": 2415.89,
+      "p50Ms": 1453.15,
+      "p95Ms": 1791.46,
+      "p99Ms": 1836.25,
+      "ok200": 5000,
+      "expectedBusinessRejections409": 0,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 5000
+      },
+      "errorCodes": {}
+    },
+    "B_5000_for_500": {
+      "requests": 5000,
+      "serverReceived": 5000,
+      "txSpreadMs": 278,
+      "rxSpreadMs": 743,
+      "durationMs": 10595,
+      "throughputReqPerSec": 471.94,
+      "p50Ms": 6751.54,
+      "p95Ms": 10002.42,
+      "p99Ms": 10252.84,
+      "ok200": 500,
+      "expectedBusinessRejections409": 4500,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 500,
+        "409": 4500
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 4500
+      },
+      "sqlPassed": true
+    },
+    "C_5000_for_1": {
+      "requests": 5000,
+      "serverReceived": 5000,
+      "txSpreadMs": 262,
+      "rxSpreadMs": 444,
+      "durationMs": 7120,
+      "throughputReqPerSec": 702.21,
+      "p50Ms": 3639.39,
+      "p95Ms": 6679.77,
+      "p99Ms": 6839.32,
+      "ok200": 1,
+      "expectedBusinessRejections409": 4999,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 1,
+        "409": 4999
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 4999
+      },
+      "sqlPassed": true
+    }
+  },
+  "finalSqlAudit": {
+    "allPassed": true,
+    "oversoldSectors": 0,
+    "negativeInventorySectors": 0,
+    "holdsCountMismatch": 0,
+    "soldCountMismatch": 0,
+    "duplicatePaymentsPerReservation": 0,
+    "confirmedQtyVsIssuedTickets": true,
+    "duplicateAdmissionsPerTicket": 0,
+    "admissionsVsAdmittedAttempts": true
+  }
+}

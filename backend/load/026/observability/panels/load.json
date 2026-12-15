@@ -1,0 +1,409 @@
+{
+  "uid": "aforo-perf-026",
+  "title": "AFORO · Rendimiento 026",
+  "schemaVersion": 40,
+  "version": 2,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "bargauge",
+      "title": "Lecturas p95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_read_p95_ms{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 500
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Transacciones p95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_write_p95_ms{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "bargauge",
+      "title": "Rendimiento observado",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_requests_per_second{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "bargauge",
+      "title": "Errores técnicos",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_technical_error_pct{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "CPU pico del generador",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_generator_cpu_pct{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "RAM pico del generador",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_generator_memory_mib{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mbytes",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Retraso p95 del event loop",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_event_loop_p95_peak_ms{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Espera máxima en pool",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aforo026"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 39,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "expr": "aforo_lab_pg_pool_waiting_peak{scenario=~\"a-(smoke|100|500)|b-(100|500|1000|2500|5000|open|soak|spike)|c-(500|1000|2500|5000|5000-paced-memory)\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "legendFormat": "{{scenario}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "size": 500,
+    "eventId": "load-90fd4b6e-f627-4482-a066-c8c2f9b2de1b",
+    "port": 4371,
+    "sessionMode": "concurrent",
+    "pacingMs": 0,
+    "replicas": 2,
+    "sources": {
+      "contention.js": "4bf1a107720696ba2a448a97ad4e8c59efa53962f5e53a7ec19aa564246957a8",
+      "local.cjs": "e045454193edc4047e845b9ef39b2eeeed0107a078b8752e203c1dbfb9a4066e",
+      "proxy.cjs": "c04b0df1f7fe4ad8fa2b29bcbd0e7b7c8ca2c91c6d9d69f5edfd77ea79beabec",
+      "process-sampler.cjs": "b96de539d3b5460a3dcf53f8e81a871a7ef9cb177fae517450029a1a73b1dce2"
+    },
+    "proxyTimeoutMs": 10000,
+    "proxyProbeFailures": 2,
+    "exitCode": 99,
+    "initial": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 100
+    },
+    "final": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 100,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 100,
+    "business": 53,
+    "persistedMinusAccepted": 0,
+    "technical": 347,
+    "tcpRefused": 0,
+    "httpRps": 87.56055541348466,
+    "sessionFailures": 0,
+    "proxyNoUpstream": 0,
+    "proxyUpstreamError": 0,
+    "requests": 1000,
+    "peakVus": 500,
+    "avg": 5267.357952316004,
+    "p50": 5267.416554,
+    "p95": 8405.579677799999,
+    "p99": 8900.05182902
+  }
+]

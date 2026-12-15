@@ -1,0 +1,62 @@
+{
+  "pages": {
+    "org-entry": {
+      "cls": 0.005174900284127444,
+      "shifts": [
+        {
+          "t": 352.19999998807907,
+          "v": 0.0006470417791923869,
+          "nodes": [
+            "FORM",
+            "studio-entry-links",
+            "#text"
+          ]
+        },
+        {
+          "t": 367.0999999642372,
+          "v": 0.004527858504935057,
+          "nodes": [
+            "H1",
+            "P",
+            "studio-wordmark",
+            {}
+          ]
+        }
+      ],
+      "lcp": 264,
+      "overflow": 0,
+      "icons": 5
+    },
+    "dashboard": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 36
+    },
+    "manual-touch": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 28
+    },
+    "touch-detail": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 24
+    }
+  },
+  "errors": [],
+  "api": {
+    "org/api/v1/identity/profile": 1,
+    "org/api/v1/studio/admin/overview": 1,
+    "org/api/v1/studio/organizations": 1,
+    "org/api/v1/studio/workspace": 1,
+    "org/api/v1/studio/media/read": 3,
+    "org/api/v1/studio/ai/status": 1
+  },
+  "build": "touch",
+  "isolation": 403,
+  "manual": "true",
+  "waapiReduced": []
+}

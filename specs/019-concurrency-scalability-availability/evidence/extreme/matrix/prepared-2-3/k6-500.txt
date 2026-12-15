@@ -1,0 +1,132 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+Run          [ 100% ] setup()
+contention   [   0% ]
+
+running (0m01.9s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.4s/1m30s  000/500 iters, 1 per VU
+
+running (0m02.8s), 453/500 VUs, 47 complete and 0 interrupted iterations
+contention   [   9% ] 500 VUs  0m01.2s/1m30s  047/500 iters, 1 per VU
+
+running (0m03.8s), 427/500 VUs, 73 complete and 0 interrupted iterations
+contention   [  15% ] 500 VUs  0m02.2s/1m30s  073/500 iters, 1 per VU
+
+running (0m04.8s), 384/500 VUs, 116 complete and 0 interrupted iterations
+contention   [  23% ] 500 VUs  0m03.2s/1m30s  116/500 iters, 1 per VU
+
+running (0m05.8s), 354/500 VUs, 146 complete and 0 interrupted iterations
+contention   [  29% ] 500 VUs  0m04.2s/1m30s  146/500 iters, 1 per VU
+
+running (0m06.8s), 303/500 VUs, 197 complete and 0 interrupted iterations
+contention   [  39% ] 500 VUs  0m05.2s/1m30s  197/500 iters, 1 per VU
+
+running (0m07.8s), 228/500 VUs, 272 complete and 0 interrupted iterations
+contention   [  54% ] 500 VUs  0m06.2s/1m30s  272/500 iters, 1 per VU
+
+running (0m08.8s), 132/500 VUs, 368 complete and 0 interrupted iterations
+contention   [  74% ] 500 VUs  0m07.3s/1m30s  368/500 iters, 1 per VU
+
+running (0m09.4s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m07.9s/1m30s  500/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✗ 'count==0' count=254
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 47     4.984341/s
+    errores_tecnicos...............: 254    26.936653/s
+    latencia_reserva...............: avg=4.84s    med=5.58s  p(95)=7.19s  p(99)=7.24s  max=7.25s  
+    latencia_sesion................: avg=2.81ms   med=2.37ms p(95)=5.48ms p(99)=8.58ms max=23.68ms
+    rechazos_aforo.................: 146    15.483273/s
+    reservas_exitosas..............: 100    10.604982/s
+
+    HTTP
+    http_req_duration..............: avg=2.42s    med=4.62ms p(95)=7.18s  p(99)=7.2s   max=7.25s  
+      { expected_response:true }...: avg=417.78ms med=2.62ms p(95)=2.84s  p(99)=3.74s  max=3.87s  
+    http_req_failed................: 40.00% 400 out of 1000
+    http_reqs......................: 1000   106.049815/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.04s    med=5.84s  p(95)=7.27s  p(99)=7.34s  max=7.45s  
+    iterations.....................: 500    53.024908/s
+    vus............................: 132    min=0           max=500
+    vus_max........................: 500    min=500         max=500
+
+    NETWORK
+    data_received..................: 600 kB 64 kB/s
+    data_sent......................: 293 kB 31 kB/s
+
+
+
+
+running (0m09.4s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m07.9s/1m30s  500/500 iters, 1 per VU
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:34-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/reservations\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:40:43-05:00" level=error msg="thresholds on metrics 'errores_tecnicos' have been crossed"

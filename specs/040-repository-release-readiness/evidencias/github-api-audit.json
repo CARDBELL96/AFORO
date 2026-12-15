@@ -1,0 +1,101 @@
+{
+  "status": 200,
+  "repo": {
+    "full_name": "CARDBELL96/AFORO",
+    "private": false,
+    "default_branch": "main",
+    "pushed_at": "2026-12-03T11:09:05Z"
+  },
+  "pulls": [
+    {
+      "number": 1,
+      "title": "chore: establish agent governance and AFORO skills",
+      "state": "closed",
+      "head": "chore/agent-skills-governance",
+      "headSha": "20acc0b",
+      "base": "main",
+      "created_at": "2026-10-31T01:24:54Z",
+      "merged_at": "2026-10-31T01:26:05Z",
+      "merge_commit_sha": "9727de8"
+    }
+  ],
+  "releases": [],
+  "remoteBranches": [
+    {
+      "name": "chore/agent-skills-governance",
+      "sha": "20acc0b",
+      "protected": false
+    },
+    {
+      "name": "dev",
+      "sha": "c5dfb4e",
+      "protected": false
+    },
+    {
+      "name": "docs/architecture-c4-redesign",
+      "sha": "765bcab",
+      "protected": false
+    },
+    {
+      "name": "main",
+      "sha": "77346d4",
+      "protected": false
+    }
+  ],
+  "recentWorkflowRuns": [
+    {
+      "id": 47093100119,
+      "name": "AFORO checks",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T11:09:07Z"
+    },
+    {
+      "id": 47092916177,
+      "name": "AFORO checks",
+      "branch": "dev",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T11:07:59Z"
+    },
+    {
+      "id": 47038605616,
+      "name": "AFORO checks",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:53:56Z"
+    },
+    {
+      "id": 47038433000,
+      "name": "AFORO checks",
+      "branch": "dev",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T04:52:31Z"
+    },
+    {
+      "id": 47000505789,
+      "name": "AFORO checks",
+      "branch": "dev",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T00:06:38Z"
+    },
+    {
+      "id": 45767370487,
+      "name": "AFORO checks",
+      "branch": "dev",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-26T06:19:14Z"
+    }
+  ]
+}

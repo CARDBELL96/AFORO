@@ -1,0 +1,44 @@
+﻿                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=55.18..55.68 rows=200 width=1293) (actual time=1.132..1.153 rows=200.00 loops=1)
+   Sort Key: e.published_event_id
+   Sort Method: quicksort  Memory: 282kB
+   Buffers: shared hit=43
+   ->  Hash Join  (cost=8.50..47.54 rows=200 width=1293) (actual time=0.140..0.333 rows=200.00 loops=1)
+         Hash Cond: (e.published_event_id = c.id)
+         Buffers: shared hit=40
+         ->  Seq Scan on catalog_studio_events e  (cost=0.00..38.50 rows=200 width=1275) (actual time=0.018..0.157 rows=200.00 loops=1)
+               Filter: ((published_event_id IS NOT NULL) AND (lifecycle_status = 'active'::text))
+               Buffers: shared hit=36
+         ->  Hash  (cost=6.00..6.00 rows=200 width=36) (actual time=0.106..0.109 rows=200.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 22kB
+               Buffers: shared hit=4
+               ->  Seq Scan on catalog_events c  (cost=0.00..6.00 rows=200 width=36) (actual time=0.010..0.044 rows=200.00 loops=1)
+                     Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=233
+ Planning Time: 1.146 ms
+ Execution Time: 1.328 ms
+(19 rows)
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=54.07..54.11 rows=19 width=38) (actual time=1.840..1.858 rows=385.00 loops=1)
+   Sort Key: sector_inventory.event_id, sector_inventory.sector_id
+   Sort Method: quicksort  Memory: 47kB
+   Buffers: shared hit=43
+   InitPlan 1
+     ->  Limit  (cost=0.00..38.00 rows=200 width=18) (actual time=0.016..0.133 rows=200.00 loops=1)
+           Buffers: shared hit=36
+           ->  Seq Scan on catalog_studio_events  (cost=0.00..38.00 rows=200 width=18) (actual time=0.015..0.115 rows=200.00 loops=1)
+                 Filter: (published_event_id IS NOT NULL)
+                 Buffers: shared hit=36
+   ->  Seq Scan on sector_inventory  (cost=0.00..15.66 rows=19 width=38) (actual time=0.248..0.971 rows=385.00 loops=1)
+         Filter: (event_id = ANY ((InitPlan 1).col1))
+         Buffers: shared hit=43
+ Planning:
+   Buffers: shared hit=34
+ Planning Time: 0.254 ms
+ Execution Time: 1.896 ms
+(17 rows)
+

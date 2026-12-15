@@ -1,0 +1,142 @@
+{
+  "timestamp": "2026-12-15T02:49:30.488Z",
+  "domains": [
+    {
+      "name": "web",
+      "url": "https://aforo.tech",
+      "httpStatus": 200,
+      "loadMs": 11738,
+      "dom": {
+        "title": "aforo — El pulso de lo que vivimos",
+        "hasBrand": true,
+        "faviconSvg": "/favicon.svg",
+        "faviconIco": "/favicon.ico",
+        "appleTouch": "/apple-touch-icon.png",
+        "manifest": "/site.webmanifest",
+        "overflowX": 0,
+        "hasDiscoverBar": true
+      },
+      "assetChecks": [
+        {
+          "path": "/favicon.svg",
+          "status": 200,
+          "contentType": "image/svg+xml"
+        },
+        {
+          "path": "/favicon.ico",
+          "status": 200,
+          "contentType": "image/vnd.microsoft.icon"
+        },
+        {
+          "path": "/apple-touch-icon.png",
+          "status": 200,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/site.webmanifest",
+          "status": 200,
+          "contentType": "application/manifest+json; charset=utf-8"
+        }
+      ],
+      "leakedSecrets": false,
+      "entrySha256": {
+        "file": "/assets/index-BqRYq74P.js",
+        "sha256": "e9e65631614e21a3459751936fad835566ad0e20c4c9bf6ae858f0c71e0ed304",
+        "matchesLocal": true
+      },
+      "discoverLiveOk": true,
+      "vaguensShareLiveOk": true,
+      "errors": []
+    },
+    {
+      "name": "studio",
+      "url": "https://studio.aforo.tech",
+      "httpStatus": 200,
+      "loadMs": 2476,
+      "dom": {
+        "title": "aforo STUDIO — Tu escenario de control",
+        "hasBrand": true,
+        "faviconSvg": "/favicon.svg",
+        "faviconIco": "/favicon.ico",
+        "appleTouch": "/apple-touch-icon.png",
+        "manifest": "/studio.webmanifest",
+        "overflowX": 0,
+        "hasDiscoverBar": false
+      },
+      "assetChecks": [
+        {
+          "path": "/favicon.svg",
+          "status": 200,
+          "contentType": "image/svg+xml"
+        },
+        {
+          "path": "/favicon.ico",
+          "status": 200,
+          "contentType": "image/vnd.microsoft.icon"
+        },
+        {
+          "path": "/apple-touch-icon.png",
+          "status": 200,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/studio.webmanifest",
+          "status": 200,
+          "contentType": "application/manifest+json; charset=utf-8"
+        }
+      ],
+      "leakedSecrets": false,
+      "entrySha256": {
+        "file": "/assets/index-lnwG27Hr.js",
+        "sha256": "6f8c5d86644d81eeb24fcb99e7f991aa4a9287641b877226276c4fbbf7f9cc1e",
+        "matchesLocal": true
+      },
+      "errors": []
+    },
+    {
+      "name": "access",
+      "url": "https://access.aforo.tech",
+      "httpStatus": 200,
+      "loadMs": 2413,
+      "dom": {
+        "title": "aforo ACCESS — Control de entradas",
+        "hasBrand": true,
+        "faviconSvg": "/favicon.svg",
+        "faviconIco": "/favicon.ico",
+        "appleTouch": "/apple-touch-icon.png",
+        "manifest": "/access.webmanifest",
+        "overflowX": 0,
+        "hasDiscoverBar": false
+      },
+      "assetChecks": [
+        {
+          "path": "/favicon.svg",
+          "status": 200,
+          "contentType": "image/svg+xml"
+        },
+        {
+          "path": "/favicon.ico",
+          "status": 200,
+          "contentType": "image/vnd.microsoft.icon"
+        },
+        {
+          "path": "/apple-touch-icon.png",
+          "status": 200,
+          "contentType": "image/png"
+        },
+        {
+          "path": "/access.webmanifest",
+          "status": 200,
+          "contentType": "application/manifest+json; charset=utf-8"
+        }
+      ],
+      "leakedSecrets": false,
+      "entrySha256": {
+        "file": "/assets/index-8ed_FHKQ.js",
+        "sha256": "f7bd4262799902761925141e72c4c9eabd942f2d928fcd009163d017b9586a18",
+        "matchesLocal": true
+      },
+      "errors": []
+    }
+  ]
+}

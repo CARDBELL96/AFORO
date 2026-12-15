@@ -247,3 +247,112 @@ Imagen candidata local `ghcr.io/cardbell96/aforo-api-core:v1.0.3`, plataforma `l
   - Organizador vía Studio proxy: login `200`, `1` organización, `20` eventos con `lifecycleStatus: active`, bloqueo `/api/v1/studio/admin/overview` → `403`.
   - Operador Access vía Access proxy: login `200`, `/api/v1/gate/assignments` → `55` asignaciones activas.
 - **Evidencias visuales**: `specs/017-admin-management-and-access-redesign/evidencias/` (8 capturas en 1440×900, 834×1112 y 390×844 de Administrador Plus — Cuentas Access con menú contextual y AFORO Access en estado vacío y activo).
+
+### Verificación posterior de dominios públicos (2026-12-03)
+
+- Vercel CLI resolvió `aforo-studio.vercel.app` al deployment `dpl_5yQPprPJgEqUZpumxV96S2K5RNv9` y `aforo-access.vercel.app` a `dpl_vVozogYDWXSdkgkZHzw3HtyZ5Pgo`. Ambos `production / Ready`.
+- Studio sirvió `index-vHxpyvKl.js` (SHA-256 `c9e779e082944365acbf5564b6ef85647744c2f778d1f8f8db23b7dffcc1d075`) e `index-CaKbql7d.css` (`d0a4e2600628d9975e09f42e1271b21c9bc43a1bf0c0b6329736340484cb7417`). Coincidieron con una compilación nueva con `VITE_AFORO_STUDIO_CORE=1`. La compilación local anterior tenía distinto JavaScript hasta reproducir ese perfil. El bundle público contiene Cuentas Access, Eliminar organización y las rutas para editar cuentas y revocar asignaciones.
+- Access sirvió `index-QB2lfYtw.js` (`9727c4ee18fdfbdb8d797fef051925bde297a938396b2a3b6b76ef330a198e4c`) e `index-BA45iuW1.css` (`72899cf44ffe46982c5c55ab74aa9bacd907d041d09e10ccbeb0e5d0798960e1`) con coincidencia local. En ambos dominios el HTML coincidió al repetir con un parámetro único. No se detectó un alias incorrecto ni un bundle antiguo en el CDN.
+- Azure reportó el digest de API Core v1.0.6 `sha256:c75a413864cc8ef7f0f78052069c25f1da38f39ca025331b1962c405ac1ea847`. Health correcto y OpenAPI público con las mismas 58 rutas que el contrato local. Siete operaciones administrativas/de ciclo de vida consultadas sin sesión respondieron HTTP 401. Estas rutas faltan tanto en el OpenAPI local como en el público. Su ejecución y la revisión visual con sesión Administrador Plus quedan pendientes de autenticación.
+- Se conservaron los deployments y alias existentes. No hubo publicación adicional.
+
+### Refinamiento de Studio y Access (2026-12-03)
+
+Se publicaron dos clientes existentes mediante artefactos precompilados. Vercel resolvió ambos alias a despliegues `production / Ready`. Los cuatro bundles se descargaron por los dominios públicos y coincidieron por SHA-256 con los artefactos preparados.
+
+| Cliente | Deployment activo | JS | CSS |
+| --- | --- | --- | --- |
+| Studio | `dpl_8AMgmpJVMuN4vg8zi7uikHBb8Ziw` | `index-DplVMQJJ.js` | `index-CE5Uj7NJ.css` |
+| Access | `dpl_5LRNyvMJuroHdaqjbK2esUdM3Hpw` | `index-D0KNUu1g.js` | `index-Trlvp2AT.css` |
+
+- Studio SHA-256 JS `467FCC40430AF8EB42171CE227996A88884530E90604DB237232EB77A2700FFC`, CSS `44FAF89895AEF405183D1B0A707D2A82A4702D40AA0FA8E6200008F2C6207AE0`.
+- Access SHA-256 JS `DCFC4AF13D5F390234F770C85F9D807FA19B37A309434FD5655E8BDB9CE3542F`, CSS `ED3DBFB4199482ACCA560168CF52A872B8877D96264A6ED0BE8C473088A3B848`.
+- Conservados como referencia de reversión: Studio `dpl_5yQPprPJgEqUZpumxV96S2K5RNv9` y Access `dpl_vVozogYDWXSdkgkZHzw3HtyZ5Pgo`. El ajuste adicional de tablet de Studio sustituyó `dpl_DzF6RBrE81mMYNGwrn37s9Rf4r8L`.
+- No hubo cambios de API Core, Web ni migraciones. [Evidencia de estabilización](../017-admin-management-and-access-redesign/estabilizacion.md).
+
+### Fichas y directorios de Administrador Plus (2026-12-03)
+
+Studio únicamente. El alias público resuelve al deployment `dpl_HjeaqT2XbTm9NH2X9p2keL8u61VZ`, objetivo `production`, estado `Ready`. Los artefactos descargados del alias coincidieron con el build local:
+
+- `index-9ZoBo2pO.js` SHA-256 `9050614EB2B127AFF06E61E93C95E82876413AF7BC972609B833791C961CB7B8`.
+- `index-BQFBXbPN.css` SHA-256 `0A2575B3E20EBA31A64924588E4020A50007B94EBF7532C9446F9F21E08A8A8C`.
+
+Punto de reversión de Studio: `dpl_8AMgmpJVMuN4vg8zi7uikHBb8Ziw`. No se publicaron Access, Web ni API Core en esta intervención.
+
+
+### Promoción 022: AFORO Web 2.0 — Integración de diseño 1.6.1 y despliegue en Vercel (2026-12-07)
+
+- **Alcance**: Publicación exclusiva de **AFORO Web 2.0** (`frontend/`) en el proyecto Vercel existente `cardbell/aforo-web` (conservando `https://aforo-web-coral.vercel.app`). Sin modificaciones en API Core (Azure), Neon PostgreSQL, Upstash Redis, Studio ni Access. No se importaron los 400 eventos sintéticos del laboratorio a producción.
+- **Pruebas previas al despliegue**: `npm --prefix frontend run check` (**86/86** pruebas unitarias, `tsc --noEmit`, `vite build`, `verify-readiness.mjs`), Studio **38/38**, Access **5/5**, Playwright E2E `WEB20_E2E_OK` (`0` errores, `360–1920 px`, 10 ciclos Hero, 3 presets carrusel sin `Wheel`, directorio unificado 26 unidades, Escena Local, compra hasta Wallet 3D + QR decodificado con `jsQR`) y Lighthouse Desktop (`Performance 87`, `Accessibility 100`, `Best Practices 100`, `CLS 0.002`).
+- **Preview Deployment (`aforo-web`)**: `dpl_A9ZHFY14LKm61mkvKkt6bD1VSDhh` (`https://aforo-gh7jd5k7y-cardbell.vercel.app`, `READY`), verificado vía `vercel curl` autenticado (`/` `200`, `/escena-local` `200`, `/media/regions/reg-amazonas.jpg` `200`, `/api/v1/catalog/published` `200` con `20` eventos, `/api/v1/payments/mercado-pago` `{"enabled":true}`, `/api/v1/identity/profile` `401`).
+- **Producción (`aforo-web`)**: **`dpl_CdpRUpG2X899heSr7eXcx4TDq8gE`** (`https://aforo-bbxnxxg57-cardbell.vercel.app`, alias **`https://aforo-web-coral.vercel.app`**, estado `READY`). Verificado en vivo con `node frontend/tests/web20-remote-verify.mjs` (`REMOTE_VERIFY_OK_PRODUCTION`): HTTPS/HSTS, CSP, `Permissions-Policy: geolocation=(self)`, CORS `204`, `20` eventos reales publicados, Mercado Pago `enabled: true`, Playwright desktop (`1440 px`) y móvil (`390 px`, `0 px` overflow) con `0` errores.
+- **Referencia de rollback**: `dpl_3oMfznmdmr4Y7Z9t7Cuc8nDD1CMi` (`https://aforo-9m89pji6y-cardbell.vercel.app`). Véase [Spec 022](../022-aforo-web-2-0-integration-deploy/README.md).
+
+### Actualización puntual del almacén protegido de credenciales (2026-12-07)
+
+- **Alcance**: Se actualizó `scripts/cloud/Set-AforoCloudSecret.ps1` para admitir `CLOUDFLARE_API_TOKEN` en el `ValidateSet` de `-Name`, normalización de prefijo `CLOUDFLARE_API_TOKEN=`, validación de formato (`^[A-Za-z0-9_-]{20,256}$`), etiqueta en modo `-Gui` y prueba automática en `-SelfTest`. Se conservaron intactos el cifrado DPAPI vía `AforoSecretStore.ps1`, la interfaz gráfica y la compatibilidad con todas las credenciales existentes.
+- **Validación**: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/cloud/Set-AforoCloudSecret.ps1 -SelfTest` → `{"selfTest":"PASSED","psVersion":"5.1.26100.9818","securityModuleRequired":false,"keysVerified":["AFORO_MAIL_FROM","CLOUDFLARE_API_TOKEN","REDIS_URL","RESEND_API_KEY"]}` (sin solicitar, imprimir ni registrar ningún token real).
+
+
+### Promoción 025: Despliegue integral y activación de dominios personalizados `aforo.tech` (2026-12-08)
+
+- **Alcance**: Publicación consolidada de `AFORO API Core v1.0.7`, migración `016-buyer-profile.sql`, sincronización idempotente de 200 eventos DEMO en Neon, verificación de dominio `aforo.tech` en Resend (`notificaciones@aforo.tech`), configuración DNS en Cloudflare (`proxied: false`) y publicación de `AFORO Web`, `AFORO Studio` y `AFORO Access` en Vercel sobre `aforo.tech`, `www.aforo.tech` (308), `studio.aforo.tech` y `access.aforo.tech`.
+- **Respaldos verificados**:
+  - Neon: `%LOCALAPPDATA%\AforoBackups\neon-production-016-20261208-184008\production.dump` (`5 563 309 bytes`, SHA-256 `C15B04C904CDDF3193B35B2AC8551A14D08558C76AE7C0D2D8175D4B3AFE29BD`), restaurado con `pg_restore` en PostgreSQL 18 aislado sin red (`26` usuarios, `3` organizaciones, `20` eventos, `17` reservas, `15` boletos, `4` admisiones).
+  - Cloudflare DNS: `%LOCALAPPDATA%\AforoBackups\dns-aforo-tech-20261208-173343\cloudflare-dns-backup.json` (`0` registros previos).
+- **Base de datos y catálogo**: `016-buyer-profile.sql` aplicada; `seed-national.ts` insertó `180` eventos faltantes preservando los `20` originales (`active: 200`, 2da corrida `inserted: 0`).
+- **API Core (`v1.0.7`)**: `ghcr.io/cardbell96/aforo-api-core@sha256:1d3d368cf0789fd501d41f19d120b09487618c2cb56bfb6ff1370bd56bdc2f4b` promovida en Azure Container Apps (`Succeeded` / `Running`, rollback: `v1.0.6` `sha256:c75a413864cc8ef7f0f78052069c25f1da38f39ca025331b1962c405ac1ea847`). Limitación de plataforma registrada: `api.aforo.tech` devolvió `ExpressCustomDomainsNotSupported` en Azure Express; los tres frontends operan vía proxy same-origin `/api/v1/*` hacia el FQDN TLS de Azure.
+- **Vercel (`cardbell`, Hobby)**:
+  - **AFORO Web**: `dpl_6iF5nWdE7aJH9Tix8DoJThS7TWXo` → `https://aforo.tech` (`index-DmNlEaze.js`, `READY`, contingencia `aforo-web-coral.vercel.app`).
+  - **AFORO Studio**: `dpl_ALhXn87VAoDFE5JcLyZjNPxBKkEW` → `https://studio.aforo.tech` (`index-BIvfne1U.js`, `READY`, contingencia `aforo-studio.vercel.app`).
+  - **AFORO Access**: `dpl_CFi2YebNEnvwjNqabN3agzYwaaPh` → `https://access.aforo.tech` (`index-D0KNUu1g.js`, `READY`, contingencia `aforo-access.vercel.app`).
+- **Evidencia**: [Plan y evidencia Fase 025](../025-custom-domain-aforo-tech/plan.md) y `specs/025-custom-domain-aforo-tech/evidencias/`.
+
+### Promoción 029: Rediseño visual y estructural de Administrador Plus en AFORO Studio (2026-12-11)
+
+- **Alcance**: Publicación exclusiva de **AFORO Studio** (`cardbell/aforo-studio`) en Vercel producción (`https://studio.aforo.tech`). No se desplegó API Core (bloqueado por hallazgos pendientes de Spec Kit 028 en `SECURITY-AUDIT.md`), ni AFORO Web, ni AFORO Access.
+- **Deployment activo**: `dpl_72NhzBhm2QL9yZw2Dg1H6u3uCNKt` (`READY`, `production`, URL `https://aforo-studio-dgnlwowx0-cardbell.vercel.app`, alias `https://studio.aforo.tech`).
+- **Verificación de bundles SHA-256 (coincidencia exacta local vs. `https://studio.aforo.tech`)**:
+  - `assets/index-LfThuZ1w.js`: `4516F1C712AC543D109C7898F9AA5D004E8B0C0586DAEA309CEBF7FFB6EA3F0F`
+  - `assets/index-BJaqyNKz.css`: `AD49717179E33ACFFC77A4E843A230D38B88F2005C37E06D57B7053A59B130E5`
+- **Referencia de rollback**: `dpl_ALhXn87VAoDFE5JcLyZjNPxBKkEW`.
+- **Evidencia**: [Spec Kit 029](../029-admin-plus-ui-redesign/tasks.md) y `specs/029-admin-plus-ui-redesign/evidencias/produccion/`.
+
+### Promoción 029-v2: Refinamiento cromático, indicadores interactivos y code-splitting de AFORO Studio (2026-12-11)
+
+- **Alcance**: Publicación exclusiva de **AFORO Studio** (`cardbell/aforo-studio`) en Vercel producción (`https://studio.aforo.tech`). API Core permanece sin cambios (bloqueado por Spec Kit 028).
+- **Deployment activo**: `dpl_EdVzdMLyVPJNgtENHLteAK1EWhva` (`READY`, `production`, URL `https://aforo-studio-kepqlpl30-cardbell.vercel.app`, alias `https://studio.aforo.tech`).
+- **Bundles SHA-256 verificados (coincidencia exacta local vs. remoto)**:
+  - `assets/index-BXPyEd1x.js`: `E78CF175767C34D13127AFEC827B4401A49A5EA5885C97D7FC817C2DD37E13A1` (`247,32 kB` / `77,09 kB` gz, −50,5 % vs. `499,15 kB` previo)
+  - `assets/AdminOverview-ndEpIZGU.js`: `83884EDE33126F01F1D796F819A86E4D11CE912455788103A6697292823D94B7`
+  - `assets/AdminMetricDrawer-DIxu6_Ye.js`: `DCA94BB42FDA9C3A39155EEB503D210D145D4F2EF65468BF4717DBB8A14A4E8F`
+  - `assets/index-_iOSDO9e.css`: `407E93816BE8C74FFF818C153CC9E0C75D1F64408CFA80398AB07812A67686C7`
+  - `assets/AdminOverview-CRuWpeZe.css`: `41687E2B7F10BC1DCC6F4CF8EDB0FB53189A751B549F270BF37050AD3D97FEB2`
+- **Referencia de rollback**: `dpl_72NhzBhm2QL9yZw2Dg1H6u3uCNKt`.
+
+
+### Promoción 030: Studio Experience & Identity Management (solo AFORO Studio, 2026-12-11)
+
+- **Alcance**: Publicación exclusiva de **AFORO Studio** (`cardbell/aforo-studio`) en Vercel producción (`https://studio.aforo.tech`). Incluye hub post-autenticación personalizado sin nombres hardcodeados, gestión profesional de perfiles en Administrador Plus (compatible con API Core `v1.0.7`), barra global de progreso Coral/Lime, skeletons y code-splitting por sección. API Core (Azure) y migración `017` en Neon permanecen sin promover hasta respaldo Neon y corrida de integración PostgreSQL/Redis local.
+- **Deployment activo**: `dpl_8oKUuizCze71aBs4j821aBdnS6c6` (`READY`, `production`, URL `https://aforo-studio-lqam3raxd-cardbell.vercel.app`, alias `https://studio.aforo.tech`).
+- **Bundles SHA-256 verificados (coincidencia exacta local vs. remoto)**:
+  - `assets/index-Cqf1DLNo.js`: `DFEF03B607993D8EBE32D2C0D0E5F5C038FA73EF5D8DAF3F2B578707205E6994`
+  - `assets/AdminOverview-Dzg-Fp9l.js`: `4A0C1890E4F249A93541969549FA0857C43A09D834B9D61A690CAC90C0A9BEFA`
+  - `assets/App-BiaDPGZU.js`: `99E72A6F48F12DA44F465BFE8A7DEF01AFDC79884DCD9F55EE05358EA43B096E`
+  - `assets/index-BnPzYbQh.css`: `5D9AC870314BA8E784EC1711B95737DF3347197401932E6362BA95ECEF5E3BC4`
+  - `assets/AdminOverview-C6xohN07.css`: `534C47E93F00FEAE3EE888A28F9B09446FCA60E99C91D0EF29C6FCC85839BA9E`
+- **Referencia de rollback**: `dpl_EdVzdMLyVPJNgtENHLteAK1EWhva`.
+- **Evidencia y auditoría Carbon (`APROBADO`)**: [Spec Kit 030](../030-studio-experience-identity/spec.md), [SECURITY-AUDIT.md](../030-studio-experience-identity/SECURITY-AUDIT.md) y [MIGRATION-017-ROLLBACK.md](../030-studio-experience-identity/MIGRATION-017-ROLLBACK.md).
+
+
+### Promoción 030-cierre y 028 (P0/P1): API Core `v1.0.8`, Migración `017` y AFORO Web + Studio (2026-12-12)
+
+- **Dictamen Carbon (`SEC-028-01`..`04`)**: **`APROBADO`** (`4/4` hallazgos `CERRADOS (Verificados)` en [`specs/028-performance-optimization-audit/SECURITY-AUDIT.md`](../028-performance-optimization-audit/SECURITY-AUDIT.md)).
+- **Respaldo Neon y restauración aislada**: `%LOCALAPPDATA%\AforoBackups\neon-production-017-20261212-231434\production.dump` (`18 267 254 bytes`, SHA-256 `FD6ACD1DD068E43D23FE8F175B2154B17E6C748137CBBC914F12AE5350051419`), restaurado en PostgreSQL 18 aislado (`--network none`) con `0` errores, coincidencia 1:1 (`32` tablas, `26` usuarios, `4` organizaciones, `200` eventos, `16` boletos, `5` admisiones, `0` violaciones SQL) y ensayo previo de `017`.
+- **Migración Neon (`production`)**: `017-identity-staff-profile.sql` aplicada e idempotente (`neondb`, PostgreSQL `18.7`, `200` eventos preservados).
+- **API Core (`v1.0.8`)**: `ghcr.io/cardbell96/aforo-api-core@sha256:95fad53e27360a5764c250a548b6d8a8d3e87eb4a89da3426f29674501c7b03b` promovida en Azure Container Apps (`westus`, `Succeeded` / `Running`, 6 orígenes CORS duales conservados; rollback: `v1.0.7` `sha256:1d3d368cf0789fd501d41f19d120b09487618c2cb56bfb6ff1370bd56bdc2f4b`). Cachés `:events` y `:published` invalidadas de forma segura y repobladas en Upstash Redis.
+- **Vercel (`cardbell`, Hobby)**:
+  - **AFORO Web**: `dpl_9DHADoJjZF2RuaSYVFZtzYBubDge` → `https://aforo.tech` (`index-DQPnk9kX.js` SHA-256 `0558c091a3fd0bc799c8afb8992a65c06d4c71796e25a5250942b33f475e42d0`, incluye paginación de Escena Local `24 -> 200` y lazy-loading 028; rollback `dpl_6iF5nWdE7aJH9Tix8DoJThS7TWXo`).
+  - **AFORO Studio**: `dpl_BwTZ3tzFXkkb4P7KNGQdZjNxdw2c` → `https://studio.aforo.tech` (`index-D-TjgnCT.js` SHA-256 `09185c72b0f879ec2dd2eab7c0707cc5bb060c8815462202d54d6c91d8fbcf3b`; rollback `dpl_8oKUuizCze71aBs4j821aBdnS6c6`).
+  - **AFORO Access**: conservado en `dpl_CFi2YebNEnvwjNqabN3agzYwaaPh` → `https://access.aforo.tech` (`index-D0KNUu1g.js` SHA-256 `dcfc4af13d5f390234f770c85f9d807fa19b37a309434fd5655e8bdb9ce3542f`).
+- **DNS `api.aforo.tech` y verificación E2E**: Respaldo Cloudflare DNS actualizado (`11` registros `proxied: false`); confirmada la incompatibilidad conocida `ExpressCustomDomainsNotSupported` en `api.aforo.tech` (`customDomains: null`, SNI de `*.westus.azurecontainerapps.io`), conservando los 6 proxies funcionales de Vercel sin aprovisionar infraestructura. Recorrido autenticado completo verificado en [`specs/030-studio-experience-identity/CIERRE-2026-12-12.md`](../030-studio-experience-identity/CIERRE-2026-12-12.md) y [`evidencia-cierre/produccion-2026-12-12.json`](../030-studio-experience-identity/evidencia-cierre/produccion-2026-12-12.json).

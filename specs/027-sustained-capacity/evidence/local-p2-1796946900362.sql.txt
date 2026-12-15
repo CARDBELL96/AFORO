@@ -1,0 +1,17 @@
+aforo_027_local_p2_1796946900362_test|18.7 (Debian 18.7-1.pgdg13+5)
+200
+5000
+0
+0
+0
+0
+0
+0
+aforo_027_local_p2_1796946900362_test|41|23790|0|0|0|34.445
+active|IO|WalSync|1
+active|||1
+idle|Client|ClientRead|33
+idle in transaction|Client|ClientRead|6
+0
+0
+0

@@ -1,0 +1,127 @@
+name: aforo-perf-026
+x-api: &api
+  image: ghcr.io/cardbell96/aforo-api-core:v1.0.7
+  pull_policy: never
+  entrypoint: [node, --require, /lab/process-sampler.cjs, dist/server.js]
+  environment:
+    NODE_ENV: development
+    NODE_PATH: /app/backend/node_modules
+    AFORO_LAB_TELEMETRY: /tmp/aforo-026-process.jsonl
+    AFORO_HOST: 0.0.0.0
+    PORT: "4310"
+    DATABASE_URL: postgresql://aforo_lab:fixture026@postgres:5432/aforo_national_test
+    REDIS_URL: redis://redis:6379
+    AFORO_JWT_SECRET: lab-fixture-026-demo-jwt-only-local-0001
+    AFORO_OPERATOR_KEY: lab-fixture-026-operator-only-local-0002
+    AFORO_DEMO_AUTH: "1"
+    AFORO_IDENTITY_SECRET: lab-fixture-026-identity-only-local-0003
+    AFORO_WEB_ORIGIN: http://localhost:4310
+    AFORO_MAIL_OUTBOX: /tmp/mail-fixture-026.jsonl
+    AFORO_ALLOW_UNVERIFIED_BUYERS: "1"
+  volumes:
+    - ../dist:/app/backend/dist:ro
+    - ../migrations:/app/backend/migrations:ro
+    - ./process-sampler.cjs:/lab/process-sampler.cjs:ro
+    - ../schema.sql:/app/backend/schema.sql:ro
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+x-client: &client
+  image: ghcr.io/cardbell96/aforo-api-core:v1.0.7
+  pull_policy: never
+  entrypoint: [node, /lab/serve-client.cjs]
+  profiles: [clients]
+  cpus: 0.25
+  mem_limit: 128m
+services:
+  postgres:
+    image: postgres:18
+    pull_policy: never
+    command: [postgres, -c, log_min_duration_statement=250, -c, track_io_timing=on]
+    environment:
+      POSTGRES_USER: aforo_lab
+      POSTGRES_PASSWORD: fixture026
+      POSTGRES_DB: aforo_national_test
+    networks: [default, fixture-ingress]
+    ports: ["127.0.0.1:57626:5432"]
+    volumes: [db026:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD, pg_isready, -U, aforo_lab, -d, aforo_national_test]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7.4
+    pull_policy: never
+    command: [redis-server, --save, "", --appendonly, "no"]
+    networks: [default, fixture-ingress]
+    ports: ["127.0.0.1:57627:6379"]
+  api-a:
+    <<: *api
+    cpus: 0.5
+    mem_limit: 1g
+    ports: ["127.0.0.1:4361:4310"]
+  api-b:
+    <<: *api
+    cpus: 2
+    mem_limit: 2g
+    ports: ["127.0.0.1:4362:4310"]
+  web:
+    <<: *client
+    environment:
+      AFORO_LAB_CLIENT: web
+    volumes:
+      - ../../frontend/dist:/client:ro
+      - ./026/serve-client.cjs:/lab/serve-client.cjs:ro
+  studio:
+    <<: *client
+    environment:
+      AFORO_LAB_CLIENT: studio
+    volumes:
+      - ../../studio/dist:/client:ro
+      - ./026/serve-client.cjs:/lab/serve-client.cjs:ro
+  access:
+    <<: *client
+    environment:
+      AFORO_LAB_CLIENT: access
+    volumes:
+      - ../../access/dist:/client:ro
+      - ./026/serve-client.cjs:/lab/serve-client.cjs:ro
+  api-c1:
+    <<: *api
+    profiles: [scaled]
+    cpus: 1.5
+    mem_limit: 1g
+  api-c2:
+    <<: *api
+    profiles: [scaled]
+    cpus: 1.5
+    mem_limit: 1g
+  proxy-c:
+    image: ghcr.io/cardbell96/aforo-api-core:v1.0.7
+    pull_policy: never
+    entrypoint: [node, /lab/balance.cjs]
+    profiles: [scaled]
+    cpus: 0.5
+    mem_limit: 256m
+    volumes:
+      - ./026/balance.cjs:/lab/balance.cjs:ro
+    depends_on: [api-c1, api-c2]
+  k6:
+    image: grafana/k6:0.57.0
+    profiles: [load]
+    cpus: 3
+    mem_limit: 2g
+    user: "0"
+    volumes:
+      - ./026:/lab:ro
+      - ../../test-results/026-fixtures:/fixtures:ro
+      - ../../specs/026-performance-and-concurrency/evidence:/evidence
+networks:
+  default:
+    internal: true
+  fixture-ingress: {}
+volumes:
+  db026:

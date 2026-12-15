@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://aforo-web-coral.vercel.app",
+    "error": "Win32Exception",
+    "cause": "aforo-web-coral.vercel.app : Acceso denegado."
+  },
+  {
+    "url": "https://aforo-studio.vercel.app",
+    "error": "Win32Exception",
+    "cause": "aforo-studio.vercel.app : Acceso denegado."
+  },
+  {
+    "url": "https://aforo-access.vercel.app",
+    "error": "Win32Exception",
+    "cause": "aforo-access.vercel.app : Acceso denegado."
+  },
+  {
+    "url": "https://aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io/health",
+    "error": "Win32Exception",
+    "cause": "aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io : Acceso denegado."
+  }
+]

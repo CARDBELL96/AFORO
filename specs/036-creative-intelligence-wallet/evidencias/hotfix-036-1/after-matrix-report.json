@@ -1,0 +1,268 @@
+{
+  "generatedAt": "2026-12-15T04:20:22.090Z",
+  "chromium": {
+    "320x640": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 288,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 288,
+        "qrWidth": 192,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "360x800": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 328,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 328,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "375x812": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 343,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 343,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "390x844": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 358,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 358,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "downloadDecodedMatch": true,
+      "pageErrors": []
+    },
+    "412x915": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 380,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 380,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "430x932": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 398,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 398,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "768x1024": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 736,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 540,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "1440x900": {
+      "mobile": false,
+      "list": {
+        "sidebarWidth": 451,
+        "detailDisplay": "block",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "flex",
+        "passWidth": 540,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    }
+  },
+  "webkit": {
+    "320x640": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 288,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 288,
+        "qrWidth": 192,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "390x844": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 358,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 358,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "430x932": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 398,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 398,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "768x1024": {
+      "mobile": true,
+      "list": {
+        "sidebarWidth": 736,
+        "detailDisplay": "none",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "none",
+        "passWidth": 540,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    },
+    "1440x900": {
+      "mobile": false,
+      "list": {
+        "sidebarWidth": 451,
+        "detailDisplay": "block",
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "detail": {
+        "sidebarDisplay": "flex",
+        "passWidth": 540,
+        "qrWidth": 196,
+        "qrClipped": false,
+        "overflowX": false,
+        "buttonsOut": 0
+      },
+      "screenQrDecoded": true,
+      "carouselSwitched": false,
+      "pageErrors": []
+    }
+  }
+}

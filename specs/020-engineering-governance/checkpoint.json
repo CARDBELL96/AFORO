@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "governance",
+    "maxIterations": 8,
+    "timeoutMs": 120000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "reason": "El orquestador es CJS sin compilación. Las pruebas cargan sus módulos."
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "reason": "El checkpoint usa archivos locales y Node puro, sin conexión a datos."
+      },
+      "G05": {
+        "reason": "La entrada normal es CLI y está cubierta como proceso separado en G03."
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "reason": "La política no cambia código de módulos, contratos ni despliegue."
+      },
+      "G08": {
+        "reason": "Los benchmarks del backend tienen su propio alcance en 019."
+      },
+      "G09": {
+        "reason": "No hay intervención visual de producto."
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01",
+        "gate": "G03",
+        "requirement": "Fallo impide cierre."
+      },
+      {
+        "id": "CA-02",
+        "gate": "G03",
+        "requirement": "Checkpoint reanudable e historial."
+      },
+      {
+        "id": "CA-03",
+        "gate": "G03",
+        "requirement": "Faltantes o revisión humana impiden cierre."
+      },
+      {
+        "id": "CA-04",
+        "gate": "G01",
+        "requirement": "Clasificación explícita y trazabilidad."
+      },
+      {
+        "id": "CA-05",
+        "gate": "G10",
+        "requirement": "Skills publicadas y descubrimiento comprobado donde el cliente es compatible."
+      },
+      {
+        "id": "CA-06",
+        "gate": "G06",
+        "requirement": "Comandos predefinidos, ruta de evidencia acotada y comprobación de servicios locales."
+      }
+    ]
+  },
+  "status": "DONE",
+  "history": [
+    {
+      "kind": "run",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "exitCode": 0,
+      "digest": "bc6f587a527cbc9662a8fa55d2c20689bca9453f750b0eb724646c0b3cf88968",
+      "changed": null,
+      "time": "2026-12-06T04:25:26.331Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:25:57.895Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:25:59.187Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:00.923Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:01.717Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:04.365Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03",
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:05.500Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:26:05.940Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-05",
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:07.283Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-06",
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:07.817Z"
+    }
+  ],
+  "results": {
+    "G03": {
+      "kind": "run",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "exitCode": 0,
+      "digest": "bc6f587a527cbc9662a8fa55d2c20689bca9453f750b0eb724646c0b3cf88968",
+      "changed": null,
+      "time": "2026-12-06T04:25:26.331Z"
+    },
+    "G01": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:25:57.895Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:25:59.187Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:00.923Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:01.717Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:04.365Z"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G03-1.txt",
+      "time": "2026-12-06T04:26:05.500Z"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:26:05.940Z"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:07.283Z"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "evidence": "validation.md",
+      "time": "2026-12-06T04:26:07.817Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

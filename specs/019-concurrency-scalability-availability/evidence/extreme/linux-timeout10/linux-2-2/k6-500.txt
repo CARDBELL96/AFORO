@@ -1,0 +1,94 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+Init         [  67% ] 335/500 VUs initialized
+contention   [   0% ]
+
+running (0m00.7s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.7s/1m30s  000/500 iters, 1 per VU
+
+running (0m01.7s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m01.7s/1m30s  000/500 iters, 1 per VU
+
+running (0m02.7s), 496/500 VUs, 4 complete and 0 interrupted iterations
+contention   [   1% ] 500 VUs  0m02.7s/1m30s  004/500 iters, 1 per VU
+
+running (0m03.7s), 478/500 VUs, 22 complete and 0 interrupted iterations
+contention   [   4% ] 500 VUs  0m03.7s/1m30s  022/500 iters, 1 per VU
+
+running (0m04.7s), 473/500 VUs, 27 complete and 0 interrupted iterations
+contention   [   5% ] 500 VUs  0m04.7s/1m30s  027/500 iters, 1 per VU
+
+running (0m05.7s), 449/500 VUs, 51 complete and 0 interrupted iterations
+contention   [  10% ] 500 VUs  0m05.7s/1m30s  051/500 iters, 1 per VU
+
+running (0m06.7s), 428/500 VUs, 72 complete and 0 interrupted iterations
+contention   [  14% ] 500 VUs  0m06.7s/1m30s  072/500 iters, 1 per VU
+
+running (0m07.7s), 396/500 VUs, 104 complete and 0 interrupted iterations
+contention   [  21% ] 500 VUs  0m07.7s/1m30s  104/500 iters, 1 per VU
+
+running (0m08.7s), 251/500 VUs, 249 complete and 0 interrupted iterations
+contention   [  50% ] 500 VUs  0m08.7s/1m30s  249/500 iters, 1 per VU
+
+running (0m09.7s), 170/500 VUs, 330 complete and 0 interrupted iterations
+contention   [  66% ] 500 VUs  0m09.7s/1m30s  330/500 iters, 1 per VU
+
+running (0m10.7s), 034/500 VUs, 466 complete and 0 interrupted iterations
+contention   [  93% ] 500 VUs  0m10.7s/1m30s  466/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✗ 'count==0' count=347
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 0      0/s
+    errores_tecnicos...............: 347    30.383513/s
+    fallos_sesion..................: 0      0/s
+    latencia_reserva...............: avg=5.26s med=5.26s p(95)=8.4s   p(99)=8.9s   max=9.15s 
+    latencia_sesion................: avg=2.53s med=2.51s p(95)=3.79s  p(99)=3.93s  max=3.93s 
+    proxy_error_upstream...........: 0      0/s
+    proxy_sin_instancia............: 0      0/s
+    rechazos_aforo.................: 53     4.640709/s
+    reservas_exitosas..............: 100    8.756056/s
+
+    HTTP
+    http_req_duration..............: avg=3.9s  med=3.72s p(95)=6.2s   p(99)=8.86s  max=9.15s 
+      { expected_response:true }...: avg=2.71s med=2.64s p(95)=4.41s  p(99)=5.41s  max=8.32s 
+    http_req_failed................: 40.00% 400 out of 1000
+    http_reqs......................: 1000   87.560555/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.94s med=8.18s p(95)=10.19s p(99)=10.88s max=11.17s
+    iterations.....................: 500    43.780278/s
+    vus............................: 34     min=0           max=500
+    vus_max........................: 500    min=335         max=500
+
+    NETWORK
+    data_received..................: 724 kB 63 kB/s
+    data_sent......................: 315 kB 28 kB/s
+
+
+
+
+running (0m11.4s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m11.4s/1m30s  500/500 iters, 1 per VU
+time="2026-12-06T04:48:58Z" level=error msg="thresholds on metrics 'errores_tecnicos' have been crossed"

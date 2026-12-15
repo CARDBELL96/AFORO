@@ -1,0 +1,75 @@
+
+> aforo-api-core@1.0.0 check
+> npm test
+
+
+> aforo-api-core@1.0.0 test
+> npm run build && jest --runInBand --coverage
+
+
+> aforo-api-core@1.0.0 build
+> tsc
+
+-----------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------
+File                                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                         
+-----------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------
+All files                                |   80.13 |    71.68 |   86.12 |   85.16 |                                                                           
+ src                                     |   84.79 |    83.82 |   82.19 |   88.42 |                                                                           
+  config.ts                              |    92.1 |     87.9 |     100 |   96.92 | 48,53                                                                     
+  core.ts                                |    97.8 |       80 |   96.42 |    98.7 | 105                                                                       
+  http-contract.ts                       |     100 |      100 |     100 |     100 |                                                                           
+  http.ts                                |   91.32 |     89.2 |   91.66 |   95.97 | 33,57,154,161,207-208                                                     
+  openapi.ts                             |     100 |      100 |     100 |     100 |                                                                           
+  server.ts                              |       0 |        0 |       0 |       0 | 1-49                                                                      
+  shared.ts                              |     100 |      100 |     100 |     100 |                                                                           
+ src/db                                  |   60.31 |    18.51 |   71.42 |   65.51 |                                                                           
+  deploy.ts                              |   60.31 |    18.51 |   71.42 |   65.51 | 71-72,77-93,96-97                                                         
+ src/modules/access/application          |    92.3 |    91.66 |     100 |      90 |                                                                           
+  facade.ts                              |    92.3 |    91.66 |     100 |      90 | 20                                                                        
+ src/modules/access/infrastructure       |   93.65 |    71.42 |     100 |     100 |                                                                           
+  assignments.ts                         |   93.33 |    66.66 |     100 |     100 | 12,35                                                                     
+  postgres.ts                            |   93.93 |    72.22 |     100 |     100 | 10,16-26,28-29,36                                                         
+ src/modules/catalog/application         |   82.73 |    59.88 |   78.94 |   88.02 |                                                                           
+  cache-aside.ts                         |   97.77 |     93.1 |     100 |     100 | 12-15                                                                     
+  intelligence-contracts.ts              |   69.04 |    13.46 |   45.45 |   71.05 | 65,68-83,87-89                                                            
+  studio.ts                              |   81.48 |    76.74 |   89.47 |    90.9 | 39,46,61,87,96,100                                                        
+ src/modules/catalog/infrastructure      |   60.82 |    59.13 |   63.76 |   67.91 |                                                                           
+  intelligence.ts                        |    7.57 |        0 |       0 |    10.2 | 6,15-41,48,63-96                                                          
+  postgres.ts                            |   88.88 |       50 |     100 |     100 | 15                                                                        
+  redis.ts                               |   56.36 |    37.03 |   63.15 |    57.5 | 19,61-67,71-80                                                            
+  studio-http.ts                         |   68.01 |    70.28 |   82.35 |      75 | 13-30,59,80,89,96,122-125,132,135-136,139-150,153-154,157-160,202,217,253 
+  studio.ts                              |   91.22 |    63.63 |   82.35 |   98.11 | 24                                                                        
+ src/modules/identity/application        |   84.76 |    79.14 |      95 |   88.88 |                                                                           
+  accounts.ts                            |   93.33 |    90.43 |     100 |   98.34 | 204,216                                                                   
+  organizations.ts                       |   72.64 |    52.08 |    87.5 |   76.84 | 86,97-101,106,110-120,129-130,144,158-160                                 
+ src/modules/identity/infrastructure     |   80.59 |    72.93 |   89.41 |   85.97 |                                                                           
+  crypto.ts                              |     100 |      100 |     100 |     100 |                                                                           
+  http.ts                                |   92.77 |    85.89 |     100 |   98.57 | 47                                                                        
+  jwt.ts                                 |   96.29 |       88 |     100 |     100 | 9,23,28                                                                   
+  mail.ts                                |   70.83 |    83.33 |   57.14 |   72.22 | 24-26,40-42                                                               
+  organizations.ts                       |   69.42 |    50.58 |   85.29 |   76.92 | 109-124,161-194                                                           
+  postgres.ts                            |   90.62 |    93.75 |   95.23 |   89.28 | 88-90                                                                     
+ src/modules/payments/application        |   88.88 |    76.74 |   92.85 |    92.3 |                                                                           
+  facade.ts                              |     100 |      100 |     100 |     100 |                                                                           
+  mercado-pago-sandbox.ts                |   83.63 |    66.66 |    90.9 |   88.37 | 43,48,82-84                                                               
+ src/modules/payments/infrastructure     |   92.47 |    88.75 |   96.66 |    96.2 |                                                                           
+  mercado-pago-order.ts                  |   91.22 |       90 |     100 |   93.75 | 69,84,88                                                                  
+  mercado-pago-postgres.ts               |   92.85 |    66.66 |     100 |     100 | 30-34                                                                     
+  postgres.ts                            |   95.45 |      100 |    90.9 |     100 |                                                                           
+ src/modules/reservations/application    |   93.22 |    85.18 |     100 |   98.03 |                                                                           
+  facade.ts                              |   93.22 |    85.18 |     100 |   98.03 | 35                                                                        
+ src/modules/reservations/domain         |     100 |      100 |     100 |     100 |                                                                           
+  rules.ts                               |     100 |      100 |     100 |     100 |                                                                           
+ src/modules/reservations/infrastructure |   94.11 |    85.71 |     100 |     100 |                                                                           
+  postgres.ts                            |   94.11 |    85.71 |     100 |     100 | 55,91                                                                     
+ src/modules/tickets/application         |   91.66 |    84.61 |     100 |   96.15 |                                                                           
+  facade.ts                              |   91.66 |    84.61 |     100 |   96.15 | 44                                                                        
+ src/modules/tickets/infrastructure      |     100 |      100 |     100 |     100 |                                                                           
+  postgres.ts                            |     100 |      100 |     100 |     100 |                                                                           
+-----------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------
+
+Test Suites: 9 passed, 9 total
+Tests:       55 passed, 55 total
+Snapshots:   0 total
+Time:        30.154 s
+Ran all test suites.

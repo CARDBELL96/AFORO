@@ -1,0 +1,28 @@
+[
+  {
+    "size": 500,
+    "eventId": "load-668bc323-e086-48ad-a702-fe99dca82aeb",
+    "exitCode": 99,
+    "initial": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 100
+    },
+    "final": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 100,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 100,
+    "business": 267,
+    "technical": 133,
+    "httpRps": 183.98260980244493,
+    "avg": 2273.168414441414,
+    "p50": 2479.5081,
+    "p95": 2974.29581,
+    "p99": 3091.0608599999996
+  }
+]

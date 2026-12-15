@@ -1,0 +1,736 @@
+{
+  "generatedAt": "2026-12-15T15:11:37.791Z",
+  "environment": {
+    "os": "linux 6.6.87.2-microsoft-standard-WSL2 (x64)",
+    "nodeVersion": "v22.24.0",
+    "cpus": 8,
+    "totalMemGB": 7.67,
+    "replicas": 4,
+    "pgPoolPerReplica": 20,
+    "pgTotalMaxConnections": 80,
+    "loadWorkers": 4,
+    "isolatedSchema": "exp039_bda5d588be"
+  },
+  "progressive": [
+    {
+      "label": "prog-100",
+      "targetRequests": 100,
+      "capacity": 10,
+      "finalInventory": {
+        "capacity": 10,
+        "sold_count": 0,
+        "active_holds_count": 10
+      },
+      "sqlPassed": true,
+      "requests": 100,
+      "serverReceived": 100,
+      "txSpreadMs": 143,
+      "rxSpreadMs": 683,
+      "durationMs": 4204,
+      "throughputReqPerSec": 23.79,
+      "p50Ms": 3802.14,
+      "p95Ms": 4079.2,
+      "p99Ms": 4121.3,
+      "maxMs": 4138.01,
+      "ok200": 10,
+      "expectedBusinessRejections409": 90,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 10,
+        "409": 90
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 90
+      },
+      "kindCounts": {
+        "hold": 100
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          28,
+          24,
+          24,
+          24
+        ],
+        "maxPoolWaiting": 8,
+        "maxEventLoopP99Ms": 162.53,
+        "totalRssMB": 473
+      }
+    },
+    {
+      "label": "prog-500",
+      "targetRequests": 500,
+      "capacity": 50,
+      "finalInventory": {
+        "capacity": 50,
+        "sold_count": 0,
+        "active_holds_count": 50
+      },
+      "sqlPassed": true,
+      "requests": 500,
+      "serverReceived": 500,
+      "txSpreadMs": 337,
+      "rxSpreadMs": 1052,
+      "durationMs": 3761,
+      "throughputReqPerSec": 132.94,
+      "p50Ms": 2606.44,
+      "p95Ms": 3374.69,
+      "p99Ms": 3407.4,
+      "maxMs": 3421.57,
+      "ok200": 50,
+      "expectedBusinessRejections409": 450,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 50,
+        "409": 450
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 450
+      },
+      "kindCounts": {
+        "hold": 500
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          128,
+          124,
+          124,
+          124
+        ],
+        "maxPoolWaiting": 108,
+        "maxEventLoopP99Ms": 42.76,
+        "totalRssMB": 458.8
+      }
+    },
+    {
+      "label": "prog-1000",
+      "targetRequests": 1000,
+      "capacity": 100,
+      "finalInventory": {
+        "capacity": 100,
+        "sold_count": 0,
+        "active_holds_count": 100
+      },
+      "sqlPassed": true,
+      "requests": 1000,
+      "serverReceived": 1000,
+      "txSpreadMs": 126,
+      "rxSpreadMs": 936,
+      "durationMs": 6450,
+      "throughputReqPerSec": 155.03,
+      "p50Ms": 4608.41,
+      "p95Ms": 6156.53,
+      "p99Ms": 6298.11,
+      "maxMs": 6324.63,
+      "ok200": 100,
+      "expectedBusinessRejections409": 900,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 100,
+        "409": 900
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 900
+      },
+      "kindCounts": {
+        "hold": 1000
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          252,
+          252,
+          248,
+          248
+        ],
+        "maxPoolWaiting": 232,
+        "maxEventLoopP99Ms": 83.17,
+        "totalRssMB": 503
+      }
+    },
+    {
+      "label": "prog-2500",
+      "targetRequests": 2500,
+      "capacity": 250,
+      "finalInventory": {
+        "capacity": 250,
+        "sold_count": 0,
+        "active_holds_count": 250
+      },
+      "sqlPassed": true,
+      "requests": 2500,
+      "serverReceived": 2500,
+      "txSpreadMs": 902,
+      "rxSpreadMs": 1386,
+      "durationMs": 15003,
+      "throughputReqPerSec": 166.64,
+      "p50Ms": 10638.97,
+      "p95Ms": 13864.35,
+      "p99Ms": 14035.85,
+      "maxMs": 14073.75,
+      "ok200": 250,
+      "expectedBusinessRejections409": 2250,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 250,
+        "409": 2250
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 2250
+      },
+      "kindCounts": {
+        "hold": 2500
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          628,
+          624,
+          624,
+          624
+        ],
+        "maxPoolWaiting": 605,
+        "maxEventLoopP99Ms": 57.08,
+        "totalRssMB": 573.7
+      }
+    },
+    {
+      "label": "prog-5000",
+      "targetRequests": 5000,
+      "capacity": 500,
+      "finalInventory": {
+        "capacity": 500,
+        "sold_count": 0,
+        "active_holds_count": 500
+      },
+      "sqlPassed": true,
+      "requests": 5000,
+      "serverReceived": 5000,
+      "txSpreadMs": 1325,
+      "rxSpreadMs": 2874,
+      "durationMs": 33668,
+      "throughputReqPerSec": 148.51,
+      "p50Ms": 22442.31,
+      "p95Ms": 31599.54,
+      "p99Ms": 32624.59,
+      "maxMs": 32692.31,
+      "ok200": 500,
+      "expectedBusinessRejections409": 4500,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 500,
+        "409": 4500
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 4500
+      },
+      "kindCounts": {
+        "hold": 5000
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          1252,
+          1252,
+          1248,
+          1248
+        ],
+        "maxPoolWaiting": 1232,
+        "maxEventLoopP99Ms": 35.95,
+        "totalRssMB": 622.5
+      }
+    }
+  ],
+  "scenarios": {
+    "A": [
+      {
+        "run": 1,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 1145,
+        "rxSpreadMs": 3422,
+        "durationMs": 4757,
+        "throughputReqPerSec": 1050.98,
+        "p50Ms": 2594.14,
+        "p95Ms": 3725.08,
+        "p99Ms": 3865.97,
+        "maxMs": 3914.11,
+        "ok200": 5000,
+        "expectedBusinessRejections409": 0,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 5000
+        },
+        "errorCodes": {},
+        "kindCounts": {
+          "catalog": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 0,
+          "maxEventLoopP99Ms": 212.21,
+          "totalRssMB": 648.5
+        }
+      },
+      {
+        "run": 2,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 680,
+        "rxSpreadMs": 2148,
+        "durationMs": 3575,
+        "throughputReqPerSec": 1398.53,
+        "p50Ms": 2229.02,
+        "p95Ms": 2719.68,
+        "p99Ms": 2826.28,
+        "maxMs": 2917.94,
+        "ok200": 5000,
+        "expectedBusinessRejections409": 0,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 5000
+        },
+        "errorCodes": {},
+        "kindCounts": {
+          "catalog": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 0,
+          "maxEventLoopP99Ms": 225.84,
+          "totalRssMB": 655.5
+        }
+      },
+      {
+        "run": 3,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 635,
+        "rxSpreadMs": 1933,
+        "durationMs": 3159,
+        "throughputReqPerSec": 1582.66,
+        "p50Ms": 1939.22,
+        "p95Ms": 2578.15,
+        "p99Ms": 2704.02,
+        "maxMs": 2795.51,
+        "ok200": 5000,
+        "expectedBusinessRejections409": 0,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 5000
+        },
+        "errorCodes": {},
+        "kindCounts": {
+          "catalog": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 0,
+          "maxEventLoopP99Ms": 405.8,
+          "totalRssMB": 659.4
+        }
+      }
+    ],
+    "B": [
+      {
+        "run": 1,
+        "label": "esc-B-run1",
+        "targetRequests": 5000,
+        "capacity": 500,
+        "finalInventory": {
+          "capacity": 500,
+          "sold_count": 0,
+          "active_holds_count": 500
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 712,
+        "rxSpreadMs": 1326,
+        "durationMs": 27848,
+        "throughputReqPerSec": 179.54,
+        "p50Ms": 19333.62,
+        "p95Ms": 26298.23,
+        "p99Ms": 26816.45,
+        "maxMs": 27083.59,
+        "ok200": 500,
+        "expectedBusinessRejections409": 4500,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 500,
+          "409": 4500
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4500
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1232,
+          "maxEventLoopP99Ms": 32.29,
+          "totalRssMB": 663.9
+        }
+      },
+      {
+        "run": 2,
+        "label": "esc-B-run2",
+        "targetRequests": 5000,
+        "capacity": 500,
+        "finalInventory": {
+          "capacity": 500,
+          "sold_count": 0,
+          "active_holds_count": 500
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 1136,
+        "rxSpreadMs": 1661,
+        "durationMs": 28793,
+        "throughputReqPerSec": 173.65,
+        "p50Ms": 19991.41,
+        "p95Ms": 27059.61,
+        "p99Ms": 27504.47,
+        "maxMs": 27673.3,
+        "ok200": 500,
+        "expectedBusinessRejections409": 4500,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 500,
+          "409": 4500
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4500
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1225,
+          "maxEventLoopP99Ms": 29.21,
+          "totalRssMB": 706
+        }
+      },
+      {
+        "run": 3,
+        "label": "esc-B-run3",
+        "targetRequests": 5000,
+        "capacity": 500,
+        "finalInventory": {
+          "capacity": 500,
+          "sold_count": 0,
+          "active_holds_count": 500
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 989,
+        "rxSpreadMs": 1146,
+        "durationMs": 29325,
+        "throughputReqPerSec": 170.5,
+        "p50Ms": 19543.26,
+        "p95Ms": 27857.21,
+        "p99Ms": 28389.31,
+        "maxMs": 28534.43,
+        "ok200": 500,
+        "expectedBusinessRejections409": 4500,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 500,
+          "409": 4500
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4500
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1232,
+          "maxEventLoopP99Ms": 35.29,
+          "totalRssMB": 755.5
+        }
+      }
+    ],
+    "C": [
+      {
+        "run": 1,
+        "label": "esc-C-run1",
+        "targetRequests": 5000,
+        "capacity": 1,
+        "finalInventory": {
+          "capacity": 1,
+          "sold_count": 0,
+          "active_holds_count": 1
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 1237,
+        "rxSpreadMs": 1957,
+        "durationMs": 18927,
+        "throughputReqPerSec": 264.18,
+        "p50Ms": 10414.21,
+        "p95Ms": 17326.74,
+        "p99Ms": 17691.17,
+        "maxMs": 17774.27,
+        "ok200": 1,
+        "expectedBusinessRejections409": 4999,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 1,
+          "409": 4999
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4999
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1209,
+          "maxEventLoopP99Ms": 35.78,
+          "totalRssMB": 693.9
+        }
+      },
+      {
+        "run": 2,
+        "label": "esc-C-run2",
+        "targetRequests": 5000,
+        "capacity": 1,
+        "finalInventory": {
+          "capacity": 1,
+          "sold_count": 0,
+          "active_holds_count": 1
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 803,
+        "rxSpreadMs": 1441,
+        "durationMs": 21397,
+        "throughputReqPerSec": 233.68,
+        "p50Ms": 10790.78,
+        "p95Ms": 19605.81,
+        "p99Ms": 20326.88,
+        "maxMs": 20502.19,
+        "ok200": 1,
+        "expectedBusinessRejections409": 4999,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 1,
+          "409": 4999
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4999
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1232,
+          "maxEventLoopP99Ms": 44.47,
+          "totalRssMB": 742
+        }
+      },
+      {
+        "run": 3,
+        "label": "esc-C-run3",
+        "targetRequests": 5000,
+        "capacity": 1,
+        "finalInventory": {
+          "capacity": 1,
+          "sold_count": 0,
+          "active_holds_count": 1
+        },
+        "sqlPassed": true,
+        "requests": 5000,
+        "serverReceived": 5000,
+        "txSpreadMs": 1264,
+        "rxSpreadMs": 1527,
+        "durationMs": 17486,
+        "throughputReqPerSec": 285.94,
+        "p50Ms": 9866,
+        "p95Ms": 15863.9,
+        "p99Ms": 16165.7,
+        "maxMs": 16201.66,
+        "ok200": 1,
+        "expectedBusinessRejections409": 4999,
+        "technicalErrors": 0,
+        "statusCounts": {
+          "200": 1,
+          "409": 4999
+        },
+        "errorCodes": {
+          "SECTOR_CAPACITY_EXCEEDED": 4999
+        },
+        "kindCounts": {
+          "hold": 5000
+        },
+        "replicas": {
+          "count": 4,
+          "perReplicaRx": [
+            1252,
+            1252,
+            1248,
+            1248
+          ],
+          "maxPoolWaiting": 1232,
+          "maxEventLoopP99Ms": 39.45,
+          "totalRssMB": 769.3
+        }
+      }
+    ],
+    "D": {
+      "sqlPassed": true,
+      "requests": 5000,
+      "serverReceived": 5000,
+      "txSpreadMs": 774,
+      "rxSpreadMs": 2182,
+      "durationMs": 7977,
+      "throughputReqPerSec": 626.78,
+      "p50Ms": 3008.03,
+      "p95Ms": 6822.67,
+      "p99Ms": 7383.14,
+      "maxMs": 7755.07,
+      "ok200": 4000,
+      "expectedBusinessRejections409": 1000,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 4000,
+        "409": 1000
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 1000,
+        "ADMITTED_FALSE": 99,
+        "ADMITTED_TRUE": 1
+      },
+      "kindCounts": {
+        "catalog": 3500,
+        "hold": 1200,
+        "payment": 200,
+        "scan": 100
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          1252,
+          1252,
+          1248,
+          1248
+        ],
+        "maxPoolWaiting": 357,
+        "maxEventLoopP99Ms": 71.57,
+        "totalRssMB": 791.8
+      }
+    },
+    "E": {
+      "sustainedWorkers": 200,
+      "targetDurationMs": 15000,
+      "sqlPassed": true,
+      "requests": 13345,
+      "serverReceived": 13345,
+      "txSpreadMs": 15000,
+      "rxSpreadMs": 14956,
+      "durationMs": 15499,
+      "throughputReqPerSec": 861.01,
+      "p50Ms": 4.81,
+      "p95Ms": 1296.09,
+      "p99Ms": 2026.05,
+      "maxMs": 3551.92,
+      "ok200": 10818,
+      "expectedBusinessRejections409": 2527,
+      "technicalErrors": 0,
+      "statusCounts": {
+        "200": 10818,
+        "409": 2527
+      },
+      "errorCodes": {
+        "SECTOR_CAPACITY_EXCEEDED": 2527
+      },
+      "kindCounts": {
+        "hold": 2827,
+        "catalog": 10518
+      },
+      "replicas": {
+        "count": 4,
+        "perReplicaRx": [
+          3340,
+          3354,
+          3330,
+          3321
+        ],
+        "maxPoolWaiting": 59,
+        "maxEventLoopP99Ms": 25.3,
+        "totalRssMB": 789.4
+      }
+    }
+  },
+  "finalSqlAudit": {
+    "allPassed": true,
+    "oversoldSectors": 0,
+    "negativeInventorySectors": 0,
+    "holdsCountMismatch": 0,
+    "soldCountMismatch": 0,
+    "duplicatePaymentsPerReservation": 0,
+    "confirmedQtyVsIssuedTickets": true,
+    "duplicateAdmissionsPerTicket": 0,
+    "admissionsVsAdmittedAttempts": true
+  }
+}

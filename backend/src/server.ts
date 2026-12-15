@@ -9,7 +9,13 @@ import { MercadoPagoOrders } from './modules/payments/infrastructure/mercado-pag
 
 async function main() {
   const config=readConfig();
-  const pool=new Pool({connectionString:config.databaseUrl,max:20,connectionTimeoutMillis:5000});
+  const pool=new Pool({
+    connectionString:config.databaseUrl,
+    max:20,
+    connectionTimeoutMillis:5000,
+    idleTimeoutMillis:30_000,
+    statement_timeout:10_000,
+  });
   pool.on('error',()=>console.error('Una conexión PostgreSQL inactiva se cerró.'));
   const cache=configuredCache();
   const account=config.account;
@@ -20,7 +26,7 @@ async function main() {
     mercado?{gateway:new MercadoPagoOrders(mercado),webhookSecret:mercado.webhookSecret}:undefined);
   void cache?.connect().catch(() => console.warn('Conexión de caché cerrada. PostgreSQL sigue disponible.'));
   const requiredTables=['sector_inventory','catalog_studio_events','catalog_media','access_gate_assignments','payment_sandbox_orders',
-    ...(account?['identity_users','identity_sessions','identity_global_administrators',
+    ...(account?['identity_users','identity_sessions','identity_email_changes','identity_global_administrators',
       'identity_global_audit','identity_organization_owners','identity_organization_invitations']:[])];
   const readinessQuery={text:'SELECT bool_and(to_regclass(name) IS NOT NULL) AS ready FROM unnest($1::text[]) AS names(name)',
     values:[requiredTables],query_timeout:1500};

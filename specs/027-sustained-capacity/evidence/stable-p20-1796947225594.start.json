@@ -1,0 +1,16 @@
+{
+  "runId": "stable-p20-1796947225594",
+  "database": "aforo_027_stable_p20_1796947225594_test",
+  "pace": 20,
+  "stock": {
+    "sectors": 385,
+    "capacity": 152000,
+    "sold": 0,
+    "held": 0,
+    "stockHash": "d8360d08c6764d03655a4698e3574060"
+  },
+  "generator": "local-shared-host",
+  "startupSeconds": 35,
+  "plannedSeconds": 120,
+  "time": "2026-12-11T00:00:37.534Z"
+}

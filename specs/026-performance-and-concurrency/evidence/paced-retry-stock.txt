@@ -1,0 +1,8 @@
+BEGIN
+DO
+ events | sectors | capacity_before | capacity_after 
+--------+---------+-----------------+----------------
+    200 |     380 |           53528 |         129528
+(1 row)
+
+COMMIT

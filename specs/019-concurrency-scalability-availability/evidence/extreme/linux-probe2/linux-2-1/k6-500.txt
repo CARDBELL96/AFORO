@@ -1,0 +1,79 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+running (0m00.7s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.7s/1m30s  000/500 iters, 1 per VU
+
+running (0m01.7s), 498/500 VUs, 2 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m01.7s/1m30s  002/500 iters, 1 per VU
+
+running (0m02.7s), 497/500 VUs, 3 complete and 0 interrupted iterations
+contention   [   1% ] 500 VUs  0m02.7s/1m30s  003/500 iters, 1 per VU
+
+running (0m03.7s), 437/500 VUs, 63 complete and 0 interrupted iterations
+contention   [  13% ] 500 VUs  0m03.7s/1m30s  063/500 iters, 1 per VU
+
+running (0m04.7s), 357/500 VUs, 143 complete and 0 interrupted iterations
+contention   [  29% ] 500 VUs  0m04.7s/1m30s  143/500 iters, 1 per VU
+
+running (0m05.7s), 262/500 VUs, 238 complete and 0 interrupted iterations
+contention   [  48% ] 500 VUs  0m05.7s/1m30s  238/500 iters, 1 per VU
+
+running (0m06.7s), 098/500 VUs, 402 complete and 0 interrupted iterations
+contention   [  80% ] 500 VUs  0m06.7s/1m30s  402/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✗ 'count==0' count=157
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 0      0/s
+    errores_tecnicos...............: 157    21.607553/s
+    fallos_sesion..................: 0      0/s
+    latencia_reserva...............: avg=3.91s med=4.26s p(95)=5.2s  p(99)=5.3s  max=5.31s
+    latencia_sesion................: avg=1.11s med=1.02s p(95)=2.02s p(99)=2.45s max=2.47s
+    proxy_error_upstream...........: 157    21.607553/s
+    proxy_sin_instancia............: 0      0/s
+    rechazos_aforo.................: 243    33.443538/s
+    reservas_exitosas..............: 100    13.762773/s
+
+    HTTP
+    http_req_duration..............: avg=2.51s med=2s    p(95)=5.19s p(99)=5.29s max=5.31s
+      { expected_response:true }...: avg=1.28s med=1.18s p(95)=2.41s p(99)=2.68s max=3.02s
+    http_req_failed................: 40.00% 400 out of 1000
+    http_reqs......................: 1000   137.627727/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.24s med=5.5s  p(95)=6.93s p(99)=7.02s max=7.24s
+    iterations.....................: 500    68.813863/s
+    vus............................: 98     min=98          max=500
+    vus_max........................: 500    min=500         max=500
+
+    NETWORK
+    data_received..................: 645 kB 89 kB/s
+    data_sent......................: 315 kB 43 kB/s
+
+
+
+
+running (0m07.3s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m07.3s/1m30s  500/500 iters, 1 per VU
+time="2026-12-06T04:46:48Z" level=error msg="thresholds on metrics 'errores_tecnicos' have been crossed"

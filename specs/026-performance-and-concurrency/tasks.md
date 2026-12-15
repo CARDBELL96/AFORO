@@ -1,0 +1,10 @@
+# Tareas de la fase 026
+
+- [x] T01 · Preparar la red privada, PostgreSQL 18, Redis 7.4, API Core y k6. Confirmar 200 publicaciones y 5 000 compradores de laboratorio.
+- [x] T02 · Compilar y verificar Web, Studio, Access y API Core en el entorno aislado. Evidencia en [regression.json](evidence/regression.json) y [clients-smoke.log](evidence/clients-smoke.log).
+- [x] T03 · Ejecutar escalones de 10, 100, 500, 1 000, 2 500 y 5 000 VU. Registrar también llegada abierta, spike, soak y recuperación. Evidencia en [schedule-a-smoke.json](evidence/schedule-a-smoke.json) y [matrix.csv](evidence/matrix.csv).
+- [x] T04 · Ejecutar las cinco carreras sincronizadas. Contrastar recuentos HTTP y persistidos. B preservó el inventario y devolvió HTTP 500 en dos ráfagas de reservas. Las dos repeticiones en C procesaron las 5 000 solicitudes y agotaron los cupos con los rechazos esperados. Evidencias en [integrity-runs.json](evidence/integrity-runs.json), [integrity-scaled-runs.json](evidence/integrity-scaled-runs.json) e [invariants-final.txt](evidence/invariants-final.txt).
+- [x] T05 · Comprobar reintentos tras timeout y expiración real a 600 s. Evidencia en [expiry.json](evidence/expiry.json).
+- [x] T06 · Verificar integración de pasarela simulada con webhooks repetidos y tardíos, interrupción de Redis y reinicio del API. Evidencia en [api-regression.log](evidence/api-regression.log) y [recovery.jsonl](evidence/recovery.jsonl).
+- [x] T07 · Comparar el perfil escalado y el escenario de 5 000 VU sostenidos. La repetición de C completó 5 min 30 s con 5 000 VU y pausas de 20 s. La pausa de 2 s excedió los objetivos. Evidencias en [matrix.csv](evidence/matrix.csv), [resource-peaks.csv](evidence/resource-peaks.csv) y [scenario-endpoints.csv](evidence/scenario-endpoints.csv).
+- [x] T08 · Consolidar informes JSON, CSV y HTML, evidencias de observabilidad, regresiones y checkpoint. Evidencias en [results.md](results.md), [report.html](evidence/report.html), [grafana.png](evidence/grafana.png) y [grafana-recursos.png](evidence/grafana-recursos.png).

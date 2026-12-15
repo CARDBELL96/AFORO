@@ -19,6 +19,37 @@ test('perfil local y Railway validan puertos, secretos y orígenes',()=>{
   expect(()=>readConfig({...cloud,AFORO_OPERATOR_KEY:local.AFORO_JWT_SECRET})).toThrow('AFORO_OPERATOR_KEY');
 });
 
+const sandboxProfile={
+  ...local, NODE_ENV:'production', AFORO_IDENTITY_ENABLED:'1',
+  AFORO_IDENTITY_SECRET:'i'.repeat(32), AFORO_WEB_ORIGIN:'https://web.example.test',
+  AFORO_CORS_ORIGINS:'https://web.example.test,https://studio.example.test',
+  AFORO_STUDIO_ORIGIN:'https://studio.example.test', RESEND_API_KEY:'re_fixture',
+  AFORO_MAIL_FROM:'AFORO <mail@example.test>', AFORO_MERCADO_PAGO_TEST:'1',
+  MERCADO_PAGO_TEST_ACCESS_TOKEN:'TEST-'+'x'.repeat(20), MERCADO_PAGO_TEST_SELLER_ID:'123456',
+  MERCADO_PAGO_WEBHOOK_SECRET:'sig-fixture-signature',
+};
+
+test('el entorno cloud habilita Sandbox solo con las variables válidas',()=>{
+  expect(readConfig(sandboxProfile).mercadoPago).toMatchObject({
+    sellerId:'123456',webOrigin:'https://web.example.test',
+  });
+  expect(readConfig({...sandboxProfile,AFORO_MERCADO_PAGO_TEST:'0'}).mercadoPago).toBeUndefined();
+});
+
+test.each([
+  ['AFORO_MERCADO_PAGO_TEST','live','AFORO_MERCADO_PAGO_TEST'],
+  ['MERCADO_PAGO_TEST_ACCESS_TOKEN','otro','Mercado Pago'],
+  ['MERCADO_PAGO_TEST_SELLER_ID','abc','Mercado Pago'],
+  ['MERCADO_PAGO_WEBHOOK_SECRET','corto','Mercado Pago'],
+  ['AFORO_ALLOW_UNVERIFIED_BUYERS','true','AFORO_ALLOW_UNVERIFIED_BUYERS'],
+  ['AFORO_WEB_ORIGIN','https://unlisted.example.test','Autoriza AFORO_WEB_ORIGIN'],
+  ['AFORO_STUDIO_ORIGIN','https://unlisted.example.test','Autoriza AFORO_STUDIO_ORIGIN'],
+  ['AFORO_MAIL_OUTBOX','fixture.jsonl','Configura Resend'],
+  ['AFORO_HOST','127.0.0.1','AFORO_HOST'],
+])('rechaza la configuración inválida de %s', (key,value,message)=>{
+  expect(()=>readConfig({...sandboxProfile,[key]:value})).toThrow(message);
+});
+
 test('preflight, TLS del edge y disponibilidad sin Redis',async()=>{
   const ready=jest.fn().mockResolvedValueOnce().mockRejectedValueOnce(new Error('Postgres desconectado'));
   const server=httpServer({},spec,{origins,production:true,ready});
@@ -59,6 +90,7 @@ integration('migración concurrente y seed repetido preservan catálogo y ventas
         {version:'004-identity-profile'},{version:'005-organization-member-status'},{version:'006-identity-avatar'},
         {version:'007-organization-revocation'},{version:'008-organization-contact'},{version:'009-access-assignment-revocation'},
         {version:'010-organization-invitations'},{version:'011-global-administration'},{version:'012-administration-controls'},
-        {version:'013-mercado-pago-test'},{version:'014-admin-accounts-and-password-rotation'},{version:'015-lifecycle-and-admin-management'}]);
+        {version:'013-mercado-pago-test'},{version:'014-admin-accounts-and-password-rotation'},{version:'015-lifecycle-and-admin-management'},{version:'016-buyer-profile'},
+        {version:'017-identity-staff-profile'}]);
   } finally {await pool.end();await admin.end();}
 });

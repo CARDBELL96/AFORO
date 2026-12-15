@@ -135,6 +135,17 @@ integration('Identity y Wallet sobre PostgreSQL',()=>{
   }
   const id=(route,input,session)=>call('/identity/'+route,input,session);
 
+  test('registro concurrente de un correo conserva una sola cuenta',async()=>{
+    const email='concurrent@example.test';
+    const results=await Promise.all(Array.from({length:3},()=>
+      core.accounts.register(email,'Cuenta de prueba',password)));
+    expect(results.every(result=>JSON.stringify(result)===JSON.stringify(results[0]))).toBe(true);
+    const {rows:[row]}=await pool.query('SELECT count(*)::integer AS count FROM identity_users WHERE email=$1',[email]);
+    expect(row.count).toBe(1);
+    expect(messages.filter(message=>message.email===email && message.purpose==='verify')).toHaveLength(1);
+    messages.splice(messages.findIndex(message=>message.email===email),1);
+  });
+
   test('registro genérico, Argon2id, sesión y rol FAN sin escalamiento',async()=>{
     const registered=await id('register',{...credentials,email:'FAN@EXAMPLE.TEST',name:'Ana',role:'GATE_OPERATOR'});
     expect(registered.status).toBe(202);

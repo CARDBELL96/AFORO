@@ -26,23 +26,52 @@ jobs:
           --health-retries 10
     env:
       REDIS_URL: redis://127.0.0.1:6379
-      DATABASE_URL: postgresql://aforo:aforo_ci@localhost:5432/aforo_test
+      DATABASE_URL: postgresql://aforo:aforo_ci@127.0.0.1:5432/aforo_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --prefix frontend
+      - run: node --test scripts/governance/checkpoint.test.cjs
+      - run: npm ci
+      - run: npm ci --prefix apps/web
       - run: npm ci --prefix backend
-      - run: npm ci --prefix studio
+      - run: npm ci --prefix apps/studio
+      - run: npm audit --prefix backend --omit=dev --audit-level=high
       - run: npm run check
-      - run: npm --prefix studio test
-      - run: npm --prefix studio run build
+      - run: npm --prefix apps/studio test
+      - run: npm --prefix apps/studio run build
         env:
           VITE_AFORO_STUDIO_CORE: '1'
       - run: npm run check:access
-      - run: npm --prefix backend test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run demo:tests
+      - run: node scripts/coverage-clients.cjs
+        if: always()
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: backend-coverage
-          path: backend/coverage/
+          name: aforo-coverage
+          path: |
+            test-results/coverage/
+            test-results/report/
+            backend/coverage/clients/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: aforo-e2e
+          path: test-results/e2e/
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API Core image without publishing
+        run: docker build --tag aforo-api-core:ci .
+      - name: Verify non-root runtime and packaged SQL
+        run: |
+          docker run --rm --entrypoint sh aforo-api-core:ci -ec '
+            test "$(id -u)" -ne 0
+            test -s dist/server.js
+            test -s schema.sql
+            test -d migrations
+          '

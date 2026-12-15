@@ -55,3 +55,11 @@ Capturadas con Chrome Headless (CDP) sobre los artefactos compilados de producci
 - [access-empty-mobile.png](evidencias/access-empty-mobile.png) (390×844)
 - [access-active-desktop.png](evidencias/access-active-desktop.png) (1440×900)
 - [access-active-mobile.png](evidencias/access-active-mobile.png) (390×844)
+
+## Refinamiento de asignaciones y densidad operativa
+
+El Administrador Plus recibe confirmación de una asignación solo después de la aceptación de API Core y ve de inmediato el puesto y sus contadores. Un doble envío no crea registros adicionales. Studio mantiene la columna Acciones accesible y el desbordamiento de tablas dentro de su contenedor. Access comunica el resultado del escaneo mediante texto e iconos, además del color, y conserva la validación transaccional en línea.
+
+## Directorio compacto y fichas administrativas
+
+Las tablas muestran datos operativos esenciales y abren fichas de cuenta, organización o auditoría para consultar el detalle. Las fichas reutilizan los permisos, casos de uso y confirmaciones existentes. Los identificadores de auditoría proceden del registro disponible. La API actual no proporciona valores anteriores y posteriores. Configuración distingue las acciones de perfil y sesión de la información consultiva de plataforma.

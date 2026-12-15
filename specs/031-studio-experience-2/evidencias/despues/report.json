@@ -1,0 +1,128 @@
+{
+  "baseUrl": "https://studio.aforo.tech",
+  "stage": "despues",
+  "timestamp": "2026-12-14T06:33:40.040Z",
+  "authenticated": true,
+  "hasAdminPlus": false,
+  "orgEventCount": 20,
+  "coldLoadMs": 1764,
+  "warmNavMs": {
+    "eventos": 816,
+    "crear": 705,
+    "ventas": 908
+  },
+  "initialTransferBytes": 209624,
+  "duplicateApiRequests": 0,
+  "cls": 0.3534,
+  "draftRecovered": true,
+  "reducedMotionVerified": true,
+  "viewports": {
+    "360": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 40
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    },
+    "390": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 40
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    },
+    "768": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 44
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    },
+    "1024": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 44
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    },
+    "1440": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 44
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    },
+    "1920": {
+      "sales": {
+        "overflowX": 0,
+        "rankThumbCount": 5,
+        "maxRankThumbWidth": 44
+      },
+      "events": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      },
+      "create": {
+        "overflowX": 0,
+        "rankThumbCount": 0,
+        "maxRankThumbWidth": 0
+      }
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,32 @@
+{
+  "cpu": 0.5,
+  "envNames": [
+    "PORT",
+    "AFORO_HOST",
+    "AFORO_DEMO_AUTH",
+    "AFORO_SEED_DEMO",
+    "AFORO_CORS_ORIGINS",
+    "DATABASE_URL",
+    "AFORO_JWT_SECRET",
+    "AFORO_IDENTITY_ENABLED",
+    "AFORO_WEB_ORIGIN",
+    "AFORO_STUDIO_ORIGIN",
+    "AFORO_ALLOW_UNVERIFIED_BUYERS",
+    "AFORO_MAIL_FROM",
+    "REDIS_URL",
+    "AFORO_IDENTITY_SECRET",
+    "RESEND_API_KEY",
+    "AFORO_MERCADO_PAGO_TEST",
+    "MERCADO_PAGO_TEST_ACCESS_TOKEN",
+    "MERCADO_PAGO_TEST_SELLER_ID",
+    "MERCADO_PAGO_WEBHOOK_SECRET"
+  ],
+  "latest": "aforo-api-core--latest",
+  "max": 1,
+  "memory": "1Gi",
+  "min": 1,
+  "mode": "Single",
+  "port": 4310,
+  "ready": null,
+  "region": "West US"
+}

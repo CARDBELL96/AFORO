@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "tag": "production",
+  "base": "https://aforo-web-coral.vercel.app",
+  "httpChecks": {
+    "/": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "csp": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;",
+      "permissionsPolicy": "camera=(), microphone=(), geolocation=(self)",
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "xfo": "DENY"
+    },
+    "/eventos": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "/escena-local": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "/cuenta/ingresar": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "/legal/aviso-legal": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "/media/regions/reg-amazonas.jpg": {
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    "/media/claude/city-lima.jpg": {
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    "/api/v1/catalog/published": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "publishedEventsCount": 20
+    },
+    "/api/v1/identity/profile": {
+      "status": 401,
+      "contentType": "application/json; charset=utf-8"
+    },
+    "/api/v1/payments/mercado-pago": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "mercadoPago": {
+        "enabled": true
+      }
+    }
+  },
+  "corsCheck": {
+    "status": 204,
+    "allowOrigin": "https://aforo-web-coral.vercel.app"
+  },
+  "browser": {
+    "heroTitle": "The 1975 — AFORO Sessions",
+    "hasLoginBtn": true,
+    "totalStrips": 26,
+    "detailIdentity": "indie",
+    "overflowScene": 0,
+    "mobileOverflow": 0,
+    "errors": []
+  }
+}

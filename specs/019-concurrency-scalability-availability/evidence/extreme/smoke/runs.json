@@ -1,0 +1,65 @@
+[
+  {
+    "size": 10,
+    "eventId": "load-d5151884-3847-4461-965b-4f090281fca8",
+    "port": 4381,
+    "sessionMode": "concurrent",
+    "replicas": 2,
+    "exitCode": 0,
+    "initial": {
+      "capacity": 5,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 5
+    },
+    "final": {
+      "capacity": 5,
+      "sold_count": 0,
+      "active_holds_count": 5,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 5,
+    "business": 5,
+    "technical": 0,
+    "tcpRefused": 0,
+    "httpRps": 46.44934257922981,
+    "requests": 20,
+    "avg": 227.93462000000005,
+    "p50": 214.30270000000002,
+    "p95": 357.50676,
+    "p99": 366.369672
+  },
+  {
+    "size": 50,
+    "eventId": "load-4da20df1-3c9e-4fba-a276-9dcada345b9f",
+    "port": 4381,
+    "sessionMode": "concurrent",
+    "replicas": 2,
+    "exitCode": 0,
+    "initial": {
+      "capacity": 5,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 5
+    },
+    "final": {
+      "capacity": 5,
+      "sold_count": 0,
+      "active_holds_count": 5,
+      "available": 0
+    },
+    "oversold": 0,
+    "success": 5,
+    "business": 45,
+    "technical": 0,
+    "tcpRefused": 0,
+    "httpRps": 19.657507637580583,
+    "requests": 100,
+    "peakVus": 50,
+    "avg": 3738.2133959999996,
+    "p50": 3885.20795,
+    "p95": 4445.493905,
+    "p99": 4454.996191
+  }
+]

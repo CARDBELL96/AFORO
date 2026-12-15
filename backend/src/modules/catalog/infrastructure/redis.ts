@@ -1,6 +1,49 @@
 import { randomUUID } from 'node:crypto';
 import { createClient } from 'redis';
 import type { CatalogCachePort } from '../application/cache-aside';
+import type { DistributedQuotaPort } from '../application/discover-quota';
+
+const incrWithTtl = `
+local next = redis.call('INCRBY', KEYS[1], ARGV[1])
+if tonumber(next) == tonumber(ARGV[1]) then
+  redis.call('EXPIRE', KEYS[1], ARGV[2])
+end
+return next`;
+
+export class RedisDistributedQuota implements DistributedQuotaPort {
+  private client;
+  private connecting?: Promise<unknown>;
+
+  constructor(url: string) {
+    this.client = createClient({
+      url,
+      disableOfflineQueue: true,
+      commandsQueueMaxLength: 128,
+      socket: { connectTimeout: 500, reconnectStrategy: (retries) => Math.min(250 * (retries + 1), 2000) },
+    });
+    this.client.on('error', () => { /* Redis auxiliar: degrada a cuota local. */ });
+  }
+
+  async connect() {
+    if (this.client.isReady) return;
+    this.connecting ??= this.client.connect().finally(() => { this.connecting = undefined; });
+    await this.connecting;
+  }
+
+  close() {
+    if (this.client.isOpen) this.client.destroy();
+  }
+
+  async increment(key: string, ttlSeconds: number, amount = 1): Promise<number> {
+    if (!this.client.isReady) await this.connect();
+    const signal = AbortSignal.timeout(250);
+    const result = await this.client.withAbortSignal(signal).eval(incrWithTtl, {
+      keys: [key],
+      arguments: [String(Math.max(1, Math.round(amount))), String(Math.max(1, Math.round(ttlSeconds)))],
+    });
+    return Number(result);
+  }
+}
 
 const compareAndSet = `
 local current=redis.call('GET',KEYS[1])
@@ -13,11 +56,26 @@ return 0`;
 export class RedisCatalogCache implements CatalogCachePort {
   private client;
   private connecting?: Promise<unknown>;
+  private extraKeys = new Set<string>();
 
   constructor(url: string, private key: string, private ttl: number) {
+    if (key.endsWith(':events')) this.extraKeys.add(key.replace(/:events$/, ':published'));
     this.client = createClient({ url, disableOfflineQueue: true, commandsQueueMaxLength: 256,
       socket: { connectTimeout: 500, reconnectStrategy: retries => Math.min(250 * (retries + 1), 2000) } });
     this.client.on('error', () => { /* El puerto reporta el fallo al lector o al comando de invalidación. */ });
+  }
+
+  scope(suffix: string, ttlSeconds = Math.min(this.ttl, 15)): CatalogCachePort {
+    const scopedKey = this.key.replace(/:events$/, ':' + suffix);
+    this.extraKeys.add(scopedKey);
+    return {
+      read: () => this.command(signal => this.client.withAbortSignal(signal).get(scopedKey)),
+      putIfUnchanged: async (expected: string | null, value: string) => {
+        await this.command(signal => this.client.withAbortSignal(signal).eval(compareAndSet, {
+          keys: [scopedKey], arguments: [expected === null ? 'absent' : 'present', expected ?? '', value, String(ttlSeconds)]
+        }));
+      },
+    };
   }
 
   connect() {
@@ -52,8 +110,11 @@ export class RedisCatalogCache implements CatalogCachePort {
 
   async invalidate() {
     // Marca única: una lectura iniciada antes de la escritura SQL no puede restaurar su proyección.
-    await this.command(signal => this.client.withAbortSignal(signal)
-      .set(this.key, 'invalidated:' + randomUUID(), { EX: this.ttl }));
+    const marker = 'invalidated:' + randomUUID();
+    const keys = [this.key, ...this.extraKeys];
+    await Promise.all(keys.map(key =>
+      this.command(signal => this.client.withAbortSignal(signal).set(key, marker, { EX: this.ttl }))
+    ));
   }
 }
 

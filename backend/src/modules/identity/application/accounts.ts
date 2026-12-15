@@ -1,11 +1,17 @@
 import { BusinessError } from '../../../shared';
 import type { Role } from './facade';
 
-export interface Profile { id: string; email: string; name: string; role: Role; verified: boolean; administrativelyActivated?: boolean; mustChangePassword?: boolean; phone?: string; avatar?: string }
+export interface Profile { id: string; email: string; name: string; role: Role; verified: boolean; administrativelyActivated?: boolean; mustChangePassword?: boolean; phone?: string; avatar?: string; city?: string; genres?: string[] }
 export interface Account extends Profile { passwordHash: string; temporaryPasswordExpiresAt?: Date }
 export type Purpose = 'verify' | 'reset';
 export interface Challenge { digest: string; issuedAt: Date; expiresAt: Date; attempts: number }
+export interface ProfilePreferences { city?: string | null; genres?: string[] }
+export interface EmailChange extends Challenge { email: string }
 export interface IdentityStore {
+  revokeOtherSessions(id: string, digest: string): Promise<void>;
+  emailChange(id: string): Promise<EmailChange | undefined>;
+  putEmailChange(id: string, change: EmailChange): Promise<void>;
+  applyEmailChange(id: string, email: string): Promise<boolean>;
   byEmail(email: string): Promise<Account | undefined>;
   lockUser(id: string): Promise<Account | undefined>;
   insert(user: Account): Promise<boolean>;
@@ -18,7 +24,7 @@ export interface IdentityStore {
   revoke(digest: string): Promise<boolean>;
   verify(id: string): Promise<void>;
   resetPassword(id: string, hash: string): Promise<void>;
-  updateProfile(id: string, name: string, phone: string | null, avatar: string | null | undefined): Promise<void>;
+  updateProfile(id: string, name: string, phone: string | null, avatar: string | null | undefined, preferences?: ProfilePreferences): Promise<void>;
   audit(id: string, action: string): Promise<void>;
 }
 export interface IdentityRepository {
@@ -42,11 +48,11 @@ export interface IdentityMail {
 const receipt = { accepted: true } as const;
 export const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const nowPlus = (seconds: number) => new Date(Date.now() + seconds * 1000);
-const profile = ({ id, email, name, verified, role, administrativelyActivated, mustChangePassword, phone, avatar }: Account): Profile => ({
+const profile = ({ id, email, name, verified, role, administrativelyActivated, mustChangePassword, phone, avatar, city, genres }: Account): Profile => ({
   id, email, name, verified, role,
   ...(administrativelyActivated ? { administrativelyActivated: true } : {}),
   ...(mustChangePassword ? { mustChangePassword: true } : {}),
-  phone, avatar,
+  phone, avatar, city, genres,
 });
 const unauthorized = () => new BusinessError(401, 'UNAUTHORIZED', 'Inicia sesión para continuar.');
 const invalidCode = () => new BusinessError(400, 'INVALID_CHALLENGE', 'El código o enlace es inválido o venció.');
@@ -83,7 +89,7 @@ export class Accounts {
       throw new BusinessError(401, 'TEMPORARY_PASSWORD_EXPIRED', 'La contraseña temporal venció. Solicita una nueva al administrador.');
     return this.repo.transaction(async store => {
       const current = await store.lockUser(user.id);
-      if (!current || current.passwordHash !== user.passwordHash) throw unauthorized();
+      if (!current || current.passwordHash !== user.passwordHash || current.email !== email) throw unauthorized();
       await store.audit(current.id, 'login');
       return this.issue(store, current);
     });
@@ -110,16 +116,70 @@ export class Accounts {
     });
   }
 
-  async updateProfile(token: string, name: string, phone: string | null, avatar?: string | null) {
+  async updateProfile(token: string, name: string | undefined, phone: string | null | undefined, avatar?: string | null, preferences: ProfilePreferences = {}) {
     const digest = this.sessionDigest(token);
     return this.repo.transaction(async store => {
       const session = await store.session(digest);
       const user = session && await store.lockUser(session.id);
       if (!user || !await store.session(digest)) throw unauthorized();
-      await store.updateProfile(user.id, name, phone, avatar);
+      const nextName=name??user.name;
+      const nextPhone=phone===undefined ? user.phone??null : phone;
+      await store.updateProfile(user.id, nextName, nextPhone, avatar, preferences);
       await store.audit(user.id, 'profile_updated');
-      return profile({ ...user, name, phone: phone ?? undefined, avatar:avatar===undefined?user.avatar:avatar??undefined });
+      return profile({ ...user, name:nextName, city:preferences.city===undefined?user.city:preferences.city??undefined,
+        genres:preferences.genres??user.genres, phone:nextPhone??undefined, avatar:avatar===undefined?user.avatar:avatar??undefined });
     });
+  }
+
+  private async withCurrentSession<T>(token: string, work: (store: IdentityStore, user: Account, digest: string) => Promise<T>) {
+    const digest = this.sessionDigest(token);
+    return this.repo.transaction(async store => {
+      const session = await store.session(digest);
+      const user = session && await store.lockUser(session.id);
+      if (!user || user.mustChangePassword || !await store.session(digest)) throw unauthorized();
+      return work(store, user, digest);
+    });
+  }
+
+  async revokeOthers(token: string) {
+    return this.withCurrentSession(token, async (store, user, digest) => {
+      await store.revokeOtherSessions(user.id, digest);
+      await store.audit(user.id, 'other_sessions_revoked');
+      return receipt;
+    });
+  }
+
+  async requestEmailChange(token: string, email: string, password: string) {
+    const otp = this.crypto.otp();
+    await this.withCurrentSession(token, async (store, user) => {
+      if (!await this.crypto.check(password, user.passwordHash))
+        throw new BusinessError(403, 'INVALID_CURRENT_PASSWORD', 'La contraseña actual es incorrecta.');
+      if (user.email === email || await store.byEmail(email))
+        throw new BusinessError(409, 'EMAIL_UNAVAILABLE', 'El correo indicado no está disponible.');
+      await store.putEmailChange(user.id, { email, digest:this.crypto.digest(user.id+':'+email+':'+otp),
+        issuedAt:new Date(), expiresAt:nowPlus(600), attempts:0 });
+    });
+    await this.deliver(email, 'verify', otp);
+    return receipt;
+  }
+
+  async confirmEmailChange(token: string, otp: string) {
+    const updated = await this.withCurrentSession(token, async (store, user, digest) => {
+      const pending = await store.emailChange(user.id);
+      if (!pending || pending.attempts >= 5 || pending.expiresAt <= new Date()) return;
+      if (!this.crypto.matches(pending.digest, this.crypto.digest(user.id+':'+pending.email+':'+otp))) {
+        await store.putEmailChange(user.id, { ...pending, attempts:pending.attempts+1 });
+        return;
+      }
+      if (!await store.applyEmailChange(user.id, pending.email)) return;
+      await store.removeChallenge(user.id, 'reset');
+      await store.removeChallenge(user.id, 'verify');
+      await store.revokeOtherSessions(user.id, digest);
+      await store.audit(user.id, 'email_changed');
+      return profile({ ...user, email:pending.email, verified:true });
+    });
+    if (!updated) throw invalidCode();
+    return updated;
   }
 
   async changePassword(token: string, currentPassword: string, password: string) {

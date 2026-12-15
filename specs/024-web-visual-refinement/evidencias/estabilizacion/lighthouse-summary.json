@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-08T03:14:58.711Z",
+  "target": "http://127.0.0.1:4174/",
+  "chromePath": "C:\\Users\\ACER\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+  "desktop": {
+    "performance": 86,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "fcp": "0.4 s",
+    "lcp": "2.2 s",
+    "tbt": "100 ms",
+    "cls": "0.002",
+    "speedIndex": "1.7 s"
+  },
+  "mobile": {
+    "performance": 63,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 66,
+    "fcp": "1.0 s",
+    "lcp": "14.5 s",
+    "tbt": "410 ms",
+    "cls": "0.037",
+    "speedIndex": "4.4 s"
+  }
+}

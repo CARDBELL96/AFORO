@@ -1,0 +1,92 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+running (0m00.9s), 499/500 VUs, 1 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.9s/1m30s  001/500 iters, 1 per VU
+
+running (0m01.9s), 499/500 VUs, 1 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m01.9s/1m30s  001/500 iters, 1 per VU
+
+running (0m02.9s), 489/500 VUs, 11 complete and 0 interrupted iterations
+contention   [   2% ] 500 VUs  0m02.9s/1m30s  011/500 iters, 1 per VU
+
+running (0m03.8s), 479/500 VUs, 21 complete and 0 interrupted iterations
+contention   [   4% ] 500 VUs  0m03.8s/1m30s  021/500 iters, 1 per VU
+
+running (0m04.9s), 460/500 VUs, 40 complete and 0 interrupted iterations
+contention   [   8% ] 500 VUs  0m04.9s/1m30s  040/500 iters, 1 per VU
+
+running (0m05.8s), 414/500 VUs, 86 complete and 0 interrupted iterations
+contention   [  17% ] 500 VUs  0m05.8s/1m30s  086/500 iters, 1 per VU
+
+running (0m06.8s), 371/500 VUs, 129 complete and 0 interrupted iterations
+contention   [  26% ] 500 VUs  0m06.8s/1m30s  129/500 iters, 1 per VU
+
+running (0m07.8s), 251/500 VUs, 249 complete and 0 interrupted iterations
+contention   [  50% ] 500 VUs  0m07.8s/1m30s  249/500 iters, 1 per VU
+
+running (0m08.8s), 123/500 VUs, 377 complete and 0 interrupted iterations
+contention   [  75% ] 500 VUs  0m08.8s/1m30s  377/500 iters, 1 per VU
+
+running (0m09.8s), 037/500 VUs, 463 complete and 0 interrupted iterations
+contention   [  93% ] 500 VUs  0m09.8s/1m30s  463/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✗ 'count==0' count=13
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 7      0.691862/s
+    errores_tecnicos...............: 13     1.284886/s
+    latencia_reserva...............: avg=4.04s med=4.06s p(95)=5.16s p(99)=5.47s  max=5.76s 
+    latencia_sesion................: avg=2.34s med=2.68s p(95)=3.01s p(99)=3.22s  max=3.29s 
+    rechazos_aforo.................: 393    38.843096/s
+    reservas_exitosas..............: 94     9.290715/s
+
+    HTTP
+    http_req_duration..............: avg=3.18s med=2.96s p(95)=4.78s p(99)=5.35s  max=5.76s 
+      { expected_response:true }...: avg=2.54s med=2.7s  p(95)=3.8s  p(99)=5.36s  max=5.55s 
+    http_req_failed................: 40.88% 406 out of 993
+    http_reqs......................: 993    98.145534/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.52s med=7.82s p(95)=9.9s  p(99)=10.04s max=10.07s
+    iterations.....................: 500    49.418698/s
+    vus............................: 37     min=37         max=499
+    vus_max........................: 500    min=500        max=500
+
+    NETWORK
+    data_received..................: 703 kB 70 kB/s
+    data_sent......................: 311 kB 31 kB/s
+
+
+
+
+running (0m10.1s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m10.1s/1m30s  500/500 iters, 1 per VU
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:08-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:42:16-05:00" level=error msg="thresholds on metrics 'errores_tecnicos' have been crossed"

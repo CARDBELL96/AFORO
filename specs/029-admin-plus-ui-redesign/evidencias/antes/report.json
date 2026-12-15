@@ -1,0 +1,369 @@
+{
+  "stage": "antes",
+  "viewports": [
+    {
+      "viewport": "360x800",
+      "issues": 12
+    },
+    {
+      "viewport": "390x844",
+      "issues": 11
+    },
+    {
+      "viewport": "768x1024",
+      "issues": 4
+    },
+    {
+      "viewport": "1024x900",
+      "issues": 4
+    },
+    {
+      "viewport": "1440x900",
+      "issues": 6
+    },
+    {
+      "viewport": "1920x1080",
+      "issues": 5
+    }
+  ],
+  "csvVerified": false,
+  "modalsVerified": true,
+  "issues": [
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "360",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 634
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "360",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 350
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "360",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 439
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "360",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 331
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "360",
+      "text": "Administrador Plus",
+      "width": 69,
+      "height": 50
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "360",
+      "text": "Modo académico",
+      "width": 68,
+      "height": 50
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "360",
+      "text": "Activo",
+      "width": 21,
+      "height": 80
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "360",
+      "text": "Aplicada",
+      "width": 30,
+      "height": 65
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "360",
+      "text": "Activo con asignaciones",
+      "width": 58,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "360",
+      "text": "Activo sin asignaciones",
+      "width": 58,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "360",
+      "text": "Cambio clave pendiente",
+      "width": 58,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "invitations",
+      "viewport": "360",
+      "text": "2 pendientes",
+      "width": 51,
+      "height": 50
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "390",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 634
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "390",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 350
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "390",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 439
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "390",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 331
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "390",
+      "text": "Modo académico",
+      "width": 74,
+      "height": 50
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "390",
+      "text": "Activo",
+      "width": 23,
+      "height": 80
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "390",
+      "text": "Aplicada",
+      "width": 32,
+      "height": 50
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "390",
+      "text": "Activo con asignaciones",
+      "width": 65,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "390",
+      "text": "Activo sin asignaciones",
+      "width": 65,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "accessAccounts",
+      "viewport": "390",
+      "text": "Cambio clave pendiente",
+      "width": 65,
+      "height": 61
+    },
+    {
+      "type": "deformed_badge",
+      "section": "invitations",
+      "viewport": "390",
+      "text": "2 pendientes",
+      "width": 55,
+      "height": 50
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "768",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 474
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "768",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 190
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "768",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 279
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "768",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 172
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1024",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 351
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1024",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 67
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1024",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 156
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1024",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 49
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1440",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 597
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1440",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 313
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1440",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 402
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1440",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 294
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "1440",
+      "text": "Activo",
+      "width": 28,
+      "height": 50
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "1440",
+      "text": "Aplicada",
+      "width": 41,
+      "height": 50
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1920",
+      "row": 6,
+      "text": "Festival Internacional de Música Andina ",
+      "spillPx": 536
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1920",
+      "row": 7,
+      "text": "Noche de Salsa Tropical y Orquestas Invi",
+      "spillPx": 252
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1920",
+      "row": 8,
+      "text": "Carnaval Tradicional, Comparsas Instituc",
+      "spillPx": 341
+    },
+    {
+      "type": "cell_content_spill",
+      "section": "overview",
+      "viewport": "1920",
+      "row": 9,
+      "text": "Armonía 10 — Gira Nacional 54 Aniversari",
+      "spillPx": 234
+    },
+    {
+      "type": "deformed_badge",
+      "section": "settings",
+      "viewport": "1920",
+      "text": "Activo",
+      "width": 32,
+      "height": 35
+    }
+  ]
+}

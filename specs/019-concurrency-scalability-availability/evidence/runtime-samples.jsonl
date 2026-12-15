@@ -1,0 +1,15 @@
+{"time":"2026-12-06T02:36:19.2644627Z","postgres":{"connections":2,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:21.7422517Z","postgres":{"connections":2,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:24.1226194Z","postgres":{"connections":0,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:26.8268530Z","postgres":{"connections":0,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:29.2019221Z","postgres":{"connections":0,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:31.7275538Z","postgres":{"connections":0,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:34.0609072Z","postgres":{"connections":0,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:37.6018531Z","postgres":{"connections":2,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:40.4623363Z","postgres":{"connections":3,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:43.3378116Z","postgres":{"connections":3,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:47.4407734Z","postgres":{"connections":4,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:50.5659860Z","postgres":{"connections":3,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:53.4964731Z","postgres":{"connections":3,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:36:57.7364749Z","postgres":{"connections":3,"active":0,"waiting":0}}
+{"time":"2026-12-06T02:37:00.7314896Z","postgres":{"connections":4,"active":0,"waiting":0}}

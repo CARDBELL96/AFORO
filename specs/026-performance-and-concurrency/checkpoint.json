@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "performance",
+    "maxIterations": 12,
+    "timeoutMs": 180000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "reason": "La fase no interviene en interfaces de producto."
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01",
+        "gate": "G01",
+        "requirement": "Plan y perfiles comparables con fixtures aislados."
+      },
+      {
+        "id": "CA-02",
+        "gate": "G02",
+        "requirement": "API Core y clientes compilados."
+      },
+      {
+        "id": "CA-03",
+        "gate": "G03",
+        "requirement": "Regresión de Web, Studio, Access y API Core."
+      },
+      {
+        "id": "CA-04",
+        "gate": "G04",
+        "requirement": "Integración verificada en PostgreSQL 18 y Redis locales."
+      },
+      {
+        "id": "CA-05",
+        "gate": "G05",
+        "requirement": "Recorrido mixto, recuperación y consultas de los clientes."
+      },
+      {
+        "id": "CA-06",
+        "gate": "G06",
+        "requirement": "Integridad bajo contención y revisión defensiva del aislamiento."
+      },
+      {
+        "id": "CA-07",
+        "gate": "G07",
+        "requirement": "Composición aislada preserva API Core y sus clientes."
+      },
+      {
+        "id": "CA-08",
+        "gate": "G08",
+        "requirement": "Escalones hasta 5000 VU, soak de 30 minutos, datos efectivos y diagnóstico."
+      },
+      {
+        "id": "CA-10",
+        "gate": "G10",
+        "requirement": "Resultados, scripts, matriz, límites y continuidad reproducibles."
+      }
+    ]
+  },
+  "status": "DONE",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:16:48.806Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-10T23:16:48.936Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "quickstart.md",
+      "time": "2026-12-10T23:16:49.041Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:16:49.154Z"
+    },
+    {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-10T23:31:20.454Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "FAIL",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 1,
+      "digest": "f3c521628f5cc8dc861614019b4a490ca944b35e69e391f4b86637fb8fdd49cd",
+      "changed": null,
+      "time": "2026-12-10T23:34:20.625Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:51.774Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02",
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:51.959Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03",
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:52.149Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidence/clients-smoke.log",
+      "time": "2026-12-10T23:34:52.378Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-05",
+      "status": "PASS",
+      "evidence": "evidence/recovery.jsonl",
+      "time": "2026-12-10T23:34:52.625Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidence/invariants-final.txt",
+      "time": "2026-12-10T23:38:14.845Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-06",
+      "status": "PASS",
+      "evidence": "evidence/invariants-final.txt",
+      "time": "2026-12-10T23:38:15.049Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "exitCode": 0,
+      "digest": "d6a8ae227cb99e964975d22d462218bac4f2d0cb0bcc4b9f12b359bebb7df8f1",
+      "changed": "Reejecución con el mismo Compose local y acceso al puerto de loopback permitido por el entorno.",
+      "time": "2026-12-10T23:42:49.014Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "time": "2026-12-10T23:44:04.172Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-10T23:44:04.310Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-08",
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-10T23:44:04.447Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-10T23:46:20.996Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-10",
+      "status": "PASS",
+      "evidence": "evidence/report.html",
+      "time": "2026-12-10T23:46:21.144Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:16:48.806Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "quickstart.md",
+      "time": "2026-12-10T23:16:49.041Z"
+    },
+    "G02": {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-10T23:31:20.454Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:51.774Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidence/clients-smoke.log",
+      "time": "2026-12-10T23:34:52.378Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidence/invariants-final.txt",
+      "time": "2026-12-10T23:38:14.845Z"
+    },
+    "G04": {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "exitCode": 0,
+      "digest": "d6a8ae227cb99e964975d22d462218bac4f2d0cb0bcc4b9f12b359bebb7df8f1",
+      "changed": "Reejecución con el mismo Compose local y acceso al puerto de loopback permitido por el entorno.",
+      "time": "2026-12-10T23:42:49.014Z"
+    },
+    "G08": {
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-10T23:44:04.310Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-10T23:46:20.996Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-10T23:16:48.936Z"
+    },
+    "CA-07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:16:49.154Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:51.959Z"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "evidence": "evidence/regression.json",
+      "time": "2026-12-10T23:34:52.149Z"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "evidence": "evidence/recovery.jsonl",
+      "time": "2026-12-10T23:34:52.625Z"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "evidence": "evidence/invariants-final.txt",
+      "time": "2026-12-10T23:38:15.049Z"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "time": "2026-12-10T23:44:04.172Z"
+    },
+    "CA-08": {
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-10T23:44:04.447Z"
+    },
+    "CA-10": {
+      "status": "PASS",
+      "evidence": "evidence/report.html",
+      "time": "2026-12-10T23:46:21.144Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "c-5000-paced-memory",
+    "target": "proxy-c",
+    "vus": 5000,
+    "duration": "5m30s",
+    "mode": "closed",
+    "pace": 20,
+    "spread": 30,
+    "start": "2026-12-10T23:36:04.023Z",
+    "end": "2026-12-10T23:42:00.135Z",
+    "exitCode": 0
+  }
+]

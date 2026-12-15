@@ -1,0 +1,56 @@
+      database       |       postgres_version        
+---------------------+-------------------------------
+ aforo_national_test | 18.7 (Debian 18.7-1.pgdg13+5)
+(1 row)
+
+ published 
+-----------
+       200
+(1 row)
+
+ synthetic_users 
+-----------------
+            5000
+(1 row)
+
+ invalid_inventory 
+-------------------
+                 0
+(1 row)
+
+ duplicate_payments 
+--------------------
+                  0
+(1 row)
+
+ duplicate_issuance 
+--------------------
+                  0
+(1 row)
+
+ duplicate_admission 
+---------------------
+                   0
+(1 row)
+
+ wrong_wallet_owner 
+--------------------
+                  0
+(1 row)
+
+ inconsistent_holds 
+--------------------
+                  0
+(1 row)
+
+       datname       | numbackends | xact_commit | xact_rollback | deadlocks | blk_read_time | blk_write_time 
+---------------------+-------------+-------------+---------------+-----------+---------------+----------------
+ aforo_national_test |           4 |       33032 |           115 |         0 |        12.832 |         60.754
+(1 row)
+
+ state  | wait_event_type | wait_event | count 
+--------+-----------------+------------+-------
+ active |                 |            |     1
+ idle   | Client          | ClientRead |     3
+(2 rows)
+

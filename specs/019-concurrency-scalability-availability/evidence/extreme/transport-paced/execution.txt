@@ -1,0 +1,171 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+running (00.5s), 379/500 VUs, 121 complete and 0 interrupted iterations
+burst   [  24% ] 500 VUs  00.5s/15s  121/500 iters, 1 per VU
+
+running (01.5s), 134/500 VUs, 366 complete and 0 interrupted iterations
+burst   [  73% ] 500 VUs  01.5s/15s  366/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 0     0/s
+    technical......................: 0     0/s
+
+    HTTP
+    http_req_duration..............: med=2.5ms p(95)=16.84ms p(99)=42.07ms
+      { expected_response:true }...: med=2.5ms p(95)=16.84ms p(99)=42.07ms
+    http_req_failed................: 0.00% 0 out of 500
+    http_reqs......................: 500   234.395088/s
+
+    EXECUTION
+    iteration_duration.............: med=1.01s p(95)=1.91s   p(99)=2.07s  
+    iterations.....................: 500   234.395088/s
+    vus............................: 134   min=134      max=379
+    vus_max........................: 500   min=500      max=500
+
+    NETWORK
+    data_received..................: 56 kB 26 kB/s
+    data_sent......................: 35 kB 16 kB/s
+
+
+
+
+running (02.1s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  02.1s/15s  500/500 iters, 1 per VU
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+Init    [  97% ] 486/500 VUs initialized
+burst   [   0% ]
+
+running (00.4s), 417/500 VUs, 83 complete and 0 interrupted iterations
+burst   [  17% ] 500 VUs  00.4s/15s  083/500 iters, 1 per VU
+
+running (01.4s), 170/500 VUs, 330 complete and 0 interrupted iterations
+burst   [  66% ] 500 VUs  01.4s/15s  330/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 0     0/s
+    technical......................: 0     0/s
+
+    HTTP
+    http_req_duration..............: med=999µs p(95)=43.79ms p(99)=55.65ms
+      { expected_response:true }...: med=999µs p(95)=43.79ms p(99)=55.65ms
+    http_req_failed................: 0.00% 0 out of 500
+    http_reqs......................: 500   241.321232/s
+
+    EXECUTION
+    iteration_duration.............: med=1s    p(95)=1.89s   p(99)=1.98s  
+    iterations.....................: 500   241.321232/s
+    vus............................: 170   min=0        max=412
+    vus_max........................: 500   min=320      max=500
+
+    NETWORK
+    data_received..................: 56 kB 27 kB/s
+    data_sent......................: 35 kB 17 kB/s
+
+
+
+
+running (02.1s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  02.1s/15s  500/500 iters, 1 per VU
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+running (00.7s), 337/500 VUs, 164 complete and 0 interrupted iterations
+burst   [  33% ] 500 VUs  00.7s/15s  164/500 iters, 1 per VU
+
+running (01.7s), 085/500 VUs, 415 complete and 0 interrupted iterations
+burst   [  83% ] 500 VUs  01.7s/15s  415/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 0     0/s
+    technical......................: 0     0/s
+
+    HTTP
+    http_req_duration..............: med=543.15µs p(95)=3.24ms p(99)=6.97ms
+      { expected_response:true }...: med=543.15µs p(95)=3.24ms p(99)=6.97ms
+    http_req_failed................: 0.00% 0 out of 500
+    http_reqs......................: 500   244.0581/s
+
+    EXECUTION
+    iteration_duration.............: med=1s       p(95)=1.9s   p(99)=1.98s 
+    iterations.....................: 500   244.0581/s
+    vus............................: 85    min=85       max=336
+    vus_max........................: 500   min=500      max=500
+
+    NETWORK
+    data_received..................: 56 kB 27 kB/s
+    data_sent......................: 35 kB 17 kB/s
+
+
+
+
+running (02.0s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  02.0s/15s  500/500 iters, 1 per VU

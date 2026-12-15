@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-15T14:54:40.262Z",
+  "buyerAStatus": 200,
+  "buyerBStatus": 409,
+  "winner": "A",
+  "finalStock": {
+    "capacity": 1,
+    "sold_count": 1,
+    "active_holds_count": 0
+  },
+  "sqlCheck": {
+    "oversold": 0,
+    "negative": 0,
+    "payments": 1,
+    "tickets": 1
+  }
+}

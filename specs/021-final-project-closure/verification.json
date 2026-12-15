@@ -1,0 +1,125 @@
+{
+  "profile": "backend",
+  "humanReview": true,
+  "maxIterations": 8,
+  "timeoutMs": 180000,
+  "gates": {
+    "G01": {
+      "required": true
+    },
+    "G02": {
+      "required": true
+    },
+    "G03": {
+      "required": true
+    },
+    "G04": {
+      "required": true
+    },
+    "G05": {
+      "required": true
+    },
+    "G06": {
+      "required": true
+    },
+    "G07": {
+      "required": true
+    },
+    "G08": {
+      "required": true
+    },
+    "G09": {
+      "required": true
+    },
+    "G10": {
+      "required": true
+    }
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "gate": "G01",
+      "requirement": "Problema y requisitos"
+    },
+    {
+      "id": "C02",
+      "gate": "G07",
+      "requirement": "Diseño"
+    },
+    {
+      "id": "C03",
+      "gate": "G07",
+      "requirement": "Arquitectura y OpenAPI"
+    },
+    {
+      "id": "C04",
+      "gate": "G01",
+      "requirement": "SDD"
+    },
+    {
+      "id": "C05",
+      "gate": "G04",
+      "requirement": "Unidad e integración"
+    },
+    {
+      "id": "C06",
+      "gate": "G05",
+      "requirement": "E2E"
+    },
+    {
+      "id": "C07",
+      "gate": "G09",
+      "requirement": "UX y accesibilidad"
+    },
+    {
+      "id": "C08",
+      "gate": "G02",
+      "requirement": "Escalabilidad"
+    },
+    {
+      "id": "C09",
+      "gate": "G04",
+      "requirement": "PostgreSQL y restauración"
+    },
+    {
+      "id": "C10",
+      "gate": "G06",
+      "requirement": "Dominio y CDN"
+    },
+    {
+      "id": "C11",
+      "gate": "G04",
+      "requirement": "Redis"
+    },
+    {
+      "id": "C12",
+      "gate": "G03",
+      "requirement": "CI/CD"
+    },
+    {
+      "id": "C13",
+      "gate": "G08",
+      "requirement": "k6 e integridad"
+    },
+    {
+      "id": "C14",
+      "gate": "G10",
+      "requirement": "Entrega de repositorio"
+    },
+    {
+      "id": "C15",
+      "gate": "G10",
+      "requirement": "Informe final"
+    },
+    {
+      "id": "C16",
+      "gate": "G10",
+      "requirement": "Sustentación"
+    },
+    {
+      "id": "C17",
+      "gate": "G06",
+      "requirement": "Gemini"
+    }
+  ]
+}

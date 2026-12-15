@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-15T14:32:29.166Z",
+  "url": "https://aforo.tech",
+  "deploymentId": "dpl_29wbwa43qQ24wymYwuLsAQxnMvsr",
+  "inlineDiscoverRemoved": true,
+  "lazyLoadedOnDemand": true,
+  "liveApiCalls": [
+    {
+      "status": 200,
+      "mode": "generative",
+      "recommendations": 6,
+      "comparisonRows": 3
+    },
+    {
+      "status": 200,
+      "mode": "generative",
+      "recommendations": 6,
+      "comparisonRows": 0
+    }
+  ],
+  "turnsPreservedAfterNav": 2,
+  "mobilePanelWidth": 385,
+  "mobilePanelHeight": 832,
+  "suppressedOnMobileModal": true,
+  "pageErrors": []
+}

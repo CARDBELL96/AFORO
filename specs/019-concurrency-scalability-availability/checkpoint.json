@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "performance",
+    "maxIterations": 12,
+    "timeoutMs": 180000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "reason": "El laboratorio de rendimiento no cambia las interfaces de producto."
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "PERF-01",
+        "gate": "G01",
+        "requirement": "Trazar el alcance en la fase 019."
+      },
+      {
+        "id": "PERF-02",
+        "gate": "G02",
+        "requirement": "Compilar API Core y verificar herramientas locales."
+      },
+      {
+        "id": "PERF-03",
+        "gate": "G03",
+        "requirement": "Validar regresiones y resultados de fallos externos simulados."
+      },
+      {
+        "id": "PERF-04",
+        "gate": "G04",
+        "requirement": "Completar Jest con servicios reales aislados."
+      },
+      {
+        "id": "PERF-05",
+        "gate": "G05",
+        "requirement": "Verificar recorrido E2E pertinente y mezcla de los tres clientes."
+      },
+      {
+        "id": "PERF-06",
+        "gate": "G06",
+        "requirement": "Tráfico exclusivamente local y secretos ausentes de artefactos."
+      },
+      {
+        "id": "PERF-07",
+        "gate": "G07",
+        "requirement": "Preservar arquitectura y contratos."
+      },
+      {
+        "id": "PERF-08",
+        "gate": "G08",
+        "requirement": "Consolidar 500 VU con errores técnicos menores a 1 %, sin violaciones."
+      },
+      {
+        "id": "PERF-09",
+        "gate": "G08",
+        "requirement": "Completar resistencia sostenida y recuperación con tráfico activo."
+      },
+      {
+        "id": "PERF-10",
+        "gate": "G10",
+        "requirement": "Conservar datos, comandos, diagnóstico y límites verificables."
+      }
+    ]
+  },
+  "status": "FAILED_VALIDATION",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:37:13.531Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:37:13.691Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:37:13.901Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:37:14.062Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "FAIL",
+      "evidence": "evidence/extreme/matrix/proxy-2-1/runs.json",
+      "time": "2026-12-06T04:37:14.203Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-08",
+      "status": "FAIL",
+      "evidence": "evidence/extreme/matrix/proxy-2-1/runs.json",
+      "time": "2026-12-06T04:37:14.399Z"
+    },
+    {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-06T04:47:44.431Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "time": "2026-12-06T04:47:44.820Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:54:12.640Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-06",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:54:12.779Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-06T04:54:12.996Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-10",
+      "status": "PASS",
+      "evidence": "quickstart.md",
+      "time": "2026-12-06T04:54:13.266Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "FAIL",
+      "evidence": "evidence/extreme/linux-bounded/linux-2-1/runs.json",
+      "time": "2026-12-06T04:54:13.473Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-08",
+      "status": "FAIL",
+      "evidence": "evidence/extreme/linux-bounded/linux-2-1/runs.json",
+      "time": "2026-12-06T04:54:13.665Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-09",
+      "status": "PASS",
+      "evidence": "evidence/extreme/chaos/resilience.json",
+      "time": "2026-12-06T04:57:03.682Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/extreme/jest-repeat.txt",
+      "time": "2026-12-06T04:58:14.541Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-03",
+      "status": "PASS",
+      "evidence": "evidence/extreme/jest-repeat.txt",
+      "time": "2026-12-06T04:58:14.840Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-04",
+      "status": "PASS",
+      "evidence": "evidence/extreme/jest-repeat.txt",
+      "time": "2026-12-06T04:58:15.341Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 0,
+      "digest": "6edbba10852b790c705d6caa4a81c7dccfcbd7143e4d03a3bf3299b8d7b3b541",
+      "changed": null,
+      "time": "2026-12-06T05:00:19.921Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "time": "2026-12-06T05:00:20.054Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidence/extreme/e2e-local.txt",
+      "time": "2026-12-06T05:01:13.376Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "PERF-08",
+      "status": "PASS",
+      "evidence": "evidence/extreme/linux-bounded-quiet/execution.txt",
+      "time": "2026-12-06T05:01:13.581Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "FAIL",
+      "evidence": "evidence/extreme/linux-bounded-1000/linux-2-1/runs.json",
+      "time": "2026-12-06T05:01:13.781Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:37:13.531Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:37:13.901Z"
+    },
+    "G08": {
+      "status": "FAIL",
+      "evidence": "evidence/extreme/linux-bounded-1000/linux-2-1/runs.json",
+      "time": "2026-12-06T05:01:13.781Z"
+    },
+    "G02": {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-06T04:47:44.431Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:54:12.640Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-06T04:54:12.996Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidence/extreme/jest-repeat.txt",
+      "time": "2026-12-06T04:58:14.541Z"
+    },
+    "G04": {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 0,
+      "digest": "6edbba10852b790c705d6caa4a81c7dccfcbd7143e4d03a3bf3299b8d7b3b541",
+      "changed": null,
+      "time": "2026-12-06T05:00:19.921Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidence/extreme/e2e-local.txt",
+      "time": "2026-12-06T05:01:13.376Z"
+    }
+  },
+  "criteria": {
+    "PERF-01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-06T04:37:13.691Z"
+    },
+    "PERF-07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:37:14.062Z"
+    },
+    "PERF-08": {
+      "status": "PASS",
+      "evidence": "evidence/extreme/linux-bounded-quiet/execution.txt",
+      "time": "2026-12-06T05:01:13.581Z"
+    },
+    "PERF-02": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "time": "2026-12-06T04:47:44.820Z"
+    },
+    "PERF-06": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-06T04:54:12.779Z"
+    },
+    "PERF-10": {
+      "status": "PASS",
+      "evidence": "quickstart.md",
+      "time": "2026-12-06T04:54:13.266Z"
+    },
+    "PERF-09": {
+      "status": "PASS",
+      "evidence": "evidence/extreme/chaos/resilience.json",
+      "time": "2026-12-06T04:57:03.682Z"
+    },
+    "PERF-03": {
+      "status": "PASS",
+      "evidence": "evidence/extreme/jest-repeat.txt",
+      "time": "2026-12-06T04:58:14.840Z"
+    },
+    "PERF-04": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "time": "2026-12-06T05:00:20.054Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

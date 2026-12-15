@@ -1,0 +1,7 @@
+{
+  "restore": "aforo_restore_f826f7ff_test",
+  "source": "64|2|4|4|0",
+  "restored": "64|2|4|4|0",
+  "matches": true,
+  "columns": "catalog,payments,tickets,admissions,violations"
+}

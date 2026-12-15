@@ -1,0 +1,17 @@
+aforo_027_stable_p2_1796947225594_test|18.7 (Debian 18.7-1.pgdg13+5)
+200
+5000
+0
+0
+0
+0
+0
+0
+aforo_027_stable_p2_1796947225594_test|41|32323|0|0|0|47.915
+active|||3
+idle|Client|ClientRead|36
+idle in transaction|Client|ClientRead|1
+idle in transaction|||1
+0
+0
+0

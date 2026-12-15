@@ -1,0 +1,110 @@
+.buyer-account {
+  --auth-ink: #f4f0e8;
+  --auth-field: #191a1d;
+  display: grid;
+  grid-template-columns: minmax(170px, 235px) minmax(0, 650px);
+  justify-content: center;
+  gap: clamp(18px, 4vw, 58px);
+  padding-block: calc(var(--chrome-h, 80px) + 30px) 70px;
+  min-height: 70vh;
+  color: var(--auth-ink);
+}
+.buyer-account__sidebar, .buyer-account__body {
+  align-self: start;
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+  background: #151618;
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+}
+.buyer-account__member { display: grid; justify-items: center; gap: 7px; margin-bottom: 20px; text-align: center; overflow-wrap: anywhere; }
+.buyer-account__avatar {
+  width: 66px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #292c30;
+  border-radius: 50%;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+.buyer-account__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.buyer-account__member span:last-child, .buyer-account__body header p { color: #ccc8bf; font-size: .9rem; }
+.buyer-account__sidebar nav { display: grid; gap: 5px; }
+.buyer-account__sidebar :is(a, button) {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+.buyer-account__sidebar :is(a, button):hover, .buyer-account__sidebar [aria-current=page] { background: #292f20; color: var(--lime); }
+.buyer-account__logout { color: #ff886b; margin-top: 12px; }
+.buyer-account__body h1 { margin: 0; font: 800 clamp(2rem, 5vw, 3.6rem)/1 var(--font-display); letter-spacing: -.05em; }
+.buyer-account__body header { padding-bottom: 20px; border-bottom: 1px solid #ffffff24; margin-bottom: 22px; }
+.buyer-account__body header p { margin: 12px 0 0; }
+.buyer-account__body h2 { font-size: 1.15rem; margin: 0 0 14px; }
+.buyer-account__body form + form, .buyer-account__sessions { margin-top: 24px; }
+.buyer-account__body .btn { min-height: 44px; white-space: normal; }
+.buyer-account__body legend { padding-bottom: 14px; }
+.buyer-account__email { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+.buyer-account__email a { color: var(--lime); text-decoration: underline; }
+.buyer-account__sessions .btn, .buyer-account__confirmation .btn { margin: 0 8px 8px 0; }
+.buyer-account__confirmation { border: 1px solid #ffffff32; border-radius: 8px; padding: 12px; margin-bottom: 20px; }
+@media (max-width: 690px) {
+  .buyer-account { grid-template-columns: minmax(0, 1fr); padding-block-start: calc(var(--chrome-h, 80px) + 14px); }
+  .buyer-account__member { grid-template-columns: auto 1fr; justify-items: start; column-gap: 12px; text-align: left; }
+  .buyer-account__avatar { width: 48px; grid-row: span 2; }
+  .buyer-account__sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .buyer-account__logout { margin-top: 5px; }
+}
+.buyer-account__body .btn--accent { background: var(--lime); color: #171915; border-color: var(--lime); }
+.buyer-account__body .btn--accent:hover { background: #e5ff98; }
+.buyer-account__photo { position: relative; }
+.buyer-account__photo input { position: absolute; inset: auto 0 0; opacity: 0; cursor: pointer; }
+.buyer-account__photo span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 1px solid #67676d;
+  border-radius: 8px;
+  background: var(--auth-field);
+  overflow-wrap: anywhere;
+}
+.buyer-account__photo input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 3px; }
+.buyer-account { grid-template-columns: minmax(170px, 210px) minmax(0, 790px); gap: clamp(14px, 3vw, 42px); }
+.buyer-account__sidebar { padding: clamp(12px, 2vw, 20px); }
+.buyer-account__sidebar :is(a,button) { gap: 9px; }
+.buyer-account__sidebar svg { flex: none; }
+.buyer-account__body header.buyer-account__hero {
+  background: radial-gradient(ellipse at 90% 12%, #b2d45b24, transparent 55%), #1a1c1a;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid #d8f36a28;
+  border-radius: 14px;
+}
+.buyer-account__hero-person { display:flex; align-items:center; gap:clamp(12px, 3vw, 24px); overflow-wrap:anywhere; }
+.buyer-account__portrait { position:relative; flex:none; }
+.buyer-account__portrait .buyer-account__avatar { width:clamp(56px, 9vw, 100px); border:1px solid #d8f36a68; background:#343b28; }
+.buyer-account__camera { position:absolute; right:-4px; bottom:-4px; display:grid; place-items:center; min-width:36px; min-height:36px; border-radius:50%; background:var(--lime); color:#12140e; }
+.buyer-account__hero p.buyer-account__name { font-size:clamp(1.15rem,2.6vw,1.65rem); color:var(--cream); margin:6px 0 8px; }
+.buyer-account__hero h1 { font:700 .8rem/1.15 var(--font-mono); text-transform:uppercase; color:var(--lime); letter-spacing:.06em; }
+.buyer-account__meta { display:flex; flex-wrap:wrap; gap:8px 15px; font-size:.81rem; color:#e3dfd5; }
+.buyer-account__meta span { display:inline-flex; gap:4px; align-items:center; }
+.buyer-account__meta [data-verified=true] { color:var(--lime); }
+.buyer-account__activity { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; border-top:1px solid #ffffff20; padding-top:14px; margin-top:18px; }
+.buyer-account__activity :is(a,button) { display:grid; align-content:start; justify-items:start; text-align:left; padding:6px; gap:3px; font-size:.78rem; border-radius:6px; }
+.buyer-account__activity :is(a,button):hover { background:#d8f36a17; }
+.buyer-account__activity strong { font:800 1.28rem var(--font-display); color:var(--lime); }
+.buyer-account__edit fieldset { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.buyer-account__wide { grid-column:1/-1; }
+.buyer-account__actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:2px; }
+.buyer-account__edit .account-consent { grid-column:1/-1; }
+@media (max-width: 690px) {
+  .buyer-account { grid-template-columns:minmax(0,1fr); }
+  .buyer-account__edit fieldset { grid-template-columns:minmax(0,1fr); }
+}

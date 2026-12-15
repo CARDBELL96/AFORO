@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet('REDIS_URL','RESEND_API_KEY','AFORO_MAIL_FROM','GHCR_WRITE_TOKEN','GHCR_READ_TOKEN','AZURE_BUDGET_EMAIL','CULQI_PUBLIC_KEY','CULQI_SECRET_KEY','MERCADO_PAGO_TEST_ACCESS_TOKEN','MERCADO_PAGO_WEBHOOK_SECRET','MERCADO_PAGO_TEST_SELLER_ID')]
+    [ValidateSet('REDIS_URL','RESEND_API_KEY','AFORO_MAIL_FROM','GHCR_WRITE_TOKEN','GHCR_READ_TOKEN','AZURE_BUDGET_EMAIL','CULQI_PUBLIC_KEY','CULQI_SECRET_KEY','MERCADO_PAGO_TEST_ACCESS_TOKEN','MERCADO_PAGO_WEBHOOK_SECRET','MERCADO_PAGO_TEST_SELLER_ID','GEMINI_API_KEY','CLOUDFLARE_API_TOKEN')]
     [string[]]$Name,
     [switch]$ProductionMail,
     [switch]$SelfTest,
@@ -44,12 +44,23 @@ function Normalize-SecretInput([string]$Key, [string]$Raw) {
                 return $Matches[1].Trim().Trim('"', "'")
             }
         }
+        'CLOUDFLARE_API_TOKEN' {
+            if ($trimmed -match '^CLOUDFLARE_API_TOKEN\s*=\s*(.+)$') {
+                return $Matches[1].Trim().Trim('"', "'")
+            }
+        }
     }
     return $trimmed
 }
 
 function Get-EntryError([string]$Key, [string]$Value, [bool]$RequireProductionMail) {
     switch ($Key) {
+        'GEMINI_API_KEY' {
+            if ($Value -notmatch '^[A-Za-z0-9_-]{20,200}$') { return 'Pega una clave de Gemini sin espacios ni prefijo de variable.' }
+        }
+        'CLOUDFLARE_API_TOKEN' {
+            if ($Value -notmatch '^[A-Za-z0-9_-]{20,256}$') { return 'Pega un API Token de Cloudflare válido sin espacios ni prefijo de variable.' }
+        }
         'MERCADO_PAGO_TEST_ACCESS_TOKEN' {
             if ($Value -notmatch '^(TEST|APP_USR)-[A-Za-z0-9-]{20,}$') { return 'Pega el Access Token de la cuenta vendedora de prueba.' }
         }
@@ -122,9 +133,10 @@ if ($SelfTest) {
     try {
         $env:PSModulePath = ''
         $samples = @{
-            'REDIS_URL'       = 'redis-cli --tls -u rediss://default:dummy_token_123@fictional-instance.upstash.io:6379'
-            'RESEND_API_KEY'  = 'RESEND_API_KEY="re_fictional_test_key_987654321"'
-            'AFORO_MAIL_FROM' = 'AFORO Verificacion <no-reply@aforo-ejemplo.pe>'
+            'REDIS_URL'            = 'redis-cli --tls -u rediss://default:dummy_token_123@fictional-instance.upstash.io:6379'
+            'RESEND_API_KEY'       = 'RESEND_API_KEY="re_fictional_test_key_987654321"'
+            'AFORO_MAIL_FROM'      = 'AFORO Verificacion <no-reply@aforo-ejemplo.pe>'
+            'CLOUDFLARE_API_TOKEN' = 'CLOUDFLARE_API_TOKEN="cf_fictional_test_token_1234567890abcdef"'
         }
         foreach ($entry in $samples.GetEnumerator()) {
             $normalized = Normalize-SecretInput $entry.Key $entry.Value
@@ -139,6 +151,9 @@ if ($SelfTest) {
         }
         if (-not (Get-EntryError 'RESEND_API_KEY' 'invalid_key' $false)) {
             throw 'La validación no rechazó una clave Resend inválida.'
+        }
+        if (-not (Get-EntryError 'CLOUDFLARE_API_TOKEN' 'invalid token' $false)) {
+            throw 'La validación no rechazó un API Token de Cloudflare inválido.'
         }
         [pscustomobject]@{
             selfTest = 'PASSED'
@@ -189,10 +204,11 @@ if ($Gui) {
         $lbl.Location = [System.Drawing.Point]::new(18, $y)
         $lbl.Size = [System.Drawing.Size]::new(524, 22)
         $hint = switch ($key) {
-            'REDIS_URL'       { 'REDIS_URL (Upstash > Connect > TCP: rediss://default:...@...upstash.io:6379)' }
-            'RESEND_API_KEY'  { 'RESEND_API_KEY (Resend > API Keys: re_...)' }
-            'AFORO_MAIL_FROM' { 'AFORO_MAIL_FROM (ej. AFORO <onboarding@resend.dev>)' }
-            default           { $key }
+            'REDIS_URL'            { 'REDIS_URL (Upstash > Connect > TCP: rediss://default:...@...upstash.io:6379)' }
+            'RESEND_API_KEY'       { 'RESEND_API_KEY (Resend > API Keys: re_...)' }
+            'AFORO_MAIL_FROM'      { 'AFORO_MAIL_FROM (ej. AFORO <onboarding@resend.dev>)' }
+            'CLOUDFLARE_API_TOKEN' { 'CLOUDFLARE_API_TOKEN (Cloudflare > Profile > API Tokens)' }
+            default                { $key }
         }
         $lbl.Text = $hint
         $form.Controls.Add($lbl)

@@ -1,0 +1,296 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+Init         [  30% ] 150/500 VUs initialized
+contention   [   0% ]
+
+Init         [  71% ] 353/500 VUs initialized
+contention   [   0% ]
+
+running (0m00.7s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.6s/1m30s  000/500 iters, 1 per VU
+
+running (0m01.4s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m01.4s/1m30s  000/500 iters, 1 per VU
+
+running (0m02.4s), 486/500 VUs, 14 complete and 0 interrupted iterations
+contention   [   3% ] 500 VUs  0m02.4s/1m30s  014/500 iters, 1 per VU
+
+running (0m03.4s), 479/500 VUs, 21 complete and 0 interrupted iterations
+contention   [   4% ] 500 VUs  0m03.4s/1m30s  021/500 iters, 1 per VU
+
+running (0m04.4s), 374/500 VUs, 126 complete and 0 interrupted iterations
+contention   [  25% ] 500 VUs  0m04.4s/1m30s  126/500 iters, 1 per VU
+
+running (0m05.4s), 292/500 VUs, 208 complete and 0 interrupted iterations
+contention   [  42% ] 500 VUs  0m05.4s/1m30s  208/500 iters, 1 per VU
+
+running (0m06.4s), 286/500 VUs, 214 complete and 0 interrupted iterations
+contention   [  43% ] 500 VUs  0m06.4s/1m30s  214/500 iters, 1 per VU
+
+running (0m07.4s), 271/500 VUs, 229 complete and 0 interrupted iterations
+contention   [  46% ] 500 VUs  0m07.4s/1m30s  229/500 iters, 1 per VU
+
+running (0m08.4s), 251/500 VUs, 249 complete and 0 interrupted iterations
+contention   [  50% ] 500 VUs  0m08.4s/1m30s  249/500 iters, 1 per VU
+
+running (0m09.4s), 203/500 VUs, 297 complete and 0 interrupted iterations
+contention   [  59% ] 500 VUs  0m09.4s/1m30s  297/500 iters, 1 per VU
+
+running (0m10.4s), 139/500 VUs, 361 complete and 0 interrupted iterations
+contention   [  72% ] 500 VUs  0m10.4s/1m30s  361/500 iters, 1 per VU
+
+running (0m11.4s), 085/500 VUs, 415 complete and 0 interrupted iterations
+contention   [  83% ] 500 VUs  0m11.4s/1m30s  415/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✗ 'count==0' count=420
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 199    16.957774/s
+    errores_tecnicos...............: 420    35.790276/s
+    latencia_reserva...............: avg=5.1s  med=5.3s  p(95)=5.86s  p(99)=5.93s  max=6.14s
+    latencia_sesion................: avg=1.89s med=2.13s p(95)=4.44s  p(99)=4.47s  max=4.47s
+    rechazos_aforo.................: 1      0.085215/s
+    reservas_exitosas..............: 79     6.73198/s
+
+    HTTP
+    http_req_duration..............: avg=3.09s med=3.37s p(95)=5.76s  p(99)=5.87s  max=6.14s
+      { expected_response:true }...: avg=3.34s med=3.31s p(95)=4.93s  p(99)=5.78s  max=5.93s
+    http_req_failed................: 52.62% 421 out of 800
+    http_reqs......................: 800    68.171954/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.05s med=7.92s p(95)=11.03s p(99)=11.05s max=11.1s
+    iterations.....................: 500    42.607471/s
+    vus............................: 85     min=0          max=500
+    vus_max........................: 500    min=146        max=500
+
+    NETWORK
+    data_received..................: 326 kB 28 kB/s
+    data_sent......................: 189 kB 16 kB/s
+
+
+
+
+running (0m11.7s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m11.7s/1m30s  500/500 iters, 1 per VU
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:56-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:57-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:58-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:36:59-05:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:4381/api/v1/identity/demo-session\": dial tcp 127.0.0.1:4381: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:37:07-05:00" level=error msg="thresholds on metrics 'errores_tecnicos' have been crossed"

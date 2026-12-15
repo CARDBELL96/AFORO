@@ -1,0 +1,1 @@
+Playwright local: perfil, aislamiento, catálogo, navegación, reserva, pago, Wallet y seguridad aprobados.

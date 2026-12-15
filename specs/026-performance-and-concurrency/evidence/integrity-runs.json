@@ -1,0 +1,27 @@
+[
+  {
+    "exitCode": 99,
+    "end": "2026-12-10T18:19:07.3398760-05:00",
+    "scenario": "hundred"
+  },
+  {
+    "exitCode": 99,
+    "end": "2026-12-10T18:19:32.4868877-05:00",
+    "scenario": "last"
+  },
+  {
+    "exitCode": 0,
+    "end": "2026-12-10T18:19:46.1502243-05:00",
+    "scenario": "pay"
+  },
+  {
+    "exitCode": 0,
+    "end": "2026-12-10T18:20:10.7303025-05:00",
+    "scenario": "sameqr"
+  },
+  {
+    "exitCode": 0,
+    "end": "2026-12-10T18:20:28.6716150-05:00",
+    "scenario": "different"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "verifiedAt": "2026-12-15T15:59:15.321Z",
+  "domains": {
+    "web": {
+      "url": "https://aforo.tech",
+      "title": "aforo — El pulso de lo que vivimos",
+      "hasDiscoverLauncher": true,
+      "hasAyacuchoInLocalScene": true,
+      "hasLosVaguensDetail": true,
+      "pageErrors": []
+    },
+    "studio": {
+      "url": "https://studio.aforo.tech",
+      "title": "aforo STUDIO — Tu escenario de control",
+      "renderedNonEmpty": true,
+      "hasStudioIdentity": true,
+      "pageErrors": []
+    },
+    "access": {
+      "url": "https://access.aforo.tech",
+      "title": "aforo ACCESS — Control de entradas",
+      "renderedNonEmpty": true,
+      "hasAccessIdentity": true,
+      "pageErrors": []
+    }
+  }
+}

@@ -7,27 +7,41 @@ import { ticketTokenPattern, identifierPattern } from '../../../http-contract';
 import type { Core } from '../../../core';
 import { AIError, geminiProvider, generate } from './intelligence';
 import { contracts, type Route } from '../application/intelligence-contracts';
+import { IntelligenceQuota } from '../application/intelligence-quota';
 
-const quotas=new Map<string,{count:number;until:number;active:number}>();
+const quota=new IntelligenceQuota();
 async function intelligence(resource:string,org:string,input:unknown,signal:AbortSignal) {
-  const model=process.env.AI_MODEL;
-  const key=process.env.GEMINI_API_KEY;
+  const started=performance.now();
+  const model=process.env.AI_MODEL?.trim();
+  const key=process.env.GEMINI_API_KEY?.trim();
   const provider=model && key ? geminiProvider(model,key) : undefined;
   if(resource==='ai/status') return {version:1,mode:provider?.mode??'not_configured'};
   const route=('/api/'+resource) as Route;
   if (!Object.hasOwn(contracts,route)) throw missing();
-  const now=Date.now();
-  for(const [id,q] of quotas) if(q.until<=now && q.active===0) quotas.delete(id);
-  const quota=quotas.get(org)??{count:0,until:now+60_000,active:0};
-  if(quota.active>=2 || quota.count>=12) throw new BusinessError(429,'local_limit','Límite temporal de AFORO Intelligence.');
-  quotas.set(org,quota);
-  quota.count++;
-  quota.active++;
-  try {return await generate(route,input,provider,signal,25_000);}
+  let outcomeStatus=200;
+  let outcomeCode='ok';
+  try {return await (provider
+    ? quota.run(org,()=>generate(route,input,provider,signal,25_000))
+    : generate(route,input,undefined,signal,25_000));}
   catch(error) {
-    if(error instanceof AIError) throw new BusinessError(error.status,error.code,'AFORO Intelligence no pudo completar la solicitud.');
+    if(error instanceof AIError) {
+      outcomeStatus=error.status;
+      outcomeCode=error.code;
+      throw new BusinessError(error.status,error.code,'AFORO Intelligence no pudo completar la solicitud.');
+    }
+    if(error instanceof BusinessError) {
+      outcomeStatus=error.status;
+      outcomeCode=error.code;
+    } else {
+      outcomeStatus=500;
+      outcomeCode='internal_error';
+    }
     throw error;
-  } finally { quota.active--; }
+  } finally {
+    if (process.env.NODE_ENV==='production') {
+      console.info(JSON.stringify({event:'studio_ai',resource,status:outcomeStatus,code:outcomeCode,durationMs:Math.round(performance.now()-started)}));
+    }
+  }
 }
 
 const prefix = '/api/v1/studio/';
@@ -43,13 +57,89 @@ function record(input: unknown): Record<string, unknown> {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw bad();
   return input as Record<string, unknown>;
 }
+function optionalShortText(input: unknown, max = 80): string | null | undefined {
+  if (input === undefined) return undefined;
+  if (input === null) return null;
+  if (typeof input !== 'string') throw bad();
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > max) throw bad();
+  return trimmed;
+}
+
+function optionalPhone(input: unknown): string | null | undefined {
+  if (input === undefined) return undefined;
+  if (input === null) return null;
+  if (typeof input !== 'string') throw bad();
+  const compact = input.replace(/[\s()-]/g, '').trim();
+  if (!compact) return null;
+  if (!/^\+[1-9][0-9]{7,14}$/.test(compact)) throw bad();
+  return compact;
+}
+
+function optionalAvatar(input: unknown): string | null | undefined {
+  if (input === undefined) return undefined;
+  if (input === null) return null;
+  if (typeof input !== 'string') throw bad();
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > 65536 || !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) throw bad();
+  return trimmed;
+}
+
+function optionalDocument(typeRaw: unknown, numberRaw: unknown) {
+  const allowed = new Set(['DNI', 'CE', 'PASAPORTE', 'OTRO']);
+  const documentType = typeRaw === undefined ? undefined : (typeRaw === null || String(typeRaw).trim() === '' ? null : String(typeRaw).trim().toUpperCase());
+  if (documentType !== undefined && documentType !== null && !allowed.has(documentType)) throw bad();
+  const documentNumber = numberRaw === undefined ? undefined : (numberRaw === null || String(numberRaw).trim() === '' ? null : String(numberRaw).trim().toUpperCase());
+  if (documentNumber !== undefined && documentNumber !== null) {
+    if (!documentType) throw bad();
+    if (documentType === 'DNI' && !/^[0-9]{8}$/.test(documentNumber)) throw bad();
+    if (documentType !== 'DNI' && !/^[A-Z0-9-]{4,24}$/.test(documentNumber)) throw bad();
+  }
+  return {
+    documentType: documentType as 'DNI' | 'CE' | 'PASAPORTE' | 'OTRO' | null | undefined,
+    documentNumber,
+  };
+}
+
 function label(input: unknown) {
   if (typeof input !== 'string' || !input.trim() || input.trim().length > 120) throw bad();
   return input.trim();
 }
+function runtimeIntegrations(core: { mercadoPago?: Core['mercadoPago'] }, env: NodeJS.ProcessEnv = process.env) {
+  const hasRedis = Boolean(env.REDIS_URL?.trim());
+  const hasResend = Boolean(env.RESEND_API_KEY?.trim() && env.AFORO_MAIL_FROM?.trim());
+  const hasLocalOutbox = Boolean(env.AFORO_MAIL_OUTBOX?.trim());
+  const hasGemini = Boolean(env.AI_MODEL?.trim() && env.GEMINI_API_KEY?.trim());
+  const hasMercadoPago = Boolean(core.mercadoPago);
+  return {
+    database: { status: 'active' as const, label: 'PostgreSQL 16 (fuente de verdad)' },
+    cache: hasRedis
+      ? { status: 'configured' as const, label: 'Redis auxiliar configurado' }
+      : { status: 'not_configured' as const, label: 'Redis auxiliar sin configurar' },
+    mail: hasResend
+      ? { status: 'resend' as const, label: 'Resend configurado para correo transaccional' }
+      : hasLocalOutbox
+        ? { status: 'local_outbox' as const, label: 'Buzón local de archivo (desarrollo)' }
+        : { status: 'not_configured' as const, label: 'Entrega de correo sin configurar' },
+    payments: hasMercadoPago
+      ? { status: 'mercado_pago_sandbox' as const, label: 'Mercado Pago Sandbox activo' }
+      : { status: 'academic_simulation' as const, label: 'Simulación académica local' },
+    intelligence: hasGemini
+      ? { status: 'gemini_configured' as const, label: 'AFORO Intelligence (Gemini) configurado' }
+      : { status: 'not_configured' as const, label: 'AFORO Intelligence sin configurar' },
+    policies: {
+      environment: env.NODE_ENV === 'production' ? ('production' as const) : ('development' as const),
+      allowUnverifiedBuyers: env.AFORO_ALLOW_UNVERIFIED_BUYERS === '1',
+      demoAuth: env.AFORO_DEMO_AUTH === '1',
+    },
+  };
+}
+
 export async function studioRoute(
   method: string | undefined, path: string | undefined, token: string,
-  core: { accounts?: Accounts; organizations?: Organizations; studio?: StudioCatalog; gates?: Core['gates']; access: Core['access']; studioMetrics?: Core['studioMetrics']; studioOperations?:Core['studioOperations'] },
+  core: { accounts?: Accounts; organizations?: Organizations; studio?: StudioCatalog; gates?: Core['gates']; access: Core['access']; studioMetrics?: Core['studioMetrics']; studioOperations?:Core['studioOperations']; mercadoPago?: Core['mercadoPago'] },
   body: () => Promise<Record<string, unknown>>, signal:AbortSignal,
 ) {
   const inAccess = path?.startsWith('/api/v1/gate/');
@@ -83,7 +173,7 @@ export async function studioRoute(
   const resource = path!.slice(prefix.length);
   if(method==='GET' && resource==='admin/overview'){
     const identity=await organizations.globalOverview(account.id);
-    return {status:200,data:{...identity,events:await studio.adminEvents()}};
+    return {status:200,data:{...identity,events:await studio.adminEvents(),integrations:runtimeIntegrations(core)}};
   }
   if (method === 'GET' && resource === 'organizations')
     return { status:200, data:await organizations.list(account.id) };
@@ -102,11 +192,23 @@ export async function studioRoute(
   if(resource==='admin/accounts/create'){
     const email=label(input.email).toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (input.role!=='ORGANIZER'&&input.role!=='GATE_OPERATOR'))throw bad();
+    const firstName=optionalShortText(input.firstName,80);
+    const lastName=optionalShortText(input.lastName,80);
+    const fullName=typeof input.name==='string' && input.name.trim()
+      ? label(input.name)
+      : label(`${firstName??''} ${lastName??''}`.trim());
+    const {documentType,documentNumber}=optionalDocument(input.documentType,input.documentNumber);
+    const phone=optionalPhone(input.phone);
+    const jobTitle=optionalShortText(input.jobTitle,80);
+    const avatar=optionalAvatar(input.avatar);
     await accounts.limit('createManagedAccount',account.id);
     const activateAdministratively=input.activateAdministratively!==false && input.activateAdministratively!=='false';
     return {status:201,data:await organizations.createManagedAccount(
       account.id,
-      {organizationId:uuid(input.organizationId),name:label(input.name),email,role:input.role,activateAdministratively},
+      {
+        organizationId:uuid(input.organizationId),name:fullName,email,role:input.role,activateAdministratively,
+        firstName,lastName,documentType,documentNumber,phone,jobTitle,avatar,
+      },
       raw=>accounts.hashPassword(raw),
     )};
   }
@@ -121,8 +223,21 @@ export async function studioRoute(
   if(resource==='admin/accounts/update'){
     const rawEmail=typeof input.email==='string'?label(input.email).toLowerCase():undefined;
     if(rawEmail!==undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail))throw bad();
+    const firstName=optionalShortText(input.firstName,80);
+    const lastName=optionalShortText(input.lastName,80);
+    const fullName=typeof input.name==='string' && input.name.trim()
+      ? label(input.name)
+      : label(`${firstName??''} ${lastName??''}`.trim());
+    const {documentType,documentNumber}=optionalDocument(input.documentType,input.documentNumber);
+    const phone=optionalPhone(input.phone);
+    const jobTitle=optionalShortText(input.jobTitle,80);
+    const avatar=optionalAvatar(input.avatar);
     await accounts.limit('updateManagedAccount',account.id);
-    return {status:200,data:await organizations.updateManagedAccount(account.id,uuid(input.target),{name:label(input.name),email:rawEmail})};
+    return {status:200,data:await organizations.updateManagedAccount(
+      account.id,
+      uuid(input.target),
+      {name:fullName,email:rawEmail,firstName,lastName,documentType,documentNumber,phone,jobTitle,avatar},
+    )};
   }
   if(resource==='admin/accounts/delete'){
     await accounts.limit('deleteManagedAccount',account.id);

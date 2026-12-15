@@ -1,0 +1,78 @@
+
+> aforo-root@1.0.0 demo:tests
+> node scripts/exhibition.cjs
+
+Web · OK
+Studio · OK
+Access · OK
+
+> aforo-api-core@1.0.0 build
+> tsc
+
+Compilación API Core · OK
+
+Test Suites: 1 skipped, 9 passed, 9 of 10 total
+Tests:       17 skipped, 45 passed, 62 total
+Snapshots:   0 total
+Time:        6.987 s, estimated 17 s
+Ran all test suites.
+Test results written to: ..\test-results\raw\api-unit.json
+API Core · ejecución sin servicios · OK
+Protección de servicios locales · OK
+Falló la preparación de PostgreSQL: 28P01
+Migraciones en la base de pruebas · 1
+
+Running 3 tests using 1 worker
+
+(node:20412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con tarjeta, Wallet, Studio y Access (3.3s)
+(node:31848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con Yape, Wallet, Studio y Access (3.4s)
+(node:10652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  3 tests\exhibition\ecosystem.spec.cjs:80:1 › Mercado Pago Sandbox · acreditación con el proveedor externo
+
+
+  1) tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con tarjeta, Wallet, Studio y Access › Recorrido autenticado en un esquema PostgreSQL aislado 
+
+    error: password authentication failed for user "aforo"
+
+       at ..\..\specs\009-studio-integration\browser-smoke.cjs:833
+
+
+        at G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\backend\node_modules\pg-pool\index.js:45:11
+        at run (G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\specs\009-studio-integration\browser-smoke.cjs:833:55)
+        at G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\tests\exhibition\ecosystem.spec.cjs:34:7
+
+    attachment #1: Estado al fallar (image/png) ────────────────────────────────────────────────────
+    test-results\e2e-media\ecosystem-Compra-con-tarjeta-Wallet-Studio-y-Access\attachments\Estado-al-fallar-238882de0023b51231a6e52d0e689e4bdfc02d3b.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\e2e-media\ecosystem-Compra-con-tarjeta-Wallet-Studio-y-Access\error-context.md
+
+  2) tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con Yape, Wallet, Studio y Access › Recorrido autenticado en un esquema PostgreSQL aislado 
+
+    error: password authentication failed for user "aforo"
+
+       at ..\..\specs\009-studio-integration\browser-smoke.cjs:833
+
+
+        at G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\backend\node_modules\pg-pool\index.js:45:11
+        at run (G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\specs\009-studio-integration\browser-smoke.cjs:833:55)
+        at G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\tests\exhibition\ecosystem.spec.cjs:34:7
+
+    attachment #1: Estado al fallar (image/png) ────────────────────────────────────────────────────
+    test-results\e2e-media\ecosystem-Compra-con-Yape-Wallet-Studio-y-Access\attachments\Estado-al-fallar-7585ffedde7c91c707e24dbfedb77cf8d0d65246.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\e2e-media\ecosystem-Compra-con-Yape-Wallet-Studio-y-Access\error-context.md
+
+  2 failed
+    tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con tarjeta, Wallet, Studio y Access ──────────
+    tests\exhibition\ecosystem.spec.cjs:5:3 › Compra con Yape, Wallet, Studio y Access ─────────────
+  1 skipped
+Playwright · 1
+Informe: G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\test-results\report\index.html
+Informe: G:\2026 400 Par\Arquitectura de Software\AFORO-TF\AFORO-Fusion\test-results\report\unit.html

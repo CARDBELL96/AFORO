@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-15T03:42:39.718Z",
+  "viewports": {
+    "web": {
+      "360x800": {
+        "lcpMs": 420,
+        "cls": 0.0004,
+        "domContentLoadedMs": 96,
+        "requests": 34,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "390x844": {
+        "lcpMs": 356,
+        "cls": 0.0004,
+        "domContentLoadedMs": 79,
+        "requests": 34,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "768x1024": {
+        "lcpMs": 400,
+        "cls": 0.001,
+        "domContentLoadedMs": 72,
+        "requests": 34,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1024x900": {
+        "lcpMs": 500,
+        "cls": 0.0014,
+        "domContentLoadedMs": 88,
+        "requests": 35,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1440x900": {
+        "lcpMs": 436,
+        "cls": 0.0022,
+        "domContentLoadedMs": 101,
+        "requests": 37,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1920x1080": {
+        "lcpMs": 364,
+        "cls": 0.0017,
+        "domContentLoadedMs": 62,
+        "requests": 37,
+        "overflowX": false,
+        "pageErrors": 0
+      }
+    },
+    "studio": {
+      "360x800": {
+        "lcpMs": 672,
+        "cls": 0.0045,
+        "domContentLoadedMs": 43,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "390x844": {
+        "lcpMs": 708,
+        "cls": 0.0049,
+        "domContentLoadedMs": 47,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "768x1024": {
+        "lcpMs": 708,
+        "cls": 0.0135,
+        "domContentLoadedMs": 55,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1024x900": {
+        "lcpMs": 696,
+        "cls": 0.0089,
+        "domContentLoadedMs": 53,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1440x900": {
+        "lcpMs": 764,
+        "cls": 0.0032,
+        "domContentLoadedMs": 74,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      },
+      "1920x1080": {
+        "lcpMs": 748,
+        "cls": 0.0036,
+        "domContentLoadedMs": 85,
+        "requests": 13,
+        "overflowX": false,
+        "pageErrors": 0
+      }
+    }
+  },
+  "walletFlows": {
+    "cardPurchaseDone": true,
+    "yapePurchaseDone": false,
+    "carouselVerified": false,
+    "qrCheck": {
+      "found": true,
+      "width": 184,
+      "height": 184,
+      "transform": "none",
+      "filter": "none",
+      "plateBg": "rgb(255, 255, 255)"
+    },
+    "downloadFilename": "AFORO-Entrada · EC88E5F7.svg",
+    "downloadHasQr": true,
+    "downloadHasBrand": true,
+    "errors": []
+  },
+  "studioFlows": {
+    "workspaceRendered": true,
+    "previewFormatsVerified": [],
+    "errors": []
+  },
+  "reducedMotion": {
+    "verified": true
+  },
+  "errors": []
+}

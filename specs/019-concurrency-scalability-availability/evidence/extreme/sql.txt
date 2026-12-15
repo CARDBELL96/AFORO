@@ -1,0 +1,40 @@
+BEGIN
+ inventory_violations | duplicate_orders | duplicate_issues | duplicate_admissions 
+----------------------+------------------+------------------+----------------------
+                    0 |                0 |                0 |                    0
+(1 row)
+
+ state | wait_event_type | connections 
+-------+-----------------+-------------
+ idle  | Client          |           2
+(1 row)
+
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=0.12..8.15 rows=1 width=50) (actual time=0.086..0.087 rows=0 loops=1)
+   Buffers: shared hit=11
+   ->  Index Scan using reservation_sector on reservations  (cost=0.12..8.14 rows=1 width=50) (actual time=0.085..0.085 rows=0 loops=1)
+         Filter: (expires_at <= statement_timestamp())
+         Rows Removed by Filter: 10
+         Buffers: shared hit=11
+ Planning:
+   Buffers: shared hit=117
+ Planning Time: 0.950 ms
+ Execution Time: 3.161 ms
+(10 rows)
+
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..19.70 rows=5 width=32) (actual time=0.012..0.013 rows=0 loops=1)
+   Buffers: shared hit=1
+   ->  Seq Scan on outbox_events  (cost=0.00..19.70 rows=5 width=32) (actual time=0.011..0.011 rows=0 loops=1)
+         Filter: (processed_at IS NULL)
+         Rows Removed by Filter: 1
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=44
+ Planning Time: 0.338 ms
+ Execution Time: 0.030 ms
+(10 rows)
+
+ROLLBACK

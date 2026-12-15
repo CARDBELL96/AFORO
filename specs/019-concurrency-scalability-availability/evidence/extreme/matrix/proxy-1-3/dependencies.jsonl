@@ -1,0 +1,1 @@
+{"time":"2026-12-06T04:38:31.031Z","postgres":{"connections":23,"active":18,"waiting":18},"postgresProbeMs":53.94060000000172,"cache":[{"port":4382,"status":200,"metrics":{"enabled":true,"requests":0,"hits":0,"misses":0,"readFailures":0,"writeFailures":0,"sourceLoads":0,"coalesced":0}}]}

@@ -1,5 +1,5 @@
 import { Pool } from 'pg';
-import { CachedCatalog, type CatalogCachePort } from './modules/catalog/application/cache-aside';
+import { CachedCatalog, CachedProjection, type CatalogCachePort } from './modules/catalog/application/cache-aside';
 import { PgCatalog } from './modules/catalog/infrastructure/postgres';
 import { Reservations } from './modules/reservations/application/facade';
 import { PgReservations } from './modules/reservations/infrastructure/postgres';
@@ -18,11 +18,13 @@ import { Organizations } from './modules/identity/application/organizations';
 import { PgOrganizations } from './modules/identity/infrastructure/organizations';
 import { StudioCatalog } from './modules/catalog/application/studio';
 import { PgStudioCatalog } from './modules/catalog/infrastructure/studio';
+import { clearOgImageCache } from './modules/catalog/infrastructure/og-image';
 import { PgGateAssignments } from './modules/access/infrastructure/assignments';
 import { MercadoPagoSandbox, type SandboxGateway } from './modules/payments/application/mercado-pago-sandbox';
 import { PgSandboxOrders } from './modules/payments/infrastructure/mercado-pago-postgres';
 
-export function createCore(pool:Pool, secret:string, operatorKey?:string, cache?:CatalogCachePort & {invalidate?():Promise<void>},
+export function createCore(pool:Pool, secret:string, operatorKey?:string,
+  cache?:CatalogCachePort & {invalidate?():Promise<void>; scope?(suffix:string, ttlSeconds?:number):CatalogCachePort},
   accountConfig?: { secret: string; mail: IdentityMail },
   mercadoConfig?: {gateway:SandboxGateway;webhookSecret:string}) {
   const tx:Transaction=async run=>{
@@ -60,7 +62,32 @@ export function createCore(pool:Pool, secret:string, operatorKey?:string, cache?
   const studioStore = new PgStudioCatalog(pool);
   const studio = new StudioCatalog(studioStore,tx,db=>new PgStudioCatalog(db),
     (db,event,sectors)=>new PgReservations(db).initializeCapacity(event,sectors),
-    async ()=>{ await cache?.invalidate?.(); });
+    async ()=>{ clearOgImageCache(); await cache?.invalidate?.(); });
+  const loadPublished = async () => {
+    const rows=await studioStore.published();
+    const stock=await new PgReservations(pool).availabilityForEvents(rows.map(row=>String(row.id)));
+    const bySector=new Map(stock.map(item=>[item.eventId+'\u0000'+item.id,item]));
+    return rows.map(row=>{
+      const details = row.details as Record<string,unknown>;
+      const venue = (row.venue as {location?:Record<string,unknown>} | null)?.location ?? {};
+      const id=String(row.id);
+      return { id, slug:details.demo===true ? row.slug : id, title:details.name, startsOn:details.date, time:details.time,
+        artist:details.artist, description:details.description, category:details.category, images:details.images,
+        ...(details.demo===true ? {demo:true, territory:details.territory, originalSlug:details.originalSlug,
+          tags:details.tags,accent:details.accent} : {}),
+        venue:{ name:venue.name,city:venue.city,address:venue.address,district:venue.district,latitude:venue.latitude,longitude:venue.longitude },
+        sectors:(details.sectors as {id:string;name:string;price:number}[]).map(sector=>{
+          const current=bySector.get(id+'\u0000'+sector.id);
+          return {id:sector.id,name:sector.name,priceCents:Math.round(sector.price*100),
+            capacity:current?.capacity??0, available:current ? current.capacity-current.sold-current.held : 0};
+        }) };
+    });
+  };
+  const publishedTtl = Number(process.env.REDIS_PUBLISHED_TTL_SECONDS ?? 15);
+  if (!Number.isInteger(publishedTtl) || publishedTtl < 1 || publishedTtl > 60)
+    throw new Error('TTL de catálogo publicado fuera de 1–60 s.');
+  const publishedCache = cache?.scope?.('published', publishedTtl);
+  const publishedProjection = new CachedProjection(loadPublished, Array.isArray, publishedCache);
   return {identity,accounts,catalog,reservations,access,organizations,studio,mercadoPago,gates:new PgGateAssignments(pool),
     async studioOperations(organization:string,event:string,publicId:string,sector:string,query:string,page:number) {
       const wallet=new PgTicketWallet(pool);
@@ -83,24 +110,8 @@ export function createCore(pool:Pool, secret:string, operatorKey?:string, cache?
       ]);
       return {inventory,revenueCents,...attendance,payments,holds};
     },
-    async published() {
-      const rows=await studioStore.published();
-      const stock=await new PgReservations(pool).availabilityForEvents(rows.map(row=>String(row.id)));
-      const bySector=new Map(stock.map(item=>[item.eventId+'\u0000'+item.id,item]));
-      return rows.map(row=>{
-        const details = row.details as Record<string,unknown>;
-        const venue = (row.venue as {location?:Record<string,unknown>}).location ?? {};
-        const id=String(row.id);
-        return { id, slug:id, title:details.name, startsOn:details.date, time:details.time,
-          artist:details.artist, description:details.description, category:details.category, images:details.images,
-          venue:{ name:venue.name,city:venue.city,address:venue.address,latitude:venue.latitude,longitude:venue.longitude },
-          sectors:(details.sectors as {id:string;name:string;price:number}[]).map(sector=>{
-            const current=bySector.get(id+'\u0000'+sector.id);
-            return {id:sector.id,name:sector.name,priceCents:Math.round(sector.price*100),
-              capacity:current?.capacity??0, available:current ? current.capacity-current.sold-current.held : 0};
-          }) };
-      });
-    },
+    published: () => publishedProjection.read(),
+    publishedMetrics: () => publishedProjection.metrics(),
     wallet:(buyer:string)=>tickets(pool).mine(buyer),
     pruneIdentity:()=>identityRepository?.prune(),
     async approve(...args:Parameters<typeof payments.approve>) {

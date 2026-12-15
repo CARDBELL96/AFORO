@@ -1,0 +1,4 @@
+Matriz verificada por huella: 200 portadas; 200 huellas distintas.
+chromium aprobado. API nativa: true
+firefox aprobado. API nativa: true
+webkit aprobado. API nativa: true

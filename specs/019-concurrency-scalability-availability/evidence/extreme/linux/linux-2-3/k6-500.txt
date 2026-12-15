@@ -1,0 +1,69 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 500 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+running (0m00.3s), 500/500 VUs, 0 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m00.3s/1m30s  000/500 iters, 1 per VU
+
+running (0m01.3s), 499/500 VUs, 1 complete and 0 interrupted iterations
+contention   [   0% ] 500 VUs  0m01.3s/1m30s  001/500 iters, 1 per VU
+
+running (0m02.2s), 469/500 VUs, 31 complete and 0 interrupted iterations
+contention   [   6% ] 500 VUs  0m02.2s/1m30s  031/500 iters, 1 per VU
+
+running (0m03.2s), 277/500 VUs, 223 complete and 0 interrupted iterations
+contention   [  45% ] 500 VUs  0m03.2s/1m30s  223/500 iters, 1 per VU
+
+running (0m04.2s), 086/500 VUs, 414 complete and 0 interrupted iterations
+contention   [  83% ] 500 VUs  0m04.2s/1m30s  414/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    conexiones_rechazadas..........: 0      0/s
+    errores_tecnicos...............: 0      0/s
+    latencia_reserva...............: avg=2.1s    med=2.13s    p(95)=2.73s p(99)=2.79s max=2.81s
+    latencia_sesion................: avg=973.8ms med=994.92ms p(95)=1.61s p(99)=1.63s max=1.63s
+    rechazos_aforo.................: 400    84.714941/s
+    reservas_exitosas..............: 100    21.178735/s
+
+    HTTP
+    http_req_duration..............: avg=1.54s   med=1.59s    p(95)=2.65s p(99)=2.78s max=2.81s
+      { expected_response:true }...: avg=1.09s   med=1.13s    p(95)=1.92s p(99)=2.13s max=2.17s
+    http_req_failed................: 40.00% 400 out of 1000
+    http_reqs......................: 1000   211.787352/s
+
+    EXECUTION
+    iteration_duration.............: avg=3.26s   med=3.31s    p(95)=4.35s p(99)=4.49s max=4.61s
+    iterations.....................: 500    105.893676/s
+    vus............................: 85     min=85          max=500
+    vus_max........................: 500    min=500         max=500
+
+    NETWORK
+    data_received..................: 717 kB 152 kB/s
+    data_sent......................: 315 kB 67 kB/s
+
+
+
+
+running (0m04.7s), 000/500 VUs, 500 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 500 VUs  0m04.7s/1m30s  500/500 iters, 1 per VU

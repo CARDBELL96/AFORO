@@ -1,5 +1,5 @@
-import type { Account, Challenge, IdentityRepository, IdentityStore, Purpose } from '../application/accounts';
-import type { Sql, Transaction } from '../../../shared';
+import type { Account, Challenge, IdentityRepository, IdentityStore, Purpose, EmailChange, ProfilePreferences } from '../application/accounts';
+import { BusinessError, type Sql, type Transaction } from '../../../shared';
 
 type Row = Record<string, unknown>;
 function account(row: Row | undefined): Account | undefined {
@@ -10,6 +10,8 @@ function account(row: Row | undefined): Account | undefined {
     mustChangePassword: Boolean(row.must_change_password),
     temporaryPasswordExpiresAt: row.temporary_password_expires_at instanceof Date ? row.temporary_password_expires_at : (typeof row.temporary_password_expires_at === 'string' ? new Date(row.temporary_password_expires_at) : undefined),
     phone: typeof row.phone === 'string' ? row.phone : undefined,
+    city: typeof row.residence_city === 'string' ? row.residence_city : undefined,
+    genres: Array.isArray(row.music_preferences) ? row.music_preferences as string[] : undefined,
     avatar: typeof row.avatar === 'string' ? row.avatar : undefined };
 }
 
@@ -60,13 +62,43 @@ class PgIdentityStore implements IdentityStore {
   async resetPassword(id: string, hash: string) {
     await this.sql.query('UPDATE identity_users SET password_hash=$2, must_change_password=false, temporary_password_expires_at=NULL WHERE id=$1',[id,hash]);
     await this.sql.query('DELETE FROM identity_sessions WHERE user_id=$1',[id]);
+    await this.sql.query('DELETE FROM identity_email_changes WHERE user_id=$1',[id]);
   }
   async audit(id: string, action: string) {
     await this.sql.query('INSERT INTO identity_audit(user_id,action) VALUES ($1,$2)',[id,action]);
   }
-  async updateProfile(id: string, name: string, phone: string | null, avatar: string | null | undefined) {
-    await this.sql.query('UPDATE identity_users SET display_name=$2,phone=$3,avatar=CASE WHEN $4 THEN $5 ELSE avatar END WHERE id=$1',
-      [id,name,phone,avatar!==undefined,avatar??null]);
+  async updateProfile(id: string, name: string, phone: string | null, avatar: string | null | undefined,
+    preferences: ProfilePreferences = {}) {
+    await this.sql.query(`UPDATE identity_users SET display_name=$2,phone=$3,
+      avatar=CASE WHEN $4 THEN $5 ELSE avatar END,
+      residence_city=CASE WHEN $6 THEN $7 ELSE residence_city END,
+      music_preferences=COALESCE($8,music_preferences) WHERE id=$1`,
+      [id,name,phone,avatar!==undefined,avatar??null,preferences.city!==undefined,preferences.city??null,preferences.genres??null]);
+  }
+  async revokeOtherSessions(id: string, digest: string) {
+    await this.sql.query('DELETE FROM identity_sessions WHERE user_id=$1 AND digest<>$2',[id,digest]);
+  }
+  async emailChange(id: string) {
+    const [row]=(await this.sql.query(`SELECT email,digest,issued_at AS "issuedAt",expires_at AS "expiresAt",attempts
+      FROM identity_email_changes WHERE user_id=$1`,[id])).rows;
+    if (row) return { email:String(row.email), digest:String(row.digest), issuedAt:row.issuedAt as Date,
+      expiresAt:row.expiresAt as Date, attempts:Number(row.attempts) };
+  }
+  async putEmailChange(id: string, change: EmailChange) {
+    await this.sql.query(`INSERT INTO identity_email_changes(user_id,email,digest,issued_at,expires_at,attempts)
+      VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (user_id) DO UPDATE SET email=EXCLUDED.email,
+      digest=EXCLUDED.digest,issued_at=EXCLUDED.issued_at,expires_at=EXCLUDED.expires_at,attempts=EXCLUDED.attempts`,
+      [id,change.email,change.digest,change.issuedAt,change.expiresAt,change.attempts]);
+  }
+  async applyEmailChange(id: string, email: string) {
+    try {
+      await this.sql.query('UPDATE identity_users SET email=$2,verified_at=statement_timestamp() WHERE id=$1',[id,email]);
+    } catch (error) {
+      if ((error as {code?:string}).code !== '23505') throw error;
+      throw new BusinessError(409, 'EMAIL_UNAVAILABLE', 'El correo indicado no está disponible.');
+    }
+    await this.sql.query('DELETE FROM identity_email_changes WHERE user_id=$1',[id]);
+    return true;
   }
 }
 
@@ -88,5 +120,6 @@ export class PgIdentityRepository implements IdentityRepository {
     await this.sql.query('DELETE FROM identity_limits WHERE expires_at<statement_timestamp()');
     await this.sql.query('DELETE FROM identity_sessions WHERE expires_at<statement_timestamp()');
     await this.sql.query('DELETE FROM identity_challenges WHERE expires_at<statement_timestamp()');
+    await this.sql.query('DELETE FROM identity_email_changes WHERE expires_at<statement_timestamp()');
   }
 }

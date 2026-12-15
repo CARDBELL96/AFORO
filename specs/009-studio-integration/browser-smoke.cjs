@@ -19,8 +19,9 @@ assert(Number.isSafeInteger(firstPort) && firstPort>=1024 && firstPort<=65532);
 const ports={web:firstPort,studio:firstPort+2,access:firstPort+3};
 let api;
 const profileDb=new URL(process.env.DATABASE_URL || 'postgresql://127.0.0.1/blocked');
-assert.equal(profileDb.hostname,'127.0.0.1');
+assert.ok(['127.0.0.1', 'localhost'].includes(profileDb.hostname));
 assert.match(profileDb.pathname,/_test$/);
+assert.ok(['postgres:', 'postgresql:'].includes(profileDb.protocol) && !profileDb.search && !profileDb.hash);
 const admin=new Pool({connectionString:profileDb.href});
 const schema='browser_'+randomUUID().replaceAll('-','');
 const pool=new Pool({connectionString:profileDb.href,options:'-c search_path='+schema});
@@ -56,13 +57,13 @@ async function account(name) {
   return {cookie,email};
 }
 function vite(app,args=[],env={}) {
-  const entry=join(root,app==='studio'?'studio':'frontend','node_modules','vite','bin','vite.js');
+  const entry=join(root,app==='apps/studio'?'apps/studio':'apps/web','node_modules','vite','bin','vite.js');
   const child=spawn(process.execPath,[entry,...args],{cwd:join(root,app),windowsHide:true,stdio:'ignore',
     env:{...process.env,AFORO_DEV_API_TARGET:api,...env}});
   children.push(child);
 }
 async function fakeCamera(token){
-  const qr=require('../../frontend/node_modules/qrcode-generator')(0,'M');
+  const qr=require('../../apps/web/node_modules/qrcode-generator')(0,'M');
   qr.addData(token);qr.make();
   const width=640,height=480,modules=qr.getModuleCount(),scale=Math.floor(400/(modules+8));
   const left=Math.floor((width-modules*scale)/2),top=Math.floor((height-modules*scale)/2);
@@ -126,7 +127,7 @@ async function browser(camera){
   await send('Page.enable');
   return {send,evaluate,visible,changeSession,screenshot,dialogs,close:()=>ws.close()};
 }
-(async()=>{
+async function run(openBrowser=browser){
   let tab;
   try {
     await admin.query('CREATE SCHEMA '+schema);
@@ -144,7 +145,7 @@ async function browser(camera){
     },organizer.cookie)).data:null;
     const captureAccess=process.env.AFORO_ACCESS_VISUAL==='1';
     const image=captureAccess ? (await call('/studio/media',{...scope,type:'image/webp',
-      content:(await readFile(join(root,'frontend','public','img','events','voces-del-rio.webp'))).toString('base64')},organizer.cookie)).data : null;
+      content:(await readFile(join(root,'apps','web','public','img','events','voces-del-rio.webp'))).toString('base64')},organizer.cookie)).data : null;
     const {data:venue}=await call('/studio/venues',{...scope,details:{location:{name:'Recinto de ensayo',city:'Ayacucho'}}},organizer.cookie);
     const {data:event}=await call('/studio/events',{...scope,details:{name,date:'2027-02-01',venueId:venue.id,
       place:'Recinto de ensayo',sectors:[{id:'general',name:'General',price:40,capacity:10}],
@@ -152,18 +153,33 @@ async function browser(camera){
       ...(image?{images:{cover:image.id}}:{})}},organizer.cookie);
     const {data:offer}=await call('/studio/publish',{...scope,id:event.id},organizer.cookie);
     const {data:hold}=await call('/reservations/hold',{eventId:offer.eventId,sectorId:'general',quantity:1},buyer.cookie);
-    const {data:paid}=await call('/payments/demo',{reservationId:hold.id,method:'card'},buyer.cookie);
-    vite('frontend',['--host','127.0.0.1','--port',String(ports.web),'--strictPort'],{VITE_AFORO_CORE:'1',VITE_AFORO_PUBLISHED_CATALOG:'1'});
-    vite('studio',['--host','127.0.0.1','--port',String(ports.studio),'--strictPort'],{VITE_AFORO_STUDIO_CORE:'1'});
+    const method=process.env.AFORO_BROWSER_PAYMENT==='yape'?'yape':'card';
+    const {data:paid}=await call('/payments/demo',{reservationId:hold.id,method},buyer.cookie);
+    if(process.env.AFORO_BROWSER_EXHIBITION==='1'){
+      const unauthorized=await fetch(api+'/api/v1/studio/admin/overview',{headers:{cookie:buyer.cookie}});
+      assert.equal(unauthorized.status,403);
+      const managed=await call('/studio/admin/accounts/create',{
+        ...scope,email:'managed@example.test',name:'Operador de ensayo administrado',role:'GATE_OPERATOR',
+      },adminUser.cookie);
+      assert.equal(managed.data.mustChangePassword,true);
+      assert.ok(managed.data.temporaryPassword && Date.parse(managed.data.temporaryPasswordExpiresAt)>Date.now());
+      const session=await call('/identity/login',{email:'managed@example.test',password:managed.data.temporaryPassword});
+      assert.equal(session.data.mustChangePassword,true);
+    }
+    vite('apps/web',['--host','127.0.0.1','--port',String(ports.web),'--strictPort'],{
+      VITE_AFORO_CORE:'1',VITE_AFORO_IDENTITY:'1',VITE_AFORO_PUBLISHED_CATALOG:'1',
+      VITE_AFORO_API_ORIGIN:'',VITE_AFORO_UNVERIFIED_BUYER_MODE:'0',
+    });
+    vite('apps/studio',['--host','127.0.0.1','--port',String(ports.studio),'--strictPort'],{VITE_AFORO_STUDIO_CORE:'1'});
     const accessRoot=process.env.AFORO_ACCESS_SNAPSHOT;
-    vite('access',[...(accessRoot?[resolve(accessRoot)]:[]),'--config','vite.config.mjs','--port',String(ports.access)]);
+    vite('apps/access',[...(accessRoot?[resolve(accessRoot)]:[]),'--config','vite.config.mjs','--port',String(ports.access)]);
     await Promise.all(Object.values(ports).map(port=>waitFor(async()=> (await fetch(domain+':'+port)).ok,'Vite '+port)));
     await mkdir(output,{recursive:true});
     if(captureAccess) console.log('Access visual: servidores locales disponibles.');
     const virtualCamera=process.env.AFORO_BROWSER_FAKE_QR==='1';
     const continuity=process.env.AFORO_BROWSER_CONTINUITY==='1';
     assert(!(continuity&&virtualCamera),'Ejecuta la cámara virtual por separado del escenario de registro.');
-    tab=await browser(virtualCamera?await fakeCamera(paid.tickets[0].token):undefined);
+    tab=await openBrowser(virtualCamera?await fakeCamera(paid.tickets[0].token):undefined,output);
     if(adminUser&&invitation){
       const studioOrigin=domain+':'+ports.studio;
       await tab.changeSession(adminUser.cookie);
@@ -184,9 +200,85 @@ async function browser(camera){
       await tab.changeSession(operator.cookie);
       await tab.send('Page.navigate',{url:studioOrigin+'/?onboarding=1#invitation='+encodeURIComponent(invitation.token)});
       await tab.visible('Aceptar invitación');
-      await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Aceptar invitación').click()");
+      await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>/^Aceptar invitación(?: pendiente)?$/.test(b.textContent.trim())).click()");
       await tab.visible('Invitación aceptada.');
       await tab.screenshot('studio-invitacion-aceptada');
+      if(process.env.AFORO_BROWSER_EXHIBITION==='1'){
+        await tab.changeSession(adminUser.cookie);
+        await tab.send('Page.navigate',{url:studioOrigin+'/'});
+        await tab.visible('Resumen global');
+        const selectAdminSection=label=>tab.evaluate(`(()=>{
+          const sidebar=document.querySelector('.admin-sidebar');
+          if(innerWidth<=1024 && !sidebar.closest('.admin-shell').classList.contains('is-drawer-open'))
+            document.querySelector('[aria-label="Abrir navegación"]').click();
+          const button=[...sidebar.querySelectorAll('button.admin-nav-item')].find(item=>
+            item.querySelector('.admin-nav-label')?.textContent===${JSON.stringify(label)});
+          if (!button) throw new Error('Sección administrativa ausente');
+          button.click();
+        })()`);
+        const widths=[[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],[390,844],[360,800]];
+        const sections=['Resumen global','Organizaciones','Cuentas Studio','Cuentas Access','Compradores','Invitaciones','Auditoría','Configuración'];
+        if(method==='card'){
+          for(const [width,height] of widths){
+            await tab.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+            for(const section of sections){
+              await selectAdminSection(section);
+              await waitFor(()=>tab.evaluate(`Boolean([...document.querySelectorAll('.admin-nav-item[aria-current=page] .admin-nav-label')]
+                .some(item=>item.textContent===${JSON.stringify(section)}))`),section);
+              assert(await tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),section+' '+width);
+            }
+            await selectAdminSection('Cuentas Access');
+            await tab.visible('Cuentas Access');
+            await tab.screenshot('studio-acciones-'+width);
+          }
+        }
+        await tab.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+        if(method==='card'){
+          await selectAdminSection('Organizaciones');
+          const organizationRow = '[aria-label="Directorio de organizaciones"] .admin-detail-link';
+          await waitFor(()=>tab.evaluate(`Boolean(document.querySelector(${JSON.stringify(organizationRow)}))`),'directorio de organizaciones');
+          await tab.evaluate(`document.querySelector(${JSON.stringify(organizationRow)}).click()`);
+          await tab.visible('Organizaciones / Ficha');
+          await tab.screenshot('studio-ficha-organizacion-390');
+          await tab.evaluate("document.querySelector('dialog [aria-label=\"Cerrar detalle\"]').click()");
+          await selectAdminSection('Auditoría');
+          await waitFor(()=>tab.evaluate("Boolean(document.querySelector('.admin-table .admin-detail-link'))"),'registro de auditoría');
+          await tab.evaluate("document.querySelector('.admin-table .admin-detail-link').click()");
+          await tab.visible('Identificadores del registro');
+          await tab.screenshot('studio-ficha-auditoria-390');
+          await tab.evaluate("document.querySelector('dialog [aria-label=\"Cerrar detalle\"]').click()");
+        }
+        await selectAdminSection('Cuentas Access');
+        await waitFor(()=>tab.evaluate("Boolean(document.querySelector('summary[aria-label=\"Acciones de operator\"]'))"),'fila del operador');
+        await tab.evaluate("document.querySelector('summary[aria-label=\"Acciones de operator\"]').closest('tr').querySelector('.admin-detail-link').click()");
+        await waitFor(()=>tab.evaluate("Boolean(document.querySelector('dialog.admin-detail[open]'))"),'ficha accesible de operador');
+        await tab.visible('Correo electrónico');
+        await tab.screenshot('studio-ficha-operador-390');
+        await tab.evaluate("[...document.querySelectorAll('.admin-detail-tabs button')].find(button=>button.textContent==='Seguridad').click()");
+        await tab.visible('Revocar sesiones');
+        await tab.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+        await tab.send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+        await waitFor(()=>tab.evaluate("!document.querySelector('dialog.admin-detail[open]')"),'cierre de ficha por teclado');
+        await tab.evaluate("document.querySelector('summary[aria-label=\"Acciones de operator\"]').click()");
+        await waitFor(()=>tab.evaluate("Boolean(document.querySelector('.admin-action-popover:popover-open'))"),'menú de acciones sobre la tabla');
+        assert(await tab.evaluate("(()=>{const r=document.querySelector('.admin-action-popover:popover-open').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()"));
+        await tab.evaluate("Array.from(document.querySelectorAll('.admin-action-popover:popover-open button')).find(button=>button.textContent.includes('Asignaciones')).click()");
+        await tab.visible('Asignaciones activas (0)');
+        await tab.evaluate(`const event=document.getElementById('ad-asg-ev');event.value=${JSON.stringify(event.id)};
+          event.dispatchEvent(new Event('change',{bubbles:true}));`);
+        await waitFor(()=>tab.evaluate("Boolean(document.querySelector('#ad-asg-sec option[value=general]'))"),'sector del formulario administrativo');
+        await tab.evaluate("const sector=document.getElementById('ad-asg-sec');sector.value='general';const form=sector.form;form.elements.gate.value='Puerta norte';form.requestSubmit();form.requestSubmit()");
+        await tab.visible('Asignación creada. El operador ya puede verla en AFORO Access.');
+        await tab.visible('Asignaciones activas (1)');
+        assert(await tab.evaluate("document.getElementById('ad-asg-gate').value===''"));
+        await tab.screenshot('studio-asignacion-confirmada');
+        const current=await call('/gate/assignments',undefined,operator.cookie);
+        assert.equal(current.data.filter(row=>row.gate==='Puerta norte'&&row.sectorId==='general').length,1);
+      }
+    }
+    if(continuity){
+      if(tab.clearSession) await tab.clearSession();
+      else await tab.send('Network.clearBrowserCookies');
     }
     const continuityResult=continuity?await require('../008-identity-authentication/continuity/browser.cjs')({
       tab,waitFor,pool,eventId:offer.eventId,webOrigin:domain+':'+ports.web,eventName:name,messages,
@@ -249,23 +341,30 @@ async function browser(camera){
     await tab.send('Emulation.setDeviceMetricsOverride',{width:1440,height:960,deviceScaleFactor:1,mobile:false});
     await tab.send('Page.navigate',{url:domain+':'+ports.studio+'/#eventos/'+event.id});
     await tab.visible('Organización de ensayo');
-    await tab.evaluate("Array.from(document.querySelectorAll('.studio-org')).find(row=>row.textContent.includes('Organización de ensayo')).querySelector('button').click()");
+    const openOrganizerWorkspace="Array.from(document.querySelectorAll('button')).find(button=>button.textContent.trim()==='Abrir espacio de trabajo').click()";
+    await tab.evaluate(openOrganizerWorkspace);
     await tab.visible(name);
     await tab.screenshot('studio-evento-publicado');
+    if(process.env.AFORO_BROWSER_EXHIBITION==='1' && method==='card'){
+      await tab.send('Emulation.setDeviceMetricsOverride',{width:768,height:1024,deviceScaleFactor:1,mobile:false});
+      assert(await tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),'Studio organizador a 768 px');
+      await tab.screenshot('studio-organizador-tablet');
+    }
     await measure('studio');
     await tab.send('Emulation.setDeviceMetricsOverride',{width:768,height:1024,deviceScaleFactor:1,mobile:true});
     await tab.send('Page.navigate',{url:domain+':'+ports.studio+'/'});
     await tab.visible('Organización de ensayo');
-    await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Mi perfil').click()");
+    const openOrganizerProfile="(document.querySelector('button[aria-label=\"Abrir mi perfil\"]') ?? Array.from(document.querySelectorAll('button')).find(button=>button.textContent.trim()==='Mi perfil')).click()";
+    await tab.evaluate(openOrganizerProfile);
     await tab.visible('Guardar perfil');
     await tab.evaluate("const field=document.querySelector('input[name=name]'); field.value='Organizador de ensayo'; field.form.requestSubmit()");
     await tab.visible('Perfil actualizado.');
     await tab.send('Page.navigate',{url:domain+':'+ports.studio+'/'});
     await tab.visible('Organización de ensayo');
-    await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Mi perfil').click()");
+    await tab.evaluate(openOrganizerProfile);
     await waitFor(()=>tab.evaluate("document.querySelector('input[name=name]')?.value==='Organizador de ensayo'"),'perfil persistente');
     await tab.screenshot('studio-perfil-tablet');
-    await tab.evaluate("Array.from(document.querySelectorAll('.studio-org button')).find(button=>button.textContent.trim()==='Equipo').click()");
+    await tab.evaluate("Array.from(document.querySelectorAll('button')).find(button=>button.textContent.trim()==='Equipo').click()");
     await tab.visible('Asignar puesto');
     await tab.evaluate(`document.querySelector('input[name=email]').value=${JSON.stringify(operator.email)};
       document.querySelector('input[name=gate]').value='Puerta norte';
@@ -288,7 +387,7 @@ async function browser(camera){
       await capture('equipo');
       await tab.evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Volver a organizaciones').click()");
       await tab.visible('Organización de ensayo');
-      await tab.evaluate("document.querySelector('.studio-org button').click()");
+      await tab.evaluate(openOrganizerWorkspace);
       for(const [route,heading] of [['entradas','Emitidas'],['audiencia','Compradores únicos'],['accesos','Puertas asignadas'],['configuracion','Guardar configuración']]){
         await tab.evaluate(`location.hash='operaciones/${route}'`);
         await tab.visible(heading);
@@ -311,7 +410,15 @@ async function browser(camera){
     await tab.changeSession(operator.cookie);
     await tab.send('Page.navigate',{url:domain+':'+ports.access+'/'});
     await tab.visible('Puerta norte');
-    const accessViewports=[[1920,1080],[1440,900],[1366,768],[768,1024],[390,844],[360,800]];
+    const accessViewports=[[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],[390,844],[360,800]];
+    if(process.env.AFORO_BROWSER_EXHIBITION==='1' && method==='card'){
+      for(const [width,height] of accessViewports){
+        await tab.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+        assert(await tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),'Access '+width);
+        await tab.screenshot('access-puesto-activo-'+width);
+      }
+      await tab.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    }
     if(captureAccess) {
       if(!accessRoot)await waitFor(()=>tab.evaluate("!document.querySelector('#event-photo').hidden && document.querySelector('#event-photo').naturalWidth>0"),'portada publicada');
       for(const [width,height] of accessViewports) {
@@ -329,12 +436,17 @@ async function browser(camera){
     }
     const token=JSON.stringify(continuityResult?.ticketToken??paid.tickets[0].token);
     const submit="document.querySelector('[name=token]').value="+token+";document.getElementById('scan').requestSubmit()";
+    if(process.env.AFORO_BROWSER_EXHIBITION==='1'){
+      await tab.evaluate("document.querySelector('[name=token]').value='https://example.test/qr-ajeno';document.getElementById('scan').requestSubmit()");
+      await waitFor(()=>tab.evaluate("document.querySelector('#message')?.dataset.kind==='error'"),'rechazo de QR ajeno');
+      await tab.screenshot('access-qr-ajeno');
+    }
     if(virtualCamera)await tab.evaluate('document.querySelector("#camera").click()');
     else await tab.evaluate(submit);
-    await tab.visible('ingreso confirmado');
+    await tab.visible('Entrada canjeada correctamente.');
     await tab.screenshot('access-ingreso-confirmado');
     await tab.evaluate(submit);
-    await tab.visible('Entrada previamente utilizada');
+    await tab.visible('Esta entrada ya fue canjeada.');
     assert(await tab.evaluate('document.documentElement.scrollWidth <= window.innerWidth'));
     assert(await tab.evaluate('document.querySelector("#message").getBoundingClientRect().bottom <= window.innerHeight'));
     await tab.screenshot('access-entrada-usada');
@@ -364,10 +476,13 @@ async function browser(camera){
       admitted:1,profilePersisted:true,sessionRevoked:true,viewports:[1440,768,390],...(continuityResult?{continuity:continuityResult.checks}:{}),...(extended?evidence:{})},null,2)+'\n');
     console.log('Navegador: catálogo, Studio, ingreso manual y rechazo de segundo ingreso verificados.');
   } finally{
-    tab?.close();
+    await tab?.close();
     for(const child of children)child.kill();
     if(server.listening) await new Promise(resolve=>server.close(resolve));
     await pool.end();
+    if(process.env.AFORO_BROWSER_EXHIBITION==='1') await admin.query('DROP SCHEMA IF EXISTS '+schema+' CASCADE');
     await admin.end();
   }
-})().catch(error=>{console.error(error.message);process.exitCode=1;});
+}
+module.exports=run;
+if(require.main===module) run().catch(error=>{console.error(error.message);process.exitCode=1;});

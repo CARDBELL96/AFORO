@@ -1,0 +1,78 @@
+[
+  {
+    "host": "aforo-web-coral.vercel.app",
+    "records": [
+      {
+        "Name": "aforo-web-coral.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "64.29.17.3",
+        "TTL": 300
+      },
+      {
+        "Name": "aforo-web-coral.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "216.198.79.3",
+        "TTL": 300
+      }
+    ]
+  },
+  {
+    "host": "aforo-studio.vercel.app",
+    "records": [
+      {
+        "Name": "aforo-studio.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "216.198.79.195",
+        "TTL": 300
+      },
+      {
+        "Name": "aforo-studio.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "64.29.17.195",
+        "TTL": 300
+      }
+    ]
+  },
+  {
+    "host": "aforo-access.vercel.app",
+    "records": [
+      {
+        "Name": "aforo-access.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "216.198.79.3",
+        "TTL": 300
+      },
+      {
+        "Name": "aforo-access.vercel.app",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "64.29.17.3",
+        "TTL": 300
+      }
+    ]
+  },
+  {
+    "host": "aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io",
+    "records": [
+      {
+        "Name": "aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io",
+        "Type": 5,
+        "NameHost": "management.westus.adcproxy.io",
+        "IPAddress": null,
+        "TTL": 3183
+      },
+      {
+        "Name": "management.westus.adcproxy.io",
+        "Type": 1,
+        "NameHost": null,
+        "IPAddress": "52.159.242.208",
+        "TTL": 3183
+      }
+    ]
+  }
+]

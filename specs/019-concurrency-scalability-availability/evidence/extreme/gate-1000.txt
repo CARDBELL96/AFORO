@@ -1,0 +1,1 @@
+1000 VU no se ejecutó: el criterio de estabilidad o el límite de latencia de protección en Linux a 500 VU falló.

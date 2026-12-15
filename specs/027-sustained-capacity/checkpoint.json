@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "performance",
+    "maxIterations": 12,
+    "timeoutMs": 180000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "reason": "Se reutilizan los contratos verificados en la fase 026."
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "reason": "No hay cambios de interfaz."
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01",
+        "gate": "G01",
+        "requirement": "Plantilla común y huella de stock por corrida."
+      },
+      {
+        "id": "CA-02",
+        "gate": "G08",
+        "requirement": "5 000 VU durante 30 minutos efectivos desde un generador físicamente separado."
+      },
+      {
+        "id": "CA-03",
+        "gate": "G08",
+        "requirement": "Matriz de pausas con umbrales, caudal e integridad SQL."
+      },
+      {
+        "id": "CA-04",
+        "gate": "G02",
+        "requirement": "Compilación de API Core."
+      },
+      {
+        "id": "CA-05",
+        "gate": "G03",
+        "requirement": "Regresión de la suite oficial."
+      },
+      {
+        "id": "CA-06",
+        "gate": "G04",
+        "requirement": "Integración contra PostgreSQL y Redis de laboratorio."
+      },
+      {
+        "id": "CA-07",
+        "gate": "G06",
+        "requirement": "Aislamiento e invariantes SQL en los escalones ejecutados."
+      },
+      {
+        "id": "CA-08",
+        "gate": "G07",
+        "requirement": "Composición del laboratorio sin cambios en arquitectura de producto."
+      },
+      {
+        "id": "CA-09",
+        "gate": "G10",
+        "requirement": "Reproducción, evidencias y bloqueador registrados."
+      }
+    ]
+  },
+  "status": "DONE",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:52.856Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "evidence/stock-template.json",
+      "time": "2026-12-10T23:58:53.022Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:53.190Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-08",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:53.705Z"
+    },
+    {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-11T00:10:32.065Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 0,
+      "digest": "2f424266744c4c569a4b9db5c08587043e37394fff12c29ed300a99d3cdc4029",
+      "changed": null,
+      "time": "2026-12-11T00:10:59.281Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/npm-check.log",
+      "time": "2026-12-11T00:12:06.272Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "time": "2026-12-11T00:12:06.584Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-05",
+      "status": "PASS",
+      "evidence": "evidence/npm-check.log",
+      "time": "2026-12-11T00:12:06.754Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-06",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "time": "2026-12-11T00:12:06.925Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidence/integrity.json",
+      "time": "2026-12-11T00:14:18.936Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-07",
+      "status": "PASS",
+      "evidence": "evidence/integrity.json",
+      "time": "2026-12-11T00:14:19.056Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-11T00:14:19.216Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03",
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-11T00:14:19.473Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-11T00:14:19.696Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-09",
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-11T00:14:19.909Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:52.856Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:53.190Z"
+    },
+    "G02": {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-11T00:10:32.065Z"
+    },
+    "G04": {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 0,
+      "digest": "2f424266744c4c569a4b9db5c08587043e37394fff12c29ed300a99d3cdc4029",
+      "changed": null,
+      "time": "2026-12-11T00:10:59.281Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidence/npm-check.log",
+      "time": "2026-12-11T00:12:06.272Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidence/integrity.json",
+      "time": "2026-12-11T00:14:18.936Z"
+    },
+    "G08": {
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-11T00:14:19.216Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-11T00:14:19.696Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "evidence/stock-template.json",
+      "time": "2026-12-10T23:58:53.022Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "evidence/azure-soak-p20.json",
+      "time": "2026-12-11T04:15:00.000Z"
+    },
+    "CA-08": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-10T23:58:53.705Z"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "time": "2026-12-11T00:12:06.584Z"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "evidence": "evidence/npm-check.log",
+      "time": "2026-12-11T00:12:06.754Z"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-2.txt",
+      "time": "2026-12-11T00:12:06.925Z"
+    },
+    "CA-07": {
+      "status": "PASS",
+      "evidence": "evidence/integrity.json",
+      "time": "2026-12-11T00:14:19.056Z"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "evidence": "evidence/matrix.csv",
+      "time": "2026-12-11T00:14:19.473Z"
+    },
+    "CA-09": {
+      "status": "PASS",
+      "evidence": "results.md",
+      "time": "2026-12-11T00:14:19.909Z"
+    }
+  },
+  "reviews": {},
+  "issues": [
+    {
+      "cause": "Generador físico separado sin host privado ni acceso autorizados",
+      "evidence": "results.md",
+      "attempts": "Inventario clonado y nueve corridas locales. Ruta loopback verificada.",
+      "impact": "Queda pendiente CA-02 de 30 minutos desde otro host.",
+      "next": "Retomar cuando estén confirmados el equipo privado y el acceso.",
+      "time": "2026-12-11T00:14:20.066Z"
+    }
+  ]
+}

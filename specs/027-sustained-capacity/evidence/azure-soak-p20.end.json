@@ -1,0 +1,26 @@
+{
+    "sut":  "azure-vm-sut-chilecentral-d4sv4",
+    "runId":  "azure-soak-p20",
+    "exitCode":  0,
+    "plannedSeconds":  "30m30s",
+    "startupSeconds":  35,
+    "time":  "2026-12-11T03:52:38.8240550Z",
+    "stock":  {
+                  "sectors":  385,
+                  "capacity":  152000,
+                  "sold":  0,
+                  "held":  0,
+                  "stockHash":  "d8360d08c6764d03655a4698e3574060"
+              },
+    "pace":  20,
+    "after":  {
+                  "sectors":  385,
+                  "capacity":  152000,
+                  "sold":  44280,
+                  "held":  0,
+                  "stockHash":  "da60b630e809bbf2b114d77bb924c5ae"
+              },
+    "generator":  "azure-vm-k6-brazilsouth-d4sv4",
+    "endTime":  "2026-12-11T03:52:38.8679626Z",
+    "database":  "aforo_027_azure_soak_p20_test"
+}

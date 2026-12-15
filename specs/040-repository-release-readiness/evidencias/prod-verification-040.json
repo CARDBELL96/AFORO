@@ -1,0 +1,87 @@
+{
+  "verifiedAt": "2026-12-15T15:59:52.293Z",
+  "apiOrigin": "https://aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io",
+  "deployedVersions": {
+    "apiCore": {
+      "tag": "v1.1.1",
+      "digest": "sha256:9cf1fd538f4131fa5a6344905e5349fdf36d4aa44182b15fa0121bacfc326878",
+      "rollbackDigest": "sha256:eea39a885fae06cb994aed5bb3250df64ff3c04f35a6291d8e24fb4126765f2f"
+    },
+    "web": {
+      "url": "https://aforo.tech",
+      "deploymentId": "dpl_A2EpabjJdMFk2cppr5B7NeEieCxf"
+    },
+    "studio": {
+      "url": "https://studio.aforo.tech",
+      "deploymentId": "dpl_CPGeM4ZEG8p6PDMp9jj8bbfYWtSr"
+    },
+    "access": {
+      "url": "https://access.aforo.tech",
+      "deploymentId": "dpl_DcggiWA8v5gJsp8UJtcoVUeaohuD"
+    }
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "service": "aforo-api-core",
+      "mode": "academic-demo"
+    }
+  },
+  "catalog": {
+    "status": 200,
+    "publishedCount": 200,
+    "ayacuchoEvents": 9
+  },
+  "frontends": {
+    "web": {
+      "status": 200,
+      "len": 2241,
+      "hasIndexBundle": true
+    },
+    "studio": {
+      "status": 200,
+      "len": 1889,
+      "hasIndexBundle": true
+    },
+    "access": {
+      "status": 200,
+      "len": 1647,
+      "hasIndexBundle": true
+    }
+  },
+  "socialOg": {
+    "losVaguensHtml": {
+      "status": 200,
+      "hasOgTitle": true,
+      "hasOgImage": true,
+      "hasTwitterCard": true,
+      "hasCanonical": true
+    },
+    "losVaguensImage": {
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 31139
+    }
+  },
+  "discoverLive": {
+    "statusEndpoint": {
+      "status": 200,
+      "body": {
+        "version": 1,
+        "mode": "generative",
+        "limits": {
+          "maxQueryLength": 400,
+          "maxHistoryTurns": 6
+        }
+      }
+    },
+    "queryEndpoint": "/api/v1/catalog/discover/query",
+    "status": 400,
+    "mode": null,
+    "recommendationsCount": 0,
+    "hasSummary": false
+  },
+  "accessSecurityGuard": {
+    "unauthenticatedStatus": 401
+  }
+}

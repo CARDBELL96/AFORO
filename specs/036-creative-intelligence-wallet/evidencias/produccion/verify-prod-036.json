@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-15T04:00:33.498Z",
+  "studio": {
+    "workspaceVisible": true,
+    "geminiGeneratedTitle": true,
+    "geminiGeneratedSlogan": true,
+    "namePreservedOnSloganRefine": true,
+    "explicitApprovalAndUndo": true,
+    "crossOrgStatus": 403,
+    "pageErrors": []
+  },
+  "web": {
+    "buyerTicketsCount": 6,
+    "mineEndpointStatus": 200,
+    "mineNoPublicCache": true,
+    "buyerIsolatedFromStudio": false,
+    "discoverStatus": 404,
+    "discoverRecommendations": 0,
+    "walletPassRendered": true,
+    "pageErrors": []
+  },
+  "catalog": {
+    "status": 200,
+    "publishedCount": 200,
+    "intact200": true
+  },
+  "errors": []
+}

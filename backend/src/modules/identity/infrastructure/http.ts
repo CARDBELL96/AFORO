@@ -40,15 +40,31 @@ export async function accountRoute(key: string, req: IncomingMessage, res: Serve
   const input=await body();
   const address=req.socket.remoteAddress??'unknown';
   if (operation==='updateProfile') {
-    const name=typeof input.name==='string'?input.name.trim():'';
+    const name=typeof input.name==='string'?input.name.trim():input.name;
     const phone=input.phone;
     const avatar=input.avatar;
-    if (!name || name.length>100 || /[\x00-\x1f\x7f]/.test(name) ||
-      (phone!==null && (typeof phone!=='string' || !/^\+[1-9][0-9]{7,14}$/.test(phone)))) throw invalid();
+    if (name!==undefined && (typeof name!=='string' || !name || name.length>100 || /[\x00-\x1f\x7f]/.test(name))) throw invalid();
+    if (phone!==undefined && phone!==null && (typeof phone!=='string' || !/^\+[1-9][0-9]{7,14}$/.test(phone))) throw invalid();
     if (avatar!==undefined && avatar!==null && (typeof avatar!=='string' || avatar.length>65536 ||
       !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(avatar))) throw invalid();
+    const city=typeof input.city==='string'?input.city.trim():input.city;
+    const genres=input.genres;
+    if (city!==undefined && city!==null && (typeof city!=='string' || !city || city.length>100 || /[\x00-\x1f\x7f]/.test(city))) throw invalid();
+    if (genres!==undefined && (!Array.isArray(genres) || genres.length>10 || genres.some(genre=>
+      typeof genre!=='string' || !/^[a-z-]{3,24}$/.test(genre)))) throw invalid();
+    if ([name,phone,avatar,city,genres].every(field=>field===undefined)) throw invalid();
     await accounts.limit(operation,address,token);
-    return {status:200,data:await accounts.updateProfile(token,name,phone,avatar)};
+    return {status:200,data:await accounts.updateProfile(token,name,phone,avatar,
+      {city,genres:genres && [...new Set(genres)]})};
+  }
+  if (operation==='revokeOtherSessions' || operation==='requestEmailChange' || operation==='confirmEmailChange') {
+    const profile=await accounts.current(token);
+    await accounts.limit(operation,address,profile.id);
+    if (operation==='revokeOtherSessions') return {status:200,data:await accounts.revokeOthers(token)};
+    if (operation==='requestEmailChange') return {status:202,data:await accounts.requestEmailChange(
+      token,email(input.email),password(input.currentPassword,false))};
+    if (typeof input.code!=='string' || !/^\d{6}$/.test(input.code)) throw invalid();
+    return {status:200,data:await accounts.confirmEmailChange(token,input.code)};
   }
   if (operation==='changePassword') {
     const profile=await accounts.current(token);

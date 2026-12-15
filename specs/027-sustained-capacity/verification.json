@@ -1,0 +1,19 @@
+{
+  "profile": "performance",
+  "maxIterations": 12,
+  "timeoutMs": 180000,
+  "gates": {"G01":{"required":true},"G02":{"required":true},"G03":{"required":true},"G04":{"required":true},
+    "G05":{"reason":"Se reutilizan los contratos verificados en la fase 026."},"G06":{"required":true},
+    "G07":{"required":true},"G08":{"required":true},"G09":{"reason":"No hay cambios de interfaz."},"G10":{"required":true}},
+  "criteria": [
+    {"id":"CA-01","gate":"G01","requirement":"Plantilla común y huella de stock por corrida."},
+    {"id":"CA-02","gate":"G08","requirement":"5 000 VU durante 30 minutos efectivos desde un generador físicamente separado."},
+    {"id":"CA-03","gate":"G08","requirement":"Matriz de pausas con umbrales, caudal e integridad SQL."},
+    {"id":"CA-04","gate":"G02","requirement":"Compilación de API Core."},
+    {"id":"CA-05","gate":"G03","requirement":"Regresión de la suite oficial."},
+    {"id":"CA-06","gate":"G04","requirement":"Integración contra PostgreSQL y Redis de laboratorio."},
+    {"id":"CA-07","gate":"G06","requirement":"Aislamiento e invariantes SQL en los escalones ejecutados."},
+    {"id":"CA-08","gate":"G07","requirement":"Composición del laboratorio sin cambios en arquitectura de producto."},
+    {"id":"CA-09","gate":"G10","requirement":"Reproducción, evidencias y bloqueador registrados."}
+  ]
+}

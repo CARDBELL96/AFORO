@@ -1,0 +1,15 @@
+aforo_027_local_p20_1796946900362_test|18.7 (Debian 18.7-1.pgdg13+5)
+200
+5000
+0
+0
+0
+0
+0
+0
+aforo_027_local_p20_1796946900362_test|3|19007|0|0|0|32.026
+active|||1
+idle|Client|ClientRead|2
+0
+0
+0

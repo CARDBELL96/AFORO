@@ -1,0 +1,630 @@
+/* AFORO Discover & Social Share Actions · Spec Kit 035 */
+
+.discover-shell {
+  padding: clamp(1.4rem, 3.2vw, 2.6rem) 0 clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.discover-shell--compact {
+  padding: 1rem 0 1.4rem;
+}
+
+.discover-card {
+  background: radial-gradient(circle at 92% 8%, rgba(216, 243, 106, 0.08), transparent 40%),
+    radial-gradient(circle at 8% 12%, rgba(255, 85, 56, 0.1), transparent 44%),
+    #13151a;
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  border-radius: 22px;
+  padding: clamp(1.1rem, 2.6vw, 1.9rem);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+}
+
+.discover-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.discover-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.discover-brand-pill__name {
+  font-weight: 850;
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+  color: #f4f0e8;
+  text-transform: lowercase;
+}
+
+.discover-brand-pill__tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 85, 56, 0.15);
+  border: 1px solid rgba(255, 85, 56, 0.35);
+  color: #ff9a85;
+}
+
+.discover-expand-btn {
+  background: transparent;
+  border: 1px solid rgba(244, 240, 232, 0.18);
+  color: #cfcac0;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.discover-expand-btn:hover {
+  border-color: rgba(216, 243, 106, 0.55);
+  color: #f4f0e8;
+}
+
+.discover-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b7b3ab;
+}
+
+.discover-heading {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #f4f0e8;
+}
+
+.discover-sub {
+  margin: 0 0 1.1rem;
+  font-size: 0.94rem;
+  color: #b7b3ab;
+  max-width: 68ch;
+}
+
+.discover-composer {
+  background: #1b1e25;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem 0.75rem;
+  transition: border-color 0.16s ease;
+}
+
+.discover-composer:focus-within {
+  border-color: rgba(216, 243, 106, 0.58);
+}
+
+.discover-composer__input {
+  width: 100%;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: #f4f0e8;
+  font: 500 1rem/1.45 inherit;
+  outline: none;
+  padding: 0;
+}
+
+.discover-composer__input::placeholder {
+  color: #8b8d98;
+}
+
+.discover-composer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.discover-composer__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.discover-mini-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(244, 240, 232, 0.05);
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  color: #c7c4bc;
+  font-size: 0.8rem;
+}
+
+.discover-mini-select select {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.discover-mini-select option {
+  background: #14161b;
+  color: #f4f0e8;
+}
+
+.discover-submit {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: #d8f36a;
+  color: #101114;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.discover-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.discover-submit:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.discover-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.95rem 0 0;
+}
+
+.discover-chip {
+  background: rgba(244, 240, 232, 0.04);
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  color: #e8e4dc;
+  border-radius: 999px;
+  padding: 0.44rem 0.88rem;
+  font-size: 0.82rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.discover-chip:hover {
+  background: rgba(216, 243, 106, 0.12);
+  border-color: rgba(216, 243, 106, 0.45);
+  color: #ffffff;
+}
+
+.discover-chip--sm {
+  font-size: 0.76rem;
+  padding: 0.34rem 0.72rem;
+}
+
+.discover-foot {
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.discover-foot__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: #c2bfb8;
+}
+
+.discover-foot__hint svg {
+  color: #d8f36a;
+}
+
+.discover-panel-mount {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.12);
+}
+
+.discover-loading-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #cfcac0;
+  font-size: 0.9rem;
+}
+
+.discover-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.discover-panel__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: #d8f36a;
+  font-weight: 600;
+}
+
+.discover-panel__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.discover-pref-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.78rem;
+  color: #cfcac0;
+  cursor: pointer;
+}
+
+.discover-panel__empty {
+  color: #9f9ca5;
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0;
+}
+
+.discover-thread {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.discover-turn {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.discover-bubble {
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+}
+
+.discover-bubble--user {
+  background: rgba(255, 85, 56, 0.12);
+  border: 1px solid rgba(255, 85, 56, 0.28);
+  justify-self: end;
+  max-width: min(100%, 42rem);
+}
+
+.discover-bubble--user p {
+  margin: 0.15rem 0 0;
+  color: #f4f0e8;
+}
+
+.discover-bubble__role {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ff9a85;
+  font-weight: 750;
+}
+
+.discover-bubble--thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(216, 243, 106, 0.08);
+  border: 1px solid rgba(216, 243, 106, 0.25);
+  color: #ecffb8;
+  font-size: 0.9rem;
+}
+
+.discover-bubble--notice {
+  background: rgba(244, 240, 232, 0.05);
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  color: #cfcac0;
+  font-size: 0.88rem;
+}
+
+.discover-bubble--error {
+  background: rgba(255, 85, 56, 0.12);
+  border: 1px solid rgba(255, 85, 56, 0.4);
+  color: #ffdcd3;
+}
+
+.discover-recovery {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.7rem;
+}
+
+.discover-bubble--assistant {
+  background: #171920;
+  border: 1px solid rgba(244, 240, 232, 0.11);
+  display: grid;
+  gap: 1rem;
+}
+
+.discover-assistant-lead p {
+  margin: 0;
+  color: #f4f0e8;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.discover-provider-notice {
+  margin-top: 0.45rem !important;
+  font-size: 0.82rem !important;
+  color: #c6c2b9 !important;
+}
+
+.discover-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0.9rem;
+}
+
+.discover-result-card {
+  background: #111318;
+  border: 1px solid rgba(244, 240, 232, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.discover-result-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #191c24;
+}
+
+.discover-result-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discover-result-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #ff5538;
+}
+
+.discover-result-card__badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.88);
+  border: 1px solid rgba(216, 243, 106, 0.45);
+  color: #d8f36a;
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.discover-result-card__body {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.discover-result-card__meta {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ff9a85;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.discover-result-card__title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.discover-result-card__title a {
+  color: #f4f0e8;
+  text-decoration: none;
+}
+
+.discover-result-card__title a:hover {
+  color: #d8f36a;
+}
+
+.discover-result-card__venue {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #a9a6b0;
+}
+
+.discover-result-card__plan {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d8f36a;
+}
+
+.discover-result-card__reasons {
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.discover-result-card__reasons li {
+  font-size: 0.72rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(244, 240, 232, 0.07);
+  color: #d7d4cc;
+}
+
+.discover-result-card__actions {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.discover-mini-btn {
+  padding: 0.42rem 0.78rem !important;
+  font-size: 0.8rem !important;
+  min-height: 36px !important;
+}
+
+.discover-link-subtle {
+  font-size: 0.78rem;
+  color: #b7b3ab;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.discover-link-subtle:hover {
+  color: #f4f0e8;
+}
+
+.discover-compare-wrap {
+  overflow-x: auto;
+}
+
+.discover-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.discover-compare-table caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #d8f36a;
+  margin-bottom: 0.45rem;
+}
+
+.discover-compare-table th,
+.discover-compare-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid rgba(244, 240, 232, 0.1);
+  text-align: left;
+}
+
+.discover-compare-table th {
+  color: #a9a6b0;
+  font-weight: 650;
+}
+
+.discover-compare-table a {
+  color: #f4f0e8;
+  font-weight: 650;
+}
+
+.discover-assistant-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.discover-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.discover-catalog-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #97949e;
+}
+
+.bar__discover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Social Share Actions */
+.share-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.share-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  text-decoration: none;
+}
+
+.share-actions__btn--wa:hover {
+  border-color: rgba(37, 211, 102, 0.55);
+  color: #a9f5c2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .discover-turn {
+    animation: discover-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes discover-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .discover-card {
+    border-radius: 16px;
+    padding: 1rem;
+  }
+  .discover-composer__bar {
+    align-items: flex-end;
+  }
+  .discover-mini-select {
+    font-size: 0.76rem;
+  }
+}

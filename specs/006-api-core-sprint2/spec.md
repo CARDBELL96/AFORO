@@ -47,3 +47,11 @@ Mercado Pago sustituye la propuesta Culqi para este ensayo. Se conserva el adapt
 Con `AFORO_MERCADO_PAGO_TEST=1`, un comprador verificado puede abrir Checkout Pro para pagar una reserva vigente con los medios de prueba de Mercado Pago. AFORO conserva el flujo simulado como opción separada. Una reserva asociada a un intento de Mercado Pago se procesa únicamente por ese intento.
 
 API Core emite boletos tras verificar la orden con la API de Orders y confirmar que pertenece al vendedor peruano configurado, corresponde a la reserva, está acreditada y coincide en importe PEN. Solo acepta identificadores de orden de prueba `ORDTST`. Las notificaciones requieren firma HMAC válida. Reintentos y notificaciones repetidas reutilizan la identidad de la operación. Una reserva vencida se conserva como vencida aunque la acreditación llegue tarde.
+
+## Fortalecimiento de pruebas y cobertura
+
+La suite completa requiere PostgreSQL local con una base exclusiva terminada en `_test` y Redis local. CI debe fallar si falta cualquiera de ambos servicios. Las pruebas cubren el recorrido HTTP entre Studio, Web y Access y los controles de administración, catálogo, pagos y admisión. Las pruebas del proveedor de pagos y del correo utilizan respuestas controladas. La medición de API Core incluye el arranque y remapea JavaScript a TypeScript mediante source maps. Metas de referencia: 80 % de sentencias, funciones y líneas, 70 % de ramas y 90 % de líneas de aplicación y dominio.
+
+## Reportes visuales de pruebas para exposición
+
+Los resultados de Node Test, Jest y Playwright se presentan mediante un índice HTML local con estado, duración y detalle por archivo. El recorrido E2E utiliza PostgreSQL local aislado, pagos académicos y control de roles. Los archivos HTML, JSON y LCOV deben proceder de una ejecución, identificar el commit base y distinguir las omisiones del modo rápido de las integraciones de la suite completa. Las evidencias compartibles deben ocultar códigos, credenciales y QR.

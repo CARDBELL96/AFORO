@@ -1,0 +1,92 @@
+/* Identidad visual unificada AFORO · Spec Kit 035
+   Preserva base.css, editorial.css, explore.css y home.css intactos. */
+
+.aforo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.aforo-wordmark {
+  text-transform: lowercase !important;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--cream, #f4f0e8);
+}
+
+.aforo-wordmark[data-brand-tone='light'] {
+  color: #101114;
+}
+
+.aforo-wordmark .wordmark__o {
+  color: var(--orange, #ff5538);
+}
+
+.aforo-mark {
+  color: var(--orange, #ff5538);
+  flex-shrink: 0;
+}
+
+.aforo-mark[data-brand-tone='light'] {
+  color: #e04328;
+}
+
+.aforo-mark__bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aforo-discover-mark {
+  color: var(--orange, #ff5538);
+  flex-shrink: 0;
+}
+
+.aforo-discover-mark__needle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes aforo-wave-pulse {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(0.42);
+    opacity: 1;
+  }
+}
+
+@keyframes aforo-compass-search {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(28deg) scale(1.06);
+  }
+  70% {
+    transform: rotate(-18deg) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aforo-mark.is-loading .aforo-mark__bar--1 {
+    animation: aforo-wave-pulse 1.05s ease-in-out infinite 0ms;
+  }
+  .aforo-mark.is-loading .aforo-mark__bar--2 {
+    animation: aforo-wave-pulse 1.05s ease-in-out infinite 120ms;
+  }
+  .aforo-mark.is-loading .aforo-mark__bar--3 {
+    animation: aforo-wave-pulse 1.05s ease-in-out infinite 240ms;
+  }
+  .aforo-mark.is-loading .aforo-mark__bar--4 {
+    animation: aforo-wave-pulse 1.05s ease-in-out infinite 360ms;
+  }
+  .aforo-mark.is-loading .aforo-mark__bar--5 {
+    animation: aforo-wave-pulse 1.05s ease-in-out infinite 480ms;
+  }
+
+  .aforo-discover-mark.is-loading .aforo-discover-mark__needle {
+    animation: aforo-compass-search 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}

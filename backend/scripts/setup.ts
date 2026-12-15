@@ -1,7 +1,7 @@
 import { invalidateConfiguredCatalog } from '../src/modules/catalog/infrastructure/redis';
 import { Pool } from 'pg';
 import { readFileSync } from 'node:fs';
-import { EVENTS } from '../../frontend/src/data/events';
+import { EVENTS } from '../../apps/web/src/data/events';
 
 async function run() {
   if (!process.env.DATABASE_URL) throw new Error('Configura DATABASE_URL.');

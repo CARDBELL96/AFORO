@@ -1,0 +1,11 @@
+{
+  "region": "West US",
+  "minReplicas": 1,
+  "maxReplicas": 1,
+  "targetPort": 4310,
+  "cpu": 0.5,
+  "memory": "1Gi",
+  "readyRevision": null,
+  "scaleRules": null,
+  "probes": {"startupTcpSeconds": 3, "livenessTcpSeconds": 10, "readinessHttpPath": "/health", "readinessSeconds": 10}
+}

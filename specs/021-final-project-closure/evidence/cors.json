@@ -1,0 +1,17 @@
+[
+  {
+    "origin": "https://aforo-web-coral.vercel.app",
+    "status": 200,
+    "allowed": "https://aforo-web-coral.vercel.app"
+  },
+  {
+    "origin": "https://aforo-studio.vercel.app",
+    "status": 200,
+    "allowed": "https://aforo-studio.vercel.app"
+  },
+  {
+    "origin": "https://aforo-access.vercel.app",
+    "status": 200,
+    "allowed": "https://aforo-access.vercel.app"
+  }
+]

@@ -1,0 +1,102 @@
+{
+    "root_group": {
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "http_req_blocked": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 3.075843999999985,
+            "max": 10.849
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 3000,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "p(95)": 0.6353199999999999,
+            "p(99)": 1.1419189999999924,
+            "max": 33.9378
+        },
+        "data_sent": {
+            "count": 273000,
+            "rate": 4492.5550242091695
+        },
+        "http_reqs": {
+            "count": 3000,
+            "rate": 49.36873652977109
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 3.83275,
+            "p(95)": 43.08649999999995,
+            "p(99)": 116.30513299999994,
+            "max": 124.2737
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 2.9163049999999617,
+            "max": 10.849
+        },
+        "http_req_duration": {
+            "med": 3.83275,
+            "p(95)": 43.08649999999995,
+            "p(99)": 116.30513299999994,
+            "max": 124.2737,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_sending": {
+            "p(99)": 0.946245999999987,
+            "max": 13.4415,
+            "med": 0,
+            "p(95)": 0
+        },
+        "data_received": {
+            "count": 20439000,
+            "rate": 336349.20197733043
+        },
+        "iterations": {
+            "count": 3000,
+            "rate": 49.36873652977109
+        },
+        "vus": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_waiting": {
+            "med": 3.67855,
+            "p(95)": 42.569689999999994,
+            "p(99)": 112.32889699999996,
+            "max": 123.3299
+        },
+        "iteration_duration": {
+            "p(99)": 1120.580464,
+            "max": 1132.1872,
+            "med": 1004.4374,
+            "p(95)": 1043.899305
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        }
+    }
+}

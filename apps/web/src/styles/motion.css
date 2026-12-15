@@ -1,0 +1,32 @@
+:root { --motion-fast:150ms; --motion-overlay:180ms; --motion-tab:200ms; --motion-page:250ms; --motion-wallet:300ms; --motion-cover:420ms; --motion-ease:cubic-bezier(.2,.75,.25,1); }
+::view-transition { pointer-events:none; }
+html[data-aforo-motion]::view-transition-group(root) { animation-duration:var(--motion-page); }
+html[data-aforo-motion=profile]::view-transition-group(root) { animation-duration:var(--motion-tab); }
+html[data-aforo-motion=territory]::view-transition-new(root) { animation:aforo-reveal 380ms var(--motion-ease) both; }
+html[data-aforo-motion=page]::view-transition-new(root),
+html[data-aforo-motion=profile]::view-transition-new(root) { animation:aforo-enter var(--motion-page) var(--motion-ease) both; }
+html[data-aforo-motion=profile]::view-transition-new(root) { animation-duration:var(--motion-tab); }
+::view-transition-group(aforo-cover) { animation-duration:var(--motion-cover); animation-timing-function:var(--motion-ease); }
+::view-transition-image-pair(aforo-cover) { overflow:clip; border-radius:10px; }
+::view-transition-old(aforo-cover), ::view-transition-new(aforo-cover) { height:100%; object-fit:cover; }
+@keyframes aforo-enter { from {opacity:0;translate:0 5px} to {opacity:1;translate:0 0} }
+@keyframes aforo-reveal { from {clip-path:inset(0 0 8% 0);opacity:0} to {clip-path:inset(0);opacity:1} }
+@keyframes aforo-tap { 45% {scale:1.16} }
+@keyframes aforo-dialog-in { from {opacity:0;scale:.98} to {opacity:1;scale:1} }
+@media (prefers-reduced-motion:no-preference) {
+  .aforo-event-card button[aria-pressed=true] svg, .poster button[aria-pressed=true] svg, .rowcard button[aria-pressed=true] svg {
+    animation:aforo-tap var(--motion-fast) var(--motion-ease);
+  }
+  dialog[open].wallet-dialog { animation:aforo-dialog-in var(--motion-wallet) var(--motion-ease) both; }
+  dialog[open]:is(.aforo-dialog,.account-dialog) { animation:aforo-dialog-in var(--motion-overlay) var(--motion-ease) both; }
+  .drawer[data-open=true] .w14-cart__count { animation:aforo-tap var(--motion-page) var(--motion-ease); }
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; }
+}
+.route-loading { display:flex; align-items:flex-start; gap:10px; min-height:100vh; padding-top:7rem; box-sizing:border-box; }
+.route-loading::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); }
+@media (prefers-reduced-motion:no-preference) {
+  .route-loading::before { animation:aforo-tap var(--motion-wallet) ease-in-out infinite alternate; }
+}
+html[data-aforo-motion] { overflow-anchor:none; }

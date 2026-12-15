@@ -1,0 +1,152 @@
+[
+  {
+    "id": "a-smoke",
+    "target": "api-a",
+    "vus": 10,
+    "duration": "20s",
+    "mode": "closed",
+    "start": "2026-12-10T22:39:27.083Z",
+    "end": "2026-12-10T22:39:50.731Z",
+    "exitCode": 0
+  },
+  {
+    "id": "a-100",
+    "target": "api-a",
+    "vus": 100,
+    "duration": "30s",
+    "mode": "closed",
+    "start": "2026-12-10T22:39:50.734Z",
+    "end": "2026-12-10T22:40:24.721Z",
+    "exitCode": 99
+  },
+  {
+    "id": "a-500",
+    "target": "api-a",
+    "vus": 500,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:40:24.723Z",
+    "end": "2026-12-10T22:41:13.893Z",
+    "exitCode": 99
+  },
+  {
+    "id": "a-1000",
+    "target": "api-a",
+    "vus": 1000,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:41:13.894Z",
+    "end": "2026-12-10T22:42:05.058Z",
+    "exitCode": 99
+  },
+  {
+    "id": "a-2500",
+    "target": "api-a",
+    "vus": 2500,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:42:05.076Z",
+    "end": "2026-12-10T22:42:24.441Z",
+    "exitCode": 99
+  },
+  {
+    "id": "a-open",
+    "target": "api-a",
+    "vus": 150,
+    "duration": "45s",
+    "mode": "arrival",
+    "start": "2026-12-10T22:42:24.443Z",
+    "end": "2026-12-10T22:42:38.550Z",
+    "exitCode": 107
+  },
+  {
+    "id": "b-100",
+    "target": "api-b",
+    "vus": 100,
+    "duration": "30s",
+    "mode": "closed",
+    "start": "2026-12-10T22:42:38.551Z",
+    "end": "2026-12-10T22:43:12.425Z",
+    "exitCode": 0
+  },
+  {
+    "id": "b-500",
+    "target": "api-b",
+    "vus": 500,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:43:12.432Z",
+    "end": "2026-12-10T22:44:01.662Z",
+    "exitCode": 0
+  },
+  {
+    "id": "b-1000",
+    "target": "api-b",
+    "vus": 1000,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:44:01.664Z",
+    "end": "2026-12-10T22:44:51.389Z",
+    "exitCode": 99
+  },
+  {
+    "id": "b-2500",
+    "target": "api-b",
+    "vus": 2500,
+    "duration": "45s",
+    "mode": "closed",
+    "start": "2026-12-10T22:44:51.390Z",
+    "end": "2026-12-10T22:45:44.237Z",
+    "exitCode": 99
+  },
+  {
+    "id": "b-5000",
+    "target": "api-b",
+    "vus": 5000,
+    "duration": "5m",
+    "mode": "closed",
+    "start": "2026-12-10T22:45:44.238Z",
+    "end": "2026-12-10T22:46:07.360Z",
+    "exitCode": 99
+  },
+  {
+    "id": "b-spike",
+    "target": "api-b",
+    "vus": 5000,
+    "duration": "25s",
+    "mode": "spike",
+    "start": "2026-12-10T22:46:07.361Z",
+    "end": "2026-12-10T22:46:52.589Z",
+    "exitCode": 99
+  },
+  {
+    "id": "b-open",
+    "target": "api-b",
+    "vus": 300,
+    "duration": "60s",
+    "mode": "arrival",
+    "start": "2026-12-10T22:46:52.590Z",
+    "end": "2026-12-10T22:48:02.841Z",
+    "exitCode": 0
+  },
+  {
+    "id": "b-soak",
+    "target": "api-b",
+    "vus": 500,
+    "duration": "30m",
+    "mode": "closed",
+    "start": "2026-12-10T22:48:02.843Z",
+    "end": "2026-12-10T23:18:07.791Z",
+    "exitCode": 0
+  },
+  {
+    "id": "b-recovery",
+    "target": "api-b",
+    "vus": 10,
+    "duration": "30s",
+    "mode": "closed",
+    "start": "2026-12-10T23:18:07.792Z",
+    "end": "2026-12-10T23:18:41.556Z",
+    "exitCode": 0
+  }
+]

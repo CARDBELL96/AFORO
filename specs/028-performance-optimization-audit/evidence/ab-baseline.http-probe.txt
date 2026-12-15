@@ -1,0 +1,40 @@
+﻿=== /catalog/published ===
+HTTP/1.1 200 OK
+x-request-id: ba832d0c-82cb-45bf-8538-d1585abf813d
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+permissions-policy: camera=(), microphone=(), geolocation=()
+x-robots-tag: noindex, nofollow
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'
+vary: Origin
+content-type: application/json; charset=utf-8
+cache-control: no-store
+date: Fri, 11 Dec 2026 04:32:32 GMT
+connection: keep-alive
+keep-alive: timeout=5
+transfer-encoding: chunked
+x-aforo-lab-upstream: api-c2
+x-aforo-lab-phase: 027
+
+SIZE_DOWNLOAD=220225
+=== /catalog/events ===
+HTTP/1.1 200 OK
+x-request-id: 53808957-5018-4285-adbb-51b9b158c7be
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+permissions-policy: camera=(), microphone=(), geolocation=()
+x-robots-tag: noindex, nofollow
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'
+vary: Origin
+content-type: application/json; charset=utf-8
+cache-control: no-store
+date: Fri, 11 Dec 2026 04:32:32 GMT
+connection: keep-alive
+keep-alive: timeout=5
+transfer-encoding: chunked
+x-aforo-lab-upstream: api-c1
+x-aforo-lab-phase: 027
+
+SIZE_DOWNLOAD=48864
