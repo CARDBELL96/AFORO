@@ -19,7 +19,7 @@ assert(Number.isSafeInteger(firstPort) && firstPort>=1024 && firstPort<=65532);
 const ports={web:firstPort,studio:firstPort+2,access:firstPort+3};
 let api;
 const profileDb=new URL(process.env.DATABASE_URL || 'postgresql://127.0.0.1/blocked');
-assert.equal(profileDb.hostname,'127.0.0.1');
+assert.ok(['127.0.0.1', 'localhost'].includes(profileDb.hostname));
 assert.match(profileDb.pathname,/_test$/);
 assert.ok(['postgres:', 'postgresql:'].includes(profileDb.protocol) && !profileDb.search && !profileDb.hash);
 const admin=new Pool({connectionString:profileDb.href});
