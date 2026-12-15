@@ -1,0 +1,78 @@
+{
+  "verifiedAt": "2026-12-15T16:36:59.734Z",
+  "repository": {
+    "url": "https://github.com/CARDBELL96/AFORO",
+    "defaultBranch": "main",
+    "visibility": "public"
+  },
+  "pullRequest2": {
+    "url": "https://github.com/CARDBELL96/AFORO/pull/2",
+    "state": "closed",
+    "merged": true,
+    "mergedAt": "2026-12-15T16:33:48Z",
+    "mergeCommitSha": "d3c37532640691a85964f4a53c8554f6aaf845ca"
+  },
+  "ciVerification": {
+    "prRunUrl": "https://github.com/CARDBELL96/AFORO/actions/runs/49589839786",
+    "pushRunUrl": "https://github.com/CARDBELL96/AFORO/actions/runs/49589804696",
+    "jobs": {
+      "verify": "success",
+      "image": "success"
+    }
+  },
+  "releaseV111": [
+    {
+      "tag": "v1.1.1",
+      "name": "AFORO v1.1.1 — Entrega Académica Definitiva",
+      "url": "https://github.com/CARDBELL96/AFORO/releases/tag/v1.1.1",
+      "publishedAt": "2026-12-15T16:33:55Z"
+    }
+  ],
+  "remoteBranches": [
+    {
+      "name": "dev",
+      "sha": "d3c37532640691a85964f4a53c8554f6aaf845ca"
+    },
+    {
+      "name": "main",
+      "sha": "d3c37532640691a85964f4a53c8554f6aaf845ca"
+    }
+  ],
+  "deletedAuxiliaryBranches": {
+    "localAndRemote": [
+      "chore/agent-skills-governance",
+      "docs/architecture-c4-redesign"
+    ],
+    "localOnly": [
+      "chore/frontend-restructure"
+    ]
+  },
+  "readmeRenderCheck": {
+    "status": 200,
+    "bytes": 45615,
+    "hasMermaidBlock": true,
+    "hasTitleAforo": true
+  },
+  "liveProductionDomains": {
+    "web": {
+      "url": "https://aforo.tech",
+      "status": 200
+    },
+    "studio": {
+      "url": "https://studio.aforo.tech",
+      "status": 200
+    },
+    "access": {
+      "url": "https://access.aforo.tech",
+      "status": 200
+    },
+    "apiCoreHealth": {
+      "url": "https://aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io/health",
+      "status": 200,
+      "body": {
+        "service": "aforo-api-core",
+        "mode": "academic-demo"
+      }
+    }
+  }
+}
