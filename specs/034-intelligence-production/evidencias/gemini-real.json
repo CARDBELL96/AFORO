@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-14T17:42:03.614Z",
+  "model": "gemini-3.1-flash-lite",
+  "capabilities": {
+    "eventsProposal": {
+      "ok": true,
+      "durationMs": 4853,
+      "mode": "generative",
+      "fieldCount": 15,
+      "sample": {
+        "name": "Qallariy: Awqaq Festival",
+        "slogan": "Donde el pasado ancestral despierta en el pulso sintético.",
+        "palette": [
+          "#0B061A",
+          "#4B1FA2",
+          "#F0C656"
+        ],
+        "typography": "Manrope",
+        "composition": "editorial"
+      }
+    },
+    "eventsRefine": {
+      "ok": true,
+      "durationMs": 996,
+      "mode": "generative",
+      "field": "slogan",
+      "sample": "Qallariy: Donde la estirpe andina se desintegra en el pulso del techno."
+    },
+    "venuesSuggest": {
+      "ok": true,
+      "durationMs": 1430,
+      "mode": "generative",
+      "template": "Festival",
+      "totalCapacity": 3000,
+      "sectors": [
+        {
+          "name": "General",
+          "capacity": 1800,
+          "price": 120.5,
+          "color": "#00FF00"
+        },
+        {
+          "name": "Preferencial",
+          "capacity": 800,
+          "price": 250,
+          "color": "#0000FF"
+        },
+        {
+          "name": "VIP",
+          "capacity": 400,
+          "price": 450,
+          "color": "#FFD700"
+        }
+      ]
+    },
+    "salesInsights": {
+      "ok": true,
+      "durationMs": 1960,
+      "mode": "generative",
+      "observationsCount": 4,
+      "recommendationsCount": 3,
+      "limitationsCount": 2,
+      "summaryPreview": "Análisis del rendimiento comercial del evento DEMO con una recaudación total de 184,500 PEN, logrando una ocupación del 30.67% de un aforo total de 3,000 plazas."
+    }
+  },
+  "errors": {
+    "invalidKey": {
+      "code": "provider_model",
+      "status": 502
+    },
+    "invalidModel": {
+      "code": "provider_model",
+      "status": 502
+    },
+    "cancelled": {
+      "code": "cancelled",
+      "status": 499
+    },
+    "timeout": {
+      "code": "timeout",
+      "status": 504
+    }
+  }
+}

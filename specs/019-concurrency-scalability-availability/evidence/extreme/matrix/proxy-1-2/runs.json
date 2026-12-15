@@ -1,0 +1,35 @@
+[
+  {
+    "size": 500,
+    "eventId": "load-5aa84ada-6495-4628-a5f8-aab149951e8e",
+    "port": 4381,
+    "sessionMode": "concurrent",
+    "replicas": 1,
+    "exitCode": 99,
+    "initial": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 100
+    },
+    "final": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 56,
+      "available": 44
+    },
+    "oversold": 0,
+    "success": 20,
+    "business": 0,
+    "persistedMinusAccepted": 36,
+    "technical": 480,
+    "tcpRefused": 151,
+    "httpRps": 93.25045824252717,
+    "requests": 849,
+    "peakVus": 500,
+    "avg": 5185.359487965617,
+    "p50": 5488.9011,
+    "p95": 6166.5961,
+    "p99": 6235.06046
+  }
+]

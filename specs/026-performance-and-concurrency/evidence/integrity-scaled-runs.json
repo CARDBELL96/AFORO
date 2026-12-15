@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "hundred",
+    "exitCode": 0
+  },
+  {
+    "scenario": "last",
+    "exitCode": 0
+  },
+  {
+    "scenario": "sameqr",
+    "exitCode": 0
+  }
+]

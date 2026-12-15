@@ -39,7 +39,7 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
     await admin.query('CREATE SCHEMA '+schema);
     await migrate(pool);
     const tables=await pool.query('SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema=$1',[schema]);
-    expect(tables.rows[0].count).toBe(31);
+    expect(tables.rows[0].count).toBe(32);
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const origin='http://127.0.0.1:'+server.address().port+'/api/v1';
     async function call(path,input,session,key) {
@@ -77,6 +77,34 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
     expect((await administrate('suspendOrganization',org.id)).status).toBe(200);
     expect((await call('/studio/workspace',scope,organizer.cookie)).status).toBe(403);
     expect((await administrate('resumeOrganization',org.id)).status).toBe(200);
+    const managedAccount={...scope,name:'Operador administrado',email:'managed@example.test',role:'GATE_OPERATOR'};
+    const createManaged=cookie=>call('/studio/admin/accounts/create',managedAccount,cookie);
+    expect((await createManaged(organizer.cookie)).status).toBe(403);
+    const managed=await createManaged(other.cookie);
+    expect(managed.status).toBe(201);
+    expect(managed.data).toMatchObject({mustChangePassword:true,verified:false,administrativelyActivated:true});
+    const managedLogin=password=>call('/identity/login',{email:managedAccount.email,password});
+    await pool.query("UPDATE identity_users SET temporary_password_expires_at=now()-interval '1 second' WHERE id=$1",[managed.data.id]);
+    expect((await managedLogin(managed.data.temporaryPassword)).data.error.code).toBe('TEMPORARY_PASSWORD_EXPIRED');
+    const reset=await call('/studio/admin/accounts/reset-password',{target:managed.data.id},other.cookie);
+    expect(reset.status).toBe(200);
+    expect((await managedLogin(managed.data.temporaryPassword)).status).toBe(401);
+    const temporarySession=await managedLogin(reset.data.temporaryPassword);
+    expect(temporarySession.status).toBe(200);
+    expect((await call('/gate/assignments',undefined,temporarySession.cookie)).status).toBe(403);
+    const password='Nueva-clave-local-2026!';
+    expect((await call('/identity/change-password',{currentPassword:reset.data.temporaryPassword,password},temporarySession.cookie)).status).toBe(200);
+    expect((await call('/identity/profile',undefined,temporarySession.cookie)).status).toBe(401);
+    const activeSession=await managedLogin(password);
+    expect(activeSession.status).toBe(200);
+    expect((await call('/gate/assignments',undefined,activeSession.cookie)).status).toBe(200);
+    expect((await administrate('suspendAccount',managed.data.id)).status).toBe(200);
+    expect((await call('/identity/profile',undefined,activeSession.cookie)).status).toBe(401);
+    const removeAccount=target=>call('/studio/admin/accounts/delete',{target},other.cookie);
+    expect((await removeAccount(organizerId)).data.error.code).toBe('LAST_OWNER');
+    expect((await removeAccount(managed.data.id)).data).toEqual({mode:'logical_delete'});
+    expect((await managedLogin(password)).status).toBe(401);
+    expect((await removeAccount(managed.data.id)).status).toBe(404);
     expect((await call('/studio/admin/overview',undefined,other.cookie)).data.audit).toEqual(expect.arrayContaining([
       expect.objectContaining({action:'suspendOrganization',target:org.id}),
     ]));
@@ -120,10 +148,24 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
     const details={name:'Ensayo AFORO',venueId:venue.id,date:'2027-02-01',images:{cover:media.id},
       sectors:[{id:'general',name:'General',capacity:1,price:40}]};
     const {data:draft}=await call('/studio/events',{...scope,details},organizer.cookie);
+    const lifecycle=(eventId,action,cookie=organizer.cookie)=>call('/studio/events/lifecycle',{...scope,eventId,action},cookie);
+    const edited=await call('/studio/events',{...scope,id:draft.id,details:{...details,name:'Ensayo AFORO editado'}},organizer.cookie);
+    expect(edited.status).toBe(200);
+    expect(edited.data.id).toBe(draft.id);
     expect((await call('/catalog/published')).data).toEqual([]);
     expect((await call('/studio/publish',{...scope,id:draft.id},other.cookie)).status).toBe(403);
     const {data:{eventId}}=await call('/studio/publish',{...scope,id:draft.id},organizer.cookie);
     expect((await call('/catalog/published')).data).toMatchObject([{id:eventId,sectors:[{priceCents:4000,available:1}]}]);
+    expect((await lifecycle(draft.id,'archive',other.cookie)).status).toBe(403);
+    expect((await lifecycle(draft.id,'archive')).data.status).toBe('archived');
+    expect((await call('/catalog/published')).data).toEqual([]);
+    expect((await lifecycle(draft.id,'restore')).data.status).toBe('active');
+    expect((await call('/catalog/published')).data[0].id).toBe(eventId);
+    const disposable=await call('/studio/events',{...scope,details:{...details,name:'Evento temporal'}},organizer.cookie);
+    expect((await call('/studio/publish',{...scope,id:disposable.data.id},organizer.cookie)).status).toBe(200);
+    expect((await lifecycle(disposable.data.id,'cancel')).data.status).toBe('cancelled');
+    expect((await call('/catalog/published')).data.map(event=>event.id)).toEqual([eventId]);
+    expect((await lifecycle(disposable.data.id,'delete')).data).toMatchObject({deleted:true});
     const publishedImage=await fetch(origin+'/catalog/media?id='+media.id);
     expect(Buffer.from(await publishedImage.arrayBuffer())).toEqual(image);
     await call('/studio/venues',{...scope,id:venue.id,details:{location:{name:'Cambio privado'}}},organizer.cookie);
@@ -149,14 +191,29 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
       const signature=createHmac('sha256',webhookSecret).update(`id:${providerId.toLowerCase()};request-id:${requestId};ts:${ts};`).digest('hex');
       providerOrder={...providerOrder,status:'processed',status_detail:'accredited',total_paid_amount:'40'};
       const notify=()=>fetch(hook,{method:'POST',headers:{'x-request-id':requestId,'x-signature':`ts=${ts},v1=${signature}`}});
+      providerOrder={...providerOrder,total_paid_amount:'39.99'};
+      expect((await notify()).status).toBe(200);
+      expect((await call('/tickets/mine',undefined,buyer.cookie)).data).toEqual([]);
+      providerOrder={...providerOrder,total_paid_amount:'40'};
       expect((await Promise.all([notify(),notify()])).map(response=>response.status)).toEqual([200,200]);
       expect((await call('/payments/mercado-pago/status',{reservationId},buyer.cookie)).data.state).toBe('paid');
+      const settledWallet=(await call('/tickets/mine',undefined,buyer.cookie)).data;
+      const delayedRequestId=randomUUID();
+      const delayedSignature=createHmac('sha256',webhookSecret)
+        .update(`id:${providerId.toLowerCase()};request-id:${delayedRequestId};ts:${ts};`).digest('hex');
+      providerOrder={...providerOrder,status:'created',status_detail:'created',total_paid_amount:'0'};
+      expect((await fetch(hook,{method:'POST',headers:{
+        'x-request-id':delayedRequestId,'x-signature':`ts=${ts},v1=${delayedSignature}`,
+      }})).status).toBe(200);
+      expect((await call('/payments/mercado-pago/status',{reservationId},buyer.cookie)).data.state).toBe('paid');
+      expect((await call('/tickets/mine',undefined,buyer.cookie)).data).toEqual(settledWallet);
     }else{
       const paid=await call('/payments/demo',payment,buyer.cookie,randomUUID());
       expect(paid.status).toBe(200);
       demoTickets=paid.data.tickets;
     }
     const wallet=await call('/tickets/mine',undefined,buyer.cookie);
+    expect((await lifecycle(draft.id,'delete')).data.error.code).toBe('EVENT_HAS_HISTORY');
     expect(wallet.data).toHaveLength(1);
     const token=wallet.data[0].token;
     if(demoTickets)expect(demoTickets[0].token).toBe(token);
@@ -178,7 +235,18 @@ integration.each(['demo','sandbox'])('Studio publica, Web compra (%s) y Access a
     expect((await call('/gate/assignments',undefined,operator.cookie)).data).toHaveLength(1);
     const scan={assignmentId:gate.id,token,attemptId:randomUUID()};
     expect((await call('/gate/scan',scan,other.cookie)).status).toBe(403);
-    const scans=await Promise.all([call('/gate/scan',scan,operator.cookie),call('/gate/scan',{...scan,attemptId:randomUUID()},operator.cookie)]);
+    await expect(core.access.scan(token,randomUUID(),{id:gate.id,eventId:'studio-other-event',sectorId:'general'}))
+      .rejects.toMatchObject({code:'OTHER_EVENT'});
+    await expect(core.access.scan(token,randomUUID(),{id:gate.id,eventId,sectorId:'vip'}))
+      .rejects.toMatchObject({code:'SECTOR_FORBIDDEN'});
+    const [scans,buyerWallet,workspace]=await Promise.all([
+      Promise.all([call('/gate/scan',scan,operator.cookie),call('/gate/scan',{...scan,attemptId:randomUUID()},operator.cookie)]),
+      call('/tickets/mine',undefined,buyer.cookie),
+      call('/studio/workspace',scope,organizer.cookie),
+    ]);
+    expect(buyerWallet.status).toBe(200);
+    expect(buyerWallet.data).toHaveLength(1);
+    expect(workspace.status).toBe(200);
     expect(scans.map(r=>r.data.admitted).sort()).toEqual([false,true]);
     expect((await call('/gate/scan',scan,operator.cookie)).data).toEqual(scans[0].data);
     expect((await call('/gate/history',{assignmentId:gate.id},operator.cookie)).data).toMatchObject({admitted:1});

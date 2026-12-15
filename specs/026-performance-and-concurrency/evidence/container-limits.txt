@@ -1,0 +1,5 @@
+/aforo-perf-026-api-a-1 500000000 1073741824 false 0
+/aforo-perf-026-api-b-1 2000000000 2147483648 false 0
+/aforo-perf-026-api-c1-1 1500000000 1073741824 false 0
+/aforo-perf-026-api-c2-1 1500000000 1073741824 false 0
+/aforo-perf-026-proxy-c-1 500000000 268435456 false 0

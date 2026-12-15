@@ -1,0 +1,21 @@
+{
+  "profile": "performance",
+  "maxIterations": 12,
+  "timeoutMs": 180000,
+  "gates": {
+    "G01":{"required":true},"G02":{"required":true},"G03":{"required":true},"G04":{"required":true},
+    "G05":{"required":true},"G06":{"required":true},"G07":{"required":true},"G08":{"required":true},
+    "G09":{"reason":"La fase no interviene en interfaces de producto."},"G10":{"required":true}
+  },
+  "criteria": [
+    {"id":"CA-01","gate":"G01","requirement":"Plan y perfiles comparables con fixtures aislados."},
+    {"id":"CA-02","gate":"G02","requirement":"API Core y clientes compilados."},
+    {"id":"CA-03","gate":"G03","requirement":"Regresión de Web, Studio, Access y API Core."},
+    {"id":"CA-04","gate":"G04","requirement":"Integración verificada en PostgreSQL 18 y Redis locales."},
+    {"id":"CA-05","gate":"G05","requirement":"Recorrido mixto, recuperación y consultas de los clientes."},
+    {"id":"CA-06","gate":"G06","requirement":"Integridad bajo contención y revisión defensiva del aislamiento."},
+    {"id":"CA-07","gate":"G07","requirement":"Composición aislada preserva API Core y sus clientes."},
+    {"id":"CA-08","gate":"G08","requirement":"Escalones hasta 5000 VU, soak de 30 minutos, datos efectivos y diagnóstico."},
+    {"id":"CA-10","gate":"G10","requirement":"Resultados, scripts, matriz, límites y continuidad reproducibles."}
+  ]
+}

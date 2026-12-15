@@ -1,0 +1,82 @@
+      database       |       postgres_version        
+---------------------+-------------------------------
+ aforo_national_test | 18.7 (Debian 18.7-1.pgdg13+5)
+(1 row)
+
+ published 
+-----------
+       200
+(1 row)
+
+ synthetic_users 
+-----------------
+            5000
+(1 row)
+
+ invalid_inventory 
+-------------------
+                 0
+(1 row)
+
+ duplicate_payments 
+--------------------
+                  0
+(1 row)
+
+ duplicate_issuance 
+--------------------
+                  0
+(1 row)
+
+ duplicate_admission 
+---------------------
+                   0
+(1 row)
+
+ wrong_wallet_owner 
+--------------------
+                  0
+(1 row)
+
+ inconsistent_holds 
+--------------------
+                  0
+(1 row)
+
+       datname       | numbackends | xact_commit | xact_rollback | deadlocks | blk_read_time | blk_write_time 
+---------------------+-------------+-------------+---------------+-----------+---------------+----------------
+ aforo_national_test |          22 |      526118 |         35314 |         0 |        15.526 |        317.869
+(1 row)
+
+ state  | wait_event_type | wait_event | count 
+--------+-----------------+------------+-------
+ active |                 |            |     1
+ idle   | Client          | ClientRead |    21
+(2 rows)
+
+             title             |                          id                          | capacity | sold_count | active_holds_count | reservations | payments | tickets | admissions 
+-------------------------------+------------------------------------------------------+----------+------------+--------------------+--------------+----------+---------+------------
+ Laboratorio 026 · different   | load-026-e623b6d7-690f-4ea9-81c0-1f75dc3becb0        |     1000 |       1000 |                  0 |          250 |      250 |    1000 |       1000
+ Laboratorio 026 · expiry      | load-026-63eb43c4-72fb-4770-b7ff-98453d00f411        |        1 |          0 |                  0 |            0 |        0 |       0 |          0
+ Laboratorio 026 · hundred     | load-026-49ada22e-7827-4a09-a60f-3e0889b9e576        |      100 |          0 |                100 |          100 |        0 |       0 |          0
+ Laboratorio 026 · last        | load-026-9830e276-6531-4edd-aad7-f4914ececcdb        |        1 |          0 |                  1 |            1 |        0 |       0 |          0
+ Laboratorio 026 · pay         | load-026-5b1848d2-69bb-46dc-aa6d-e058019f511c        |        4 |          4 |                  0 |            1 |        1 |       4 |          0
+ Laboratorio 026 · sameqr      | load-026-060cf12f-2bcf-4686-9c3b-07a259d954a7        |        4 |          4 |                  0 |            1 |        1 |       4 |          1
+ Laboratorio 026 · vencimiento | load-026-expiry-ad827543-d4cc-4e59-a991-8725599c665e |        1 |          0 |                  0 |            2 |        0 |       0 |          0
+(7 rows)
+
+ confirmed_without_payment 
+---------------------------
+                         0
+(1 row)
+
+ orphan_or_invalid_ticket 
+--------------------------
+                        0
+(1 row)
+
+ pending_outbox 
+----------------
+              0
+(1 row)
+

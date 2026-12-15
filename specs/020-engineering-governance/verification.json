@@ -1,0 +1,25 @@
+{
+  "profile": "governance",
+  "maxIterations": 8,
+  "timeoutMs": 120000,
+  "gates": {
+    "G01": {"required": true},
+    "G02": {"reason": "El orquestador es CJS sin compilación. Las pruebas cargan sus módulos."},
+    "G03": {"required": true},
+    "G04": {"reason": "El checkpoint usa archivos locales y Node puro, sin conexión a datos."},
+    "G05": {"reason": "La entrada normal es CLI y está cubierta como proceso separado en G03."},
+    "G06": {"required": true},
+    "G07": {"reason": "La política no cambia código de módulos, contratos ni despliegue."},
+    "G08": {"reason": "Los benchmarks del backend tienen su propio alcance en 019."},
+    "G09": {"reason": "No hay intervención visual de producto."},
+    "G10": {"required": true}
+  },
+  "criteria": [
+    {"id": "CA-01", "gate": "G03", "requirement": "Fallo impide cierre."},
+    {"id": "CA-02", "gate": "G03", "requirement": "Checkpoint reanudable e historial."},
+    {"id": "CA-03", "gate": "G03", "requirement": "Faltantes o revisión humana impiden cierre."},
+    {"id": "CA-04", "gate": "G01", "requirement": "Clasificación explícita y trazabilidad."},
+    {"id": "CA-05", "gate": "G10", "requirement": "Skills publicadas y descubrimiento comprobado donde el cliente es compatible."},
+    {"id": "CA-06", "gate": "G06", "requirement": "Comandos predefinidos, ruta de evidencia acotada y comprobación de servicios locales."}
+  ]
+}

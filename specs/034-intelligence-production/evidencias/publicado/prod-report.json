@@ -1,0 +1,255 @@
+{
+  "timestamp": "2026-12-15T03:17:22.311Z",
+  "origin": "https://studio.aforo.tech",
+  "statusMode": "generative",
+  "aiCalls": [
+    {
+      "path": "/api/v1/studio/ai/status",
+      "status": 200,
+      "mode": "generative",
+      "errorCode": null
+    },
+    {
+      "path": "/api/v1/studio/ai/events/proposal",
+      "status": 200,
+      "mode": "generative",
+      "errorCode": null
+    },
+    {
+      "path": "/api/v1/studio/ai/events/refine",
+      "status": 200,
+      "mode": "generative",
+      "errorCode": null
+    },
+    {
+      "path": "/api/v1/studio/ai/venues/suggest",
+      "status": 200,
+      "mode": "generative",
+      "errorCode": null
+    },
+    {
+      "path": "/api/v1/studio/ai/sales/insights",
+      "status": 200,
+      "mode": "generative",
+      "errorCode": null
+    }
+  ],
+  "errors": [],
+  "capabilities": {
+    "eventsProposal": {
+      "ok": true,
+      "sawBusyMotionState": true,
+      "mode": "generative",
+      "fieldCount": 15,
+      "name": "KILLA TECHNO AYACUCHO",
+      "palette": [
+        "#0B061A",
+        "#4B1FA2",
+        "#F0C656"
+      ]
+    },
+    "eventsRefineAndHumanApproval": {
+      "ok": true,
+      "mode": "generative",
+      "refinedSlogan": "Donde el misticismo andino transmuta en síntesis electrónica: el eco de la huaca en el beat eterno.",
+      "humanApprovalConfirmed": true
+    },
+    "venuesSuggest": {
+      "ok": true,
+      "mode": "generative",
+      "template": "Arena",
+      "sectorsCount": 2,
+      "totalCapacity": 3000
+    },
+    "salesInsights": {
+      "ok": true,
+      "mode": "generative",
+      "payloadDemoWithoutPii": true,
+      "observationsCount": 5,
+      "recommendationsCount": 3,
+      "limitationsCount": 3
+    }
+  },
+  "security": {
+    "crossOrgIsolationStatus": 403,
+    "leakedAssets": 0,
+    "matchedAssets": 35
+  },
+  "hashes": {
+    "AdminAuditSection-C6XZ3mYM.js": {
+      "local": "44b418c20e606828487fa8d997da658fca24260b4c1743bbf153839ab839574b",
+      "remote": "44b418c20e606828487fa8d997da658fca24260b4c1743bbf153839ab839574b",
+      "match": true
+    },
+    "AdminMetricDrawer-ZxxKFFBJ.js": {
+      "local": "08aa6315601225db4e85c521d43249f74954d403c51caa5389714502b9549dd1",
+      "remote": "08aa6315601225db4e85c521d43249f74954d403c51caa5389714502b9549dd1",
+      "match": true
+    },
+    "AdminOverview-C1BW_i6l.js": {
+      "local": "df41585f140158275300953d99bee4643cb1945ff3e822987b4361381b0f81ef",
+      "remote": "df41585f140158275300953d99bee4643cb1945ff3e822987b4361381b0f81ef",
+      "match": true
+    },
+    "AdminOverview-Cmpj9E0_.css": {
+      "local": "b3a99ab3261106443d59b85035c7df9124aac2060aef4ae83266f9041222c336",
+      "remote": "b3a99ab3261106443d59b85035c7df9124aac2060aef4ae83266f9041222c336",
+      "match": true
+    },
+    "AdminSettingsSection-oLJNtaEm.js": {
+      "local": "a32cbb211435853a7cfdf723179f36dd9ad3947afbae50ff1aea843d65b81845",
+      "remote": "a32cbb211435853a7cfdf723179f36dd9ad3947afbae50ff1aea843d65b81845",
+      "match": true
+    },
+    "App-CACC2epa.js": {
+      "local": "175e74bfbeea05a532a67a3b51cf7b993a4ee637791b93dfca9db2bab1d574c5",
+      "remote": "175e74bfbeea05a532a67a3b51cf7b993a4ee637791b93dfca9db2bab1d574c5",
+      "match": true
+    },
+    "Builder-BCmMUVN3.js": {
+      "local": "dfe28c86818664606e6f34ab6eba1ed2e90a4f824569d027e4b94630ea2b655c",
+      "remote": "dfe28c86818664606e6f34ab6eba1ed2e90a4f824569d027e4b94630ea2b655c",
+      "match": true
+    },
+    "chevron-left-JFvGZm46.js": {
+      "local": "bc87570c8f8fa28bfe59ddb48e7b684b6e75d19c4576cdefca453d94e74520c1",
+      "remote": "bc87570c8f8fa28bfe59ddb48e7b684b6e75d19c4576cdefca453d94e74520c1",
+      "match": true
+    },
+    "circle-alert-D7enX4ez.js": {
+      "local": "1a269899a2fd8f9d3e3f3b87f4faab10d1af16576abfa6b5f4587307494f40cb",
+      "remote": "1a269899a2fd8f9d3e3f3b87f4faab10d1af16576abfa6b5f4587307494f40cb",
+      "match": true
+    },
+    "circle-check-B8frbppk.js": {
+      "local": "23184553664276acac882949e292abf2405750a40c403f8a9247cc2c26e26d5d",
+      "remote": "23184553664276acac882949e292abf2405750a40c403f8a9247cc2c26e26d5d",
+      "match": true
+    },
+    "connected-operations-B9jId_tw.css": {
+      "local": "64c8fb03420d275cfe10a681d232511dab1c1b7d366c654f05060a60b525808a",
+      "remote": "64c8fb03420d275cfe10a681d232511dab1c1b7d366c654f05060a60b525808a",
+      "match": true
+    },
+    "ConnectedOperations-Dcq0wFSS.js": {
+      "local": "f58979a5ca9ba20e495a8ba363575db5786222ff537dd5fc67b2e06a368a0ae8",
+      "remote": "f58979a5ca9ba20e495a8ba363575db5786222ff537dd5fc67b2e06a368a0ae8",
+      "match": true
+    },
+    "download-CpYY0RwG.js": {
+      "local": "704285e3da96fa64f2210e8c17a4088b2094a4a6d2664724377eaac4b7ea7e1d",
+      "remote": "704285e3da96fa64f2210e8c17a4088b2094a4a6d2664724377eaac4b7ea7e1d",
+      "match": true
+    },
+    "EventDetail-BWLZQEHo.js": {
+      "local": "61440ed3cf8cc34098e6c339f622a5d8304888dd5b07a57d0e2ac8860da75069",
+      "remote": "61440ed3cf8cc34098e6c339f622a5d8304888dd5b07a57d0e2ac8860da75069",
+      "match": true
+    },
+    "Events-BKeV-GJP.js": {
+      "local": "47145fa89e282d35d83bf9122bcc005138438c8ca18aa4f0d552746385cf32bb",
+      "remote": "47145fa89e282d35d83bf9122bcc005138438c8ca18aa4f0d552746385cf32bb",
+      "match": true
+    },
+    "index-D_1dX8Th.css": {
+      "local": "99b3d4de1f34adf8c170bb5c3d73d9731dbb1c1679983b042add8f643cc2ab26",
+      "remote": "99b3d4de1f34adf8c170bb5c3d73d9731dbb1c1679983b042add8f643cc2ab26",
+      "match": true
+    },
+    "index-lnwG27Hr.js": {
+      "local": "6f8c5d86644d81eeb24fcb99e7f991aa4a9287641b877226276c4fbbf7f9cc1e",
+      "remote": "6f8c5d86644d81eeb24fcb99e7f991aa4a9287641b877226276c4fbbf7f9cc1e",
+      "match": true
+    },
+    "intelligence-BuhY5fre.js": {
+      "local": "4b2e3093662080891bdf704ea435f64e8c9380f54038895a34c53642b15de287",
+      "remote": "4b2e3093662080891bdf704ea435f64e8c9380f54038895a34c53642b15de287",
+      "match": true
+    },
+    "LocationPicker-CJZw070j.js": {
+      "local": "968078796304850cab0e0cd2c7edc6bcd566503ca73f6bdd8c3aeef5087db86a",
+      "remote": "968078796304850cab0e0cd2c7edc6bcd566503ca73f6bdd8c3aeef5087db86a",
+      "match": true
+    },
+    "mail-CUOmRtmX.js": {
+      "local": "c3581b57c28378c5aa507bab6977da8f1cdb81724d7c312afbd2576b2b37ba11",
+      "remote": "c3581b57c28378c5aa507bab6977da8f1cdb81724d7c312afbd2576b2b37ba11",
+      "match": true
+    },
+    "Operations-hBTSen1g.js": {
+      "local": "293b1c235d21679aee58690c45bf0b36063b15cbbf6b9cffbbf4688f97253576",
+      "remote": "293b1c235d21679aee58690c45bf0b36063b15cbbf6b9cffbbf4688f97253576",
+      "match": true
+    },
+    "OrganizationSettings-N0ExXGiX.js": {
+      "local": "a9581ebedaea4b12d38a35b9017692c4f84ed7e6e54691408a667ca5642c89a0",
+      "remote": "a9581ebedaea4b12d38a35b9017692c4f84ed7e6e54691408a667ca5642c89a0",
+      "match": true
+    },
+    "palette-BaUv-JUd.js": {
+      "local": "9d150e0edb38a60a20ff09ec10752c6d8b5aba42cc0848f53816181afdc48aab",
+      "remote": "9d150e0edb38a60a20ff09ec10752c6d8b5aba42cc0848f53816181afdc48aab",
+      "match": true
+    },
+    "refresh-cw-BUCJzrmQ.js": {
+      "local": "2eb47e4b79c5f9e16f9094eb97377d6ad05fd9e9101a9fc71c4b4f7a55e91724",
+      "remote": "2eb47e4b79c5f9e16f9094eb97377d6ad05fd9e9101a9fc71c4b4f7a55e91724",
+      "match": true
+    },
+    "rotate-ccw-BHQ5Aiob.js": {
+      "local": "abfadec0cfcd165818debe0d1099282c077f83e047a302619de31109c91f4599",
+      "remote": "abfadec0cfcd165818debe0d1099282c077f83e047a302619de31109c91f4599",
+      "match": true
+    },
+    "SalesAnalytics-BSKSkw_n.js": {
+      "local": "b1bab24c84fdc3dc83f3d5768125733d87d8a447c3c5e16406ebb63f65489285",
+      "remote": "b1bab24c84fdc3dc83f3d5768125733d87d8a447c3c5e16406ebb63f65489285",
+      "match": true
+    },
+    "settings-B63Cntzo.js": {
+      "local": "888640ec4f1c8d941e190340f93e382ccc6056db3eb433a2bdd5f54f3aa57a24",
+      "remote": "888640ec4f1c8d941e190340f93e382ccc6056db3eb433a2bdd5f54f3aa57a24",
+      "match": true
+    },
+    "StudioIcon-CdW9TolE.js": {
+      "local": "92a7e17c340035d96ab9dd6a399bcfcc495892d715935e388aee81f09e40bd8e",
+      "remote": "92a7e17c340035d96ab9dd6a399bcfcc495892d715935e388aee81f09e40bd8e",
+      "match": true
+    },
+    "TeamManagement-C6fYShig.js": {
+      "local": "cfc3fefe3077546d3b21dea508890ee4864150470c06a1703ca3ccab04861dc9",
+      "remote": "cfc3fefe3077546d3b21dea508890ee4864150470c06a1703ca3ccab04861dc9",
+      "match": true
+    },
+    "trash-2-WcdWyP5z.js": {
+      "local": "af05572ff86e908e07c0ccec9b12520596f1f81b680fd92a6153f007660cdd9e",
+      "remote": "af05572ff86e908e07c0ccec9b12520596f1f81b680fd92a6153f007660cdd9e",
+      "match": true
+    },
+    "triangle-alert-a0RZdMnV.js": {
+      "local": "218b5046410d23de4464779395fba1d94f1de575ae6406f86e1d72d3a28fc080",
+      "remote": "218b5046410d23de4464779395fba1d94f1de575ae6406f86e1d72d3a28fc080",
+      "match": true
+    },
+    "user-plus-C93B1XyY.js": {
+      "local": "a90d120a1a35fbebe7e5ad8fd6c3d0a819d92a5e28754f6d282c9b014e029cdd",
+      "remote": "a90d120a1a35fbebe7e5ad8fd6c3d0a819d92a5e28754f6d282c9b014e029cdd",
+      "match": true
+    },
+    "VenueDesigner-lYYKBR98.js": {
+      "local": "6123233a50fc29b971f07efacd7154ada8e6f3ba658813520009754daac7ccba",
+      "remote": "6123233a50fc29b971f07efacd7154ada8e6f3ba658813520009754daac7ccba",
+      "match": true
+    },
+    "VenueLibrary-2B2gWboZ.js": {
+      "local": "286f527612c910f991169bd718a1c25db56a2cbd68d6d878c823484f143842d6",
+      "remote": "286f527612c910f991169bd718a1c25db56a2cbd68d6d878c823484f143842d6",
+      "match": true
+    },
+    "x-DNUUpQA7.js": {
+      "local": "b4073acee8c353c30dd49d8c353b592ecf05f6746803993cb0d8b61ccf9912da",
+      "remote": "b4073acee8c353c30dd49d8c353b592ecf05f6746803993cb0d8b61ccf9912da",
+      "match": true
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "samples": 119,
+    "entry": {
+      "org-entry": {
+        "lcp": 216,
+        "cls": 0.10814266184112173
+      },
+      "admin-entry": {
+        "lcp": 204,
+        "cls": 0.005887948051630551
+      }
+    },
+    "maxCls": 0.10814266184112173,
+    "maxOverflow": 0,
+    "errors": [],
+    "media": 19,
+    "ai": 10,
+    "ranking": [],
+    "recovery": true,
+    "motion": "0s",
+    "isolation": 403
+  },
+  "validated": {
+    "samples": 124,
+    "entry": {
+      "org-entry": {
+        "lcp": 396,
+        "cls": 0.00022025426124185527
+      },
+      "admin-entry": {
+        "lcp": 896,
+        "cls": 0.0004663320366083676
+      }
+    },
+    "maxCls": 0.010552718299897118,
+    "maxOverflow": 0,
+    "errors": [],
+    "media": 3,
+    "ai": 1,
+    "ranking": [
+      1200,
+      1200,
+      1200
+    ],
+    "recovery": true,
+    "motion": "0s",
+    "isolation": 403
+  },
+  "release": {
+    "samples": 124,
+    "entry": {
+      "org-entry": {
+        "lcp": 208,
+        "cls": 0.008134429722329391
+      },
+      "admin-entry": {
+        "lcp": 204,
+        "cls": 0.00814266184112172
+      }
+    },
+    "maxCls": 0.010552718299897118,
+    "maxOverflow": 0,
+    "errors": [],
+    "media": 3,
+    "ai": 1,
+    "ranking": [
+      1200,
+      1200,
+      1200
+    ],
+    "recovery": true,
+    "motion": "0s",
+    "isolation": 403
+  }
+}

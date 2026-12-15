@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "visual",
+    "humanReview": true,
+    "maxIterations": 12,
+    "timeoutMs": 120000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "reason": "La fase no modifica los algoritmos de inventario. Las pruebas de concurrencia existentes cubren regresiones."
+      },
+      "G09": {
+        "required": true
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01",
+        "gate": "G01",
+        "requirement": "Spec, plan, tareas y contratos trazables."
+      },
+      {
+        "id": "CA-02",
+        "gate": "G02",
+        "requirement": "Builds de Web y Core verificados."
+      },
+      {
+        "id": "CA-03",
+        "gate": "G03",
+        "requirement": "Suite oficial y regresiones sin fallos."
+      },
+      {
+        "id": "CA-04",
+        "gate": "G04",
+        "requirement": "PostgreSQL y Redis locales, seed idempotente y contratos integrados."
+      },
+      {
+        "id": "CA-05",
+        "gate": "G05",
+        "requirement": "Navegación y compra simulada hasta Wallet probadas en navegador."
+      },
+      {
+        "id": "CA-06",
+        "gate": "G06",
+        "requirement": "Comprobaciones defensivas de perfil, correo y revocación."
+      },
+      {
+        "id": "CA-07",
+        "gate": "G07",
+        "requirement": "Puertos, persistencia y contratos aditivos."
+      },
+      {
+        "id": "CA-09",
+        "gate": "G09",
+        "requirement": "Capturas en escritorio y móvil, teclado y movimiento reducido."
+      },
+      {
+        "id": "CA-10",
+        "gate": "G10",
+        "requirement": "Resultados y continuidad en Spec Kit."
+      }
+    ]
+  },
+  "status": "AWAITING_HUMAN_REVIEW",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-07T21:25:56.450Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-07T21:25:56.546Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.622Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.702Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.788Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.883Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidencias/api-core.txt",
+      "time": "2026-12-07T21:25:57.001Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04",
+      "status": "PASS",
+      "evidence": "evidencias/api-core.txt",
+      "time": "2026-12-07T21:25:57.123Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.247Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-05",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.354Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.457Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-06",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.564Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "contracts.md",
+      "time": "2026-12-07T21:25:57.668Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-07",
+      "status": "PASS",
+      "evidence": "contracts.md",
+      "time": "2026-12-07T21:25:57.767Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G09",
+      "status": "PASS",
+      "evidence": "evidencias/perfil-movil.png",
+      "time": "2026-12-07T21:25:57.883Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-09",
+      "status": "PASS",
+      "evidence": "evidencias/perfil-movil.png",
+      "time": "2026-12-07T21:25:57.980Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-07T21:25:58.111Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-10",
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-07T21:25:58.250Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-07T21:25:56.450Z"
+    },
+    "G02": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.622Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.788Z"
+    },
+    "G04": {
+      "status": "PASS",
+      "evidence": "evidencias/api-core.txt",
+      "time": "2026-12-07T21:25:57.001Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.247Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.457Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "contracts.md",
+      "time": "2026-12-07T21:25:57.668Z"
+    },
+    "G09": {
+      "status": "PASS",
+      "evidence": "evidencias/perfil-movil.png",
+      "time": "2026-12-07T21:25:57.883Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-07T21:25:58.111Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-07T21:25:56.546Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.702Z"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-07T21:25:56.883Z"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "evidence": "evidencias/api-core.txt",
+      "time": "2026-12-07T21:25:57.123Z"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.354Z"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-07T21:25:57.564Z"
+    },
+    "CA-07": {
+      "status": "PASS",
+      "evidence": "contracts.md",
+      "time": "2026-12-07T21:25:57.767Z"
+    },
+    "CA-09": {
+      "status": "PASS",
+      "evidence": "evidencias/perfil-movil.png",
+      "time": "2026-12-07T21:25:57.980Z"
+    },
+    "CA-10": {
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-07T21:25:58.250Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

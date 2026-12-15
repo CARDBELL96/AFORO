@@ -1,0 +1,201 @@
+{
+  "pages": {
+    "org-entry": {
+      "cls": 0.008141528596603331,
+      "shifts": [
+        {
+          "t": 795.5999999642372,
+          "v": 0.008141528596603331,
+          "nodes": [
+            "H1",
+            "FORM",
+            "P",
+            "studio-entry-links",
+            "studio-wordmark"
+          ]
+        }
+      ],
+      "lcp": 728,
+      "overflow": 0,
+      "icons": 5
+    },
+    "dashboard": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 36
+    },
+    "events1440": {
+      "cls": 0.010552718299897118,
+      "shifts": [
+        {
+          "t": 4246.299999952316,
+          "v": 0.010552718299897118,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "overflow": 0,
+      "icons": 33
+    },
+    "detail": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 25
+    },
+    "tab": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 47
+    },
+    "return": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 33
+    },
+    "sales1440": {
+      "cls": 0.02995564075360082,
+      "shifts": [
+        {
+          "t": 8060.899999976158,
+          "v": 0.02995564075360082,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "overflow": 0,
+      "icons": 44
+    },
+    "kpi": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 44
+    },
+    "orders": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 44
+    },
+    "create1440": {
+      "cls": 0.008040075231481482,
+      "shifts": [
+        {
+          "t": 11990.099999964237,
+          "v": 0.008040075231481482,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "overflow": 0,
+      "icons": 22
+    },
+    "assistant": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 30
+    },
+    "step1-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 33
+    },
+    "step2-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 34
+    },
+    "step3-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 28
+    },
+    "zoom": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 43
+    },
+    "step4-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 43
+    },
+    "step5-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 32
+    },
+    "step6-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 32
+    },
+    "step7-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 38
+    },
+    "step8-1440": {
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "icons": 30
+    }
+  },
+  "errors": [],
+  "api": {
+    "org/api/v1/identity/profile": 1,
+    "org/api/v1/studio/admin/overview": 1,
+    "org/api/v1/studio/organizations": 1,
+    "org/api/v1/studio/workspace": 1,
+    "org/api/v1/studio/media/read": 3,
+    "org/api/v1/studio/ai/status": 1
+  },
+  "build": "despues",
+  "isolation": 403,
+  "ranking": [
+    1200,
+    1200,
+    1200
+  ],
+  "focus": true,
+  "recovery": true,
+  "motion": "0s",
+  "orgAnimations": [
+    "studioProgressSlide",
+    "studioReveal",
+    "studioSkelShimmer",
+    "meter",
+    "s2RouteEnter",
+    "waapi:detail-poster",
+    "dial",
+    "gain",
+    "wave",
+    "sparkle",
+    "floatPrint",
+    "shared",
+    "-ua-view-transition-group-anim-root",
+    "-ua-view-transition-group-anim-studio-tool",
+    "-ua-view-transition-fade-in",
+    "-ua-mix-blend-mode-plus-lighter",
+    "-ua-view-transition-fade-out",
+    "output",
+    "waapi:beta-panel"
+  ]
+}

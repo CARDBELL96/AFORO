@@ -1,0 +1,15 @@
+aforo_027_azure_p10_test|18.7 (Debian 18.7-1.pgdg13+5)
+200
+5000
+0
+0
+0
+0
+0
+0
+aforo_027_azure_p10_test|3|62288|0|0|0|31.012
+active|||1
+idle|Client|ClientRead|2
+0
+0
+0

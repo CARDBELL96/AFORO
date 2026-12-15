@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-15T14:55:16.884Z",
+  "url": "https://aforo.tech",
+  "totalPublishedCatalog": 200,
+  "ayacuchoCatalogMatches": 9,
+  "ayacuchoSampleTitles": [
+    "Arctic Monkeys · Sesiones de guitarras en Ayacucho",
+    "Grupo 5 · Baile de cumbia y chicha en Huanta",
+    "Cigarettes After Sex · Sesiones de guitarras en Ayacucho",
+    "The 1975 · Sesiones de guitarras en Ayacucho",
+    "Noche de salsa tropical · Sesión Abierto · Huanta · AFR-NAC-188",
+    "Festival independiente de metal y punk · Asfalto Eléctrico · Huanta · AFR-NAC-192"
+  ],
+  "ayacuchoEventsPageCards": 96,
+  "navigatedEventHref": "/eventos/the-1975-aforo-sessions",
+  "navigatedEventHeading": "The 1975 — AFORO Sessions",
+  "discoverAyacucho": [
+    {
+      "status": 200,
+      "mode": "generative",
+      "recommendations": 6,
+      "localSceneLink": {
+        "label": "Explorar Escena Local · Ayacucho",
+        "href": "/escena-local?q=Ayacucho"
+      }
+    }
+  ],
+  "demoDistinctionNote": "Los eventos listados corresponden a la cartelera académica/DEMO publicada en API Core v1.1.0; no representan venta oficial ni impacto comercial real medido.",
+  "pageErrors": []
+}

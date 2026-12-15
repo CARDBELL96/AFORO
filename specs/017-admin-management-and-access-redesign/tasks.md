@@ -16,3 +16,20 @@
 - [x] **T10** — Desplegar únicamente `aforo-studio` (`dpl_5yQPprPJgEqUZpumxV96S2K5RNv9`) y `aforo-access` (`dpl_vVozogYDWXSdkgkZHzw3HtyZ5Pgo`) en Vercel.
 - [x] **T11** — Validar en producción (`Test-AforoCloud.ps1` + flujos de organizador y operador) y capturar evidencias visuales en escritorio, tablet y móvil.
 - [x] **T12** — Registrar despliegue y trazabilidad en Spec Kit (`specs/017-admin-management-and-access-redesign/` y `specs/012-azure-vercel-cloud/ops.md`).
+
+- [x] **T13** — Verificar alias de producción, destino de Vercel, hashes públicos de JS/CSS y digest de Azure ante el reporte de interfaz anterior. Evidencia en [operaciones 012](../012-azure-vercel-cloud/ops.md#verificación-posterior-de-dominios-públicos-2026-12-03).
+- [ ] **T14** — Reproducir el reporte visual con sesión de Administrador Plus en el dominio público y verificar las operaciones protegidas con sesión autorizada.
+
+## Estabilización de interfaces
+
+- [x] **T15** — Corregir la referencia al formulario tras el await y actualizar puestos y contadores con el identificador retornado.
+- [x] **T16** — Contener tablas y acciones, compactar Administrador Plus y pulir los estados de Access.
+- [x] **T17** — Verificar el caso reportado en solo lectura y la regresión de doble envío y canje en el laboratorio.
+- [x] **T18** — Comprobar los siete tamaños con Playwright y preservar 179 pruebas de la suite base.
+- [ ] **T19** — Completar la revisión interactiva de Administrador Plus en el dominio público con una sesión vigente.
+- [x] **T20** — Publicar Studio y Access y comparar los hashes de JavaScript y CSS en los dos alias. [Evidencia de estabilización](estabilizacion.md).
+
+- [x] **T21** — Simplificar directorios y añadir fichas reutilizables de cuenta, organización y auditoría, con operaciones existentes.
+- [x] **T22** — Verificar fichas, teclado y regresión de asignación en el entorno autenticado de pruebas.
+- [x] **T23** — Publicar únicamente Studio y verificar alias y hashes de los bundles.
+- [ ] **T24** — Verificar el Directorio y las fichas de Administrador Plus en el dominio público con una sesión administrativa vigente.

@@ -1,0 +1,11 @@
+{
+  "events": 200,
+  "uniqueIds": 200,
+  "countBy": {
+    "environment": 102,
+    "artist": 98
+  },
+  "variants": 395,
+  "invalidRows": [],
+  "missing": []
+}

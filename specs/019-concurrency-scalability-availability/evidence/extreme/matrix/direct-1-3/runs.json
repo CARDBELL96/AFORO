@@ -1,0 +1,41 @@
+[
+  {
+    "size": 500,
+    "eventId": "load-100a4ab4-9a44-4fcf-bfb9-300e551209e4",
+    "port": 4382,
+    "sessionMode": "concurrent",
+    "replicas": 1,
+    "sources": {
+      "contention.js": "94b92faa7cf0f864fc453c1436e5a1a6683583f7caa95b2431c822dec36f0d8b",
+      "local.cjs": "e511cefe09fcaa716405cf2d995fa929591f1f5986cacfad6471b2be1adc4a91",
+      "proxy.cjs": "a777da4c81949b9f795b335a88c7a9fc95040146f9143f5878191c5435629ad8"
+    },
+    "proxyTimeoutMs": null,
+    "exitCode": 99,
+    "initial": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 0,
+      "available": 100
+    },
+    "final": {
+      "capacity": 100,
+      "sold_count": 0,
+      "active_holds_count": 67,
+      "available": 33
+    },
+    "oversold": 0,
+    "success": 67,
+    "business": 0,
+    "persistedMinusAccepted": 0,
+    "technical": 433,
+    "tcpRefused": 213,
+    "httpRps": 95.89197090800876,
+    "requests": 787,
+    "peakVus": 500,
+    "avg": 5221.198062020906,
+    "p50": 5169.7337,
+    "p95": 7202.34465,
+    "p99": 7622.164811999999
+  }
+]

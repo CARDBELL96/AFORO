@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "visual",
+    "humanReview": true,
+    "maxIterations": 12,
+    "timeoutMs": 180000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "required": true
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01",
+        "gate": "G01",
+        "requirement": "Fase 024 trazable a 023."
+      },
+      {
+        "id": "CA-02",
+        "gate": "G02",
+        "requirement": "Web compila."
+      },
+      {
+        "id": "CA-03",
+        "gate": "G03",
+        "requirement": "Suite oficial sin fallos."
+      },
+      {
+        "id": "CA-04",
+        "gate": "G04",
+        "requirement": "API Core local con las mismas 200 publicaciones y recorrido de compra simulado."
+      },
+      {
+        "id": "CA-05",
+        "gate": "G05",
+        "requirement": "Perfil y navegación en tres motores con soporte de historial y fallback."
+      },
+      {
+        "id": "CA-06",
+        "gate": "G06",
+        "requirement": "Conservar la sesión, compra y QR mediante los contratos de la fase 023."
+      },
+      {
+        "id": "CA-07",
+        "gate": "G07",
+        "requirement": "Mantener el contrato existente y el monolito modular."
+      },
+      {
+        "id": "CA-08",
+        "gate": "G08",
+        "requirement": "Medición reproducible de cartelera antes y después con resultados reportados."
+      },
+      {
+        "id": "CA-09",
+        "gate": "G09",
+        "requirement": "Evidencia visual en escritorio, tablet y móvil y auditoría de 200 portadas."
+      },
+      {
+        "id": "CA-10",
+        "gate": "G10",
+        "requirement": "Créditos, límites y continuidad registrados."
+      }
+    ]
+  },
+  "status": "AWAITING_HUMAN_REVIEW",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-08T00:35:37.654Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-08T00:35:37.761Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:37.865Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:37.966Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:38.087Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03",
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:38.197Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:38.402Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:38.576Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidencias/navegadores.json",
+      "time": "2026-12-08T00:35:38.814Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-05",
+      "status": "PASS",
+      "evidence": "evidencias/navegadores.json",
+      "time": "2026-12-08T00:35:39.079Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:39.499Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-06",
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:39.821Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-08T00:35:40.141Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-07",
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-08T00:35:40.362Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "PASS",
+      "evidence": "evidencias/rendimiento.md",
+      "time": "2026-12-08T00:35:40.547Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-08",
+      "status": "PASS",
+      "evidence": "evidencias/rendimiento.md",
+      "time": "2026-12-08T00:35:40.710Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G09",
+      "status": "PASS",
+      "evidence": "evidencias/audit-medios.json",
+      "time": "2026-12-08T00:35:40.980Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-09",
+      "status": "PASS",
+      "evidence": "evidencias/audit-medios.json",
+      "time": "2026-12-08T00:35:41.181Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-08T00:35:41.384Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-10",
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-08T00:35:41.579Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-08T00:35:37.654Z"
+    },
+    "G02": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:37.865Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:38.087Z"
+    },
+    "G04": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:38.402Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidencias/navegadores.json",
+      "time": "2026-12-08T00:35:38.814Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:39.499Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-08T00:35:40.141Z"
+    },
+    "G08": {
+      "status": "PASS",
+      "evidence": "evidencias/rendimiento.md",
+      "time": "2026-12-08T00:35:40.547Z"
+    },
+    "G09": {
+      "status": "PASS",
+      "evidence": "evidencias/audit-medios.json",
+      "time": "2026-12-08T00:35:40.980Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-08T00:35:41.384Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "spec.md",
+      "time": "2026-12-08T00:35:37.761Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:37.966Z"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "evidence": "evidencias/check-web.txt",
+      "time": "2026-12-08T00:35:38.197Z"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:38.576Z"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "evidence": "evidencias/navegadores.json",
+      "time": "2026-12-08T00:35:39.079Z"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "evidence": "evidencias/playwright.txt",
+      "time": "2026-12-08T00:35:39.821Z"
+    },
+    "CA-07": {
+      "status": "PASS",
+      "evidence": "plan.md",
+      "time": "2026-12-08T00:35:40.362Z"
+    },
+    "CA-08": {
+      "status": "PASS",
+      "evidence": "evidencias/rendimiento.md",
+      "time": "2026-12-08T00:35:40.710Z"
+    },
+    "CA-09": {
+      "status": "PASS",
+      "evidence": "evidencias/audit-medios.json",
+      "time": "2026-12-08T00:35:41.181Z"
+    },
+    "CA-10": {
+      "status": "PASS",
+      "evidence": "continuidad.md",
+      "time": "2026-12-08T00:35:41.579Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

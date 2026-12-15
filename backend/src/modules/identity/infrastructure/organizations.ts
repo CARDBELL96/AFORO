@@ -75,10 +75,15 @@ export class PgOrganizations implements OrganizationStore {
       const org=await db.query('SELECT id FROM identity_organizations WHERE id=$1 AND administrative_suspended_at IS NULL',[input.organizationId]);
       if(!org.rowCount)throw new BusinessError(404,'ORGANIZATION_NOT_FOUND','La organización seleccionada no está disponible.');
       const inserted=await db.query(`INSERT INTO identity_users(
-          id,email,display_name,password_hash,verified_at,administratively_activated_at,must_change_password,temporary_password_expires_at
-        ) VALUES ($1,$2,$3,$4,NULL,CASE WHEN $5::boolean THEN statement_timestamp() ELSE NULL END,true,$6)
+          id,email,display_name,password_hash,verified_at,administratively_activated_at,must_change_password,temporary_password_expires_at,
+          first_name,last_name,document_type,document_number,phone,job_title,avatar
+        ) VALUES ($1,$2,$3,$4,NULL,CASE WHEN $5::boolean THEN statement_timestamp() ELSE NULL END,true,$6,$7,$8,$9,$10,$11,$12,$13)
         ON CONFLICT (email) DO NOTHING RETURNING id`,
-        [input.id,input.email,input.name,input.passwordHash,input.activateAdministratively,input.expiresAt]);
+        [
+          input.id,input.email,input.name,input.passwordHash,input.activateAdministratively,input.expiresAt,
+          input.firstName??null,input.lastName??null,input.documentType??null,input.documentNumber??null,
+          input.phone??null,input.jobTitle??null,input.avatar??null,
+        ]);
       if(!inserted.rowCount)throw new BusinessError(409,'EMAIL_IN_USE','Ya existe una cuenta registrada con ese correo.');
       await db.query('INSERT INTO identity_memberships(organization_id,user_id,role) VALUES ($1,$2,$3)',
         [input.organizationId,input.id,input.role]);
@@ -105,21 +110,44 @@ export class PgOrganizations implements OrganizationStore {
       return {email:String(updated.email),name:String(updated.display_name)};
     });
   }
-  async updateManagedAccount(actor:string,target:string,input:{name:string;email?:string}){
+  async updateManagedAccount(actor:string,target:string,input:Parameters<NonNullable<OrganizationStore['updateManagedAccount']>>[2]){
     await this.tx(async db=>{
       await db.query("SELECT pg_advisory_xact_lock(hashtext('aforo:global-administration'))");
       const admin=await db.query(`SELECT 1 FROM identity_global_administrators a JOIN identity_users u ON u.id=a.user_id
         WHERE a.user_id=$1 AND u.verified_at IS NOT NULL AND u.administrative_suspended_at IS NULL AND u.deleted_at IS NULL`,[actor]);
       if(!admin.rowCount)throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');
-      const current=await db.query('SELECT email FROM identity_users WHERE id=$1 AND deleted_at IS NULL FOR UPDATE',[target]);
+      const current=await db.query(
+        'SELECT email,first_name,last_name,document_type,document_number,phone,job_title,avatar FROM identity_users WHERE id=$1 AND deleted_at IS NULL FOR UPDATE',
+        [target],
+      );
       if(!current.rowCount)throw new BusinessError(404,'ADMIN_TARGET_UNAVAILABLE','La cuenta no está disponible.');
-      const emailChanged=Boolean(input.email && input.email!==current.rows[0].email);
+      const row=current.rows[0];
+      const nextFirst=input.firstName===undefined ? row.first_name : input.firstName;
+      const nextLast=input.lastName===undefined ? row.last_name : input.lastName;
+      const nextDocType=input.documentType===undefined ? row.document_type : input.documentType;
+      const nextDocNum=input.documentNumber===undefined ? (input.documentType===null ? null : row.document_number) : input.documentNumber;
+      const nextPhone=input.phone===undefined ? row.phone : input.phone;
+      const nextJob=input.jobTitle===undefined ? row.job_title : input.jobTitle;
+      const nextAvatar=input.avatar===undefined ? row.avatar : input.avatar;
+      const emailChanged=Boolean(input.email && input.email!==row.email);
       if(emailChanged){
         const clash=await db.query('SELECT 1 FROM identity_users WHERE email=$1 AND id<>$2',[input.email,target]);
         if(clash.rowCount)throw new BusinessError(409,'EMAIL_IN_USE','Ese correo ya pertenece a otra cuenta.');
-        await db.query('UPDATE identity_users SET display_name=$2,email=$3,verified_at=NULL WHERE id=$1',[target,input.name,input.email]);
+        await db.query(
+          `UPDATE identity_users
+           SET display_name=$2,email=$3,verified_at=NULL,
+               first_name=$4,last_name=$5,document_type=$6,document_number=$7,phone=$8,job_title=$9,avatar=$10
+           WHERE id=$1`,
+          [target,input.name,input.email,nextFirst,nextLast,nextDocType,nextDocNum,nextPhone,nextJob,nextAvatar],
+        );
       }else{
-        await db.query('UPDATE identity_users SET display_name=$2 WHERE id=$1',[target,input.name]);
+        await db.query(
+          `UPDATE identity_users
+           SET display_name=$2,
+               first_name=$3,last_name=$4,document_type=$5,document_number=$6,phone=$7,job_title=$8,avatar=$9
+           WHERE id=$1`,
+          [target,input.name,nextFirst,nextLast,nextDocType,nextDocNum,nextPhone,nextJob,nextAvatar],
+        );
       }
       await db.query('INSERT INTO identity_global_audit(actor_id,action,target_id) VALUES ($1,$2,$3)',[actor,'updateManagedAccount',target]);
     });
@@ -144,7 +172,8 @@ export class PgOrganizations implements OrganizationStore {
       if(lastOwner.rowCount)throw new BusinessError(409,'LAST_OWNER','Debe quedar al menos un propietario activo en cada organización.');
       const updated=await db.query(`UPDATE identity_users
         SET deleted_at=statement_timestamp(),administrative_suspended_at=COALESCE(administrative_suspended_at,statement_timestamp()),
-            must_change_password=false,temporary_password_expires_at=NULL,password_hash='!deleted'
+            must_change_password=false,temporary_password_expires_at=NULL,password_hash='!deleted',
+            first_name=NULL,last_name=NULL,job_title=NULL,document_type=NULL,document_number=NULL,phone=NULL,avatar=NULL
         WHERE id=$1 AND deleted_at IS NULL RETURNING id`,[target]);
       if(!updated.rowCount)throw new BusinessError(404,'ADMIN_TARGET_UNAVAILABLE','La cuenta no está disponible.');
       await db.query('DELETE FROM identity_sessions WHERE user_id=$1',[target]);
@@ -205,7 +234,16 @@ export class PgOrganizations implements OrganizationStore {
         (SELECT o.id,o.name,o.administrative_suspended_at IS NOT NULL AS suspended,
           ARRAY(SELECT p.user_id FROM identity_organization_owners p WHERE p.organization_id=o.id ORDER BY p.user_id) AS owners
           FROM identity_organizations o ORDER BY o.name,o.id LIMIT 100) item) AS directory,
-      (SELECT json_agg(item) FROM (SELECT u.id,u.display_name AS name,u.email,u.administrative_suspended_at IS NOT NULL AS suspended,
+      (SELECT json_agg(item) FROM (SELECT u.id,u.display_name AS name,u.email,
+        u.first_name AS "firstName",u.last_name AS "lastName",
+        u.phone,u.job_title AS "jobTitle",u.avatar,
+        u.document_type AS "documentType",
+        CASE WHEN u.document_number IS NULL THEN NULL
+             WHEN length(u.document_number) <= 4 THEN '****'
+             ELSE repeat('*', LEAST(8, length(u.document_number) - 4)) || right(u.document_number, 4)
+        END AS "documentNumberMasked",
+        u.document_number IS NOT NULL AS "hasDocument",
+        u.administrative_suspended_at IS NOT NULL AS suspended,
         u.verified_at IS NOT NULL AS verified,
         u.administratively_activated_at IS NOT NULL AS "administrativelyActivated",
         u.must_change_password AS "mustChangePassword",

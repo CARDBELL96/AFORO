@@ -1,5 +1,12 @@
 # Modelo C4 — Nivel 2: Diagrama de Contenedores de Software (C2)
 
+> **Corte de cierre 021.** Consulta la [arquitectura implementada y su evidencia](../../specs/021-final-project-closure/architecture.md). El contenido de diseño inicial se conserva como referencia histórica.
+>
+> **Topología activa de dominios personalizados (`aforo.tech`, desplegada el 2026-12-08)**: `https://aforo.tech` (`AFORO Web`, con redirección HTTP 308 desde `www.aforo.tech`), `https://studio.aforo.tech` (`AFORO Studio`), `https://access.aforo.tech` (`AFORO Access`) y `notificaciones@aforo.tech` (`Resend` verificado con DKIM/SPF). Los tres clientes conservan el proxy `/api/v1` del mismo origen hacia `AFORO API Core` en Azure Container Apps (`aforo-api-core.orangecliff-3520dd26.westus.azurecontainerapps.io`, `v1.0.7`) y los dominios `*.vercel.app` como contingencia. El enlace directo de `api.aforo.tech` en Azure quedó documentado como limitación de plataforma (`ExpressCustomDomainsNotSupported`) al operar sobre entorno Express sin crear infraestructura duplicada. Véanse [ADR-008](../complementos/adrs/ADR-008-dominios-personalizados-aforo-tech.md) y el [Plan Fase 025](../../specs/025-custom-domain-aforo-tech/plan.md).
+>
+> **Actualización Spec Kit 034–035 (2026-12-14)**: `AFORO API Core` mantiene el monolito modular de 6 módulos y activa el proveedor generativo `Gemini` (`gemini-3.1-flash-lite`) en el módulo `Catalog` tanto para **AFORO Intelligence** (organizadores en Studio) como para **AFORO Discover** (compradores en Web, con interpretación estructurada y consulta determinista sobre el catálogo real). Adicionalmente, `AFORO Web` en Vercel incorpora una función ligera Build Output v3 (`eventos.func`) para entregar metadatos Open Graph/Twitter completos en el HTML inicial de `/eventos/:slug` e imágenes sociales `1200×630` JPEG sin migrar de framework. Véanse [ADR-009](../complementos/adrs/ADR-009-discover-ia-identidad-social-og.md) y [Spec Kit 035](../../specs/035-discover-identity-social/resultados.md).
+
+
 ## Corte integrado · Sprint 3
 
 La [estabilización](../../specs/011-production-readiness/SPRINT-3-READINESS.md) valida el perfil conectado. El visor offline con reconciliación sigue en el diseño de referencia. Los orígenes de publicación indicados abajo son opciones pendientes de autorización.

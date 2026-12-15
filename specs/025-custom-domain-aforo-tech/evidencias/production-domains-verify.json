@@ -1,0 +1,119 @@
+{
+  "timestamp": "2026-12-08T23:52:29.252Z",
+  "pages": {
+    "01-web-home-desktop": {
+      "status": 200,
+      "url": "https://aforo.tech/",
+      "title": "AFORO — El pulso de lo que vivimos",
+      "canonical": "https://aforo.tech/",
+      "robots": "noindex, follow",
+      "overflowX": 0,
+      "imgCount": 191,
+      "brokenImgs": 0,
+      "bodyLen": 6410,
+      "has200Hint": true,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "02-web-eventos-desktop": {
+      "status": 200,
+      "url": "https://aforo.tech/eventos",
+      "title": "Cartelera y exploración · AFORO",
+      "canonical": "https://aforo.tech/eventos",
+      "robots": "noindex, follow",
+      "overflowX": 0,
+      "imgCount": 19,
+      "brokenImgs": 0,
+      "bodyLen": 8484,
+      "has200Hint": true,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "03-web-escena-local-desktop": {
+      "status": 200,
+      "url": "https://aforo.tech/escena-local",
+      "title": "Escena Local · Perú · AFORO",
+      "canonical": "https://aforo.tech/escena-local",
+      "robots": "noindex, follow",
+      "overflowX": 0,
+      "imgCount": 24,
+      "brokenImgs": 0,
+      "bodyLen": 6909,
+      "has200Hint": true,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "04-web-perfil-desktop": {
+      "status": 200,
+      "url": "https://aforo.tech/cuenta/perfil",
+      "title": "Mi perfil · AFORO",
+      "canonical": null,
+      "robots": "noindex, follow",
+      "overflowX": 0,
+      "imgCount": 0,
+      "brokenImgs": 0,
+      "bodyLen": 2069,
+      "has200Hint": false,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "05-web-home-mobile": {
+      "status": 200,
+      "url": "https://aforo.tech/",
+      "title": "AFORO — El pulso de lo que vivimos",
+      "canonical": "https://aforo.tech/",
+      "robots": "noindex, follow",
+      "overflowX": 0,
+      "imgCount": 191,
+      "brokenImgs": 0,
+      "bodyLen": 6325,
+      "has200Hint": true,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "06-studio-desktop": {
+      "status": 200,
+      "url": "https://studio.aforo.tech/",
+      "title": "AFORO Studio — Tu escenario de control",
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "overflowX": 0,
+      "imgCount": 0,
+      "brokenImgs": 0,
+      "bodyLen": 202,
+      "has200Hint": false,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    "07-access-desktop": {
+      "status": 200,
+      "url": "https://access.aforo.tech/",
+      "title": "AFORO Access",
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "overflowX": 0,
+      "imgCount": 3,
+      "brokenImgs": 3,
+      "bodyLen": 226,
+      "has200Hint": false,
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    }
+  },
+  "errors": [
+    "01-web-home-desktop: console: Failed to load resource: the server responded with a status of 401 ()",
+    "02-web-eventos-desktop: console: Failed to load resource: the server responded with a status of 401 ()",
+    "03-web-escena-local-desktop: console: Failed to load resource: the server responded with a status of 401 ()",
+    "04-web-perfil-desktop: console: Failed to load resource: the server responded with a status of 401 ()",
+    "05-web-home-mobile: console: Failed to load resource: the server responded with a status of 401 ()",
+    "06-studio-desktop: console: Failed to load resource: the server responded with a status of 401 ()",
+    "07-access-desktop: console: Failed to load resource: the server responded with a status of 401 ()"
+  ]
+}

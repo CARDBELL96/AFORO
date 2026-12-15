@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-15T15:05:48.386Z",
+  "diagFetch": {
+    "label": "fetch-undici-default",
+    "sent": 1000,
+    "serverReceived": 282,
+    "neverReachedServer": 718,
+    "serverRxSpreadMs": 393,
+    "totalMs": 3276,
+    "statusCounts": {
+      "200": 100,
+      "409": 182
+    },
+    "clientErrorBreakdown": {
+      "NO_CODE|ECONNREFUSED|connect ECONNREFUSED 127.0.0.1:64724": 718
+    },
+    "poolStats": {
+      "maxPoolTotal": 20,
+      "maxPoolWaiting": 262,
+      "finalTotal": 20,
+      "finalIdle": 20
+    },
+    "eventLoopP99Ms": 29.29,
+    "cpuUserMs": 1625,
+    "cpuSystemMs": 813,
+    "rssMB": 140
+  },
+  "diagHttp": {
+    "label": "node-http-agent-1024",
+    "sent": 1000,
+    "serverReceived": 232,
+    "neverReachedServer": 768,
+    "serverRxSpreadMs": 221,
+    "totalMs": 3274,
+    "statusCounts": {
+      "200": 100,
+      "409": 132
+    },
+    "clientErrorBreakdown": {
+      "ECONNREFUSED|NO_CAUSE|connect ECONNREFUSED 127.0.0.1:64724": 768
+    },
+    "poolStats": {
+      "maxPoolTotal": 20,
+      "maxPoolWaiting": 212,
+      "finalTotal": 20,
+      "finalIdle": 20
+    },
+    "eventLoopP99Ms": 36.08,
+    "cpuUserMs": 1281,
+    "cpuSystemMs": 765,
+    "rssMB": 185
+  }
+}

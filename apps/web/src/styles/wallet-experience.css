@@ -1,0 +1,871 @@
+/* AFORO 036 / 036.1 — Digital Wallet Experience & Mobile-First Hotfix
+   Boleto digital editorial premium + arquitectura responsive mobile-first que corrige
+   el conflicto heredado de dos columnas comprimidas en .w14-wallet__layout (web20.css). */
+
+/* ============================================================================
+   1. ESTRUCTURA BASE DEL MODAL Y ENCABEZADO ADAPTATIVO
+   ============================================================================ */
+
+.w36-wallet__header-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.w36-wallet__title-block {
+  min-width: 0;
+}
+
+.w36-mobile-back {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f0e8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.w36-mobile-back:hover,
+.w36-mobile-back:focus-visible {
+  border-color: rgba(216, 243, 106, 0.65);
+  background: rgba(216, 243, 106, 0.12);
+}
+
+.w36-item-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d8f36a;
+}
+
+/* Prevención de fragmentación agresiva de palabras en lista y grupos */
+.w14-wallet__group,
+.w14-wallet__group-head,
+.w14-wallet__group-head > div,
+.w14-wallet__item,
+.w14-wallet__item > div {
+  min-width: 0;
+}
+
+.w14-wallet__group-head strong,
+.w14-wallet__group-head small,
+.w14-wallet__item strong,
+.w14-wallet__item small {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* ============================================================================
+   2. TARJETA DEL BOLETO DIGITAL (.w36-pass) Y CARRUSEL MULTI-ENTRADA
+   ============================================================================ */
+
+.w36-pass-wrap {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* Carrusel / selector accesible entre múltiples entradas de una misma compra */
+.w36-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 14px;
+  background: rgba(20, 22, 27, 0.92);
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  min-width: 0;
+}
+
+.w36-carousel__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  min-width: 40px;
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f0e8;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.w36-carousel__btn:hover,
+.w36-carousel__btn:focus-visible {
+  border-color: rgba(255, 85, 56, 0.7);
+  background: rgba(255, 85, 56, 0.14);
+}
+
+.w36-carousel__status {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.w36-carousel__status strong {
+  font-size: 0.82rem;
+  color: #f4f0e8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.w36-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.w36-carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(244, 240, 232, 0.25);
+  cursor: pointer;
+}
+
+.w36-carousel__dot.is-active {
+  width: 22px;
+  background: #ff5538;
+}
+
+/* Tarjeta principal del boleto digital */
+.w36-pass {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: 22px;
+  background: #14161b;
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  color: #f4f0e8;
+}
+
+.w36-pass__commercial {
+  display: grid;
+  min-width: 0;
+}
+
+.w36-pass__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #1a1d24;
+}
+
+.w36-pass__media img,
+.w36-pass__media picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.w36-pass__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 18, 23, 0.08) 0%, rgba(20, 22, 27, 0.58) 100%);
+  pointer-events: none;
+}
+
+.w36-pass__seal {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(14, 16, 20, 0.8);
+  color: #e8e5df;
+  border: 1px solid rgba(244, 240, 232, 0.16);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w36-pass__content {
+  padding: 1.2rem 1.3rem 1rem;
+  display: grid;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.w36-pass__brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.w36-pass__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ff5538;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+
+.w36-pass__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.w36-pass__status--valid {
+  background: rgba(29, 185, 108, 0.16);
+  color: #5ce09e;
+  border: 1px solid rgba(92, 224, 158, 0.35);
+}
+
+.w36-pass__status--used {
+  background: rgba(160, 165, 178, 0.16);
+  color: #c7cad1;
+  border: 1px solid rgba(199, 202, 209, 0.25);
+}
+
+.w36-pass__status--past {
+  background: rgba(245, 182, 66, 0.16);
+  color: #f6c967;
+  border: 1px solid rgba(246, 201, 103, 0.35);
+}
+
+.w36-pass__status--invalid {
+  background: rgba(235, 77, 94, 0.18);
+  color: #ffb3bc;
+  border: 1px solid rgba(255, 179, 188, 0.35);
+}
+
+.w36-pass__heading {
+  min-width: 0;
+}
+
+.w36-pass__heading h3 {
+  margin: 0;
+  font-size: clamp(1.22rem, 3.8vw, 1.6rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #f4f0e8;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.w36-pass__heading p {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #a2a6b3;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.w36-pass__grid {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.09);
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.85rem 1rem !important;
+}
+
+.w36-pass__grid > div {
+  min-width: 0;
+}
+
+.w36-pass__grid dt {
+  font-size: 0.68rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8b909e !important;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem !important;
+}
+
+.w36-pass__grid dd {
+  margin: 0;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #f4f0e8 !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.w36-pass__meta-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  color: #9ea3b0;
+  min-width: 0;
+}
+
+.w36-pass__meta-foot strong {
+  color: #e8e5df;
+  font-weight: 600;
+}
+
+.w36-pass__meta-foot .ticket-id {
+  margin-top: 0 !important;
+  color: #b7bcc8 !important;
+  font-size: 0.74rem !important;
+}
+
+/* Perforación visual entre zona comercial y zona de validación */
+.w36-pass__perforation {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding-inline: 1.5rem;
+}
+
+.w36-pass__dash {
+  width: 100%;
+  border-top: 2px dashed rgba(244, 240, 232, 0.16);
+}
+
+.w36-pass__notch {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0d0f14;
+  border: 1px solid rgba(244, 240, 232, 0.12);
+  transform: translateY(-50%);
+}
+
+.w36-pass__notch--left {
+  left: -13px;
+}
+
+.w36-pass__notch--right {
+  right: -13px;
+}
+
+/* Sección de validación QR: estrictamente plana, sin filtros ni overlays */
+.w36-pass__validation {
+  padding: 0.85rem 1.25rem 1.4rem !important;
+  display: grid !important;
+  justify-items: center !important;
+  text-align: center;
+  gap: 0.85rem !important;
+  background: rgba(9, 11, 15, 0.42);
+}
+
+.w36-pass__qr-trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  color: #f4f0e8;
+  max-width: 100%;
+  transform: none !important;
+  filter: none !important;
+}
+
+.w36-pass__qr-plate {
+  background: #ffffff !important;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  transform: none !important;
+  filter: none !important;
+}
+
+.w36-pass__qr-plate .ticket-qr {
+  width: min(196px, calc(100vw - 96px)) !important;
+  height: min(196px, calc(100vw - 96px)) !important;
+  aspect-ratio: 1 / 1;
+  display: block;
+  transform: none !important;
+  filter: none !important;
+}
+
+.w36-pass__qr-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d8f36a;
+  letter-spacing: 0.02em;
+}
+
+.w36-pass__validation-copy {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 38ch;
+  min-width: 0;
+}
+
+.w36-pass__validation-copy strong {
+  font-size: 0.88rem !important;
+  color: #f4f0e8;
+}
+
+.w36-pass__validation-copy p {
+  margin: 0;
+  font-size: 0.78rem !important;
+  line-height: 1.45;
+  color: #9ea3b0;
+}
+
+.w36-pass__validation-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #e8e5df;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  justify-self: center;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Acciones del boleto */
+.w36-pass__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.25rem 0 0 !important;
+}
+
+.w36-pass__actions .btn {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  font-size: 0.84rem !important;
+  padding: 0.65rem 0.9rem !important;
+}
+
+.w36-action-download {
+  grid-column: 1 / -1;
+}
+
+.w36-pass__secondary-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.25rem;
+}
+
+.w36-pass__secondary-links .link-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem !important;
+}
+
+/* Vista ampliada de QR */
+.w36-qr-focus {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.w36-qr-focus__meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #a2a6b3;
+}
+
+.w36-qr-focus__plate {
+  background: #ffffff !important;
+  padding: 16px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.w36-qr-focus__plate .ticket-qr.is-large {
+  width: min(296px, calc(100vw - 72px)) !important;
+  height: min(296px, calc(100vw - 72px)) !important;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+/* Skeleton ajustado a dimensiones finales para evitar CLS */
+.w36-wallet-skeleton {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem 0;
+}
+
+.w36-skel-sidebar,
+.w36-skel-card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.w36-skel {
+  border-radius: 12px;
+  background: linear-gradient(90deg, #1a1d24 25%, #252933 50%, #1a1d24 75%);
+  background-size: 200% 100%;
+}
+
+.w36-skel--input { height: 40px; }
+.w36-skel--item { height: 68px; }
+.w36-skel--photo { aspect-ratio: 16 / 10; }
+.w36-skel--title { height: 28px; width: 65%; }
+.w36-skel--grid { height: 96px; }
+.w36-skel--qr { height: 210px; width: 210px; justify-self: center; }
+
+/* ============================================================================
+   3. ARQUITECTURA MOBILE-FIRST (<= 900px: 320, 360, 375, 390, 412, 430, 768px)
+      Anula explícitamente el grid de 2 columnas con !important de web20.css
+      para garantizar UNA SOLA VISTA a la vez (lista O boleto) a pantalla completa.
+   ============================================================================ */
+
+@media (max-width: 900px) {
+  .wallet-dialog.w14-wallet-dialog {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #0d0f14 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .w14-wallet {
+    min-height: 100dvh;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  /* Encabezado sticky con áreas seguras */
+  .w36-wallet__header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    padding: calc(0.75rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px)) 0.75rem calc(1rem + env(safe-area-inset-left, 0px)) !important;
+    background: rgba(13, 15, 20, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(244, 240, 232, 0.08);
+  }
+
+  .w36-wallet__header h2 {
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem) !important;
+    line-height: 1.05 !important;
+    margin: 0.15rem 0 0 !important;
+  }
+
+  .w36-wallet__header .w14-wallet__eyebrow {
+    font-size: 0.66rem !important;
+    display: block;
+  }
+
+  .w36-wallet__close {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 0.45rem 0.75rem !important;
+    flex-shrink: 0;
+  }
+
+  /* En vista de boleto/QR/eliminar: mostrar barra compacta "← Mis entradas" + "✕", ocultar pestañas */
+  .w14-wallet:not([data-view='list']) .w36-mobile-back {
+    display: inline-flex;
+  }
+
+  .w14-wallet:not([data-view='list']) .w36-wallet__title-block,
+  .w14-wallet:not([data-view='list']) .w14-wallet__toolbar {
+    display: none !important;
+  }
+
+  /* Ocultar el botón wallet-back duplicado dentro del detalle porque ya está en el header sticky */
+  .w14-wallet .wallet-back {
+    display: none !important;
+  }
+
+  .w14-wallet__toolbar {
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) 0.5rem calc(1rem + env(safe-area-inset-left, 0px)) !important;
+    display: grid !important;
+    gap: 0.6rem !important;
+  }
+
+  .w14-wallet__tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+
+  .w14-wallet__tabs button {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+  }
+
+  .w14-wallet__badge-demo {
+    font-size: 0.74rem !important;
+    line-height: 1.35;
+  }
+
+  /* UNA SOLA COLUMNA SIEMPRE EN MÓVIL — anula grid de 2 columnas con !important de web20.css */
+  .w14-wallet__layout {
+    display: block !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) calc(1.5rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px)) !important;
+    gap: 0 !important;
+  }
+
+  /* Mutuamente excluyente: lista en data-view="list", detalle en data-view!="list" */
+  .w14-wallet[data-view='list'] .w14-wallet__sidebar {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .w14-wallet[data-view='list'] .w14-wallet__detail {
+    display: none !important;
+  }
+
+  .w14-wallet:not([data-view='list']) .w14-wallet__sidebar {
+    display: none !important;
+  }
+
+  .w14-wallet:not([data-view='list']) .w14-wallet__detail {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Eliminar scroll anidado en la lista móvil para desplazamiento natural único */
+  .w14-wallet__list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .w14-wallet__item {
+    min-height: 52px;
+    padding: 0.75rem 0.85rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .w14-wallet__empty-stage {
+    padding: 0.75rem calc(1rem + env(safe-area-inset-right, 0px)) calc(1.5rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px));
+  }
+
+  .w36-wallet-skeleton {
+    grid-template-columns: 1fr;
+    padding: 0.75rem 1rem;
+  }
+
+  .w36-pass__content {
+    padding: 1rem 1rem 0.85rem;
+    gap: 0.85rem;
+  }
+
+  .w36-pass__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .w36-qr-focus {
+    padding: 1.25rem 1rem !important;
+  }
+}
+
+/* Teléfonos muy angostos (320px – 359px) */
+@media (max-width: 359px) {
+  .w36-wallet__close-label,
+  .w36-carousel__btn-label {
+    display: none;
+  }
+
+  .w36-pass__content {
+    padding: 0.85rem 0.85rem 0.75rem;
+  }
+
+  .w36-pass__grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+
+  .w36-pass__validation {
+    padding: 0.75rem 0.85rem 1.1rem !important;
+  }
+
+  .w36-pass__qr-plate {
+    padding: 10px;
+  }
+
+  .w36-pass__qr-plate .ticket-qr {
+    width: min(192px, calc(100vw - 72px)) !important;
+    height: min(192px, calc(100vw - 72px)) !important;
+  }
+}
+
+/* Escritorio (>= 901px): conserva el diseño de dos columnas cómodas */
+@media (min-width: 901px) {
+  .w14-wallet__layout {
+    display: grid !important;
+    grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.12fr) !important;
+    gap: 1.75rem !important;
+    align-items: start !important;
+  }
+
+  .w14-wallet__sidebar {
+    display: flex !important;
+  }
+
+  .w14-wallet__detail {
+    display: block !important;
+  }
+
+  .w36-mobile-back,
+  .w14-wallet .wallet-back {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   4. MOVIMIENTO FUNCIONAL (respetando prefers-reduced-motion) E IMPRESIÓN
+   ============================================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .w36-pass,
+  .w36-qr-focus,
+  .w14-wallet[data-view='list'] .w14-wallet__sidebar {
+    animation: w36-pass-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w36-carousel__dot {
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+  .w36-skel {
+    animation: w36-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes w36-pass-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes w36-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+/* Versión imprimible limpia y legible */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .w36-pass,
+  .w36-pass * {
+    visibility: visible;
+  }
+  .w36-pass {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: 160mm;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+  .w36-pass__heading h3,
+  .w36-pass__grid dd,
+  .w36-pass__validation-copy strong {
+    color: #111111 !important;
+  }
+  .w36-pass__heading p,
+  .w36-pass__grid dt,
+  .w36-pass__validation-copy p {
+    color: #444444 !important;
+  }
+  .w36-pass__validation {
+    background: #ffffff !important;
+  }
+  .w36-pass__qr-plate {
+    box-shadow: none !important;
+    border: 1px solid #dddddd !important;
+  }
+  .w36-pass__qr-cta,
+  .w36-carousel,
+  .w36-pass__actions,
+  .w36-mobile-back {
+    display: none !important;
+  }
+}

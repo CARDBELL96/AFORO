@@ -53,8 +53,8 @@ export class PgStudioCatalog implements StudioCatalogStore {
     return row && {type:String(row.media_type),content:row.content as Buffer};
   }
   async published() {
-    const {rows}=await this.db.query(`SELECT e.published_event_id AS id,e.details,e.venue_snapshot AS venue
-      FROM catalog_studio_events e
+    const {rows}=await this.db.query(`SELECT e.published_event_id AS id,c.slug,e.details,e.venue_snapshot AS venue
+      FROM catalog_studio_events e JOIN catalog_events c ON c.id=e.published_event_id
       WHERE e.published_event_id IS NOT NULL AND e.lifecycle_status='active' ORDER BY e.published_event_id`);
     return rows;
   }

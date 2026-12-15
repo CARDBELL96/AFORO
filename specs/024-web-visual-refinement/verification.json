@@ -1,0 +1,23 @@
+{
+  "profile": "visual",
+  "humanReview": true,
+  "maxIterations": 12,
+  "timeoutMs": 180000,
+  "gates": {
+    "G01":{"required":true},"G02":{"required":true},"G03":{"required":true},"G04":{"required":true},
+    "G05":{"required":true},"G06":{"required":true},"G07":{"required":true},"G08":{"required":true},
+    "G09":{"required":true},"G10":{"required":true}
+  },
+  "criteria": [
+    {"id":"CA-01","gate":"G01","requirement":"Fase 024 trazable a 023."},
+    {"id":"CA-02","gate":"G02","requirement":"Web compila."},
+    {"id":"CA-03","gate":"G03","requirement":"Suite oficial sin fallos."},
+    {"id":"CA-04","gate":"G04","requirement":"API Core local con las mismas 200 publicaciones y recorrido de compra simulado."},
+    {"id":"CA-05","gate":"G05","requirement":"Perfil y navegación en tres motores con soporte de historial y fallback."},
+    {"id":"CA-06","gate":"G06","requirement":"Conservar la sesión, compra y QR mediante los contratos de la fase 023."},
+    {"id":"CA-07","gate":"G07","requirement":"Mantener el contrato existente y el monolito modular."},
+    {"id":"CA-08","gate":"G08","requirement":"Medición reproducible de cartelera antes y después con resultados reportados."},
+    {"id":"CA-09","gate":"G09","requirement":"Evidencia visual en escritorio, tablet y móvil y auditoría de 200 portadas."},
+    {"id":"CA-10","gate":"G10","requirement":"Créditos, límites y continuidad registrados."}
+  ]
+}

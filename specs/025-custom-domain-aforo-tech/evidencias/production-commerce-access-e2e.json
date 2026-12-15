@@ -1,0 +1,16 @@
+{
+  "reservationId": "3d505fc9-f0bf-4f91-bce1-ead0c3087857",
+  "demoPay": {
+    "status": 200,
+    "emittedId": "2ead73f3-e7de-4cdb-afbb-5d5e0cdbead9"
+  },
+  "walletCount": 2,
+  "ticketId": "2ead73f3-e7de-4cdb-afbb-5d5e0cdbead9",
+  "hasQr": false,
+  "scan1": {
+    "status": 422
+  },
+  "scan2": {
+    "status": 422
+  }
+}

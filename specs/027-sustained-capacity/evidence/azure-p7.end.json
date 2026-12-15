@@ -1,0 +1,26 @@
+{
+    "sut":  "azure-vm-sut-chilecentral-d4sv4",
+    "runId":  "azure-p7",
+    "exitCode":  0,
+    "plannedSeconds":  "2m",
+    "startupSeconds":  35,
+    "time":  "2026-12-11T04:04:23.6692172Z",
+    "stock":  {
+                  "sectors":  385,
+                  "capacity":  152000,
+                  "sold":  0,
+                  "held":  0,
+                  "stockHash":  "d8360d08c6764d03655a4698e3574060"
+              },
+    "pace":  7,
+    "after":  {
+                  "sectors":  385,
+                  "capacity":  152000,
+                  "sold":  7105,
+                  "held":  0,
+                  "stockHash":  "d0d85e3bda3fbd24063b1e201e84d52e"
+              },
+    "generator":  "azure-vm-k6-brazilsouth-d4sv4",
+    "endTime":  "2026-12-11T04:04:23.6974767Z",
+    "database":  "aforo_027_azure_p7_test"
+}

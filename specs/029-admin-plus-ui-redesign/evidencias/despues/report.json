@@ -1,0 +1,40 @@
+{
+  "stage": "despues",
+  "viewports": [
+    {
+      "viewport": "360x800",
+      "issues": 0
+    },
+    {
+      "viewport": "390x844",
+      "issues": 0
+    },
+    {
+      "viewport": "768x1024",
+      "issues": 0
+    },
+    {
+      "viewport": "1024x900",
+      "issues": 0
+    },
+    {
+      "viewport": "1440x900",
+      "issues": 0
+    },
+    {
+      "viewport": "1920x1080",
+      "issues": 0
+    }
+  ],
+  "csvVerified": true,
+  "modalsVerified": true,
+  "interactiveMetricsVerified": true,
+  "perf": {
+    "overviewApiRequests": 1,
+    "navLatencyMs": {
+      "audit": 262,
+      "settings": 254
+    }
+  },
+  "issues": []
+}

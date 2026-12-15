@@ -4,7 +4,27 @@ import { BusinessError } from '../../../shared';
 export type OrganizationRole = 'ORGANIZER' | 'GATE_OPERATOR';
 export type AdministrationAction='createOrganization'|'suspendOrganization'|'resumeOrganization'|'renameOrganization'|
   'suspendAccount'|'resumeAccount'|'addOwner'|'removeOwner'|'grantAdmin'|'revokeAdmin'|'revokeSessions';
-export interface ManagedAccountInput {
+export type DocumentType = 'DNI' | 'CE' | 'PASAPORTE' | 'OTRO';
+
+export interface ManagedProfileFields {
+  firstName?: string | null;
+  lastName?: string | null;
+  documentType?: DocumentType | null;
+  documentNumber?: string | null;
+  phone?: string | null;
+  jobTitle?: string | null;
+  avatar?: string | null;
+}
+
+export function maskDocumentNumber(value?: string | null): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  if (trimmed.length <= 4) return '****';
+  return `${'*'.repeat(Math.min(8, trimmed.length - 4))}${trimmed.slice(-4)}`;
+}
+
+export interface ManagedAccountInput extends ManagedProfileFields {
   id:string;organizationId:string;actor:string;name:string;email:string;role:OrganizationRole;
   passwordHash:string;activateAdministratively:boolean;expiresAt:Date;
 }
@@ -23,7 +43,7 @@ export interface OrganizationStore {
   administer(actor:string,input:{action:AdministrationAction;target:string;organization?:string;name?:string}):Promise<void>;
   createManagedAccount?(input:ManagedAccountInput):Promise<void>;
   resetTemporaryPassword?(actor:string,target:string,passwordHash:string,expiresAt:Date):Promise<{email:string;name:string}>;
-  updateManagedAccount?(actor:string,target:string,input:{name:string;email?:string}):Promise<void>;
+  updateManagedAccount?(actor:string,target:string,input:{name:string;email?:string} & ManagedProfileFields):Promise<void>;
   deleteManagedAccount?(actor:string,target:string):Promise<{mode:'logical_delete'}>;
   organizationImpact?(actor:string,organization:string):Promise<{events:number;members:number;invitations:number;assignments:number;tickets:number;canDelete:boolean}>;
   deleteOrganization?(actor:string,organization:string):Promise<void>;
@@ -60,7 +80,7 @@ export class Organizations {
   }
   async createManagedAccount(
     actor:string,
-    input:{organizationId:string;name:string;email:string;role:OrganizationRole;activateAdministratively:boolean},
+    input:{organizationId:string;name:string;email:string;role:OrganizationRole;activateAdministratively:boolean} & ManagedProfileFields,
     hashPassword:(password:string)=>Promise<string>,
   ):Promise<ManagedAccountReceipt>{
     if(!this.store.createManagedAccount)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Gestión directa no disponible.');
@@ -73,6 +93,8 @@ export class Organizations {
     await this.store.createManagedAccount({
       id,organizationId:input.organizationId,actor,name:input.name,email:input.email,role:input.role,
       passwordHash,activateAdministratively:input.activateAdministratively,expiresAt,
+      firstName:input.firstName,lastName:input.lastName,documentType:input.documentType,
+      documentNumber:input.documentNumber,phone:input.phone,jobTitle:input.jobTitle,avatar:input.avatar,
     });
     return {
       id,name:input.name,email:input.email,role:input.role,organizationId:input.organizationId,
@@ -93,7 +115,7 @@ export class Organizations {
       temporaryPassword,temporaryPasswordExpiresAt:expiresAt.toISOString(),mustChangePassword:true as const,
     };
   }
-  async updateManagedAccount(actor:string,target:string,input:{name:string;email?:string}){
+  async updateManagedAccount(actor:string,target:string,input:{name:string;email?:string} & ManagedProfileFields){
     if(!this.store.updateManagedAccount)throw new BusinessError(503,'FEATURE_UNAVAILABLE','Edición administrativa no disponible.');
     if(!await this.store.isGlobalAdministrator(actor))
       throw new BusinessError(403,'GLOBAL_ADMIN_REQUIRED','Se requiere Administrador Plus.');

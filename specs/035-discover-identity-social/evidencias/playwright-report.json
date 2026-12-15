@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-12-15T02:23:32.598Z",
+  "web": {
+    "viewports": [
+      {
+        "viewport": "360x800",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      },
+      {
+        "viewport": "1024x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      },
+      {
+        "viewport": "1440x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasDiscoverBar": true,
+        "brandWordmark": "aforo",
+        "discoverInInitial": false,
+        "errors": []
+      }
+    ],
+    "discoverLazyLoaded": true,
+    "discoverInteractionOk": true,
+    "shareActionsOk": true,
+    "reducedMotionOk": true
+  },
+  "studio": {
+    "viewports": [
+      {
+        "viewport": "360x800",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1024x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1440x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      }
+    ]
+  },
+  "access": {
+    "viewports": [
+      {
+        "viewport": "360x800",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "390x844",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "768x1024",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1024x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1440x900",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": 0,
+        "faviconSvg": true,
+        "faviconIco": true,
+        "appleTouch": true,
+        "manifest": true,
+        "hasNewBrand": true,
+        "errors": []
+      }
+    ]
+  }
+}

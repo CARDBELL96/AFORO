@@ -1,0 +1,23 @@
+{
+  "runId": "local-p2-1796946900362",
+  "database": "aforo_027_local_p2_1796946900362_test",
+  "pace": 2,
+  "stock": {
+    "sectors": 385,
+    "capacity": 152000,
+    "sold": 0,
+    "held": 0,
+    "stockHash": "d8360d08c6764d03655a4698e3574060"
+  },
+  "generator": "local-shared-host",
+  "time": "2026-12-10T23:59:19.625Z",
+  "exitCode": 99,
+  "endTime": "2026-12-11T00:00:23.029Z",
+  "after": {
+    "sectors": 385,
+    "capacity": 152000,
+    "sold": 1446,
+    "held": 352,
+    "stockHash": "d9fa1e4812ffaa1edc4866dabc4593ab"
+  }
+}

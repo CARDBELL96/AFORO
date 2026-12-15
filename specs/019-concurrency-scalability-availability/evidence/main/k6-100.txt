@@ -1,0 +1,61 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/contention.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 2m0s max duration (incl. graceful stop):
+              * contention: 1 iterations for each of 100 VUs (maxDuration: 1m30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 090/100 VUs, 10 complete and 0 interrupted iterations
+contention   [  10% ] 100 VUs  0m01.0s/1m30s  010/100 iters, 1 per VU
+
+running (0m02.1s), 059/100 VUs, 41 complete and 0 interrupted iterations
+contention   [  41% ] 100 VUs  0m02.1s/1m30s  041/100 iters, 1 per VU
+
+running (0m03.0s), 037/100 VUs, 63 complete and 0 interrupted iterations
+contention   [  63% ] 100 VUs  0m03.0s/1m30s  063/100 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    errores_tecnicos
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    errores_tecnicos...............: 0      0/s
+    latencia_reserva...............: avg=2.04s   med=2.27s    p(95)=3.22s p(99)=3.24s max=3.28s
+    rechazos_aforo.................: 50     13.059421/s
+    reservas_exitosas..............: 50     13.059421/s
+
+    HTTP
+    http_req_duration..............: avg=1.18s   med=512.48ms p(95)=3.19s p(99)=3.23s max=3.28s
+      { expected_response:true }...: avg=604.8ms med=446.5ms  p(95)=1.7s  p(99)=2.41s max=2.45s
+    http_req_failed................: 25.00% 50 out of 200
+    http_reqs......................: 200    52.237685/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.36s   med=2.59s    p(95)=3.7s  p(99)=3.76s max=3.77s
+    iterations.....................: 100    26.118842/s
+    vus............................: 37     min=37        max=90 
+    vus_max........................: 100    min=100       max=100
+
+    NETWORK
+    data_received..................: 149 kB 39 kB/s
+    data_sent......................: 63 kB  16 kB/s
+
+
+
+
+running (0m03.8s), 000/100 VUs, 100 complete and 0 interrupted iterations
+contention ✓ [ 100% ] 100 VUs  0m03.8s/1m30s  100/100 iters, 1 per VU

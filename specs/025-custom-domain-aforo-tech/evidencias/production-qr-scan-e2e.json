@@ -1,0 +1,14 @@
+{
+  "ticketId": "2ead73f3-e7de-4cdb-afbb-5d5e0cdbead9",
+  "scan1": {
+    "status": 200,
+    "admitted": true,
+    "admittedAt": "2026-12-09T00:04:50.325Z"
+  },
+  "scan2": {
+    "status": 200,
+    "admitted": false,
+    "firstGate": "Puerta Principal",
+    "firstAdmittedAt": "2026-12-09T00:04:50.325Z"
+  }
+}

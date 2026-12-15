@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-15T03:58:28.602Z",
+  "origin": "https://access.aforo.tech",
+  "assignmentsCount": 55,
+  "gate": "Puerta Principal",
+  "sectorId": "general",
+  "ticketSource": "fresh-demo-purchase",
+  "firstAdmitted": true,
+  "idempotentMatch": true,
+  "duplicateAdmitted": false,
+  "invalidQrStatus": 422,
+  "invalidQrCode": "INVALID_TICKET",
+  "historyTotalAdmitted": 4
+}

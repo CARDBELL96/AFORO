@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/fonts/big-shoulders-display-latin.woff2') format('woff2');
+  font-weight: 700 900;
+  font-display: swap;
+}
+.legal-page {padding-block: max(9rem, var(--chrome-h, 0px)) 4rem;}
+.legal-page h1 {margin-block: 1rem;font-size: clamp(2rem,5vw,4rem);}
+.legal-page p {max-width: 68ch;margin-block: 1rem;line-height: 1.65;}
+.legal-page a {text-decoration: underline;text-underline-offset: .2em;}
+.legal-page li {margin-block: .6rem;}
+:focus-visible {outline: 2px solid #d8f36a;outline-offset: 3px;}
+.aforo-zone-chip.is-soldout {color:#c2c4ca;opacity:1;}
+.footer .footer__col a,.footer__btn-link,.aforo-peru__mini-actions .aforo-peru__mini-btn {
+  min-height:32px;min-width:24px;display:inline-flex;align-items:center;
+}
+.aforo-peru__selector .aforo-peru__city-row {min-height:44px;}
+.aforo-peru__mini-title a {display:inline-block;min-height:24px;}
+@media (pointer: coarse) {
+  .footer .footer__col a,.footer__btn-link,.aforo-peru__mini-actions .aforo-peru__mini-btn {min-height:44px;}
+}
+@media (min-width: 1000px) {
+  .footer__grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal-page,.legal-page * {scroll-behavior:auto;animation:none;transition:none;}
+}

@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-15T16:09:22.758Z",
+  "shortStatusEntries": 543,
+  "expandedFilesTotal": 3011,
+  "totalPendingContentMB": 262.54,
+  "topDirCounts": {
+    ".dockerignore": 1,
+    ".github/": 1,
+    ".gitignore": 1,
+    "AFORO_CONTEXTO_ACTUAL.md": 1,
+    "AGENTS.md": 1,
+    "CLAUDE.md": 1,
+    "Dockerfile": 1,
+    "README.md": 1,
+    "access/": 14,
+    "backend/": 103,
+    "docs/": 8,
+    "frontend/": 293,
+    "package.json": 1,
+    "scripts/": 16,
+    "specs/": 1534,
+    "studio/": 81,
+    ".agents/": 11,
+    "apps/": 740,
+    "lab/": 199,
+    "package-lock.json": 1,
+    "playwright.config.cjs": 1,
+    "tests/": 1
+  },
+  "unwantedFilesCount": 0,
+  "unwantedFiles": [],
+  "largeFilesOver2MB": [
+    {
+      "file": "specs/024-web-visual-refinement/evidencias/recorrido-transiciones.webm",
+      "sizeMB": 4.28
+    },
+    {
+      "file": "specs/032-studio-design-system/evidencias/clip/studio.webm",
+      "sizeMB": 3.55
+    },
+    {
+      "file": "specs/032-studio-design-system/evidencias/final/studio.webm",
+      "sizeMB": 8.74
+    },
+    {
+      "file": "specs/032-studio-design-system/evidencias/local/studio.webm",
+      "sizeMB": 8.65
+    },
+    {
+      "file": "specs/033-motion-studio/evidencias/antes/studio.webm",
+      "sizeMB": 5.33
+    },
+    {
+      "file": "specs/033-motion-studio/evidencias/despues/studio.webm",
+      "sizeMB": 6.47
+    },
+    {
+      "file": "specs/036-creative-intelligence-wallet/evidencias/page@235207f9c916b0ba56166b490c19f8aa.webm",
+      "sizeMB": 7.73
+    },
+    {
+      "file": "specs/036-creative-intelligence-wallet/evidencias/page@30abab49cf2c453489c893ed2fd6b542.webm",
+      "sizeMB": 3.29
+    },
+    {
+      "file": "specs/036-creative-intelligence-wallet/evidencias/page@8730351f600d0aa6914b4da774fbd3b6.webm",
+      "sizeMB": 5.25
+    },
+    {
+      "file": "specs/036-creative-intelligence-wallet/evidencias/wallet-flow.webm",
+      "sizeMB": 7.16
+    },
+    {
+      "file": "specs/037-floating-discover/evidencias/floating-discover-flow.webm",
+      "sizeMB": 2.31
+    }
+  ],
+  "secretHitsCount": 2,
+  "secretHits": [
+    {
+      "file": "scripts/cloud/Set-AforoCloudSecret.ps1",
+      "pattern": "Upstash/Redis Cloud URL"
+    },
+    {
+      "file": "specs/034-intelligence-production/verify-gemini.cjs",
+      "pattern": "Google/Gemini API Key"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+services:
+  evidence-exporter:
+    image: ghcr.io/cardbell96/aforo-api-core:v1.0.7
+    pull_policy: never
+    profiles: [observability]
+    entrypoint: [node, /lab/exporter.cjs]
+    cpus: 0.25
+    mem_limit: 128m
+    volumes:
+      - ./026/observability/exporter.cjs:/lab/exporter.cjs:ro
+      - ../../specs/026-performance-and-concurrency/evidence:/evidence:ro
+  prometheus:
+    image: ${AFORO_LAB_PROMETHEUS_IMAGE:-prom/prometheus:v3.5.0}
+    profiles: [observability]
+    cpus: 0.25
+    mem_limit: 256m
+    volumes:
+      - ./026/observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [evidence-exporter]
+  grafana:
+    image: grafana/grafana:12.1.1
+    profiles: [observability]
+    cpus: 0.5
+    mem_limit: 384m
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    networks: [default, fixture-ingress]
+    ports: ["127.0.0.1:57630:3000"]
+    volumes:
+      - ./026/observability/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./026/observability/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./026/observability/panels:/lab/panels:ro
+    depends_on: [prometheus]

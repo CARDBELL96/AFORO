@@ -8,10 +8,13 @@ Este documento establece las reglas operativas, arquitectónicas y de gobernanza
 
 - **Sistema**: AFORO — Plataforma integral de descubrimiento, compra, emisión y validación de entradas para eventos y conciertos en vivo en el Perú.
 - **Contexto**: Proyecto del curso de Arquitectura de Software (Universidad Nacional de San Cristóbal de Huamanga).
-- **Estado Actual**:
-  - **AFORO Web SPA**: Implementado y verificado en Sprint 01 ([`frontend/src/`](frontend/src/)). Opera en modo `[DEMO / SIMULADO]` con datos locales en [`frontend/src/data/repository.ts`](frontend/src/data/repository.ts).
-  - **API Core Backend**: Arquitectura formalmente especificada y aprobada en `docs/`; código pendiente de implementación.
-  - **Base de Datos y Servicios Externos**: Diseñados formalmente; no conectados en producción.
+- **Estado Actual (actualizado en Fase 040, conservando trazabilidad desde Sprint 01)**:
+  - **Tres aplicaciones cliente independientes en `apps/`**:
+    - **AFORO Web** ([`apps/web/`](apps/web/), originalmente `frontend/` en Sprint 01): portal público con catálogo, Escena Local, Discover flotante, compra DEMO y Wallet digital (`https://aforo.tech`).
+    - **AFORO Studio** ([`apps/studio/`](apps/studio/), originalmente `studio/`): consola de organizadores, AFORO Intelligence y rol integrado Administrador Plus (`https://studio.aforo.tech`).
+    - **AFORO Access** ([`apps/access/`](apps/access/), originalmente `access/`): escáner QR Ed25519 con soporte online y offline (`https://access.aforo.tech`).
+  - **API Core Backend** ([`backend/`](backend/)): monolito modular con arquitectura hexagonal implementado, verificado con pruebas de integración contra PostgreSQL 16 y Redis 7, y desplegado en Azure Container Apps (pagos y pasarelas operan en modo `[DEMO / SIMULADO]` sin cargos reales).
+  - **Base de Datos y Servicios Externos**: PostgreSQL 16 (Neon) y Redis 7 (Upstash) conectados para entorno académico; los flujos comerciales de cobro mantienen modo DEMO explícito.
 
 ---
 
@@ -129,4 +132,31 @@ AFORO es un proyecto académico cuya evolución debe ser verificable. Los docume
 12. **Gobernanza de Commits**: Registrar los cambios con commits descriptivos una vez autorizados por el usuario. No hacer commits, pushes ni merges automáticamente.
 13. **Informe de Balance en Cierre de Tareas**: En el informe final de cada tarea, especificar obligatoriamente los archivos creados, modificados, conservados y, si aplica, propuestos para sustitución.
 
+---
 
+## 9. Modelo Permanente de Trabajo Multiagente (Codex + Antigravity)
+
+El repositorio opera bajo un modelo permanente de separación de responsabilidades formalizado en [`.agents/MULTIAGENT_MODEL.md`](.agents/MULTIAGENT_MODEL.md) e integrado directamente con GitHub Spec Kit (`specs/<NNN-feature>/`) como única fuente central de trazabilidad:
+
+- **Product Owner**: Visión, prioridades, aprobación funcional y autorización expresa de commits, push, merge, despliegues y pruebas sensibles.
+- **Dirección Técnica (ChatGPT)**: Estrategia, arquitectura, planificación, dirección artística, coordinación y revisión conceptual.
+- **Codex (Ingeniería y Desarrollo)** — Perfil en [`.agents/skills/aforo-codex-engineering/SKILL.md`](.agents/skills/aforo-codex-engineering/SKILL.md): UI/UX, frontend, backend, animaciones, prototipos, integraciones, pruebas, corrección de defectos/vulnerabilidades y registro técnico mínimo en Spec Kit.
+- **Antigravity — Perfil Neon (Investigación y Aseguramiento Documental)** — Perfil en [`.agents/skills/aforo-antigravity-neon/SKILL.md`](.agents/skills/aforo-antigravity-neon/SKILL.md): Investigación tecnológica, requisitos, benchmarks, documentación técnica/académica, diagramas arquitectónicos y consolidación de Spec Kit. No modifica código funcional por defecto.
+- **Antigravity — Perfil Carbon (Ciberseguridad y Auditoría Independiente)** — Perfil en [`.agents/skills/aforo-antigravity-carbon/SKILL.md`](.agents/skills/aforo-antigravity-carbon/SKILL.md): Modelado de amenazas, auditoría independiente, SAST/DAST en entornos controlados, seguridad de API/Auth/infraestructura, reportes de vulnerabilidades y verificación independiente de cierre. No modifica código funcional.
+
+> [!NOTE]
+> La división **Neon / Carbon** es una asignación organizativa de roles dentro de Antigravity, no una afirmación comparativa sobre capacidades de modelos. Toda colaboración fuera de especialidad es excepcional, requiere justificación y debe registrarse en `specs/<NNN-feature>/tasks.md`.
+
+
+
+
+## Gobernanza de ingeniería y checkpoints
+
+Aplicar el ciclo SPECIFY → PLAN → IMPLEMENT → TEST → EVALUATE → DIAGNOSE → FIX → RETEST → VERIFY → DOCUMENT. Usar el [protocolo 020](specs/020-engineering-governance/protocol.md) para definir criterios, clasificar G01–G10, guardar evidencia y verificar el cierre. Un fallo obligatorio, una evidencia ausente o una aprobación pendiente impiden DONE.
+
+Cargar manualmente la skill correspondiente si el cliente no la ofrece en su catálogo. Capacidades disponibles en `.agents/skills/`:
+
+- `aforo-iterative-execution` y `aforo-quality-gates` para estado persistente y verificación.
+- `aforo-testing-engineering` y `aforo-performance-engineering` para pruebas y mediciones.
+- `aforo-architecture-guardian` y `aforo-spec-traceability` para arquitectura y evidencias.
+- `aforo-visual-validation` para navegador y revisión artística.

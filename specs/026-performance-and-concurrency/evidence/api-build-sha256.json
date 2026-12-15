@@ -1,0 +1,162 @@
+[
+  {
+    "Hash": "68DF1EDF07706BE783307E85DB516CE0701E47EBB116F6CE91DA2F4AD536E08B",
+    "Path": "backend\\dist\\config.js"
+  },
+  {
+    "Hash": "1ADFA1AF9B4A81484A0B452539DD9828BF3FC9CAF2EE081C77E333CE539C5EAD",
+    "Path": "backend\\dist\\core.js"
+  },
+  {
+    "Hash": "CE7763CB440961272B9812A88EA0B8449C9BB073BD2898CF4FA8ADD5A0DF9B0B",
+    "Path": "backend\\dist\\http-contract.js"
+  },
+  {
+    "Hash": "1ED600B2CDB036170AC683A622034A19C4DFE79DBF3CE415D8C0A0CCD3423356",
+    "Path": "backend\\dist\\http.js"
+  },
+  {
+    "Hash": "6B94572D7BD15ADA42680BF67C921E8CC0AAACDFB24AD7D7BEFAB8D624C0E408",
+    "Path": "backend\\dist\\openapi.js"
+  },
+  {
+    "Hash": "289B197780FA2E3516D468711CB85CA629C819CD82C02F76E69113BF9C2E22B1",
+    "Path": "backend\\dist\\server.js"
+  },
+  {
+    "Hash": "1D174199F3065058126989CF226AC0ACF270E7C8E5422220FF7E82135CA42520",
+    "Path": "backend\\dist\\shared.js"
+  },
+  {
+    "Hash": "0489B0AED7E0162D67556161EF8B15BD952D90E705B943AC036F038582173282",
+    "Path": "backend\\dist\\db\\deploy.js"
+  },
+  {
+    "Hash": "08C35F581F301DC3E1B239645E6A78931BCE036CB39DFA8FC04DD170A4579B8F",
+    "Path": "backend\\dist\\modules\\access\\application\\facade.js"
+  },
+  {
+    "Hash": "DA9B240D8F46367FBF010484A181938B1D5E27CECA6ECA366FE0DDF6781E5E46",
+    "Path": "backend\\dist\\modules\\access\\infrastructure\\assignments.js"
+  },
+  {
+    "Hash": "99166802BA0695D9B14272F62FC1D3B5075286B21984279FC17BBF6C3E9736F1",
+    "Path": "backend\\dist\\modules\\access\\infrastructure\\postgres.js"
+  },
+  {
+    "Hash": "60939D996D48CE0F2E02EC2A7BF7D5A6A224A14BF1C1BBF5DDBC24734C340C55",
+    "Path": "backend\\dist\\modules\\catalog\\application\\cache-aside.js"
+  },
+  {
+    "Hash": "B4C20147EAACE33080F6FA569FFF696571053A2E7C88ADD87DE9AC15A5EC7E7F",
+    "Path": "backend\\dist\\modules\\catalog\\application\\facade.js"
+  },
+  {
+    "Hash": "1B55B4664460CF77BE120CAEC3F04B42BC3865A4D4111D3DE75988D32907A9AB",
+    "Path": "backend\\dist\\modules\\catalog\\application\\intelligence-contracts.js"
+  },
+  {
+    "Hash": "6D84925A4E207E42FE23FDC44464168895F71A6F0DCD8C0CB392C665A0117DC7",
+    "Path": "backend\\dist\\modules\\catalog\\application\\intelligence-quota.js"
+  },
+  {
+    "Hash": "BAC5DACF00CE07D42EF8EAF7C463D4AFF8F73D33F986E20C5B0D7C29AC771308",
+    "Path": "backend\\dist\\modules\\catalog\\application\\studio.js"
+  },
+  {
+    "Hash": "EABC05A3310A885F663406972D11BBB67E43088EC8BB1932FC0B11E6033F8F76",
+    "Path": "backend\\dist\\modules\\catalog\\infrastructure\\intelligence.js"
+  },
+  {
+    "Hash": "E8195DE9DE2B1AB5822D50738B99FA663E1D40DF068D36D4FFAC6EDC5380F134",
+    "Path": "backend\\dist\\modules\\catalog\\infrastructure\\postgres.js"
+  },
+  {
+    "Hash": "44794E3E1F845A8027FD9421A976F19A98FC0CD687DF7E6086F5765666655937",
+    "Path": "backend\\dist\\modules\\catalog\\infrastructure\\redis.js"
+  },
+  {
+    "Hash": "FE44647690E1E755FFB8067CFA606308CDBAE0A3A56DAE26543BFA44ECBBDBB7",
+    "Path": "backend\\dist\\modules\\catalog\\infrastructure\\studio-http.js"
+  },
+  {
+    "Hash": "C817366CA669CD5F68747AAEC49BCEFFE60386EA42CDD917C0A141601A706456",
+    "Path": "backend\\dist\\modules\\catalog\\infrastructure\\studio.js"
+  },
+  {
+    "Hash": "32AA1BA781A473E4F1BC178EB0B975FE4CFEDA67E74BA80282B49040AB0B2502",
+    "Path": "backend\\dist\\modules\\identity\\application\\accounts.js"
+  },
+  {
+    "Hash": "B4C20147EAACE33080F6FA569FFF696571053A2E7C88ADD87DE9AC15A5EC7E7F",
+    "Path": "backend\\dist\\modules\\identity\\application\\facade.js"
+  },
+  {
+    "Hash": "491D04C973EB665857358D24746B833A39A180F26AC0CA3399BCA857D2665D98",
+    "Path": "backend\\dist\\modules\\identity\\application\\organizations.js"
+  },
+  {
+    "Hash": "7771CC8158C41A5313C74E66AA2167B9F416551F32E31A5025422C59FCB6A933",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\crypto.js"
+  },
+  {
+    "Hash": "1B67CBB30DF9E12860DE2B8532B44942B6AA42D38FE64EA403138A9CFE58A984",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\http.js"
+  },
+  {
+    "Hash": "54A63E9134676E3EE262FA96539DB95ECDB7B22C6B4DC81FAF4BEDD9F97457EC",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\jwt.js"
+  },
+  {
+    "Hash": "3E97837597BED787AB45A01A3C36367C81F22A24CD1445A7DE7FE8007891010E",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\mail.js"
+  },
+  {
+    "Hash": "9359366EF32D5722C9AB63A7DA2650C3C63451EE8F2C3CEF2D5F61A25B565C6A",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\organizations.js"
+  },
+  {
+    "Hash": "17B2907FFC79BEA8949736D4B9BC4B32946514BD4CA7F4A6EE04699095155175",
+    "Path": "backend\\dist\\modules\\identity\\infrastructure\\postgres.js"
+  },
+  {
+    "Hash": "13D43D51F0E5EBEC2AA7D3C56D1229C447E08A6FEB03F98242422406A722908C",
+    "Path": "backend\\dist\\modules\\payments\\application\\facade.js"
+  },
+  {
+    "Hash": "5F674B27BE46B50AC6D8B7680C74340959A03B7226FF7EA0E00D6527480089C7",
+    "Path": "backend\\dist\\modules\\payments\\application\\mercado-pago-sandbox.js"
+  },
+  {
+    "Hash": "C3D13BBDB6B66345E6BC3A22B6D6F68F854E096B11C50C8DDC545B9B67AFCDFA",
+    "Path": "backend\\dist\\modules\\payments\\infrastructure\\mercado-pago-order.js"
+  },
+  {
+    "Hash": "A72056C1249A86BDADFDE306E78840ECF0363C1820BA4B1798E788D3D4DB29D6",
+    "Path": "backend\\dist\\modules\\payments\\infrastructure\\mercado-pago-postgres.js"
+  },
+  {
+    "Hash": "EDADFD45D4B0F3D90961948B8B88E70451EFE74FB12CBC8460BE496EE52DDDF4",
+    "Path": "backend\\dist\\modules\\payments\\infrastructure\\postgres.js"
+  },
+  {
+    "Hash": "DA185A01E396AA4F11CC17DC8C3BB9036F2CCB4795F6A8FB30159A3AEC83B6F1",
+    "Path": "backend\\dist\\modules\\reservations\\application\\facade.js"
+  },
+  {
+    "Hash": "B6B16713A933FA19A6FA589A70B08517FAF5FF0F7167C7DD2F485340002D1B9C",
+    "Path": "backend\\dist\\modules\\reservations\\domain\\rules.js"
+  },
+  {
+    "Hash": "EF776A0E9309527CE436A0724EFD06ED5E38CDB7E158C761BE0EE13B20E9E0EA",
+    "Path": "backend\\dist\\modules\\reservations\\infrastructure\\postgres.js"
+  },
+  {
+    "Hash": "854A16E217A64EE87847C70A51950A152FADB812DAB2ED0A228F8C8FBAC89479",
+    "Path": "backend\\dist\\modules\\tickets\\application\\facade.js"
+  },
+  {
+    "Hash": "3B2C6D049A054FBA2183E2A6BEB3F1C4ECE3DFD690A56BBBD606DEBA5B830B6F",
+    "Path": "backend\\dist\\modules\\tickets\\infrastructure\\postgres.js"
+  }
+]

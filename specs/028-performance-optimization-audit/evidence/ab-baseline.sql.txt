@@ -1,0 +1,15 @@
+﻿aforo_028_baseline_test|18.7 (Debian 18.7-1.pgdg13+5)
+200
+5000
+0
+0
+0
+0
+0
+0
+aforo_028_baseline_test|3|6957|0|0|0|124.363
+active|||1
+idle|Client|ClientRead|2
+0
+0
+0

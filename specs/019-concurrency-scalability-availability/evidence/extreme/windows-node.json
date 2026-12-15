@@ -1,0 +1,33 @@
+{
+  "platform": "win32",
+  "node": "v22.20.0",
+  "results": [
+    {
+      "iteration": 1,
+      "accepted": 232,
+      "elapsedMs": 622,
+      "byStatus": {
+        "204": 232,
+        "ECONNREFUSED": 268
+      }
+    },
+    {
+      "iteration": 2,
+      "accepted": 232,
+      "elapsedMs": 412,
+      "byStatus": {
+        "204": 232,
+        "ECONNREFUSED": 268
+      }
+    },
+    {
+      "iteration": 3,
+      "accepted": 232,
+      "elapsedMs": 770,
+      "byStatus": {
+        "204": 232,
+        "ECONNREFUSED": 268
+      }
+    }
+  ]
+}

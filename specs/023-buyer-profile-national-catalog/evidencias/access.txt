@@ -1,0 +1,62 @@
+
+> aforo-root@1.0.0 check:access
+> node frontend/node_modules/typescript/bin/tsc -p access/tsconfig.json && npm run test:access && npm run build:access
+
+
+> aforo-root@1.0.0 test:access
+> node --disable-warning=ExperimentalWarning --experimental-strip-types --test access/tests/*.test.mjs
+
+TAP version 13
+# Subtest: un fallo de red conserva el intento y bloquea otro boleto o puerta
+ok 1 - un fallo de red conserva el intento y bloquea otro boleto o puerta
+  ---
+  duration_ms: 1.4916
+  type: 'test'
+  ...
+# Subtest: la decisión requiere booleano explícito, incluido el rechazo de un duplicado
+ok 2 - la decisión requiere booleano explícito, incluido el rechazo de un duplicado
+  ---
+  duration_ms: 0.9855
+  type: 'test'
+  ...
+# Subtest: prefiere cámara trasera y fija la cámara seleccionada sin audio
+ok 3 - prefiere cámara trasera y fija la cámara seleccionada sin audio
+  ---
+  duration_ms: 0.336
+  type: 'test'
+  ...
+# Subtest: el decodificador de software lee un QR generado para el ensayo
+ok 4 - el decodificador de software lee un QR generado para el ensayo
+  ---
+  duration_ms: 98.1848
+  type: 'test'
+  ...
+# Subtest: rechaza QR de Yape/Plin, URLs y texto arbitrario y clasifica alertas diferenciadas
+ok 5 - rechaza QR de Yape/Plin, URLs y texto arbitrario y clasifica alertas diferenciadas
+  ---
+  duration_ms: 0.7116
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 410.987
+
+> aforo-root@1.0.0 build:access
+> node frontend/node_modules/vite/bin/vite.js build access --config access/vite.config.mjs
+
+vite v6.4.6 building for production...
+transforming...
+✓ 10 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.35 kB
+dist/assets/index-Trlvp2AT.css   11.86 kB │ gzip:  3.54 kB
+dist/assets/index-D0KNUu1g.js    26.35 kB │ gzip:  9.45 kB
+dist/assets/jsQR-BnGm8Ll0.js    130.78 kB │ gzip: 47.46 kB
+✓ built in 1.30s

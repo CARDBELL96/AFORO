@@ -58,11 +58,17 @@ export class Reservations implements IReservationsModuleFacade {
         return (await repo.find(old.id))!;
       }
       const {capacity,sold,held} = await repo.lockSector(input.eventId,input.sectorId);
+      let effectiveHeld = held;
+      if (sold + effectiveHeld + input.quantity > capacity && effectiveHeld > 0) {
+        effectiveHeld -= await repo.releaseExpired(input.eventId,input.sectorId);
+      }
+      if (sold + effectiveHeld + input.quantity > capacity) {
+        assertAvailability(capacity,sold,effectiveHeld,0,input.quantity);
+      }
       const sector = await this.catalog(db).sector(input.eventId,input.sectorId);
       if (input.expectedUnitCents !== undefined && input.expectedUnitCents !== sector.priceCents)
         throw conflict('PRICE_CHANGED','El precio cambió. Revisa y confirma el importe actualizado.');
-      const released = await repo.releaseExpired(input.eventId,input.sectorId);
-      assertAvailability(capacity,sold,held-released,await repo.ownedQuantity(buyer,input.eventId),input.quantity);
+      assertAvailability(capacity,sold,effectiveHeld,await repo.ownedQuantity(buyer,input.eventId),input.quantity);
       return repo.add(randomUUID(),buyer,input,sector.priceCents,key);
     });
   }

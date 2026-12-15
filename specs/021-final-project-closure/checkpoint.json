@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "backend",
+    "humanReview": true,
+    "maxIterations": 8,
+    "timeoutMs": 180000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "required": true
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "required": true
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "C01",
+        "gate": "G01",
+        "requirement": "Problema y requisitos"
+      },
+      {
+        "id": "C02",
+        "gate": "G07",
+        "requirement": "Diseño"
+      },
+      {
+        "id": "C03",
+        "gate": "G07",
+        "requirement": "Arquitectura y OpenAPI"
+      },
+      {
+        "id": "C04",
+        "gate": "G01",
+        "requirement": "SDD"
+      },
+      {
+        "id": "C05",
+        "gate": "G04",
+        "requirement": "Unidad e integración"
+      },
+      {
+        "id": "C06",
+        "gate": "G05",
+        "requirement": "E2E"
+      },
+      {
+        "id": "C07",
+        "gate": "G09",
+        "requirement": "UX y accesibilidad"
+      },
+      {
+        "id": "C08",
+        "gate": "G02",
+        "requirement": "Escalabilidad"
+      },
+      {
+        "id": "C09",
+        "gate": "G04",
+        "requirement": "PostgreSQL y restauración"
+      },
+      {
+        "id": "C10",
+        "gate": "G06",
+        "requirement": "Dominio y CDN"
+      },
+      {
+        "id": "C11",
+        "gate": "G04",
+        "requirement": "Redis"
+      },
+      {
+        "id": "C12",
+        "gate": "G03",
+        "requirement": "CI/CD"
+      },
+      {
+        "id": "C13",
+        "gate": "G08",
+        "requirement": "k6 e integridad"
+      },
+      {
+        "id": "C14",
+        "gate": "G10",
+        "requirement": "Entrega de repositorio"
+      },
+      {
+        "id": "C15",
+        "gate": "G10",
+        "requirement": "Informe final"
+      },
+      {
+        "id": "C16",
+        "gate": "G10",
+        "requirement": "Sustentación"
+      },
+      {
+        "id": "C17",
+        "gate": "G06",
+        "requirement": "Gemini"
+      }
+    ]
+  },
+  "status": "FAILED_VALIDATION",
+  "history": [
+    {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-07T03:15:38.381Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "FAIL",
+      "evidence": "evidence/gates/G04-2.txt",
+      "exitCode": 1,
+      "digest": "a726e05d07b9e11d2d1e6fc3215effbaead155aa7ef373561c9afa03739ced6f",
+      "changed": null,
+      "time": "2026-12-07T03:18:02.961Z"
+    },
+    {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "exitCode": 0,
+      "digest": "36b94fcdd38702d7f9178dcd37bc06d1ed95075fc7b6fd83573918a7c20919dd",
+      "changed": "Usar los puertos activos y verificados del Compose aislado 019.",
+      "time": "2026-12-07T03:19:11.275Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "requirements.md",
+      "time": "2026-12-07T03:19:59.548Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidence/jest.txt",
+      "time": "2026-12-07T03:19:59.663Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidence/npm-audit.json",
+      "time": "2026-12-07T03:19:59.788Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "architecture.md",
+      "time": "2026-12-07T03:19:59.896Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:00.037Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C04",
+      "status": "PASS",
+      "evidence": "tasks.md",
+      "time": "2026-12-07T03:20:00.176Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C05",
+      "status": "PASS",
+      "evidence": "evidence/jest.txt",
+      "time": "2026-12-07T03:20:00.331Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C14",
+      "status": "PASS",
+      "evidence": "demo.md",
+      "time": "2026-12-07T03:20:00.482Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C15",
+      "status": "PASS",
+      "evidence": "report.html",
+      "time": "2026-12-07T03:20:00.645Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C16",
+      "status": "PASS",
+      "evidence": "demo.md",
+      "time": "2026-12-07T03:20:00.806Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "FAIL",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:01.002Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "C13",
+      "status": "FAIL",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:01.154Z"
+    }
+  ],
+  "results": {
+    "G02": {
+      "kind": "run",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidence/gates/G02-1.txt",
+      "exitCode": 0,
+      "digest": "ba48c5a2cd734c0498712df4558c83ee149a7bbb2d020b46c642cc05f253b461",
+      "changed": null,
+      "time": "2026-12-07T03:15:38.381Z"
+    },
+    "G04": {
+      "kind": "run",
+      "id": "G04",
+      "status": "PASS",
+      "evidence": "evidence/gates/G04-3.txt",
+      "exitCode": 0,
+      "digest": "36b94fcdd38702d7f9178dcd37bc06d1ed95075fc7b6fd83573918a7c20919dd",
+      "changed": "Usar los puertos activos y verificados del Compose aislado 019.",
+      "time": "2026-12-07T03:19:11.275Z"
+    },
+    "G01": {
+      "status": "PASS",
+      "evidence": "requirements.md",
+      "time": "2026-12-07T03:19:59.548Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidence/jest.txt",
+      "time": "2026-12-07T03:19:59.663Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidence/npm-audit.json",
+      "time": "2026-12-07T03:19:59.788Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "architecture.md",
+      "time": "2026-12-07T03:19:59.896Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:00.037Z"
+    },
+    "G08": {
+      "status": "FAIL",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:01.002Z"
+    }
+  },
+  "criteria": {
+    "C04": {
+      "status": "PASS",
+      "evidence": "tasks.md",
+      "time": "2026-12-07T03:20:00.176Z"
+    },
+    "C05": {
+      "status": "PASS",
+      "evidence": "evidence/jest.txt",
+      "time": "2026-12-07T03:20:00.331Z"
+    },
+    "C14": {
+      "status": "PASS",
+      "evidence": "demo.md",
+      "time": "2026-12-07T03:20:00.482Z"
+    },
+    "C15": {
+      "status": "PASS",
+      "evidence": "report.html",
+      "time": "2026-12-07T03:20:00.645Z"
+    },
+    "C16": {
+      "status": "PASS",
+      "evidence": "demo.md",
+      "time": "2026-12-07T03:20:00.806Z"
+    },
+    "C13": {
+      "status": "FAIL",
+      "evidence": "matrix.md",
+      "time": "2026-12-07T03:20:01.154Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

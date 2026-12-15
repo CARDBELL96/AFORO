@@ -46,7 +46,8 @@ pg('PostgreSQL real con esquema aislado',()=>{
     expect(results.filter(r=>r.status==='rejected').every(r=>r.reason.code==='SECTOR_CAPACITY_EXCEEDED')).toBe(true);
     expect((await stock()).active_holds_count).toBe(5);
     await pool.query("UPDATE reservations SET expires_at=statement_timestamp()-interval '1 second'");
-    expect(await core.reservations.expire()).toBe(5);
+    const expired=await Promise.all([core.reservations.expire(),core.reservations.expire()]);
+    expect(expired.reduce((total,count)=>total+count,0)).toBe(5);
     expect(await core.reservations.expire()).toBe(0);
     expect((await stock()).active_holds_count).toBe(0);
   });
@@ -74,12 +75,23 @@ pg('PostgreSQL real con esquema aislado',()=>{
     expect(await stock()).toEqual({sold_count:2,active_holds_count:0});
     await expect(core.approve(buyer,key,hold.id,'plin')).rejects.toMatchObject({code:'IDEMPOTENCY_CONFLICT'});
     const [payload,signature]=first.tickets[0].token.split('.');
+    await expect(core.access.scan('malformed',randomUUID())).rejects.toMatchObject({code:'INVALID_TICKET'});
     const altered=(signature[0]==='A'?'B':'A')+signature.slice(1);
     await expect(core.access.scan(payload+'.'+altered,randomUUID())).rejects.toMatchObject({code:'INVALID_TICKET'});
     const attempt=randomUUID();
     const admissions=await Promise.all([core.access.scan(first.tickets[0].token,attempt),core.access.scan(first.tickets[0].token,randomUUID())]);
     expect(admissions.filter(a=>a.admitted)).toHaveLength(1);
     expect(await core.access.scan(first.tickets[0].token,attempt)).toEqual(admissions[0]);
+    await expect(core.access.scan(first.tickets[1].token,attempt)).rejects.toMatchObject({code:'IDEMPOTENCY_CONFLICT'});
+    const restartedPool=new Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path='+schema});
+    try {
+      const restarted=createCore(restartedPool,'test-only-sprint2-secret-32-characters','operator-test');
+      await expect(restarted.access.scan(first.tickets[0].token,randomUUID())).resolves.toMatchObject({
+        admitted:false,ticketId:first.tickets[0].id,
+      });
+    } finally {
+      await restartedPool.end();
+    }
     expect((await pool.query('SELECT count(*)::int AS n FROM outbox_events WHERE processed_at IS NOT NULL')).rows[0].n).toBe(1);
     expect((await pool.query('SELECT count(*)::int AS n FROM access_admissions')).rows[0].n).toBe(1);
   });

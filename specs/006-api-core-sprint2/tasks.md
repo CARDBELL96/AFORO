@@ -41,3 +41,24 @@ Evidencia local del 2026-12-02. Jest compiló API Core y registró 20 pruebas ap
 - [x] Validar las credenciales protegidas y acreditar una compra en Checkout Pro Sandbox (2026-12-02). El API confirmó vendedor de prueba de Perú. El adaptador creó la orden `ORDTST` en PEN con HTTP 201, rechazó la acreditación inicial de la orden impaga y aceptó la orden tras completar el pago en el navegador con tarjeta oficial de prueba. No se usó una tarjeta real. Esta prueba externa se ejecutó de forma aislada del inventario de AFORO.
 - [ ] Confirmar una entrega externa firmada y el recorrido completo con una reserva AFORO. El webhook público actual devuelve HTTP 404. Firma, idempotencia, emisión, Wallet y validación con rechazo del segundo ingreso se verificaron localmente mediante un proveedor controlado. El navegador sin interfaz recibió HTTP 403 del checkout, mientras que Chrome en modo incógnito con interfaz mostró y acreditó el pago.
 - [ ] Publicar y verificar la revisión tras superar la prueba externa.
+
+## Fortalecimiento de cobertura (2026-12-03)
+
+- [x] Medir línea base con PostgreSQL y Redis en Compose y migraciones aplicadas.
+- [x] Extender controles de Identity, Studio, Payments, Tickets y Access.
+- [x] Configurar source maps, reportes HTML/JSON/LCOV y cobertura de clientes.
+- [x] Ejecutar comprobaciones de API Core, Web, Studio y Access en local y registrar métricas.
+- [x] Extender el workflow existente. La ejecución remota queda pendiente de un evento autorizado.
+- [x] Verificar en Chrome el recorrido autenticado con QR virtual, rechazo del duplicado y cierre de sesión.
+- Evidencia y comandos de reproducción en [Cobertura de software](closure/COBERTURA.md).
+
+## Reportes para exposición
+
+- [x] Reutilizar Node Test y Jest y presentar resultados por archivo en HTML.
+- [x] Ejecutar migraciones y recuperar 16 casos de integración con PostgreSQL y Redis en el proyecto Compose aislado de exposición.
+- [x] Regenerar HTML, JSON y LCOV de API Core y conservar la base de comparación.
+- [x] Preparar Playwright en modo visual, con capturas enmascaradas y evidencias privadas de diagnóstico.
+- [x] Incorporar el índice y los artefactos al workflow existente. Ejecución remota pendiente.
+- [ ] Verificar acreditación y webhook externos de Mercado Pago mediante Playwright. La prueba local de Orders Sandbox usa un transporte controlado.
+- Comandos, resultados y limitaciones en [Demostración de pruebas](closure/EXPOSICION-PRUEBAS.md).
+- [x] Acreditar los dos recorridos locales de Playwright (tarjeta y Yape) y verificar el HTML del portal.

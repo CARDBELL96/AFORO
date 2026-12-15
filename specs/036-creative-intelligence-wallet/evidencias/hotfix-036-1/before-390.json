@@ -1,0 +1,23 @@
+{
+  "layoutCols": "130.625px 153.375px",
+  "sidebarRect": {
+    "x": 39,
+    "y": 340.3125,
+    "width": 130.625,
+    "height": 408.484375,
+    "top": 340.3125,
+    "right": 169.625,
+    "bottom": 748.796875,
+    "left": 39
+  },
+  "detailRect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+  }
+}

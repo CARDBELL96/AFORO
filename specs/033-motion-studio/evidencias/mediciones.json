@@ -1,0 +1,58 @@
+{
+  "antes": {
+    "samples": 20,
+    "entryCLS": 0.008144887363763504,
+    "entryLCP": 880,
+    "maxCLS": 0.02995564075360082,
+    "overflow": 0,
+    "media": 3,
+    "status": 1
+  },
+  "despues": {
+    "samples": 20,
+    "entryCLS": 0.008141528596603331,
+    "entryLCP": 728,
+    "maxCLS": 0.02995564075360082,
+    "overflow": 0,
+    "media": 3,
+    "status": 1
+  },
+  "release": {
+    "samples": 124,
+    "entryCLS": 0.005885426504294732,
+    "entryLCP": 232,
+    "adminLCP": 272,
+    "maxCLS": 0.010552718299897118,
+    "overflow": 0,
+    "media": 3,
+    "status": 2
+  },
+  "repeat": {
+    "samples": 124,
+    "entryCLS": 0.008141528596603331,
+    "entryLCP": 244,
+    "adminLCP": 236,
+    "maxCLS": 0.030978105709876545,
+    "overflow": 0,
+    "media": 3,
+    "status": 2,
+    "interval": [
+      30764
+    ]
+  },
+  "touch": {
+    "samples": 4,
+    "entryCLS": 0.005174900284127444,
+    "entryLCP": 264,
+    "maxCLS": 0.005174900284127444,
+    "overflow": 0,
+    "media": 3,
+    "status": 1
+  },
+  "public": {
+    "hashes": 35,
+    "lcp": 4372,
+    "bytes": 212098,
+    "withDocument": 213164
+  }
+}

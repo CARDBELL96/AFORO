@@ -10,10 +10,12 @@
     [switch]$AllowProductionUpdate,
     [switch]$AllowUnverifiedBuyers,
     [switch]$EnableMercadoPagoTest,
+    [ValidatePattern('^(models/)?gemini-[A-Za-z0-9._-]+$')][string]$GeminiModel,
     [string]$StudioOrigin = 'https://aforo-studio.vercel.app',
     [string]$AzureCli = 'az'
 )
 $ErrorActionPreference = 'Stop'
+if ($Bootstrap -and $GeminiModel) { throw 'Gemini requiere un despliegue con Identity habilitado.' }
 . (Join-Path $PSScriptRoot 'AforoSecretStore.ps1')
 $group = 'rg-aforo'
 $appName = 'aforo-api-core'
@@ -283,6 +285,12 @@ if (!$Bootstrap) {
             @{name='MERCADO_PAGO_TEST_SELLER_ID';value=$mpSeller},
             @{name='MERCADO_PAGO_WEBHOOK_SECRET';secretRef='mp-webhook-secret'}
         )
+    }
+    if ($GeminiModel) {
+        $geminiKey = Secret 'GEMINI_API_KEY'
+        if ($geminiKey -notmatch '^[A-Za-z0-9_-]{20,200}$') { throw 'Configura GEMINI_API_KEY en el almacén protegido.' }
+        $secrets += @{name='gemini-key';value=$geminiKey}
+        $settings += @(@{name='GEMINI_API_KEY';secretRef='gemini-key'},@{name='AI_MODEL';value=$GeminiModel})
     }
 }
 $config = @{activeRevisionsMode='Single';ingress=@{external=(!$Bootstrap);targetPort=4310;transport='auto';allowInsecure=$false};secrets=$secrets}

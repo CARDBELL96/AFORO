@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: fallo, persistencia, reintento con arreglo y cierre
+ok 1 - fallo, persistencia, reintento con arreglo y cierre
+  ---
+  duration_ms: 199.7098
+  type: 'test'
+  ...
+# Subtest: rechaza omisión, salida de ruta y bucles idénticos
+ok 2 - rechaza omisión, salida de ruta y bucles idénticos
+  ---
+  duration_ms: 14.2233
+  type: 'test'
+  ...
+# Subtest: visual espera revisión humana y conserva bloqueos
+ok 3 - visual espera revisión humana y conserva bloqueos
+  ---
+  duration_ms: 228.6547
+  type: 'test'
+  ...
+# Subtest: CLI devuelve error al intentar cerrar y documenta bloqueo/reanudación
+ok 4 - CLI devuelve error al intentar cerrar y documenta bloqueo/reanudación
+  ---
+  duration_ms: 714.078
+  type: 'test'
+  ...
+# Subtest: la interrupción reserva su número y la CLI permite reanudar sin borrar ese intento
+ok 5 - la interrupción reserva su número y la CLI permite reanudar sin borrar ese intento
+  ---
+  duration_ms: 513.7369
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1962.2898

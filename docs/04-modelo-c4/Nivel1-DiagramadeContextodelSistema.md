@@ -1,5 +1,7 @@
 # Modelo C4 — Nivel 1: Diagrama de Contexto del Sistema (C1)
 
+> **Corte de cierre 021.** Consulta la [arquitectura implementada y su evidencia](../../specs/021-final-project-closure/architecture.md). El contenido de diseño inicial se conserva como referencia histórica.
+
 **Sistema**: Plataforma de Descubrimiento, Venta y Validación de Entradas para Eventos y Conciertos en Vivo  
 **Documento**: `docs/04-modelo-c4/Nivel1-DiagramadeContextodelSistema.md`  
 **Versión**: `1.1.0` | **Fecha**: `2026-10-21`  

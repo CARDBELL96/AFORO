@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-08T03:04:58.369Z",
+  "firstCardObservedProductionMs": 228,
+  "homeVitals": {
+    "domContentLoaded": 126,
+    "fcp": 444,
+    "lcp": 444,
+    "cls": 0.0021,
+    "totalImgs": 190,
+    "lazyCount": 27,
+    "eagerCount": 2,
+    "brokenImgs": 0,
+    "imgTransferredKB": 7571,
+    "overflowX": 0
+  },
+  "eventsVitals": {
+    "domContentLoaded": 33,
+    "fcp": 172,
+    "lcp": 172,
+    "cls": 0.0078,
+    "totalImgs": 20,
+    "lazyCount": 20,
+    "eagerCount": 0,
+    "brokenImgs": 0,
+    "imgTransferredKB": 6,
+    "overflowX": 0
+  },
+  "localVitals": {
+    "domContentLoaded": 30,
+    "fcp": 84,
+    "lcp": 504,
+    "cls": 0.0004,
+    "totalImgs": 20,
+    "lazyCount": 20,
+    "eagerCount": 0,
+    "brokenImgs": 0,
+    "imgTransferredKB": 2137,
+    "overflowX": 0
+  },
+  "detailVitals": {
+    "domContentLoaded": 48,
+    "fcp": 244,
+    "lcp": 244,
+    "cls": 0,
+    "totalImgs": 6,
+    "lazyCount": 5,
+    "eagerCount": 1,
+    "brokenImgs": 0,
+    "imgTransferredKB": 139,
+    "overflowX": 0
+  },
+  "backNavigationVerified": true,
+  "walletOpened": true,
+  "mobileHome": {
+    "domContentLoaded": 115,
+    "fcp": 448,
+    "lcp": 456,
+    "cls": 0.0009,
+    "totalImgs": 190,
+    "lazyCount": 27,
+    "eagerCount": 2,
+    "brokenImgs": 0,
+    "imgTransferredKB": 3839,
+    "overflowX": 0
+  },
+  "mobileEvents": {
+    "domContentLoaded": 60,
+    "fcp": 184,
+    "lcp": 184,
+    "cls": 0.0009,
+    "totalImgs": 20,
+    "lazyCount": 20,
+    "eagerCount": 0,
+    "brokenImgs": 0,
+    "imgTransferredKB": 522,
+    "overflowX": 0
+  },
+  "reducedMotionMatch": true,
+  "errorsCount": 0,
+  "errors": []
+}

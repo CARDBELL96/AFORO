@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Pool } from 'pg';
-import { EVENTS, type AforoEvent } from '../../frontend/src/data/events';
+import { EVENTS, type AforoEvent } from '../../apps/web/src/data/events';
 import { AccountCrypto } from '../src/modules/identity/infrastructure/crypto';
 import { Organizations } from '../src/modules/identity/application/organizations';
 import { PgOrganizations } from '../src/modules/identity/infrastructure/organizations';
@@ -40,7 +40,7 @@ function uuidFor(seed: string) {
 }
 function mediaFile(publicPath: string | undefined) {
   if (!publicPath || !publicPath.startsWith('/img/') || publicPath.includes('..')) return undefined;
-  try { return readFileSync(resolve(__dirname, '../../frontend/public' + publicPath)); } catch { return undefined; }
+  try { return readFileSync(resolve(__dirname, '../../apps/web/public' + publicPath)); } catch { return undefined; }
 }
 function sellable(event: AforoEvent) {
   return event.tiers.filter(tier => tier.status !== 'sold_out');

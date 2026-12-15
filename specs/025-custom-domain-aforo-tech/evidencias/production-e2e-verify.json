@@ -1,0 +1,37 @@
+{
+  "buyer": {
+    "login": 200,
+    "profileUpdate": 200
+  },
+  "commerce": {
+    "eventId": "46f8f1a6-7ae5-4d59-86a2-b55b0f0fdc00",
+    "sectorId": "general",
+    "quote": 404,
+    "hold": 404,
+    "demoPay": 400,
+    "walletCount": 1,
+    "ticketId": "5f3a0ad6-c740-412e-97fb-efe8c60a7340",
+    "hasQr": true
+  },
+  "access": {
+    "opLogin": 200,
+    "assignmentsCount": 55,
+    "assignmentId": "00c2ae4b-bce8-497c-b58e-64dbdaad868a",
+    "firstScan": {
+      "status": 422
+    },
+    "secondScan": {
+      "status": 422
+    }
+  },
+  "studio": {
+    "orgLogin": 200,
+    "orgsCount": 1,
+    "orgEventsStatus": 404,
+    "orgAdminBlocked": 403
+  },
+  "mercadoPago": {
+    "status": 200,
+    "enabled": true
+  }
+}

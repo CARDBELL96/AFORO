@@ -1,0 +1,3 @@
+# 032 · Studio 2.1 · 14 de diciembre de 2026
+Continuidad de 028–031. Unificar tokens e iconos, directorios y membresías, editor de ocho etapas, Intelligence sin simulaciones y analítica con medios por ID. Preservar permisos, datos, contratos e inventario. Constitución I–V aplicable. Sin cambios de arquitectura, ADR ni C4.
+Aceptar con sesiones reales de ambos roles, seis anchos de 360 a 1920, teclado, movimiento reducido, imágenes y vídeo, CLS por página ≤ 0,1, LCP ≤ 2500 ms, sin errores nuevos, solicitudes superfluas ni desbordamiento. Publicar solo Studio tras validar y comprobar Vercel, hashes y dominio autenticado. Sin cambios Git remotos.

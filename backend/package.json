@@ -11,6 +11,7 @@
     "check": "npm test",
     "cache:invalidate": "tsx scripts/invalidate-catalog.ts",
     "build:deploy": "npm run build && tsx scripts/export-demo.ts",
+    "db:seed:national": "tsx scripts/seed-national.ts",
     "db:migrate": "node dist/db/deploy.js migrate",
     "db:deploy": "node dist/db/deploy.js deploy"
   },
@@ -21,6 +22,7 @@
     "@node-rs/argon2": "2.2.2",
     "pg": "^8.23.1",
     "redis": "^5.12.4",
+    "sharp": "^0.35.6",
     "swagger-ui-dist": "^5.36.0"
   },
   "devDependencies": {

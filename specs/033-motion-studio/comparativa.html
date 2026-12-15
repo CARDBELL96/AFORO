@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFORO · Estudio de movimiento 033</title>
+<style>
+body{margin:4vw;background:#111216;color:#f1f0ed;font:16px system-ui}h1{font-size:clamp(28px,4vw,60px);letter-spacing:-.05em;margin:10px 0}small{letter-spacing:.14em;color:#ff8a74}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}video{width:100%;border-radius:12px;background:#191b22}button{background:#ff684c;color:#111216;padding:12px 18px;border:none;font:bold 15px system-ui;border-radius:7px}p{color:#b4b8c5}h2{font-size:18px}output{margin-left:12px}button:focus-visible{outline:2px solid #d8f36a}
+</style>
+<small>AFORO STUDIO / 033</small>
+<h1>Una sesión en el estudio</h1>
+<p>Inicio → Eventos → Detalle → Ventas → Crear → Intelligence → Edición manual → Plano y zoom → Vista comercial → Revisión.</p>
+<button id="start">Reproducir ambas desde el inicio</button> <button id="stop">Pausar</button><output aria-live="polite"></output>
+<main>
+<section><h2>Antes · Studio 032</h2><video controls muted playsinline preload="metadata" poster="evidencias/antes/create1440.jpg" src="evidencias/antes/studio.webm"></video></section>
+<section><h2>Después · Motion Studio 033</h2><video controls muted playsinline preload="metadata" poster="evidencias/despues/create1440.jpg" src="evidencias/despues/studio.webm"></video></section>
+</main>
+<p>Recorridos Playwright en Chromium con datos DEMO locales. Cada toma conserva los tiempos de respuesta de su ejecución. Puedes ajustar cada pista por separado.</p>
+<script>
+const videos=[...document.querySelectorAll('video')];
+document.querySelector('#start').onclick=async()=>{
+try{await Promise.all(videos.map(v=>{v.currentTime=0;return v.play()}))}
+catch{document.querySelector('output').textContent='Usa los controles de cada vídeo.'}
+};
+document.querySelector('#stop').onclick=()=>videos.forEach(v=>v.pause());
+</script></html>

@@ -1,0 +1,17 @@
+{
+    "sut":  "azure-vm-sut-chilecentral-d4sv4",
+    "runId":  "azure-p15",
+    "startupSeconds":  35,
+    "plannedSeconds":  "2m",
+    "stock":  {
+                  "sectors":  385,
+                  "capacity":  152000,
+                  "sold":  0,
+                  "held":  0,
+                  "stockHash":  "d8360d08c6764d03655a4698e3574060"
+              },
+    "time":  "2026-12-11T03:57:00.2552985Z",
+    "pace":  15,
+    "generator":  "azure-vm-k6-brazilsouth-d4sv4",
+    "database":  "aforo_027_azure_p15_test"
+}

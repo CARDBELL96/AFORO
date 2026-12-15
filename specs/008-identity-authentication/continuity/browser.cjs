@@ -40,6 +40,19 @@ module.exports=async function checkContinuity({tab,waitFor,pool,eventId,webOrigi
   await viewport(1440,900);
   await navigate('/eventos');
   await tab.visible(eventName);
+  if(process.env.AFORO_BROWSER_EXHIBITION==='1'){
+    const search='input[placeholder="Artista, lugar o ciudad"]';
+    await visible(search);
+    await evalPage(`(()=>{
+      const input=document.querySelector(${JSON.stringify(search)});
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Encuentro de ensayo');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    })()`);
+    await waitFor(()=>evalPage("new URLSearchParams(location.search).get('q')==='Encuentro de ensayo'"),'filtro de búsqueda');
+    await waitFor(()=>evalPage(`Boolean(document.querySelector('.explore a[href="/eventos/${eventId}"]'))`),'resultado del catálogo');
+    const result=`.explore a[href="/eventos/${eventId}"]`;
+    if(tab.follow) await tab.follow(result, '/eventos/'+eventId);
+  }
   assert(await evalPage("!document.querySelector('dialog[open]')"));
   await navigate('/cuenta/perfil?vista=compras');
   await visible('.account-dialog[open]');
@@ -89,13 +102,32 @@ module.exports=async function checkContinuity({tab,waitFor,pool,eventId,webOrigi
   assert.equal(await stats(),initialHolds+1);
   assert.equal(await evalPage('location.pathname'),'/checkout');
   await screenshot('continuidad-checkout-escritorio');
-  await click('Confirmar pago simulado');
-  await click('Abrir Mis entradas');
+  const paymentMethod=process.env.AFORO_BROWSER_PAYMENT==='yape'?'yape':'card';
+  const paymentFields=paymentMethod==='yape'
+    ? {'sim-wallet-phone':'987654321','sim-wallet-code':'123456'}
+    : {'sim-card-number':'1111222233334444','sim-card-holder':'Ensayo AFORO','sim-card-expiry':'1299','sim-card-cvv':'123'};
+  await evalPage(`document.querySelector('[data-method="${paymentMethod}"]').click()`);
+  for(const [id,value] of Object.entries(paymentFields)){
+    await waitFor(()=>evalPage(`Boolean(document.getElementById(${JSON.stringify(id)}))`),id);
+    await evalPage(`(()=>{
+      const input=document.getElementById(${JSON.stringify(id)});
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(value)});
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    })()`);
+  }
+  await evalPage("document.querySelector('.sim-actions button').click()");
+  await click('Ver mis entradas en Wallet');
   await visible('.wallet-dialog[open]');
   await tab.visible(eventName);
+  await visible('.wallet-dialog [role=img][aria-label*="QR"]');
   await screenshot('continuidad-wallet-escritorio');
   const [entry]=await evalPage("fetch('/api/v1/tickets/mine').then(r=>r.json())");
   assert.equal(entry.eventId,eventId);
+  const paid=await pool.query(`SELECT p.method FROM payments p
+    JOIN reservations r ON r.id=p.reservation_id
+    JOIN identity_users u ON u.id=r.buyer_id
+    WHERE u.email=$1 AND r.event_id=$2`,[user,eventId]);
+  assert.deepEqual(paid.rows,[{method:paymentMethod}]);
   assert.equal(await stats(),initialHolds+1);
   await click('Cerrar Mis entradas','.wallet-dialog button');
 

@@ -1,0 +1,17 @@
+{
+  "paymentRequests": 50,
+  "distinctOrders": 1,
+  "sameQrAttempts": 50,
+  "sameQrAdmitted": 1,
+  "otherQrAdmitted": true,
+  "replicas": [
+    "4373",
+    "4372"
+  ],
+  "sql": {
+    "orders": 1,
+    "tickets": 2,
+    "admissions": 2,
+    "sold": 2
+  }
+}

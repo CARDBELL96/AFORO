@@ -1,5 +1,10 @@
 # Modelo C4 — Nivel 3: Diagrama de Componentes de API Core (C3)
 
+> **Corte de cierre 021.** Consulta la [arquitectura implementada y su evidencia](../../specs/021-final-project-closure/architecture.md). El contenido de diseño inicial se conserva como referencia histórica.
+>
+> **Actualización Spec Kit 034–035 (2026-12-14)**: El módulo `Catalog` encapsula internamente los casos de uso y adaptadores de **AFORO Intelligence** (`/api/v1/studio/ai/*`), **AFORO Discover** (`/api/v1/catalog/discover/*`, reutilizando `geminiProvider` con `DiscoverQuota` y motor determinista sobre `core.published()`) y proyección/composición social Open Graph (`/api/v1/catalog/meta`, `/api/v1/catalog/og-image`, `1200×630` JPEG anti-SSRF con invalidación por `versionHash`), preservando estrictamente los 6 módulos y la arquitectura hexagonal ([ADR-009](../complementos/adrs/ADR-009-discover-ia-identidad-social-og.md)).
+
+
 ## Corte conectado · Sprint 3
 
 ```mermaid

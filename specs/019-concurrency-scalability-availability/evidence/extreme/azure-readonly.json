@@ -1,0 +1,13 @@
+{
+  "cpu": 0.5,
+  "latest": "aforo-api-core--latest",
+  "max": 1,
+  "memory": "1Gi",
+  "min": 1,
+  "mode": "Single",
+  "port": 4310,
+  "ready": null,
+  "region": "West US",
+  "rules": null,
+  "state": "Running"
+}

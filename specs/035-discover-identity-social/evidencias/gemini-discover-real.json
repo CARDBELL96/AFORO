@@ -1,0 +1,194 @@
+{
+  "timestamp": "2026-12-14T20:30:37.187Z",
+  "model": "gemini-3.1-flash-lite",
+  "totalPublishedEvents": 200,
+  "cases": [
+    {
+      "name": "pareja-ayacucho-presupuesto",
+      "mode": "generative",
+      "durationMs": 3085,
+      "estimatedTokens": 919,
+      "intent": {
+        "mode": "search",
+        "planType": "couple",
+        "partySize": 2,
+        "maxTotalBudgetPen": 150,
+        "cities": [
+          "Ayacucho"
+        ],
+        "genres": [],
+        "freeOnly": false,
+        "weekendOnly": false,
+        "localSceneFocus": false
+      },
+      "reply": "¡Qué buen plan! Entendido, estoy buscando conciertos en Ayacucho para ti y tu pareja con un presupuesto total de 150 soles.",
+      "count": 6,
+      "allRealFromCatalog": true,
+      "topSlugs": [
+        {
+          "slug": "huamanga-viva-ayacucho",
+          "title": "Arctic Monkeys · Sesiones de guitarras en Ayacucho",
+          "city": "Ayacucho",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        },
+        {
+          "slug": "studio-4f22ca20-19a3-41b8-8ce6-557476099fc5",
+          "title": "Los Vaguens",
+          "city": "Ayacucho",
+          "minPricePen": 45,
+          "estimatedTotalPen": 90
+        },
+        {
+          "slug": "demo-ayacucho-185",
+          "title": "Cigarettes After Sex · Sesiones de guitarras en Ayacucho",
+          "city": "Ayacucho",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        }
+      ],
+      "hasComparison": false
+    },
+    {
+      "name": "eventos-gratuitos-honesto",
+      "mode": "generative",
+      "durationMs": 5071,
+      "estimatedTokens": 902,
+      "intent": {
+        "mode": "free",
+        "planType": "any",
+        "partySize": 1,
+        "maxTotalBudgetPen": null,
+        "cities": [],
+        "genres": [],
+        "freeOnly": true,
+        "weekendOnly": false,
+        "localSceneFocus": false
+      },
+      "reply": "¡Qué buena! Estoy buscando los mejores eventos gratuitos disponibles en Perú ahora mismo para ti. Dame un toque para filtrar lo que tenemos.",
+      "count": 6,
+      "allRealFromCatalog": true,
+      "topSlugs": [
+        {
+          "slug": "huamanga-viva-ayacucho",
+          "title": "Arctic Monkeys · Sesiones de guitarras en Ayacucho",
+          "city": "Ayacucho",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        },
+        {
+          "slug": "demo-cajamarca-265",
+          "title": "Sesiones de guitarras · Fiesta del Sur · Cajamarca · AFR-NAC-265",
+          "city": "Cajamarca",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        },
+        {
+          "slug": "demo-madre-de-dios-400",
+          "title": "Peña de música andina · Banda Eléctrico · Puerto Maldonado · AFR-NAC-400",
+          "city": "Puerto Maldonado",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        }
+      ],
+      "hasComparison": false
+    },
+    {
+      "name": "fin-de-semana-comparacion",
+      "mode": "generative",
+      "durationMs": 8843,
+      "estimatedTokens": 911,
+      "intent": {
+        "mode": "compare",
+        "planType": "any",
+        "partySize": 1,
+        "maxTotalBudgetPen": null,
+        "cities": [],
+        "genres": [
+          "rock-indie"
+        ],
+        "freeOnly": false,
+        "weekendOnly": true,
+        "localSceneFocus": false
+      },
+      "reply": "¡De ley! Te ayudo comparando las opciones de conciertos rock e indie para este finde. Dame un toque para buscarte lo mejor.",
+      "count": 6,
+      "allRealFromCatalog": true,
+      "topSlugs": [
+        {
+          "slug": "huamanga-viva-ayacucho",
+          "title": "Arctic Monkeys · Sesiones de guitarras en Ayacucho",
+          "city": "Ayacucho",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        },
+        {
+          "slug": "demo-cajamarca-265",
+          "title": "Sesiones de guitarras · Fiesta del Sur · Cajamarca · AFR-NAC-265",
+          "city": "Cajamarca",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        },
+        {
+          "slug": "demo-lima-prov-315",
+          "title": "Cigarettes After Sex · Sesiones de guitarras en Huacho",
+          "city": "Huacho",
+          "minPricePen": 0,
+          "estimatedTotalPen": 0
+        }
+      ],
+      "hasComparison": true
+    },
+    {
+      "name": "escena-local-cusco",
+      "mode": "generative",
+      "durationMs": 10902,
+      "estimatedTokens": 913,
+      "intent": {
+        "mode": "local_scene",
+        "planType": "any",
+        "partySize": 1,
+        "maxTotalBudgetPen": null,
+        "cities": [
+          "Cusco"
+        ],
+        "genres": [
+          "folclore"
+        ],
+        "freeOnly": false,
+        "weekendOnly": false,
+        "localSceneFocus": true
+      },
+      "reply": "¡De ley! Te busco lo mejor de la movida de folclore y música andina en Cusco para que disfrutes de nuestra cultura local.",
+      "count": 6,
+      "allRealFromCatalog": true,
+      "topSlugs": [
+        {
+          "slug": "demo-cusco-91",
+          "title": "Uchpa · Peña de música andina en Cusco",
+          "city": "Cusco",
+          "minPricePen": 45,
+          "estimatedTotalPen": 45
+        },
+        {
+          "slug": "demo-cusco-92",
+          "title": "Pelo D’Ambrosio · Peña de música andina en Urubamba",
+          "city": "Urubamba",
+          "minPricePen": 135,
+          "estimatedTotalPen": 135
+        },
+        {
+          "slug": "demo-cusco-81",
+          "title": "Grupo 5 · Baile de cumbia y chicha en Cusco",
+          "city": "Cusco",
+          "minPricePen": 95,
+          "estimatedTotalPen": 95
+        }
+      ],
+      "hasComparison": false
+    }
+  ],
+  "cancellationCode": "cancelled",
+  "allGenerative": true,
+  "zeroInventedEvents": true
+}

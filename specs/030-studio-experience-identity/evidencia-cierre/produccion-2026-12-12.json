@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-13T04:34:29.593Z",
+  "wwwRedirect": {
+    "status": 308,
+    "location": "https://aforo.tech/"
+  },
+  "bundles": {
+    "web": {
+      "js": "index-DQPnk9kX.js",
+      "jsSha256": "0558c091a3fd0bc799c8afb8992a65c06d4c71796e25a5250942b33f475e42d0",
+      "jsBytes": 170216,
+      "css": "index-BdD4bsMi.css",
+      "cssSha256": "5a8c330e1b434bb67d3807a060f4510e4b459be26e5acfa3e6ca9ab186c1b8d7"
+    },
+    "studio": {
+      "js": "index-D-TjgnCT.js",
+      "jsSha256": "09185c72b0f879ec2dd2eab7c0707cc5bb060c8815462202d54d6c91d8fbcf3b",
+      "jsBytes": 260714,
+      "css": "index-BnPzYbQh.css",
+      "cssSha256": "5d9ac870314ba8e784ec1711b95737df3347197401932e6362ba95ecef5e3bc4"
+    },
+    "access": {
+      "js": "index-D0KNUu1g.js",
+      "jsSha256": "dcfc4af13d5f390234f770c85f9d807fa19b37a309434fd5655e8bdb9ce3542f",
+      "jsBytes": 26345,
+      "css": "index-Trlvp2AT.css",
+      "cssSha256": "ed3dbfb4199482acca560168cf52a872b8877d96264a6ed0be8c473088a3b848"
+    }
+  },
+  "catalog": {
+    "totalEvents": 200,
+    "uniqueIds": 200,
+    "demoMarkedEvents": 180,
+    "etagVerified": true,
+    "multiEtag304Verified": true,
+    "paginationHeaderTotal": 200,
+    "filterMaxLength400Verified": true
+  },
+  "studioOrganizer": {
+    "login": 200,
+    "profileRole": "FAN",
+    "organizationsCount": 1,
+    "workspaceEventsCount": 20,
+    "teamMembersCount": 6,
+    "settingsStatus": 200,
+    "adminPlusIsolationStatus": 403,
+    "logoutRevocationStatus": 401
+  },
+  "commerceWalletAccess": {
+    "operatorProfileRole": "FAN",
+    "operatorAssignmentsCount": 55,
+    "buyerProfileCitySaved": "Lima",
+    "buyerRoleIsolation403": true,
+    "eventId": "studio-46f8f1a6-7ae5-4d59-86a2-b55b0f0fdc00",
+    "eventTitle": "Bad Bunny — Urban Night",
+    "sectorId": "general",
+    "quoteUnitCents": 22000,
+    "holdIdempotent": true,
+    "mercadoPagoSandboxEnabled": true,
+    "demoSimulation": true,
+    "ticketId": "87fbb1c3-e368-49d7-9612-e681890c99c3",
+    "walletCacheControl": "no-store",
+    "apiCoreNoStoreUncompressed": true,
+    "firstGateScanAdmitted": true,
+    "secondGateScanAdmitted": false,
+    "secondGateScanFirstGate": "Puerta Principal",
+    "walletSynchronizedAdmittedAt": true
+  },
+  "browserUi": {
+    "webEventosShows200": true,
+    "escenaLocalInitialCards": 24,
+    "escenaLocalBanner": "Mostrando 24 de 200 eventos. Mostrar más eventos",
+    "escenaLocalAfterFirstClick": 48,
+    "escenaLocalFullPaginatedCards": 200,
+    "webAuthenticatedWalletLoaded": true,
+    "webOverflow1440": false,
+    "webPageErrors": 0,
+    "studioAuthenticatedLoaded": true,
+    "studioNoHardcodedAstrid": true,
+    "studioOverflow1440": false,
+    "accessAuthenticatedGateVisible": true,
+    "accessAssignedEventsInSelector": 20
+  }
+}

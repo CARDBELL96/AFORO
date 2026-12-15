@@ -1,0 +1,16 @@
+{
+  "httpStatus": 200,
+  "checks": {
+    "jsHasExportCsv": true,
+    "jsHasHealthStrip": true,
+    "jsHasIntegrations": true,
+    "jsHasFeedList": true,
+    "cssHasContainerQuery": true,
+    "cssHasResponsiveTable": true,
+    "cssHasNowrapBadge": true,
+    "cssHasSearchFix": true
+  },
+  "overflow1440": 0,
+  "overflow390": 0,
+  "pageErrors": []
+}

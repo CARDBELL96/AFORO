@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-15T04:28:07.864Z",
+  "url": "https://aforo.tech",
+  "deploymentId": "dpl_AuBi1H9SJJ5Vaev4f8LTXoNfWC1W",
+  "viewport": "390x844",
+  "listMetrics": {
+    "layoutDisplay": "block",
+    "sidebarWidth": 358,
+    "detailDisplay": "none",
+    "dialogOverflowX": false
+  },
+  "detailMetrics": {
+    "sidebarDisplay": "none",
+    "passWidth": 358,
+    "passClippedRight": false,
+    "qrWidth": 196,
+    "qrClippedRight": false,
+    "dialogOverflowX": false
+  },
+  "backToListVerified": true,
+  "pageErrors": []
+}

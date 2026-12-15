@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "node": "v22.23.5",
+  "results": [
+    {
+      "iteration": 1,
+      "accepted": 500,
+      "elapsedMs": 1191,
+      "byStatus": {
+        "204": 500
+      }
+    },
+    {
+      "iteration": 2,
+      "accepted": 500,
+      "elapsedMs": 726,
+      "byStatus": {
+        "204": 500
+      }
+    },
+    {
+      "iteration": 3,
+      "accepted": 500,
+      "elapsedMs": 941,
+      "byStatus": {
+        "204": 500
+      }
+    }
+  ]
+}

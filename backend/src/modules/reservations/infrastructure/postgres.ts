@@ -2,6 +2,8 @@ import { missing, type Sql } from '../../../shared';
 import { TTL_SECONDS } from '../domain/rules';
 import type { HoldInput, Reservation, ReservationPort } from '../application/facade';
 
+const reservationColumns = 'id,buyer_id,event_id,sector_id,quantity,unit_cents,expires_at,status';
+
 function map(row: Record<string, unknown>): Reservation {
   return {id:String(row.id),buyerId:String(row.buyer_id),eventId:String(row.event_id),sectorId:String(row.sector_id),
     quantity:Number(row.quantity),unitCents:Number(row.unit_cents),expiresAt:row.expires_at as Date,status:row.status as Reservation['status']};
@@ -27,22 +29,28 @@ export class PgReservations implements ReservationPort {
     return rows;
   }
   async initializeCapacity(event: string, sectors: readonly { id: string; capacity: number }[]) {
-    for (const { id, capacity } of sectors)
-      await this.db.query('INSERT INTO sector_inventory(event_id,sector_id,capacity) VALUES ($1,$2,$3)', [event,id,capacity]);
+    if (!sectors.length) return;
+    await this.db.query(
+      `INSERT INTO sector_inventory(event_id,sector_id,capacity)
+       SELECT $1, sector_id, capacity FROM unnest($2::text[], $3::integer[]) AS s(sector_id, capacity)`,
+      [event, sectors.map(s => s.id), sectors.map(s => s.capacity)],
+    );
   }
   async lockBuyer(buyer:string,key:string,event:string) {
-    for (const value of [`hold-key:${buyer}:${key}`,`buyer-event:${buyer}:${event}`])
-      await this.db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[value]);
+    await this.db.query(
+      'SELECT pg_advisory_xact_lock(hashtextextended($1,0)), pg_advisory_xact_lock(hashtextextended($2,0))',
+      [`hold-key:${buyer}:${key}`,`buyer-event:${buyer}:${event}`],
+    );
   }
   async lockBuyerEvent(buyer:string,event:string) {
     await this.db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['buyer-event:'+buyer+':'+event]);
   }
   async findKey(buyer:string,key:string) {
-    const {rows:[row]}=await this.db.query('SELECT * FROM reservations WHERE buyer_id=$1 AND idempotency_key=$2',[buyer,key]);
+    const {rows:[row]}=await this.db.query(`SELECT ${reservationColumns} FROM reservations WHERE buyer_id=$1 AND idempotency_key=$2`,[buyer,key]);
     return row && map(row);
   }
   async find(id:string) {
-    const {rows:[row]}=await this.db.query('SELECT * FROM reservations WHERE id=$1',[id]);
+    const {rows:[row]}=await this.db.query(`SELECT ${reservationColumns} FROM reservations WHERE id=$1`,[id]);
     return row && map(row);
   }
   async quoteStock(event:string,sector:string,buyer:string) {
@@ -56,7 +64,7 @@ export class PgReservations implements ReservationPort {
     return {capacity:Number(row.capacity),sold:Number(row.sold),held:Number(row.held),owned:Number(row.owned)};
   }
   async lockSector(event:string,sector:string) {
-    const {rows:[row]}=await this.db.query('SELECT * FROM sector_inventory WHERE event_id=$1 AND sector_id=$2 FOR UPDATE',[event,sector]);
+    const {rows:[row]}=await this.db.query('SELECT capacity,sold_count,active_holds_count FROM sector_inventory WHERE event_id=$1 AND sector_id=$2 FOR UPDATE',[event,sector]);
     if (!row) throw missing();
     return {capacity:Number(row.capacity),sold:Number(row.sold_count),held:Number(row.active_holds_count)};
   }
@@ -82,12 +90,12 @@ export class PgReservations implements ReservationPort {
     await this.db.query('UPDATE sector_inventory SET active_holds_count=active_holds_count+$3 WHERE event_id=$1 AND sector_id=$2',
       [input.eventId,input.sectorId,input.quantity]);
     const {rows:[row]}=await this.db.query(`INSERT INTO reservations VALUES ($1,$2,$3,$4,$5,$6,$7,
-      statement_timestamp()+make_interval(secs=>$8),'PENDING_PAYMENT') RETURNING *`,
+      statement_timestamp()+make_interval(secs=>$8),'PENDING_PAYMENT') RETURNING ${reservationColumns}`,
       [id,buyer,input.eventId,input.sectorId,input.quantity,cents,key,TTL_SECONDS]);
     return map(row);
   }
   async sell(reservation:Reservation) {
-    const {rows:[row]}=await this.db.query("UPDATE reservations SET status='CONFIRMED' WHERE id=$1 AND expires_at>statement_timestamp() RETURNING *",[reservation.id]);
+    const {rows:[row]}=await this.db.query(`UPDATE reservations SET status='CONFIRMED' WHERE id=$1 AND expires_at>statement_timestamp() RETURNING ${reservationColumns}`,[reservation.id]);
     if (!row) {await this.releaseExpired(reservation.eventId,reservation.sectorId);return null;}
     await this.db.query('UPDATE sector_inventory SET sold_count=sold_count+$3,active_holds_count=active_holds_count-$3 WHERE event_id=$1 AND sector_id=$2',
       [reservation.eventId,reservation.sectorId,reservation.quantity]);

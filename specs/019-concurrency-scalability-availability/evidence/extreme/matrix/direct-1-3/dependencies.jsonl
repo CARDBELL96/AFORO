@@ -1,0 +1,2 @@
+{"time":"2026-12-06T04:38:51.127Z","postgres":{"connections":25,"active":18,"waiting":18},"postgresProbeMs":263.9686999999976,"cache":[{"port":4382,"status":200,"metrics":{"enabled":true,"requests":0,"hits":0,"misses":0,"readFailures":0,"writeFailures":0,"sourceLoads":0,"coalesced":0}}]}
+{"time":"2026-12-06T04:38:56.729Z","postgres":{"connections":24,"active":0,"waiting":0},"postgresProbeMs":11.47899999999936,"cache":[{"port":4382,"status":200,"metrics":{"enabled":true,"requests":0,"hits":0,"misses":0,"readFailures":0,"writeFailures":0,"sourceLoads":0,"coalesced":0}}]}

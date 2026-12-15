@@ -1,0 +1,23 @@
+{
+  "profile": "performance",
+  "maxIterations": 12,
+  "timeoutMs": 180000,
+  "gates": {
+    "G01":{"required":true},"G02":{"required":true},"G03":{"required":true},"G04":{"required":true},
+    "G05":{"required":true},"G06":{"required":true},"G07":{"required":true},"G08":{"required":true},
+    "G09":{"reason":"El laboratorio de rendimiento no cambia las interfaces de producto."},
+    "G10":{"required":true}
+  },
+  "criteria": [
+    {"id":"PERF-01","gate":"G01","requirement":"Trazar el alcance en la fase 019."},
+    {"id":"PERF-02","gate":"G02","requirement":"Compilar API Core y verificar herramientas locales."},
+    {"id":"PERF-03","gate":"G03","requirement":"Validar regresiones y resultados de fallos externos simulados."},
+    {"id":"PERF-04","gate":"G04","requirement":"Completar Jest con servicios reales aislados."},
+    {"id":"PERF-05","gate":"G05","requirement":"Verificar recorrido E2E pertinente y mezcla de los tres clientes."},
+    {"id":"PERF-06","gate":"G06","requirement":"Tráfico exclusivamente local y secretos ausentes de artefactos."},
+    {"id":"PERF-07","gate":"G07","requirement":"Preservar arquitectura y contratos."},
+    {"id":"PERF-08","gate":"G08","requirement":"Consolidar 500 VU con errores técnicos menores a 1 %, sin violaciones."},
+    {"id":"PERF-09","gate":"G08","requirement":"Completar resistencia sostenida y recuperación con tráfico activo."},
+    {"id":"PERF-10","gate":"G10","requirement":"Conservar datos, comandos, diagnóstico y límites verificables."}
+  ]
+}

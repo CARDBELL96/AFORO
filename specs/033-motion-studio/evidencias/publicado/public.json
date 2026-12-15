@@ -1,0 +1,486 @@
+{
+  "scripts": {
+    "/assets/index-DKDT24Mm.css": "6a9ffcdc90a98bacca18ffb04b01a5b76b8137e2f698853be8e145f0b9d3389d",
+    "/assets/index-DCar6Uht.js": "bad5a00520ba76bbb8d7eda6584c200274769dbbc7155bd071ae95f84d430ffd",
+    "/assets/x-CwMg_DSj.js": "d5b5a41623ef278170da9b624bc4cc36b5545a4ce7f73ab6fe121f97a8ca937e",
+    "/assets/App-CJ6-u3wp.js": "3a22d16710aa57c5292d5781eaf944d4d93d5c5cee1fb7a596c28d81d107447b",
+    "/assets/chevron-left-CLaAvexh.js": "70e4badac2b76ee431ace8ec1d0778219c92eb774b29694f8b5592a3caeef785",
+    "/assets/refresh-cw-YECvPIJw.js": "198018a88862f99d04c81fbb38e13c7c85e664512e4acfea338d82f58fb514c8",
+    "/assets/Events-CKnMTjFV.js": "b3bd16bfd8fec035238baacb90831520a982ac13e4c90f226c957be545d1efb1",
+    "/assets/rotate-ccw-BOStUQ2D.js": "ee76d2c2bf76749f8892b7910e90f7c26a49a172cdfb5d7c8fe900958b43ace5",
+    "/assets/StudioIcon-CzssxdvZ.js": "71f2db61a8bb7115d17b3043829243efd3e88c0c5a5f4e278c0d191fe7a0e748",
+    "/assets/intelligence-C2LUFonm.js": "cb9b8befb2e0266fdd0de7ca6598d3af26da130f3ca74ce2ed31d8b5772bf639",
+    "/assets/palette-DvFz4CER.js": "ab4e08247591852985ce4fdbae7c8f64991965b3610b07ac97803a5da75c0ce6",
+    "/assets/triangle-alert-0nxIBFdr.js": "a313709ab62c97fd2de2a22640379c0d21a554f518c650ded63d469f4640de63",
+    "/assets/trash-2-DiDS79vj.js": "b4bcf3f039b8f9aca596908829300accd89477b2d640cafb6731c67241fe22e4",
+    "/assets/circle-check-Cj_i3bHm.js": "a6201315a53ce67b6800793641f7d5635288da989986952e26e4d2edd10c1a27",
+    "/assets/LocationPicker-DfTJyfbj.js": "bae9bb172715fd22f5ed95a090e81066be0ff932e11455fa5603cb24598cf729",
+    "/assets/settings-DTF39osk.js": "d9e7f82633756b83f5cf1a711e68c4dd04e13121dfe569d52d1e6150b1823537",
+    "/assets/VenueDesigner-8NXVB5U4.js": "ae8ee6502473f488b290416400dd7bd1dd95d7de42df5421a092c46948808fb6",
+    "/assets/Builder-BmG_FGhG.js": "dfb725a805d0322fd0c334955f0852e63b53d008998eb5f41e415e24129e7f1a",
+    "/assets/Operations-CXw7JWDx.js": "e7cfe7dde128e53c9cf55aab257559cbc997b862ac5afcbafc3370f184949253",
+    "/assets/SalesAnalytics-BebGKthU.js": "f48617396bd9ad9b2e3e4d71c981569f5094ef77f927f5116f441aac515534f9"
+  },
+  "errors": [],
+  "views": {
+    "events": {
+      "overflow": 0,
+      "shifts": [
+        {
+          "t": 12018.199999988079,
+          "value": 0.04162742734053498,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "icons": 53
+    },
+    "create": {
+      "overflow": 0,
+      "shifts": [
+        {
+          "t": 14168.100000023842,
+          "value": 0.00986629265260631,
+          "nodes": [
+            "FOOTER"
+          ]
+        },
+        {
+          "t": 14763.5,
+          "value": 0.00044040148909036347,
+          "nodes": [
+            "FOOTER",
+            "SPAN",
+            "SPAN",
+            "SPAN",
+            "svg"
+          ]
+        }
+      ],
+      "icons": 22
+    },
+    "sales": {
+      "overflow": 0,
+      "shifts": [
+        {
+          "t": 15594.600000023842,
+          "value": 0.04407407407407407,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "icons": 53
+    }
+  },
+  "status": [
+    [
+      "/api/v1/identity/profile",
+      401
+    ],
+    [
+      "/api/v1/studio/admin/overview",
+      403
+    ]
+  ],
+  "bytes": 212098,
+  "entry": {
+    "lcp": 4372,
+    "shifts": [
+      {
+        "t": 4631.199999988079,
+        "value": 0.0004048300325788752,
+        "nodes": [
+          "FORM",
+          "DIV"
+        ]
+      },
+      {
+        "t": 4701.5,
+        "value": 0.004518938857341499,
+        "nodes": [
+          "H1",
+          "P",
+          "DIV",
+          "svg"
+        ]
+      },
+      {
+        "t": 4717,
+        "value": 0.00009762785065157752,
+        "nodes": [
+          "#text",
+          "BUTTON"
+        ]
+      }
+    ],
+    "total": 213164
+  },
+  "events": 20,
+  "media": [
+    [
+      "studio-09cb1ba7-3a07-4cea-80de-28481c31ceb3",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-1549e3b3-b685-42fe-88c3-c0a16969cca4",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-28bbd469-cacd-432b-832c-858fbf268b08",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-44528415-86bf-4ce7-83a2-5dd5de71ae23",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-46f8f1a6-7ae5-4d59-86a2-b55b0f0fdc00",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-473b12e5-0804-4945-893d-b4e4bf13c627",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-4c725254-14fe-4cdc-883c-8b0c5f0c3e43",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-4f22ca20-19a3-41b8-8ce6-557476099fc5",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-5a91deeb-f2e1-457d-8a43-d2b93281a349",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-62e8ae31-1c2e-420e-8923-ecb75e6796d0",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-7200f8bc-f216-46b6-83da-277f38070b6a",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-78241edf-eb05-419c-8d5d-ca155b7321ef",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-98ed880d-84dd-488e-8cba-8639469f119c",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-9accb2a6-e110-48d2-89dd-159addaaf791",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-a53c4972-5ba4-4ed5-85bd-81bc86bcc8e0",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-ac73cb32-30e2-4c56-8c01-45ac39d036e2",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-ad6c07c8-2aba-411b-823f-3bb0b01e89b7",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-ba3fc068-e1ae-4985-8ff8-f51d21a14c1a",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-da03e54d-464c-4e24-8eb7-6ec66b14c633",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ],
+    [
+      "studio-ec0252a8-18aa-4210-8366-4e9b42e7508d",
+      [
+        "cover",
+        "banner"
+      ],
+      []
+    ]
+  ],
+  "ai": "not_configured",
+  "rank": [
+    [
+      "IMG",
+      800
+    ],
+    [
+      "IMG",
+      800
+    ],
+    [
+      "IMG",
+      682
+    ],
+    [
+      "IMG",
+      768
+    ],
+    [
+      "IMG",
+      682
+    ]
+  ],
+  "hashes": {
+    "AdminAuditSection-2uraUFpP.js": {
+      "local": "f63fdce02cc2f58c2fec3185f19643dfd7f012725081e7d62186bcc9dfdd390d",
+      "remote": "f63fdce02cc2f58c2fec3185f19643dfd7f012725081e7d62186bcc9dfdd390d",
+      "match": true
+    },
+    "AdminMetricDrawer-Ebhy6nGo.js": {
+      "local": "7db18b4268500e5c7dcf18959dd8e115212b70879e6f72ddb2febf3df7c1171a",
+      "remote": "7db18b4268500e5c7dcf18959dd8e115212b70879e6f72ddb2febf3df7c1171a",
+      "match": true
+    },
+    "AdminOverview-Cmpj9E0_.css": {
+      "local": "b3a99ab3261106443d59b85035c7df9124aac2060aef4ae83266f9041222c336",
+      "remote": "b3a99ab3261106443d59b85035c7df9124aac2060aef4ae83266f9041222c336",
+      "match": true
+    },
+    "AdminOverview-DbzwJQZV.js": {
+      "local": "967db43e3d48001dc4ad71f095c8b52ec7a1ac779890d9f836dfaca4992c832b",
+      "remote": "967db43e3d48001dc4ad71f095c8b52ec7a1ac779890d9f836dfaca4992c832b",
+      "match": true
+    },
+    "AdminSettingsSection-D2VrWPA7.js": {
+      "local": "55041eb1b0ba0db7f3ff349e0ff244cca7d62d934a301038c19aec98c33c75cc",
+      "remote": "55041eb1b0ba0db7f3ff349e0ff244cca7d62d934a301038c19aec98c33c75cc",
+      "match": true
+    },
+    "App-CJ6-u3wp.js": {
+      "local": "3a22d16710aa57c5292d5781eaf944d4d93d5c5cee1fb7a596c28d81d107447b",
+      "remote": "3a22d16710aa57c5292d5781eaf944d4d93d5c5cee1fb7a596c28d81d107447b",
+      "match": true
+    },
+    "Builder-BmG_FGhG.js": {
+      "local": "dfb725a805d0322fd0c334955f0852e63b53d008998eb5f41e415e24129e7f1a",
+      "remote": "dfb725a805d0322fd0c334955f0852e63b53d008998eb5f41e415e24129e7f1a",
+      "match": true
+    },
+    "chevron-left-CLaAvexh.js": {
+      "local": "70e4badac2b76ee431ace8ec1d0778219c92eb774b29694f8b5592a3caeef785",
+      "remote": "70e4badac2b76ee431ace8ec1d0778219c92eb774b29694f8b5592a3caeef785",
+      "match": true
+    },
+    "circle-alert-Ajc3nMon.js": {
+      "local": "bc908926dde48e4dece858ac77d7cd8ebdd12a100c067ce88d1849415b1ade43",
+      "remote": "bc908926dde48e4dece858ac77d7cd8ebdd12a100c067ce88d1849415b1ade43",
+      "match": true
+    },
+    "circle-check-Cj_i3bHm.js": {
+      "local": "a6201315a53ce67b6800793641f7d5635288da989986952e26e4d2edd10c1a27",
+      "remote": "a6201315a53ce67b6800793641f7d5635288da989986952e26e4d2edd10c1a27",
+      "match": true
+    },
+    "connected-operations-B9jId_tw.css": {
+      "local": "64c8fb03420d275cfe10a681d232511dab1c1b7d366c654f05060a60b525808a",
+      "remote": "64c8fb03420d275cfe10a681d232511dab1c1b7d366c654f05060a60b525808a",
+      "match": true
+    },
+    "ConnectedOperations-BbAb_Hke.js": {
+      "local": "bfb618be77164ea348ced9632b16d844d237844271b3c123eb7b375d8706259e",
+      "remote": "bfb618be77164ea348ced9632b16d844d237844271b3c123eb7b375d8706259e",
+      "match": true
+    },
+    "download-Brz6IKth.js": {
+      "local": "80ccf05e78335c6502c81fbccea52457a2dcec8165c46abd6f6974f7cd81d5fa",
+      "remote": "80ccf05e78335c6502c81fbccea52457a2dcec8165c46abd6f6974f7cd81d5fa",
+      "match": true
+    },
+    "EventDetail-SE0w4ifQ.js": {
+      "local": "7fd180698ded0c5b2da607999d654f2b32b06ef71a9796aab6a96abc4882bbf8",
+      "remote": "7fd180698ded0c5b2da607999d654f2b32b06ef71a9796aab6a96abc4882bbf8",
+      "match": true
+    },
+    "Events-CKnMTjFV.js": {
+      "local": "b3bd16bfd8fec035238baacb90831520a982ac13e4c90f226c957be545d1efb1",
+      "remote": "b3bd16bfd8fec035238baacb90831520a982ac13e4c90f226c957be545d1efb1",
+      "match": true
+    },
+    "index-DCar6Uht.js": {
+      "local": "bad5a00520ba76bbb8d7eda6584c200274769dbbc7155bd071ae95f84d430ffd",
+      "remote": "bad5a00520ba76bbb8d7eda6584c200274769dbbc7155bd071ae95f84d430ffd",
+      "match": true
+    },
+    "index-DKDT24Mm.css": {
+      "local": "6a9ffcdc90a98bacca18ffb04b01a5b76b8137e2f698853be8e145f0b9d3389d",
+      "remote": "6a9ffcdc90a98bacca18ffb04b01a5b76b8137e2f698853be8e145f0b9d3389d",
+      "match": true
+    },
+    "intelligence-C2LUFonm.js": {
+      "local": "cb9b8befb2e0266fdd0de7ca6598d3af26da130f3ca74ce2ed31d8b5772bf639",
+      "remote": "cb9b8befb2e0266fdd0de7ca6598d3af26da130f3ca74ce2ed31d8b5772bf639",
+      "match": true
+    },
+    "LocationPicker-DfTJyfbj.js": {
+      "local": "bae9bb172715fd22f5ed95a090e81066be0ff932e11455fa5603cb24598cf729",
+      "remote": "bae9bb172715fd22f5ed95a090e81066be0ff932e11455fa5603cb24598cf729",
+      "match": true
+    },
+    "mail-BdpHjFF0.js": {
+      "local": "0b13a40919bbb381c6435f94238d278913c1ccf64638b8a01f641a23a3ddbc70",
+      "remote": "0b13a40919bbb381c6435f94238d278913c1ccf64638b8a01f641a23a3ddbc70",
+      "match": true
+    },
+    "Operations-CXw7JWDx.js": {
+      "local": "e7cfe7dde128e53c9cf55aab257559cbc997b862ac5afcbafc3370f184949253",
+      "remote": "e7cfe7dde128e53c9cf55aab257559cbc997b862ac5afcbafc3370f184949253",
+      "match": true
+    },
+    "OrganizationSettings-CE9623M9.js": {
+      "local": "c3e9945a122693728a2f83f32cb484e00db00fed9d1ae79cca3d69a0b9405a35",
+      "remote": "c3e9945a122693728a2f83f32cb484e00db00fed9d1ae79cca3d69a0b9405a35",
+      "match": true
+    },
+    "palette-DvFz4CER.js": {
+      "local": "ab4e08247591852985ce4fdbae7c8f64991965b3610b07ac97803a5da75c0ce6",
+      "remote": "ab4e08247591852985ce4fdbae7c8f64991965b3610b07ac97803a5da75c0ce6",
+      "match": true
+    },
+    "refresh-cw-YECvPIJw.js": {
+      "local": "198018a88862f99d04c81fbb38e13c7c85e664512e4acfea338d82f58fb514c8",
+      "remote": "198018a88862f99d04c81fbb38e13c7c85e664512e4acfea338d82f58fb514c8",
+      "match": true
+    },
+    "rotate-ccw-BOStUQ2D.js": {
+      "local": "ee76d2c2bf76749f8892b7910e90f7c26a49a172cdfb5d7c8fe900958b43ace5",
+      "remote": "ee76d2c2bf76749f8892b7910e90f7c26a49a172cdfb5d7c8fe900958b43ace5",
+      "match": true
+    },
+    "SalesAnalytics-BebGKthU.js": {
+      "local": "f48617396bd9ad9b2e3e4d71c981569f5094ef77f927f5116f441aac515534f9",
+      "remote": "f48617396bd9ad9b2e3e4d71c981569f5094ef77f927f5116f441aac515534f9",
+      "match": true
+    },
+    "settings-DTF39osk.js": {
+      "local": "d9e7f82633756b83f5cf1a711e68c4dd04e13121dfe569d52d1e6150b1823537",
+      "remote": "d9e7f82633756b83f5cf1a711e68c4dd04e13121dfe569d52d1e6150b1823537",
+      "match": true
+    },
+    "StudioIcon-CzssxdvZ.js": {
+      "local": "71f2db61a8bb7115d17b3043829243efd3e88c0c5a5f4e278c0d191fe7a0e748",
+      "remote": "71f2db61a8bb7115d17b3043829243efd3e88c0c5a5f4e278c0d191fe7a0e748",
+      "match": true
+    },
+    "TeamManagement-tVET2vvm.js": {
+      "local": "dd97d9d6e88a16af7529a0b27ce5598eb1054b5b2d832e1c0822157c6aae7e78",
+      "remote": "dd97d9d6e88a16af7529a0b27ce5598eb1054b5b2d832e1c0822157c6aae7e78",
+      "match": true
+    },
+    "trash-2-DiDS79vj.js": {
+      "local": "b4bcf3f039b8f9aca596908829300accd89477b2d640cafb6731c67241fe22e4",
+      "remote": "b4bcf3f039b8f9aca596908829300accd89477b2d640cafb6731c67241fe22e4",
+      "match": true
+    },
+    "triangle-alert-0nxIBFdr.js": {
+      "local": "a313709ab62c97fd2de2a22640379c0d21a554f518c650ded63d469f4640de63",
+      "remote": "a313709ab62c97fd2de2a22640379c0d21a554f518c650ded63d469f4640de63",
+      "match": true
+    },
+    "user-plus-BF_N0NS5.js": {
+      "local": "0c90df8d694ae47d9b1fc3838b03d5fa8690d89499e2de5c3b8d18988d0ce567",
+      "remote": "0c90df8d694ae47d9b1fc3838b03d5fa8690d89499e2de5c3b8d18988d0ce567",
+      "match": true
+    },
+    "VenueDesigner-8NXVB5U4.js": {
+      "local": "ae8ee6502473f488b290416400dd7bd1dd95d7de42df5421a092c46948808fb6",
+      "remote": "ae8ee6502473f488b290416400dd7bd1dd95d7de42df5421a092c46948808fb6",
+      "match": true
+    },
+    "VenueLibrary-BNA-_lxW.js": {
+      "local": "4ecfb3e38e3d68783d7cf1be4b1d5bbd26c67fd2c4eca25ae6270d3379ee2efb",
+      "remote": "4ecfb3e38e3d68783d7cf1be4b1d5bbd26c67fd2c4eca25ae6270d3379ee2efb",
+      "match": true
+    },
+    "x-CwMg_DSj.js": {
+      "local": "d5b5a41623ef278170da9b624bc4cc36b5545a4ce7f73ab6fe121f97a8ca937e",
+      "remote": "d5b5a41623ef278170da9b624bc4cc36b5545a4ce7f73ab6fe121f97a8ca937e",
+      "match": true
+    }
+  },
+  "waveChanged": true,
+  "posterSpread": "matrix(0.992546, -0.121869, 0.121869, 0.992546, -32, 4)",
+  "focus": true
+}

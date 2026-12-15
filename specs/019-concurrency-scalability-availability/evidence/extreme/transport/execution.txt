@@ -1,0 +1,379 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+running (00.4s), 492/500 VUs, 8 complete and 0 interrupted iterations
+burst   [   2% ] 500 VUs  00.4s/15s  008/500 iters, 1 per VU
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:53-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+
+running (01.2s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  01.2s/15s  500/500 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✗ 'count==0' count=15
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 15    12.748402/s
+    technical......................: 15    12.748402/s
+
+    HTTP
+    http_req_duration..............: med=702.89ms p(95)=811.08ms p(99)=825.28ms
+      { expected_response:true }...: med=774.28ms p(95)=811.08ms p(99)=825.28ms
+    http_req_failed................: 3.00% 15 out of 500
+    http_reqs......................: 500   424.946718/s
+
+    EXECUTION
+    iteration_duration.............: med=750ms    p(95)=828.88ms p(99)=858.09ms
+    iterations.....................: 500   424.946718/s
+    vus............................: 492   min=492       max=492
+    vus_max........................: 500   min=500       max=500
+
+    NETWORK
+    data_received..................: 54 kB 46 kB/s
+    data_sent......................: 34 kB 29 kB/s
+
+
+
+
+running (01.2s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  01.2s/15s  500/500 iters, 1 per VU
+time="2026-12-05T23:38:54-05:00" level=error msg="thresholds on metrics 'technical' have been crossed"
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+running (00.5s), 493/500 VUs, 7 complete and 0 interrupted iterations
+burst   [   1% ] 500 VUs  00.5s/15s  007/500 iters, 1 per VU
+time="2026-12-05T23:38:55-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:55-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:55-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:55-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:55-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+time="2026-12-05T23:38:56-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✗ 'count==0' count=195
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 195    132.3393/s
+    technical......................: 195    132.3393/s
+
+    HTTP
+    http_req_duration..............: med=704.5ms  p(95)=901.16ms p(99)=913.75ms
+      { expected_response:true }...: med=841.34ms p(95)=902.71ms p(99)=914.26ms
+    http_req_failed................: 39.00% 195 out of 500
+    http_reqs......................: 500    339.331539/s
+
+    EXECUTION
+    iteration_duration.............: med=937.48ms p(95)=1.14s    p(99)=1.26s   
+    iterations.....................: 500    339.331539/s
+    vus............................: 493    min=493        max=493
+    vus_max........................: 500    min=500        max=500
+
+    NETWORK
+    data_received..................: 34 kB  23 kB/s
+    data_sent......................: 21 kB  15 kB/s
+
+
+
+
+running (01.5s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  01.5s/15s  500/500 iters, 1 per VU
+time="2026-12-05T23:38:57-05:00" level=error msg="thresholds on metrics 'technical' have been crossed"
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/transport.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 45s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 500 VUs (maxDuration: 15s, gracefulStop: 30s)
+
+
+running (00.6s), 493/500 VUs, 7 complete and 0 interrupted iterations
+burst   [   1% ] 500 VUs  00.6s/15s  007/500 iters, 1 per VU
+
+running (01.5s), 493/500 VUs, 7 complete and 0 interrupted iterations
+burst   [   1% ] 500 VUs  01.5s/15s  007/500 iters, 1 per VU
+time="2026-12-05T23:38:59-05:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:4390/\": dial tcp 127.0.0.1:4390: connectex: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión."
+
+
+  █ THRESHOLDS 
+
+    technical
+    ✗ 'count==0' count=1
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    tcp_refused....................: 1     0.546273/s
+    technical......................: 1     0.546273/s
+
+    HTTP
+    http_req_duration..............: med=507.91ms p(95)=1.28s p(99)=1.29s
+      { expected_response:true }...: med=507.91ms p(95)=1.28s p(99)=1.29s
+    http_req_failed................: 0.20% 1 out of 500
+    http_reqs......................: 500   273.13673/s
+
+    EXECUTION
+    iteration_duration.............: med=1.18s    p(95)=1.53s p(99)=1.55s
+    iterations.....................: 500   273.13673/s
+    vus............................: 493   min=493      max=493
+    vus_max........................: 500   min=500      max=500
+
+    NETWORK
+    data_received..................: 55 kB 30 kB/s
+    data_sent......................: 35 kB 19 kB/s
+
+
+
+
+running (01.8s), 000/500 VUs, 500 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 500 VUs  01.8s/15s  500/500 iters, 1 per VU
+time="2026-12-05T23:39:00-05:00" level=error msg="thresholds on metrics 'technical' have been crossed"

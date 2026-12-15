@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "base": "http://127.0.0.1:4173",
+  "metrics": {
+    "hero": {
+      "tenCyclesAndWrap": true,
+      "pauseResume": true,
+      "uniqueTitles": 10
+    },
+    "vitals": {
+      "domContentLoadedMs": 268,
+      "loadMs": 268,
+      "fcpMs": 1256,
+      "lcpMs": 1256,
+      "cls": 0.0021,
+      "jsTransferKb": 230.8,
+      "cssTransferKb": 37.7
+    },
+    "carousel": {
+      "presetsVerified": [
+        "cylinder",
+        "orbit",
+        "panorama"
+      ],
+      "wheelRemoved": true,
+      "wheelMigratedToCylinder": true,
+      "editorialLabelVisible": true
+    },
+    "unifiedDirectory": {
+      "totalUnits": 26,
+      "uniqueTerritoryIds": 26,
+      "uniquePanoramas": 26,
+      "seamGapPx": 0,
+      "featuredHeight1440Px": 188,
+      "secondaryHeight1440Px": 188,
+      "computedStylesIdentical": true,
+      "keyboardExpandAndCollapse": true
+    },
+    "localScene": {
+      "cartoMode": "fallback",
+      "googleMapsRealValidated": false,
+      "geoGrantedAndDenied": true
+    },
+    "catalogSearch": {
+      "matchedThe1975": true
+    },
+    "commerceAndWallet": {
+      "detailIdentity": "indie",
+      "qrFill": "#ffffff",
+      "qrModules": "#000000",
+      "qrWidthPx": 128,
+      "qrDecodedByJsQR": true,
+      "qrPayloadLength": 47
+    },
+    "responsive": {
+      "360px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 208,
+        "secondaryHeightPx": 208,
+        "computedStylesMatch": true
+      },
+      "390px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 208,
+        "secondaryHeightPx": 208,
+        "computedStylesMatch": true
+      },
+      "768px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 190,
+        "secondaryHeightPx": 190,
+        "computedStylesMatch": true
+      },
+      "1024px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 154,
+        "secondaryHeightPx": 154,
+        "computedStylesMatch": true
+      },
+      "1440px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 188,
+        "secondaryHeightPx": 188,
+        "computedStylesMatch": true
+      },
+      "1920px": {
+        "overflowHomeBefore": 0,
+        "overflowHomeAfter": 0,
+        "overflowScene": 0,
+        "featuredHeightPx": 188,
+        "secondaryHeightPx": 188,
+        "computedStylesMatch": true
+      }
+    },
+    "reducedMotion": {
+      "heroAutoplayPaused": true,
+      "carouselListFallback": true
+    }
+  },
+  "errors": []
+}

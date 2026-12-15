@@ -1,0 +1,1879 @@
+{
+  "setup_data": [
+    {
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "chechito · baile de cumbia y chicha en lima chechito lima",
+      "id": "demo-023-nac-1"
+    },
+    {
+      "id": "demo-023-nac-10",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "encuentro urbano · carnaval nocturno · lima · afr-nac-010 colectivo santiago de surco · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-101",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · encuentro del sur · urubamba · afr-nac-101 proyecto urubamba · proyecto urubamba urubamba"
+    },
+    {
+      "id": "demo-023-nac-103",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "festival independiente de metal y punk · órbita del sur · cusco · afr-nac-103 trío wanchaq · proyecto cusco cusco"
+    },
+    {
+      "id": "demo-023-nac-107",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · claustro vivo · urubamba · afr-nac-107 sistema sonoro urubamba · proyecto urubamba urubamba"
+    },
+    {
+      "id": "demo-023-nac-111",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "uchpa · peña de música andina en arequipa uchpa arequipa"
+    },
+    {
+      "id": "demo-023-nac-115",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "armonía 10 · baile de cumbia y chicha en arequipa armonía 10 arequipa"
+    },
+    {
+      "text": "carnaval y cultura en vivo · memoria abierto · arequipa · afr-nac-118 proyecto yanahuara · proyecto arequipa arequipa",
+      "id": "demo-023-nac-118",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "tame impala · sesiones de guitarras en chivay tame impala chivay",
+      "id": "demo-023-nac-119"
+    },
+    {
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "encuentro urbano · órbita chicha nocturno · arequipa · afr-nac-120 comparsa arequipa · proyecto arequipa arequipa",
+      "id": "demo-023-nac-120"
+    },
+    {
+      "id": "demo-023-nac-123",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · retablo vivo · arequipa · afr-nac-123 sistema sonoro arequipa · proyecto arequipa arequipa"
+    },
+    {
+      "id": "demo-023-nac-126",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "grupo 5 · baile de cumbia y chicha en arequipa grupo 5 arequipa"
+    },
+    {
+      "id": "demo-023-nac-127",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · retablo de madrugada · arequipa · afr-nac-127 colectivo yanahuara · proyecto arequipa arequipa"
+    },
+    {
+      "id": "demo-023-nac-13",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "libido · sesiones de guitarras en lima libido lima"
+    },
+    {
+      "id": "demo-023-nac-131",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "baile de cumbia y chicha · eco en movimiento · chivay · afr-nac-131 proyecto chivay · proyecto chivay chivay"
+    },
+    {
+      "id": "demo-023-nac-132",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "arctic monkeys · sesiones de guitarras en arequipa arctic monkeys arequipa"
+    },
+    {
+      "text": "festival independiente de metal y punk · banda eléctrico · arequipa · afr-nac-135 sistema sonoro arequipa · proyecto arequipa arequipa",
+      "id": "demo-023-nac-135",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "los mirlos · baile de cumbia y chicha en arequipa los mirlos arequipa",
+      "id": "demo-023-nac-136"
+    },
+    {
+      "id": "demo-023-nac-137",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "corazón serrano · baile de cumbia y chicha en huanchaco corazón serrano huanchaco"
+    },
+    {
+      "id": "demo-023-nac-138",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "damaris · peña de música andina en huanchaco damaris huanchaco"
+    },
+    {
+      "id": "demo-023-nac-139",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · asfalto del sur · trujillo · afr-nac-139 orquesta trujillo · proyecto trujillo trujillo"
+    },
+    {
+      "id": "demo-023-nac-140",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "laboratorio de electrónica · barrio cromado de madrugada · huanchaco · afr-nac-140 ensamble huanchaco · proyecto huanchaco huanchaco"
+    },
+    {
+      "text": "festival independiente de metal y punk · eco del sur · trujillo · afr-nac-141 colectivo trujillo · proyecto trujillo trujillo",
+      "id": "demo-023-nac-141",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-143",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · marea eléctrico · trujillo · afr-nac-143 proyecto trujillo · proyecto trujillo trujillo"
+    },
+    {
+      "id": "demo-023-nac-145",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "carnaval y cultura en vivo · barrio cromado nocturno · trujillo · afr-nac-145 ensamble trujillo · proyecto trujillo trujillo"
+    },
+    {
+      "id": "demo-023-nac-146",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "william luna · peña de música andina en huanchaco william luna huanchaco"
+    },
+    {
+      "id": "demo-023-nac-148",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "chechito · baile de cumbia y chicha en huanchaco chechito huanchaco"
+    },
+    {
+      "id": "demo-023-nac-151",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "the 1975 · sesiones de guitarras en trujillo the 1975 trujillo"
+    },
+    {
+      "id": "demo-023-nac-152",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "los shapis · baile de cumbia y chicha en huanchaco los shapis huanchaco"
+    },
+    {
+      "id": "demo-023-nac-153",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · fiesta en movimiento · trujillo · afr-nac-153 proyecto trujillo · proyecto trujillo trujillo"
+    },
+    {
+      "text": "uchpa · peña de música andina en huanchaco uchpa huanchaco",
+      "id": "demo-023-nac-154",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "text": "los mirlos · baile de cumbia y chicha en trujillo los mirlos trujillo",
+      "id": "demo-023-nac-155",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "text": "damaris · peña de música andina en trujillo damaris trujillo",
+      "id": "demo-023-nac-157",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · malecón nocturno · huanchaco · afr-nac-158 sistema sonoro huanchaco · proyecto huanchaco huanchaco",
+      "id": "demo-023-nac-158"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "pelo d’ambrosio · peña de música andina en piura pelo d’ambrosio piura",
+      "id": "demo-023-nac-159"
+    },
+    {
+      "id": "demo-023-nac-160",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "corazón serrano · baile de cumbia y chicha en máncora corazón serrano máncora"
+    },
+    {
+      "id": "demo-023-nac-161",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · festival del sur · piura · afr-nac-161 ensamble piura · proyecto piura piura"
+    },
+    {
+      "text": "carnaval y cultura en vivo · jarana del sur · piura · afr-nac-163 orquesta piura · proyecto piura piura",
+      "id": "demo-023-nac-163",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-165",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "chechito · baile de cumbia y chicha en piura chechito piura"
+    },
+    {
+      "id": "demo-023-nac-166",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "pelo d’ambrosio · peña de música andina en máncora pelo d’ambrosio máncora"
+    },
+    {
+      "id": "demo-023-nac-170",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "carnaval y cultura en vivo · comparsa de madrugada · máncora · afr-nac-170 comparsa máncora · proyecto máncora máncora"
+    },
+    {
+      "id": "demo-023-nac-173",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · noche tropical regional · piura · afr-nac-173 ensamble piura · proyecto piura piura"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · malecón regional · máncora · afr-nac-176 comparsa máncora · proyecto máncora máncora",
+      "id": "demo-023-nac-176"
+    },
+    {
+      "sectors": [
+        "libre-general",
+        "libre-preferente"
+      ],
+      "text": "arctic monkeys · sesiones de guitarras en ayacucho arctic monkeys ayacucho",
+      "id": "demo-023-nac-179"
+    },
+    {
+      "id": "demo-023-nac-182",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "grupo 5 · baile de cumbia y chicha en huanta grupo 5 huanta"
+    },
+    {
+      "text": "cigarettes after sex · sesiones de guitarras en ayacucho cigarettes after sex ayacucho",
+      "id": "demo-023-nac-185",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "id": "demo-023-nac-187",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "the 1975 · sesiones de guitarras en ayacucho the 1975 ayacucho"
+    },
+    {
+      "text": "noche de salsa tropical · sesión abierto · huanta · afr-nac-188 sistema sonoro huanta · proyecto huanta huanta",
+      "id": "demo-023-nac-188",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-192",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "festival independiente de metal y punk · asfalto eléctrico · huanta · afr-nac-192 sistema sonoro huanta · proyecto huanta huanta"
+    },
+    {
+      "id": "demo-023-nac-197",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "agua marina · baile de cumbia y chicha en puno agua marina puno"
+    },
+    {
+      "id": "demo-023-nac-198",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · sesión abierto · juliaca · afr-nac-198 colectivo juliaca · proyecto juliaca juliaca"
+    },
+    {
+      "id": "demo-023-nac-199",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "coldplay · sesiones de guitarras en puno coldplay puno"
+    },
+    {
+      "id": "demo-023-nac-2",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · cumbia cósmica · afr-nac-002 los planetas del rímac · orquesta sol fluor lima"
+    },
+    {
+      "text": "encuentro urbano · comparsa abierto · lima · afr-nac-020 sistema sonoro santiago de surco · proyecto lima lima",
+      "id": "demo-023-nac-20",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "text": "concierto universitario de jazz y acústica · memoria de madrugada · puno · afr-nac-201 sistema sonoro puno · proyecto puno puno",
+      "id": "demo-023-nac-201",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "text": "laboratorio de electrónica · noche tropical en movimiento · puno · afr-nac-203 ensamble puno · proyecto puno puno",
+      "id": "demo-023-nac-203",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-204",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · malecón eléctrico · juliaca · afr-nac-204 colectivo juliaca · proyecto juliaca juliaca"
+    },
+    {
+      "text": "noche de salsa tropical · claustro nocturno · puno · afr-nac-205 colectivo puno · proyecto puno puno",
+      "id": "demo-023-nac-205",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "id": "demo-023-nac-208",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · flujo en movimiento · juliaca · afr-nac-208 proyecto juliaca · proyecto juliaca juliaca"
+    },
+    {
+      "id": "demo-023-nac-210",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "william luna · peña de música andina en juliaca william luna juliaca"
+    },
+    {
+      "id": "demo-023-nac-211",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "uchpa · peña de música andina en puno uchpa puno"
+    },
+    {
+      "id": "demo-023-nac-212",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "radiohead · sesiones de guitarras en juliaca radiohead juliaca"
+    },
+    {
+      "id": "demo-023-nac-213",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "damaris · peña de música andina en ica damaris ica"
+    },
+    {
+      "id": "demo-023-nac-214",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · eco de madrugada · paracas · afr-nac-214 proyecto paracas · proyecto paracas paracas"
+    },
+    {
+      "text": "encuentro urbano · noche tropical eléctrico · chincha alta · afr-nac-215 colectivo chincha alta · proyecto chincha alta chincha alta",
+      "id": "demo-023-nac-215",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "id": "demo-023-nac-217",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · malecón abierto · paracas · afr-nac-217 proyecto paracas · proyecto paracas paracas"
+    },
+    {
+      "id": "demo-023-nac-218",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · comparsa eléctrico · chincha alta · afr-nac-218 proyecto chincha alta · proyecto chincha alta chincha alta"
+    },
+    {
+      "id": "demo-023-nac-219",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "tame impala · sesiones de guitarras en ica tame impala ica"
+    },
+    {
+      "id": "demo-023-nac-22",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · ritual regional · lima · afr-nac-022 comparsa miraflores · proyecto lima lima"
+    },
+    {
+      "text": "festival independiente de metal y punk · ruido de madrugada · ica · afr-nac-222 trío ica · proyecto ica ica",
+      "id": "demo-023-nac-222",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-225",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "pelo d’ambrosio · peña de música andina en ica pelo d’ambrosio ica"
+    },
+    {
+      "id": "demo-023-nac-227",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · travesía abierto · chincha alta · afr-nac-227 sistema sonoro chincha alta · proyecto chincha alta chincha alta"
+    },
+    {
+      "id": "demo-023-nac-229",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "the strokes · sesiones de guitarras en chiclayo the strokes chiclayo"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · ritual regional · lima · afr-nac-023 trío cercado de lima · proyecto lima lima",
+      "id": "demo-023-nac-23"
+    },
+    {
+      "id": "demo-023-nac-233",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · cumbre regional · chiclayo · afr-nac-233 proyecto chiclayo · proyecto chiclayo chiclayo"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "gorillaz · sesiones de guitarras en pimentel gorillaz pimentel",
+      "id": "demo-023-nac-236"
+    },
+    {
+      "id": "demo-023-nac-238",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · noche tropical nocturno · pimentel · afr-nac-238 comparsa pimentel · proyecto pimentel pimentel"
+    },
+    {
+      "id": "demo-023-nac-245",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "los mirlos · baile de cumbia y chicha en huancayo los mirlos huancayo"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · encuentro de madrugada · tarma · afr-nac-246 ensamble tarma · proyecto tarma tarma",
+      "id": "demo-023-nac-246"
+    },
+    {
+      "id": "demo-023-nac-250",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "encuentro urbano · peña en movimiento · tarma · afr-nac-250 proyecto tarma · proyecto tarma tarma"
+    },
+    {
+      "id": "demo-023-nac-251",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · bloque regional · huancayo · afr-nac-251 colectivo huancayo · proyecto huancayo huancayo"
+    },
+    {
+      "id": "demo-023-nac-252",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · noche de sala regional · tarma · afr-nac-252 proyecto tarma · proyecto tarma tarma"
+    },
+    {
+      "id": "demo-023-nac-253",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · fiesta abierto · huancayo · afr-nac-253 trío huancayo · proyecto huancayo huancayo"
+    },
+    {
+      "id": "demo-023-nac-259",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "the strokes · sesiones de guitarras en huancayo the strokes huancayo"
+    },
+    {
+      "id": "demo-023-nac-260",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "arctic monkeys · sesiones de guitarras en tarma arctic monkeys tarma"
+    },
+    {
+      "id": "demo-023-nac-261",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "william luna · peña de música andina en cajamarca william luna cajamarca"
+    },
+    {
+      "id": "demo-023-nac-262",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "pelo d’ambrosio · peña de música andina en cajamarca pelo d’ambrosio cajamarca"
+    },
+    {
+      "id": "demo-023-nac-265",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "sesiones de guitarras · fiesta del sur · cajamarca · afr-nac-265 proyecto cajamarca · proyecto cajamarca cajamarca"
+    },
+    {
+      "id": "demo-023-nac-266",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "the strokes · sesiones de guitarras en cajamarca the strokes cajamarca"
+    },
+    {
+      "id": "demo-023-nac-267",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "uchpa · peña de música andina en cajamarca uchpa cajamarca"
+    },
+    {
+      "id": "demo-023-nac-27",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "agua marina · baile de cumbia y chicha en lima agua marina lima"
+    },
+    {
+      "text": "laboratorio de electrónica · cypher del sur · cajamarca · afr-nac-270 proyecto cajamarca · proyecto cajamarca cajamarca",
+      "id": "demo-023-nac-270",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "armonía 10 · baile de cumbia y chicha en cajamarca armonía 10 cajamarca",
+      "id": "demo-023-nac-274"
+    },
+    {
+      "id": "demo-023-nac-275",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "the 1975 · sesiones de guitarras en callao the 1975 callao"
+    },
+    {
+      "id": "demo-023-nac-278",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "agua marina · baile de cumbia y chicha en la punta agua marina la punta"
+    },
+    {
+      "text": "encuentro urbano · festival regional · callao · afr-nac-279 trío callao · proyecto callao callao",
+      "id": "demo-023-nac-279",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "text": "laboratorio de electrónica · órbita abierto · la punta · afr-nac-280 trío la punta · proyecto la punta la punta",
+      "id": "demo-023-nac-280",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "id": "demo-023-nac-287",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "manuelcha prado · peña de música andina en callao manuelcha prado callao"
+    },
+    {
+      "id": "demo-023-nac-288",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "william luna · peña de música andina en la punta william luna la punta"
+    },
+    {
+      "text": "armonía 10 · baile de cumbia y chicha en huaraz armonía 10 huaraz",
+      "id": "demo-023-nac-289",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-290",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "carnaval y cultura en vivo · flujo regional · chimbote · afr-nac-290 trío chimbote · proyecto chimbote chimbote"
+    },
+    {
+      "id": "demo-023-nac-292",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "armonía 10 · baile de cumbia y chicha en chimbote armonía 10 chimbote"
+    },
+    {
+      "text": "noche de salsa tropical · salón vivo · chimbote · afr-nac-296 trío chimbote · proyecto chimbote chimbote",
+      "id": "demo-023-nac-296",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-297",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · retablo del sur · huaraz · afr-nac-297 orquesta huaraz · proyecto huaraz huaraz"
+    },
+    {
+      "id": "demo-023-nac-299",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · cumbia de madrugada · huaraz · afr-nac-299 comparsa huaraz · proyecto huaraz huaraz"
+    },
+    {
+      "id": "demo-023-nac-30",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "laboratorio de electrónica · sub-bajo vivo · lima · afr-nac-030 ensamble santiago de surco · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-303",
+      "sectors": [
+        "campo-general",
+        "preferencial",
+        "vip"
+      ],
+      "text": "manuelcha prado · peña de música andina en iquitos manuelcha prado iquitos"
+    },
+    {
+      "id": "demo-023-nac-305",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "concierto universitario de jazz y acústica · alba eléctrico · iquitos · afr-nac-305 proyecto iquitos · proyecto iquitos iquitos"
+    },
+    {
+      "text": "festival independiente de metal y punk · eco en movimiento · iquitos · afr-nac-306 sistema sonoro iquitos · proyecto iquitos iquitos",
+      "id": "demo-023-nac-306",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · ritual vivo · iquitos · afr-nac-307 sistema sonoro iquitos · proyecto iquitos iquitos",
+      "id": "demo-023-nac-307"
+    },
+    {
+      "id": "demo-023-nac-31",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "william luna · peña de música andina en lima william luna lima"
+    },
+    {
+      "id": "demo-023-nac-314",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "gorillaz · sesiones de guitarras en iquitos gorillaz iquitos"
+    },
+    {
+      "id": "demo-023-nac-315",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "cigarettes after sex · sesiones de guitarras en huacho cigarettes after sex huacho"
+    },
+    {
+      "id": "demo-023-nac-325",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "los shapis · baile de cumbia y chicha en tarapoto los shapis tarapoto"
+    },
+    {
+      "id": "demo-023-nac-328",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · encuentro abierto · moyobamba · afr-nac-328 comparsa moyobamba · proyecto moyobamba moyobamba"
+    },
+    {
+      "id": "demo-023-nac-331",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · órbita chicha vivo · tarapoto · afr-nac-331 proyecto tarapoto · proyecto tarapoto tarapoto"
+    },
+    {
+      "text": "manuelcha prado · peña de música andina en tarapoto manuelcha prado tarapoto",
+      "id": "demo-023-nac-333",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-335",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "uchpa · peña de música andina en tacna uchpa tacna"
+    },
+    {
+      "id": "demo-023-nac-337",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · claustro eléctrico · tacna · afr-nac-337 trío tacna · proyecto tacna tacna"
+    },
+    {
+      "id": "demo-023-nac-338",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "corazón serrano · baile de cumbia y chicha en tacna corazón serrano tacna"
+    },
+    {
+      "id": "demo-023-nac-34",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "mar de copas · sesiones de guitarras en lima mar de copas lima"
+    },
+    {
+      "id": "demo-023-nac-342",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "los mirlos · baile de cumbia y chicha en tacna los mirlos tacna"
+    },
+    {
+      "id": "demo-023-nac-343",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "coldplay · sesiones de guitarras en huánuco coldplay huánuco"
+    },
+    {
+      "id": "demo-023-nac-345",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "laboratorio de electrónica · sesión nocturno · huánuco · afr-nac-345 comparsa huánuco · proyecto huánuco huánuco"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "libido · sesiones de guitarras en tingo maría libido tingo maría",
+      "id": "demo-023-nac-346"
+    },
+    {
+      "id": "demo-023-nac-348",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "concierto universitario de jazz y acústica · fiesta nocturno · tingo maría · afr-nac-348 ensamble rupa-rupa · proyecto tingo maría tingo maría"
+    },
+    {
+      "id": "demo-023-nac-349",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · órbita chicha eléctrico · huánuco · afr-nac-349 sistema sonoro huánuco · proyecto huánuco huánuco"
+    },
+    {
+      "id": "demo-023-nac-351",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "chechito · baile de cumbia y chicha en pucallpa chechito pucallpa"
+    },
+    {
+      "id": "demo-023-nac-353",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · pulso del sur · pucallpa · afr-nac-353 sistema sonoro callería · proyecto pucallpa pucallpa"
+    },
+    {
+      "id": "demo-023-nac-354",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · alba regional · pucallpa · afr-nac-354 ensamble callería · proyecto pucallpa pucallpa"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "radiohead · sesiones de guitarras en pucallpa radiohead pucallpa",
+      "id": "demo-023-nac-357"
+    },
+    {
+      "text": "pelo d’ambrosio · peña de música andina en chachapoyas pelo d’ambrosio chachapoyas",
+      "id": "demo-023-nac-358",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-359",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · banda del sur · chachapoyas · afr-nac-359 trío chachapoyas · proyecto chachapoyas chachapoyas"
+    },
+    {
+      "id": "demo-023-nac-36",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "festival independiente de metal y punk · memoria abierto · lima · afr-nac-036 trío barranco · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-361",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "festival independiente de metal y punk · órbita vivo · chachapoyas · afr-nac-361 proyecto chachapoyas · proyecto chachapoyas chachapoyas"
+    },
+    {
+      "id": "demo-023-nac-364",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "damaris · peña de música andina en chachapoyas damaris chachapoyas"
+    },
+    {
+      "id": "demo-023-nac-365",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "radiohead · sesiones de guitarras en abancay radiohead abancay"
+    },
+    {
+      "id": "demo-023-nac-366",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · alba eléctrico · abancay · afr-nac-366 ensamble abancay · proyecto abancay abancay"
+    },
+    {
+      "id": "demo-023-nac-367",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "tame impala · sesiones de guitarras en abancay tame impala abancay"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "cigarettes after sex · sesiones de guitarras en abancay cigarettes after sex abancay",
+      "id": "demo-023-nac-369"
+    },
+    {
+      "id": "demo-023-nac-370",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "mar de copas · sesiones de guitarras en abancay mar de copas abancay"
+    },
+    {
+      "id": "demo-023-nac-371",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "grupo 5 · baile de cumbia y chicha en moquegua grupo 5 moquegua"
+    },
+    {
+      "id": "demo-023-nac-375",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "carnaval y cultura en vivo · fiesta vivo · moquegua · afr-nac-375 sistema sonoro moquegua · proyecto moquegua moquegua"
+    },
+    {
+      "text": "damaris · peña de música andina en tumbes damaris tumbes",
+      "id": "demo-023-nac-377",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-38",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "damaris · peña de música andina en lima damaris lima"
+    },
+    {
+      "id": "demo-023-nac-380",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "encuentro urbano · comparsa del sur · tumbes · afr-nac-380 proyecto tumbes · proyecto tumbes tumbes"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · travesía vivo · tumbes · afr-nac-381 comparsa tumbes · proyecto tumbes tumbes",
+      "id": "demo-023-nac-381"
+    },
+    {
+      "id": "demo-023-nac-382",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · solsticio en movimiento · tumbes · afr-nac-382 orquesta tumbes · proyecto tumbes tumbes"
+    },
+    {
+      "id": "demo-023-nac-383",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · noche tropical vivo · huancavelica · afr-nac-383 colectivo huancavelica · proyecto huancavelica huancavelica"
+    },
+    {
+      "id": "demo-023-nac-384",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · órbita chicha regional · huancavelica · afr-nac-384 proyecto huancavelica · proyecto huancavelica huancavelica"
+    },
+    {
+      "text": "manuelcha prado · peña de música andina en huancavelica manuelcha prado huancavelica",
+      "id": "demo-023-nac-388",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "id": "demo-023-nac-389",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "gorillaz · sesiones de guitarras en oxapampa gorillaz oxapampa"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · órbita vivo · lima · afr-nac-039 colectivo san miguel · proyecto lima lima",
+      "id": "demo-023-nac-39"
+    },
+    {
+      "id": "demo-023-nac-394",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · bloque de madrugada · oxapampa · afr-nac-394 ensamble oxapampa · proyecto oxapampa oxapampa"
+    },
+    {
+      "id": "demo-023-nac-395",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "corazón serrano · baile de cumbia y chicha en puerto maldonado corazón serrano puerto maldonado"
+    },
+    {
+      "text": "laboratorio de electrónica · peña en movimiento · puerto maldonado · afr-nac-399 orquesta tambopata · proyecto puerto maldonado puerto maldonado",
+      "id": "demo-023-nac-399",
+      "sectors": [
+        "general",
+        "vip"
+      ]
+    },
+    {
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "festival independiente de metal y punk · banda de madrugada · lima · afr-nac-040 orquesta santiago de surco · proyecto lima lima",
+      "id": "demo-023-nac-40"
+    },
+    {
+      "id": "demo-023-nac-400",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "peña de música andina · banda eléctrico · puerto maldonado · afr-nac-400 comparsa tambopata · proyecto puerto maldonado puerto maldonado"
+    },
+    {
+      "id": "demo-023-nac-41",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · festival eléctrico · lima · afr-nac-041 sistema sonoro barranco · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-45",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "laboratorio de electrónica · fiesta vivo · lima · afr-nac-045 ensamble santiago de surco · proyecto lima lima"
+    },
+    {
+      "text": "corazón serrano · baile de cumbia y chicha en lima corazón serrano lima",
+      "id": "demo-023-nac-55",
+      "sectors": [
+        "ingreso-libre"
+      ]
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · noche de sala abierto · lima · afr-nac-056 orquesta barranco · proyecto lima lima",
+      "id": "demo-023-nac-56"
+    },
+    {
+      "id": "demo-023-nac-58",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "encuentro urbano · encuentro regional · lima · afr-nac-058 colectivo cercado de lima · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-59",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · peña del sur · lima · afr-nac-059 orquesta san miguel · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-60",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "los shapis · baile de cumbia y chicha en lima los shapis lima"
+    },
+    {
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "concierto universitario de jazz y acústica · encuentro de madrugada · lima · afr-nac-065 orquesta santiago de surco · proyecto lima lima",
+      "id": "demo-023-nac-65"
+    },
+    {
+      "id": "demo-023-nac-67",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "coldplay · sesiones de guitarras en lima coldplay lima"
+    },
+    {
+      "id": "demo-023-nac-68",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "manuelcha prado · peña de música andina en lima manuelcha prado lima"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · peña eléctrico · lima · afr-nac-069 sistema sonoro san miguel · proyecto lima lima",
+      "id": "demo-023-nac-69"
+    },
+    {
+      "id": "demo-023-nac-73",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "festival independiente de metal y punk · claustro nocturno · lima · afr-nac-073 ensamble cercado de lima · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-75",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "carnaval y cultura en vivo · noche de sala nocturno · lima · afr-nac-075 comparsa santiago de surco · proyecto lima lima"
+    },
+    {
+      "id": "demo-023-nac-81",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "grupo 5 · baile de cumbia y chicha en cusco grupo 5 cusco"
+    },
+    {
+      "id": "demo-023-nac-83",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "los shapis · baile de cumbia y chicha en urubamba los shapis urubamba"
+    },
+    {
+      "id": "demo-023-nac-84",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "laboratorio de electrónica · ritual eléctrico · cusco · afr-nac-084 ensamble cusco · proyecto cusco cusco"
+    },
+    {
+      "id": "demo-023-nac-90",
+      "sectors": [
+        "ingreso-libre"
+      ],
+      "text": "noche de salsa tropical · memoria nocturno · cusco · afr-nac-090 proyecto cusco · proyecto cusco cusco"
+    },
+    {
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "uchpa · peña de música andina en cusco uchpa cusco",
+      "id": "demo-023-nac-91"
+    },
+    {
+      "id": "demo-023-nac-92",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "pelo d’ambrosio · peña de música andina en urubamba pelo d’ambrosio urubamba"
+    },
+    {
+      "id": "demo-023-nac-94",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "carnaval y cultura en vivo · ritual vivo · cusco · afr-nac-094 comparsa wanchaq · proyecto cusco cusco"
+    },
+    {
+      "id": "demo-023-nac-97",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · solsticio abierto · cusco · afr-nac-097 orquesta wanchaq · proyecto cusco cusco"
+    },
+    {
+      "id": "demo-023-nac-98",
+      "sectors": [
+        "general",
+        "vip"
+      ],
+      "text": "noche de salsa tropical · bloque abierto · urubamba · afr-nac-098 sistema sonoro urubamba · proyecto urubamba urubamba"
+    },
+    {
+      "id": "demo-f2-armonia-10-noche-de-cumbia",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "armonía 10 — noche de cumbia armonía 10 arequipa"
+    },
+    {
+      "text": "bad bunny — urban night bad bunny lima",
+      "id": "demo-f2-bad-bunny-urban-night",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ]
+    },
+    {
+      "id": "demo-f2-cigarettes-after-sex",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "cigarettes after sex cigarettes after sex arequipa"
+    },
+    {
+      "text": "coldplay — colors experience coldplay lima",
+      "id": "demo-f2-coldplay-colors-experience",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ]
+    },
+    {
+      "id": "demo-f2-corazon-serrano-en-vivo",
+      "sectors": [
+        "general",
+        "preferente"
+      ],
+      "text": "corazón serrano — en vivo corazón serrano huancayo"
+    },
+    {
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "damaris — encuentro andino damaris ayacucho",
+      "id": "demo-f2-damaris-encuentro-andino"
+    },
+    {
+      "id": "demo-f2-daniela-darcourt-salsa-night",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "daniela darcourt — salsa night daniela darcourt lima"
+    },
+    {
+      "id": "demo-f2-eva-ayllon-raices-del-peru",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "eva ayllón — raíces del perú eva ayllón lima"
+    },
+    {
+      "id": "demo-f2-feid-ferxxo-session",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "feid — ferxxo session feid arequipa"
+    },
+    {
+      "id": "demo-f2-festival-bandas-ayacuchanas",
+      "sectors": [
+        "general",
+        "preferente"
+      ],
+      "text": "festival de bandas ayacuchanas festival de bandas ayacuchanas ayacucho"
+    },
+    {
+      "id": "demo-f2-grupo-5-fiesta-nortena",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "grupo 5 — fiesta norteña grupo 5 trujillo"
+    },
+    {
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "los mirlos — psicodelia amazónica los mirlos iquitos",
+      "id": "demo-f2-los-mirlos-psicodelia-amazonica"
+    },
+    {
+      "id": "demo-f2-los-vaguens",
+      "sectors": [
+        "general",
+        "preferente"
+      ],
+      "text": "los vaguens los vaguens ayacucho"
+    },
+    {
+      "id": "demo-f2-mar-de-copas-rock-peruano",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "mar de copas — rock peruano mar de copas arequipa"
+    },
+    {
+      "id": "demo-f2-martin-garrix-electronic-night",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "martin garrix — electronic night martin garrix lima"
+    },
+    {
+      "text": "mon laferte — noche de autor mon laferte cusco",
+      "id": "demo-f2-mon-laferte-noche-de-autor",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ]
+    },
+    {
+      "id": "demo-f2-mustard-service",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "mustard service mustard service trujillo"
+    },
+    {
+      "id": "demo-f2-pelo-dambrosio-sonidos-andinos",
+      "sectors": [
+        "general",
+        "preferente"
+      ],
+      "text": "pelo d'ambrosio — sonidos andinos pelo d'ambrosio huancayo"
+    },
+    {
+      "id": "demo-f2-rufus-du-sol-after-dark",
+      "sectors": [
+        "general",
+        "preferente"
+      ],
+      "text": "rüfüs du sol — after dark rüfüs du sol cusco"
+    },
+    {
+      "id": "demo-f2-the-1975-aforo-sessions",
+      "sectors": [
+        "general",
+        "preferente",
+        "panoramica"
+      ],
+      "text": "the 1975 — aforo sessions the 1975 lima"
+    }
+  ],
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+        {
+          "name": "filtro de catálogo local",
+          "path": "::filtro de catálogo local",
+          "id": "ab9495129ed2c127f8eea479385db512",
+          "passes": 3036,
+          "fails": 0
+        }
+      ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "min",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": true
+  },
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 39054.048664,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "transaction_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 18468.67792831,
+        "max": 18746.322781,
+        "min": 90.2808,
+        "med": 2207.2408055,
+        "p(90)": 14482.6923595,
+        "p(95)": 17874.584737549998
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": false
+        }
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 8035,
+        "rate": 205.7405128243889
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 14597.519188800008,
+        "p(95)": 17748.5739043,
+        "p(99)": 18468.46195702,
+        "max": 19345.715052,
+        "min": 0,
+        "med": 11435.622457
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 12086.572312999982,
+        "p(99)": 18118.651105,
+        "max": 19222.55415,
+        "min": 16.1113,
+        "med": 758.5741555,
+        "p(90)": 7410.2130879999995
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9875,
+        "rate": 252.85470617807596
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 3036
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 11338.046012,
+        "p(90)": 14568.617431400004,
+        "p(95)": 17685.356892499996,
+        "p(99)": 18445.268840599998,
+        "max": 19111.599951
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 11463.42136,
+        "min": 0,
+        "med": 5.5298,
+        "p(90)": 409.2152184000001,
+        "p(95)": 710.9826369999996,
+        "p(99)": 2750.0336946799966
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 3.7384699999999333,
+        "p(99)": 338.2145269999998,
+        "max": 1790.859841,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0.42330000000000073
+      }
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "min": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "read_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 14343.86510700002,
+        "p(95)": 17703.7195993,
+        "p(99)": 18467.48626682,
+        "max": 19345.715052,
+        "min": 0,
+        "med": 11523.49385
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": false
+        }
+      }
+    },
+    "rate_limits": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6,
+        "rate": 0.15363323919680566
+      }
+    },
+    "commercial": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 266,
+        "rate": 6.811073604391717
+      }
+    },
+    "dropped_iterations": {
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0.7294,
+        "p(90)": 73.2141172000001,
+        "p(95)": 133.08830999999995,
+        "p(99)": 552.1534549999991,
+        "max": 3407.864799
+      }
+    },
+    "vus_max": {
+      "values": {
+        "min": 1844,
+        "max": 5000,
+        "value": 5000
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 12.733299,
+        "p(90)": 491.4894180000001,
+        "p(95)": 837.749696,
+        "p(99)": 3059.6958209999993,
+        "max": 11591.467559
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.5357809583074051,
+        "passes": 4305,
+        "fails": 3730
+      }
+    },
+    "data_sent": {
+      "contains": "data",
+      "values": {
+        "rate": 55018.31624388432,
+        "count": 2148688
+      },
+      "type": "counter"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 211759579,
+        "rate": 5422218.34212031
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 5000,
+        "value": 5000,
+        "min": 0
+      }
+    },
+    "technical": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 3725,
+        "rate": 0.5348982394805843,
+        "passes": 4284
+      },
+      "thresholds": {
+        "rate<0.30": {
+          "ok": false
+        }
+      }
+    },
+    "http_status": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 8025,
+        "rate": 205.48445742572756
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 2000.659291,
+        "med": 5318.978343,
+        "p(90)": 22758.434587600004,
+        "p(95)": 23807.053207799992,
+        "p(99)": 25486.95868114,
+        "max": 26542.072916
+      }
+    }
+  }
+}

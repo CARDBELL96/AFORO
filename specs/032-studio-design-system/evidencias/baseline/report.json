@@ -1,0 +1,910 @@
+{
+  "pages": {
+    "org-entry": {
+      "cls": 0.10814266184112173,
+      "shifts": [
+        {
+          "t": 255.69999998807907,
+          "v": 0.00814266184112172,
+          "nodes": [
+            "H1",
+            "FORM",
+            "P",
+            "studio-entry-links",
+            "studio-wordmark"
+          ]
+        },
+        {
+          "t": 322.69999998807907,
+          "v": 0.1,
+          "nodes": [
+            "studio-hub-shell"
+          ]
+        }
+      ],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 5
+    },
+    "dashboard": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 36
+    },
+    "events1440": {
+      "cls": 0.029966161908436213,
+      "shifts": [
+        {
+          "t": 2491.2999999523163,
+          "v": 0.019413443608539093,
+          "nodes": [
+            "FOOTER"
+          ]
+        },
+        {
+          "t": 2816.199999988079,
+          "v": 0.010552718299897118,
+          "nodes": [
+            "FOOTER"
+          ]
+        }
+      ],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 33
+    },
+    "events360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 31
+    },
+    "events390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 31
+    },
+    "events768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 33
+    },
+    "events1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 33
+    },
+    "events1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 33
+    },
+    "sales1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "sales360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "sales390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "sales768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "sales1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "sales1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "create1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 22
+    },
+    "create360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 21
+    },
+    "create390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 21
+    },
+    "create768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 22
+    },
+    "create1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 22
+    },
+    "create1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 22
+    },
+    "assistant": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "step1-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step1-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "step1-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "step1-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step1-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step1-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step2-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step2-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "step2-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 26
+    },
+    "step2-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step2-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step2-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step3-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step3-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step3-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step3-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step3-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step3-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step4-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 40
+    },
+    "step4-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 39
+    },
+    "step4-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 39
+    },
+    "step4-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 40
+    },
+    "step4-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 40
+    },
+    "step4-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 40
+    },
+    "step5-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step5-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step5-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step5-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step5-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step5-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step6-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step6-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step6-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 24
+    },
+    "step6-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step6-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step6-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 25
+    },
+    "step7-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 35
+    },
+    "step7-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 34
+    },
+    "step7-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 34
+    },
+    "step7-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 35
+    },
+    "step7-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 35
+    },
+    "step7-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 35
+    },
+    "step8-1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 28
+    },
+    "step8-360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step8-390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 27
+    },
+    "step8-768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 28
+    },
+    "step8-1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 28
+    },
+    "step8-1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 216,
+      "overflow": 0,
+      "icons": 28
+    },
+    "admin-entry": {
+      "cls": 0.005887948051630551,
+      "shifts": [
+        {
+          "t": 235.19999998807907,
+          "v": 0.005081761280368548,
+          "nodes": [
+            "H1",
+            "P",
+            "studio-wordmark",
+            "BUTTON",
+            {}
+          ]
+        },
+        {
+          "t": 245,
+          "v": 0.0008061867712620027,
+          "nodes": [
+            "FORM",
+            "H1",
+            "P",
+            "studio-entry-links",
+            "studio-wordmark"
+          ]
+        }
+      ],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 38
+    },
+    "Cuentas Studio1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "Cuentas Studio360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "Cuentas Studio390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "Cuentas Studio768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 24
+    },
+    "Cuentas Studio1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 24
+    },
+    "Cuentas Studio1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "membership": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 24
+    },
+    "Organizaciones1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 22
+    },
+    "Organizaciones360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 22
+    },
+    "Organizaciones390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 22
+    },
+    "Organizaciones768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "Organizaciones1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 23
+    },
+    "Organizaciones1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 22
+    },
+    "Eventos globales1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Eventos globales360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Eventos globales390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Eventos globales768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Eventos globales1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Eventos globales1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Cuentas Access1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Cuentas Access360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Cuentas Access390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Cuentas Access768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Cuentas Access1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Cuentas Access1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Compradores1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Compradores360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Compradores390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Compradores768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Compradores1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Compradores1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Invitaciones1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 17
+    },
+    "Invitaciones360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 17
+    },
+    "Invitaciones390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 17
+    },
+    "Invitaciones768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    },
+    "Invitaciones1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    },
+    "Invitaciones1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 17
+    },
+    "Auditoría1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Auditoría360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Auditoría390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Auditoría768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Auditoría1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 21
+    },
+    "Auditoría1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 20
+    },
+    "Configuración1440": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    },
+    "Configuración360": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    },
+    "Configuración390": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    },
+    "Configuración768": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Configuración1024": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 19
+    },
+    "Configuración1920": {
+      "cls": 0,
+      "shifts": [],
+      "lcp": 204,
+      "overflow": 0,
+      "icons": 18
+    }
+  },
+  "errors": [],
+  "api": {
+    "org/api/v1/identity/profile": 1,
+    "org/api/v1/studio/admin/overview": 1,
+    "org/api/v1/studio/organizations": 1,
+    "org/api/v1/studio/workspace": 1,
+    "org/api/v1/studio/media/read": 19,
+    "org/api/v1/studio/ai/status": 10,
+    "admin/api/v1/identity/profile": 1,
+    "admin/api/v1/studio/admin/overview": 1
+  },
+  "build": "baseline",
+  "isolation": 403,
+  "ranking": [],
+  "recovery": true,
+  "motion": "0s"
+}

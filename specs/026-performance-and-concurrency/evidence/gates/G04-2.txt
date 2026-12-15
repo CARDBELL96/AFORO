@@ -1,0 +1,376 @@
+
+> aforo-api-core@1.0.0 check
+> npm test
+
+
+> aforo-api-core@1.0.0 test
+> npm run build && jest --runInBand --coverage
+
+
+> aforo-api-core@1.0.0 build
+> tsc
+
+-----------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------
+File                                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                
+-----------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------
+All files                                |   31.47 |    25.09 |   23.06 |   33.49 |                                                                                                                                  
+ src                                     |   63.12 |    63.84 |   43.83 |   67.98 |                                                                                                                                  
+  config.ts                              |    92.1 |     87.9 |     100 |   96.92 | 48,53                                                                                                                            
+  core.ts                                |   42.85 |    47.36 |    7.14 |   49.35 | 29-38,51-56,62-63,66-115                                                                                                         
+  http-contract.ts                       |     100 |      100 |     100 |     100 |                                                                                                                                  
+  http.ts                                |   60.69 |    49.64 |      75 |   65.77 | 21,33,57,63-64,105,110,114-117,125,135-145,154,157-191,200-203,207-208                                                           
+  openapi.ts                             |     100 |      100 |     100 |     100 |                                                                                                                                  
+  server.ts                              |       0 |        0 |       0 |       0 | 1-49                                                                                                                             
+  shared.ts                              |      90 |      100 |   66.66 |     100 |                                                                                                                                  
+ src/db                                  |   12.69 |      3.7 |       0 |   13.79 |                                                                                                                                  
+  deploy.ts                              |   12.69 |      3.7 |       0 |   13.79 | 9-45,50-94,97-98                                                                                                                 
+ src/modules/access/application          |   30.76 |        0 |      50 |      30 |                                                                                                                                  
+  facade.ts                              |   30.76 |        0 |      50 |      30 | 18-24                                                                                                                            
+ src/modules/access/infrastructure       |   11.11 |        0 |   13.33 |   12.72 |                                                                                                                                  
+  assignments.ts                         |   13.33 |        0 |    9.09 |   15.38 | 8-72                                                                                                                             
+  postgres.ts                            |    9.09 |        0 |      25 |   10.34 | 7-44                                                                                                                             
+ src/modules/catalog/application         |   57.59 |    37.56 |    52.5 |   61.58 |                                                                                                                                  
+  cache-aside.ts                         |   95.55 |    89.65 |     100 |     100 | 12-15,33                                                                                                                         
+  intelligence-contracts.ts              |   90.47 |    55.76 |    90.9 |    92.1 | 75-80                                                                                                                            
+  intelligence-quota.ts                  |    91.3 |    92.85 |     100 |    90.9 | 16-17                                                                                                                            
+  studio.ts                              |    9.87 |        0 |    5.26 |   12.12 | 28-107                                                                                                                           
+ src/modules/catalog/infrastructure      |   26.82 |    19.94 |   22.85 |   30.29 |                                                                                                                                  
+  intelligence.ts                        |   68.18 |    62.22 |   58.33 |   75.51 | 34-41,83-86,94                                                                                                                   
+  postgres.ts                            |   33.33 |        0 |      25 |    37.5 | 7-16                                                                                                                             
+  redis.ts                               |   27.27 |      7.4 |   26.31 |      35 | 32-55,61-67,71-80                                                                                                                
+  studio-http.ts                         |   20.16 |    17.53 |   11.11 |   24.21 | 14-25,39-44,55,62-68,74-77,81-82,85,89-96,99-106,110-114,118-121,124-125,128,131-132,135-146,149-150,153-156,159-161,164,167-249 
+  studio.ts                              |    5.26 |        0 |    5.88 |    5.66 | 5,12-122                                                                                                                         
+ src/modules/identity/application        |    5.76 |        0 |    2.94 |    5.57 |                                                                                                                                  
+  accounts.ts                            |    5.82 |        0 |    2.27 |    5.76 | 64-293                                                                                                                           
+  organizations.ts                       |    5.66 |        0 |    4.16 |    5.26 | 56-198,204-205                                                                                                                   
+ src/modules/identity/infrastructure     |   15.86 |     6.64 |   16.48 |   15.13 |                                                                                                                                  
+  crypto.ts                              |   58.33 |        0 |    37.5 |   54.54 | 8-9,11-12,16                                                                                                                     
+  http.ts                                |   18.09 |     5.93 |   45.45 |   16.86 | 18-30,38-114                                                                                                                     
+  jwt.ts                                 |   29.62 |        4 |   16.66 |   33.33 | 11-29                                                                                                                            
+  mail.ts                                |   70.83 |    83.33 |   57.14 |   72.22 | 24-26,40-42                                                                                                                      
+  organizations.ts                       |    2.54 |        0 |    2.94 |     2.3 | 7-350                                                                                                                            
+  postgres.ts                            |    8.51 |        0 |       4 |    7.31 | 6-101,108-123                                                                                                                    
+ src/modules/payments/application        |   17.28 |        0 |   14.28 |   16.92 |                                                                                                                                  
+  facade.ts                              |   23.07 |        0 |   33.33 |   18.18 | 19-39                                                                                                                            
+  mercado-pago-sandbox.ts                |   14.54 |        0 |    9.09 |   16.27 | 35-84                                                                                                                            
+ src/modules/payments/infrastructure     |   44.08 |    51.25 |      30 |   43.03 |                                                                                                                                  
+  mercado-pago-order.ts                  |   66.66 |    58.57 |   81.81 |   64.58 | 68-96,103                                                                                                                        
+  mercado-pago-postgres.ts               |   14.28 |        0 |       0 |   16.66 | 5-6,13-33                                                                                                                        
+  postgres.ts                            |    4.54 |        0 |       0 |    5.26 | 5-43                                                                                                                             
+ src/modules/reservations/application    |   11.86 |        0 |      10 |     9.8 |                                                                                                                                  
+  facade.ts                              |   11.86 |        0 |      10 |     9.8 | 32-89                                                                                                                            
+ src/modules/reservations/domain         |     100 |      100 |     100 |     100 |                                                                                                                                  
+  rules.ts                               |     100 |      100 |     100 |     100 |                                                                                                                                  
+ src/modules/reservations/infrastructure |    5.88 |        0 |       0 |    7.14 |                                                                                                                                  
+  postgres.ts                            |    5.88 |        0 |       0 |    7.14 | 6,10-94                                                                                                                          
+ src/modules/tickets/application         |   16.66 |        0 |   14.28 |   15.38 |                                                                                                                                  
+  facade.ts                              |   16.66 |        0 |   14.28 |   15.38 | 25-50                                                                                                                            
+ src/modules/tickets/infrastructure      |    25.8 |        0 |      20 |   27.58 |                                                                                                                                  
+  postgres.ts                            |    25.8 |        0 |      20 |   27.58 | 9-10,14-22,28-61,73-84                                                                                                           
+-----------------------------------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------
+
+FAIL tests/ecosystem.test.cjs (7.892 s)
+  ● Studio publica, Web compra (demo) y Access admite una sola vez
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      37 |   const server=httpServer(core,spec);
+      38 |   try {
+    > 39 |     await admin.query('CREATE SCHEMA '+schema);
+         |     ^
+      40 |     await migrate(pool);
+      41 |     const tables=await pool.query('SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema=$1',[schema]);
+      42 |     expect(tables.rows[0].count).toBe(32);
+
+      at node_modules/pg-pool/index.js:45:11
+      at tests/ecosystem.test.cjs:39:5
+
+  ● Studio publica, Web compra (sandbox) y Access admite una sola vez
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      37 |   const server=httpServer(core,spec);
+      38 |   try {
+    > 39 |     await admin.query('CREATE SCHEMA '+schema);
+         |     ^
+      40 |     await migrate(pool);
+      41 |     const tables=await pool.query('SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema=$1',[schema]);
+      42 |     expect(tables.rows[0].count).toBe(32);
+
+      at node_modules/pg-pool/index.js:45:11
+      at tests/ecosystem.test.cjs:39:5
+
+FAIL tests/identity.test.cjs
+  ● Identity y Wallet sobre PostgreSQL › registro concurrente de un correo conserva una sola cuenta
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+  ● Identity y Wallet sobre PostgreSQL › registro genérico, Argon2id, sesión y rol FAN sin escalamiento
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+  ● Identity y Wallet sobre PostgreSQL › OTP cuenta cinco intentos, impide el reenvío inmediato e invalida al rotar
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+  ● Identity y Wallet sobre PostgreSQL › cotización solo lectura, precio esperado y repetición segura sin reservar cupos extra
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+  ● Identity y Wallet sobre PostgreSQL › reserva, pago simulado, propiedad de Wallet y rotación de sesión
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+  ● Identity y Wallet sobre PostgreSQL › recuperación genérica y de un uso invalida sesiones; logout y límites
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      112 |
+      113 |   beforeAll(async()=>{
+    > 114 |     await admin.query('CREATE SCHEMA '+schema);
+          |     ^
+      115 |     await migrate(pool);
+      116 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Concierto académico')");
+      117 |     await pool.query("INSERT INTO catalog_sectors VALUES ('concert','general','General',12000)");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/identity.test.cjs:114:5)
+
+FAIL tests/core.test.cjs
+  ● PostgreSQL real con esquema aislado › reserva, TTL y repetición concurrente de la misma clave
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+  ● PostgreSQL real con esquema aislado › reservas simultáneas no superan aforo y liberan al expirar
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+  ● PostgreSQL real con esquema aislado › cuota por comprador entre sectores concurrentes
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+  ● PostgreSQL real con esquema aislado › pago vencido libera y no emite
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+  ● PostgreSQL real con esquema aislado › pago idempotente, emisión individual, firma e ingreso exclusivo
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+  ● PostgreSQL real con esquema aislado › REST, Swagger, validación y autorización
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      23 |   let server;
+      24 |   beforeAll(async()=>{
+    > 25 |     await management.query('CREATE SCHEMA '+schema);
+         |     ^
+      26 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      27 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      28 |     await pool.query("INSERT INTO catalog_events VALUES ('concert','concert','Proyecto musical')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/core.test.cjs:25:5)
+
+FAIL tests/deploy.test.cjs
+  ● Console
+
+    console.info
+      {"event":"http_request","requestId":"4f2f1148-5073-4c7e-99f9-7f7630202a18","status":204,"durationMs":1}
+
+      at ServerResponse.info (src/http.ts:77:15)
+
+    console.info
+      {"event":"http_request","requestId":"37cf2022-5179-4c5a-ac85-feed78c4c133","status":403,"durationMs":0}
+
+      at ServerResponse.info (src/http.ts:77:15)
+
+    console.info
+      {"event":"http_request","requestId":"3628b561-4f7b-4eb7-bb20-15770da7d400","status":200,"durationMs":0}
+
+      at ServerResponse.info (src/http.ts:77:15)
+
+    console.info
+      {"event":"http_request","requestId":"788d034a-252d-4a33-a227-a70b32366823","status":503,"durationMs":0}
+
+      at ServerResponse.info (src/http.ts:77:15)
+
+    console.info
+      {"event":"http_request","requestId":"a6527a9b-9e3a-40cc-aa46-f50fca64662e","status":200,"durationMs":2}
+
+      at ServerResponse.info (src/http.ts:77:15)
+
+  ● migración concurrente y seed repetido preservan catálogo y ventas
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      77 |   const catalog=[{id:'show',slug:'show',title:'Evento',sectors:[{id:'general',name:'General',priceCents:100,capacity:10}]}];
+      78 |   try {
+    > 79 |     await admin.query('CREATE SCHEMA '+name);
+         |     ^
+      80 |     expect((await Promise.all([migrate(pool),migrate(pool)])).sort()).toEqual([false,true]);
+      81 |     await seed(pool,catalog);
+      82 |     await pool.query("UPDATE sector_inventory SET sold_count=3");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/deploy.test.cjs:79:5)
+
+FAIL tests/cache.test.cjs (31.17 s)
+  ● Redis real aplica TTL, invalida y evita repoblar con una lectura anterior
+
+    thrown: "Exceeded timeout of 30000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 30000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          31 |
+          32 | const redis=process.env.REDIS_URL ? test : test.skip;
+        > 33 | redis('Redis real aplica TTL, invalida y evita repoblar con una lectura anterior',async()=>{
+             | ^
+          34 |   const cache=new RedisCatalogCache(process.env.REDIS_URL,'aforo:test:'+randomUUID(),1);
+          35 |   try {
+          36 |     await cache.connect();
+
+          at Object.<anonymous> (tests/cache.test.cjs:33:1)
+
+  ● PostgreSQL autoriza con precio vigente y mantiene la compra con Redis desconectado
+
+    connect ETIMEDOUT 127.0.0.1:57626
+
+      63 |   const cache=new RedisCatalogCache(process.env.REDIS_URL,'aforo:test:'+id,30);
+      64 |   try {
+    > 65 |     await admin.query('CREATE SCHEMA '+id);
+         |     ^
+      66 |     await pool.query(readFileSync('schema.sql','utf8').replace(/^\uFEFF/,''));
+      67 |     await pool.query(readFileSync('migrations/013-mercado-pago-test.sql','utf8'));
+      68 |     await pool.query("INSERT INTO catalog_events VALUES ('test','test','Evento')");
+
+      at node_modules/pg-pool/index.js:45:11
+      at Object.<anonymous> (tests/cache.test.cjs:65:5)
+
+
+Test Suites: 5 failed, 5 passed, 10 total
+Tests:       17 failed, 45 passed, 62 total
+Snapshots:   0 total
+Time:        45.143 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.
+
+spawnSync cmd.exe ETIMEDOUT

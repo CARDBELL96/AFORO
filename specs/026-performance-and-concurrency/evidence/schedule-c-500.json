@@ -1,0 +1,62 @@
+[
+  {
+    "id": "c-500",
+    "target": "proxy-c",
+    "vus": 500,
+    "duration": "45s",
+    "mode": "closed",
+    "pace": 2,
+    "spread": 0,
+    "start": "2026-12-10T23:20:50.453Z",
+    "end": "2026-12-10T23:21:39.794Z",
+    "exitCode": 99
+  },
+  {
+    "id": "c-1000",
+    "target": "proxy-c",
+    "vus": 1000,
+    "duration": "45s",
+    "mode": "closed",
+    "pace": 2,
+    "spread": 0,
+    "start": "2026-12-10T23:21:39.796Z",
+    "end": "2026-12-10T23:22:29.621Z",
+    "exitCode": 99
+  },
+  {
+    "id": "c-2500",
+    "target": "proxy-c",
+    "vus": 2500,
+    "duration": "45s",
+    "mode": "closed",
+    "pace": 2,
+    "spread": 0,
+    "start": "2026-12-10T23:22:29.622Z",
+    "end": "2026-12-10T23:23:22.485Z",
+    "exitCode": 99
+  },
+  {
+    "id": "c-5000",
+    "target": "proxy-c",
+    "vus": 5000,
+    "duration": "50s",
+    "mode": "closed",
+    "pace": 2,
+    "spread": 0,
+    "start": "2026-12-10T23:23:22.489Z",
+    "end": "2026-12-10T23:23:46.744Z",
+    "exitCode": 99
+  },
+  {
+    "id": "c-5000-paced",
+    "target": "proxy-c",
+    "vus": 5000,
+    "duration": "5m30s",
+    "mode": "closed",
+    "pace": 20,
+    "spread": 30,
+    "start": "2026-12-10T23:23:46.746Z",
+    "end": "2026-12-10T23:27:31.038Z",
+    "exitCode": 137
+  }
+]

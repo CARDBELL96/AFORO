@@ -1,0 +1,108 @@
+/* Identidad visual unificada para Studio, Administrador Plus e Intelligence · Spec Kit 035 */
+.aforo-id-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  min-width: 0;
+}
+
+.aforo-id-words {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  line-height: 1;
+}
+
+.aforo-id-wordmark {
+  font-weight: 850;
+  font-size: 1.32rem;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: #ff5538;
+}
+
+.aforo-id-lockup--plus .aforo-id-wordmark,
+.aforo-id-lockup--intelligence .aforo-id-wordmark {
+  color: #d8f36a;
+}
+
+.aforo-id-sub {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f4f0e8;
+}
+
+.aforo-id-inline-sub {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: #d8f36a;
+}
+
+.aforo-id-caption {
+  margin-top: 0.14rem;
+  font-size: 0.68rem;
+  color: #a8abb4;
+  letter-spacing: 0.01em;
+}
+
+.aforo-id-lockup[data-brand-tone='light'] .aforo-id-sub {
+  color: #101114;
+}
+
+.aforo-id-mark {
+  flex-shrink: 0;
+}
+
+.aforo-id-mark--studio {
+  color: #ff5538;
+}
+
+.aforo-id-mark--plus,
+.aforo-id-mark--intelligence {
+  color: #d8f36a;
+}
+
+.aforo-id-bar,
+.aforo-id-spark,
+.aforo-id-plus-cross {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes aforo-studio-wave {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(0.42);
+    opacity: 1;
+  }
+}
+
+@keyframes aforo-spark-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.1) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aforo-id-mark--studio.is-loading .b1 { animation: aforo-studio-wave 1.05s ease-in-out infinite 0ms; }
+  .aforo-id-mark--studio.is-loading .b2 { animation: aforo-studio-wave 1.05s ease-in-out infinite 120ms; }
+  .aforo-id-mark--studio.is-loading .b3 { animation: aforo-studio-wave 1.05s ease-in-out infinite 240ms; }
+  .aforo-id-mark--studio.is-loading .b4 { animation: aforo-studio-wave 1.05s ease-in-out infinite 360ms; }
+  .aforo-id-mark--studio.is-loading .b5 { animation: aforo-studio-wave 1.05s ease-in-out infinite 480ms; }
+
+  .aforo-id-mark--intelligence.is-loading .aforo-id-spark,
+  .aforo-id-mark--plus.is-loading .aforo-id-plus-cross {
+    animation: aforo-spark-pulse 1.25s ease-in-out infinite;
+  }
+}

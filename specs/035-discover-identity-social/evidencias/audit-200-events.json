@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-15T03:17:47.507Z",
+  "site": "https://aforo.tech",
+  "totalEvents": 200,
+  "passedEvents": 200,
+  "failedCount": 0,
+  "losVaguens": {
+    "slug": "los-vaguens",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "title": "Los Vaguens | AFORO",
+    "ogImageUrl": "https://aforo.tech/api/v1/catalog/og-image?slug=los-vaguens&amp;v=nrSpab3dfoq5",
+    "imageStatus": 200,
+    "imageType": "image/jpeg",
+    "imageBytes": 32077,
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "robotsHeader": "noindex, nofollow"
+  },
+  "nonExistentStatus": 404,
+  "siteImages": [
+    {
+      "app": "web",
+      "url": "https://aforo.tech/og-web.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 43802,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "app": "studio",
+      "url": "https://studio.aforo.tech/og-studio.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 43141,
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "app": "access",
+      "url": "https://access.aforo.tech/og-access.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 44916,
+      "width": 1200,
+      "height": 630
+    }
+  ],
+  "failedSample": []
+}

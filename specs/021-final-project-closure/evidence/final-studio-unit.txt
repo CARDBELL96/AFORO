@@ -1,0 +1,261 @@
+
+> aforo-studio-design-lab@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Admin Plus separa correctamente cuentas Studio, Access y Compradores
+ok 1 - Admin Plus separa correctamente cuentas Studio, Access y Compradores
+  ---
+  duration_ms: 1.8749
+  type: 'test'
+  ...
+# Subtest: Admin Plus traduce auditoría técnica a lenguaje comprensible sin exponer UUIDs principales
+ok 2 - Admin Plus traduce auditoría técnica a lenguaje comprensible sin exponer UUIDs principales
+  ---
+  duration_ms: 0.951
+  type: 'test'
+  ...
+# Subtest: Admin Plus distingue correo verificado de activación administrativa sin verificar
+ok 3 - Admin Plus distingue correo verificado de activación administrativa sin verificar
+  ---
+  duration_ms: 0.5385
+  type: 'test'
+  ...
+# Subtest: paginate mantiene límites seguros en tablas administrativas
+ok 4 - paginate mantiene límites seguros en tablas administrativas
+  ---
+  duration_ms: 0.3703
+  type: 'test'
+  ...
+# Subtest: AdminOverview usa el layout administrativo independiente con AccountMenu unificado y 8 secciones
+ok 5 - AdminOverview usa el layout administrativo independiente con AccountMenu unificado y 8 secciones
+  ---
+  duration_ms: 2.5823
+  type: 'test'
+  ...
+# Subtest: los porcentajes mostrados del anillo suman 100,0 %
+ok 6 - los porcentajes mostrados del anillo suman 100,0 %
+  ---
+  duration_ms: 3.1687
+  type: 'test'
+  ...
+# Subtest: Arena conserva IDs y geometría válida
+ok 7 - Arena conserva IDs y geometría válida
+  ---
+  duration_ms: 1.6126
+  type: 'test'
+  ...
+# Subtest: Auditorio conserva IDs y geometría válida
+ok 8 - Auditorio conserva IDs y geometría válida
+  ---
+  duration_ms: 2.1751
+  type: 'test'
+  ...
+# Subtest: Festival conserva IDs y geometría válida
+ok 9 - Festival conserva IDs y geometría válida
+  ---
+  duration_ms: 0.3701
+  type: 'test'
+  ...
+# Subtest: Club conserva IDs y geometría válida
+ok 10 - Club conserva IDs y geometría válida
+  ---
+  duration_ms: 0.3127
+  type: 'test'
+  ...
+# Subtest: las plantillas usan geometrías distintas
+ok 11 - las plantillas usan geometrías distintas
+  ---
+  duration_ms: 0.6064
+  type: 'test'
+  ...
+# Subtest: alta, movimiento, redimensión, rotación, undo/redo y eliminación
+ok 12 - alta, movimiento, redimensión, rotación, undo/redo y eliminación
+  ---
+  duration_ms: 1.1745
+  type: 'test'
+  ...
+# Subtest: la superposición intencional se distingue de un choque
+ok 13 - la superposición intencional se distingue de un choque
+  ---
+  duration_ms: 1.3406
+  type: 'test'
+  ...
+# Subtest: rechaza precio negativo, aforo comprometido y geometría fuera del plano
+ok 14 - rechaza precio negativo, aforo comprometido y geometría fuera del plano
+  ---
+  duration_ms: 2.3097
+  type: 'test'
+  ...
+# Subtest: serialización reproduce los mismos sectores y conserva compromisos individuales
+ok 15 - serialización reproduce los mismos sectores y conserva compromisos individuales
+  ---
+  duration_ms: 1.413
+  type: 'test'
+  ...
+# Subtest: libro DEMO concilia ventas, reservas, inventario y asistencia
+ok 16 - libro DEMO concilia ventas, reservas, inventario y asistencia
+  ---
+  duration_ms: 18.7717
+  type: 'test'
+  ...
+# Subtest: filtros, serie, comparación, anillo y CSV comparten el resultado
+ok 17 - filtros, serie, comparación, anillo y CSV comparten el resultado
+  ---
+  duration_ms: 42.686
+  type: 'test'
+  ...
+# Subtest: las propuestas requieren campos permitidos y aprobación explícita
+ok 18 - las propuestas requieren campos permitidos y aprobación explícita
+  ---
+  duration_ms: 1.0957
+  type: 'test'
+  ...
+# Subtest: un evento sin capacidad conserva inventario finito
+ok 19 - un evento sin capacidad conserva inventario finito
+  ---
+  duration_ms: 0.555
+  type: 'test'
+  ...
+# Subtest: servicio versionado distingue proveedor de prueba y configuración pendiente
+ok 20 - servicio versionado distingue proveedor de prueba y configuración pendiente
+  ---
+  duration_ms: 6.1254
+  type: 'test'
+  ...
+# Subtest: valida independientemente entrada, campos desconocidos y respuesta malformada
+ok 21 - valida independientemente entrada, campos desconocidos y respuesta malformada
+  ---
+  duration_ms: 2.2932
+  type: 'test'
+  ...
+# [aforo-ai] status/other 200 0 ms
+# [aforo-ai] /api/ai/events/refine 403 0 ms
+# [aforo-ai] /api/ai/events/refine 200 3 ms
+# [aforo-ai] /api/ai/events/refine 429 0 ms
+# Subtest: timeout, cancelación y fallo del proveedor devuelven códigos distintos
+ok 22 - timeout, cancelación y fallo del proveedor devuelven códigos distintos
+  ---
+  duration_ms: 26.1306
+  type: 'test'
+  ...
+# Subtest: controlador devuelve estado, respuesta versionada, límite y restricción de origen
+ok 23 - controlador devuelve estado, respuesta versionada, límite y restricción de origen
+  ---
+  duration_ms: 6.8222
+  type: 'test'
+  ...
+# Subtest: protege inventario y exige conciliar capacidad con lo solicitado
+ok 24 - protege inventario y exige conciliar capacidad con lo solicitado
+  ---
+  duration_ms: 23.5773
+  type: 'test'
+  ...
+# Subtest: eventos antiguos y propuestas seleccionadas sobreviven el mismo ciclo JSON de persistencia
+ok 25 - eventos antiguos y propuestas seleccionadas sobreviven el mismo ciclo JSON de persistencia
+  ---
+  duration_ms: 4.1291
+  type: 'test'
+  ...
+# Subtest: contexto comercial respeta filtros, agregados y privacidad
+ok 26 - contexto comercial respeta filtros, agregados y privacidad
+  ---
+  duration_ms: 64.7793
+  type: 'test'
+  ...
+# Subtest: adaptador Gemini interpreta JSON estructurado y clasifica errores del proveedor
+ok 27 - adaptador Gemini interpreta JSON estructurado y clasifica errores del proveedor
+  ---
+  duration_ms: 68.6134
+  type: 'test'
+  ...
+# Subtest: el recinto Festival materializa los tres sectores del escenario universitario
+ok 28 - el recinto Festival materializa los tres sectores del escenario universitario
+  ---
+  duration_ms: 3.0382
+  type: 'test'
+  ...
+# Subtest: RC1 transfiere y recupera los 15 campos sin crear datos operativos
+ok 29 - RC1 transfiere y recupera los 15 campos sin crear datos operativos
+  ---
+  duration_ms: 3.5095
+  type: 'test'
+  ...
+# ▲ [WARNING] "import.meta" is not available with the "cjs" output format and will be empty [empty-import-meta]
+#     src/pages/LocationPicker.tsx:8:16:
+#       8 │ const mapsKey = import.meta.env?.VITE_GOOGLE_MAPS_KEY?.trim();
+#         ╵                 ~~~~~~~~~~~
+#   You need to set the output format to "esm" for "import.meta" to work correctly.
+# ▲ [WARNING] "import.meta" is not available with the "cjs" output format and will be empty [empty-import-meta]
+#     src/pages/LocationPicker.tsx:9:14:
+#       9 │ const mapId = import.meta.env?.VITE_GOOGLE_MAPS_MAP_ID?.trim();
+#         ╵               ~~~~~~~~~~~
+#   You need to set the output format to "esm" for "import.meta" to work correctly.
+# ▲ [WARNING] "import.meta" is not available with the "cjs" output format and will be empty [empty-import-meta]
+#     src/core.ts:5:25:
+#       5 │ export const connected = import.meta.env?.VITE_AFORO_STUDIO_CORE ==...
+#         ╵                          ~~~~~~~~~~~
+#   You need to set the output format to "esm" for "import.meta" to work correctly.
+# Subtest: un evento nuevo ofrece ambas modalidades antes de entrar al asistente
+ok 30 - un evento nuevo ofrece ambas modalidades antes de entrar al asistente
+  ---
+  duration_ms: 18.0106
+  type: 'test'
+  ...
+# Subtest: ambas modalidades recuperan el mismo borrador y conservan la aplicación parcial
+ok 31 - ambas modalidades recuperan el mismo borrador y conservan la aplicación parcial
+  ---
+  duration_ms: 15.4084
+  type: 'test'
+  ...
+# Subtest: AccountMenu separa visualmente Cambiar cuenta y Cerrar sesión con popover accesible
+ok 32 - AccountMenu separa visualmente Cambiar cuenta y Cerrar sesión con popover accesible
+  ---
+  duration_ms: 2.7875
+  type: 'test'
+  ...
+# Subtest: App integra AccountMenu superior e inferior y TeamManagement dentro del shell
+ok 33 - App integra AccountMenu superior e inferior y TeamManagement dentro del shell
+  ---
+  duration_ms: 3.5317
+  type: 'test'
+  ...
+# Subtest: TeamManagement usa endpoints reales y confirmación accesible con dialog
+ok 34 - TeamManagement usa endpoints reales y confirmación accesible con dialog
+  ---
+  duration_ms: 6.0562
+  type: 'test'
+  ...
+# Subtest: OrganizationSettings incluye navegación interna, previsualización y carga estilizada
+ok 35 - OrganizationSettings incluye navegación interna, previsualización y carga estilizada
+  ---
+  duration_ms: 4.9368
+  type: 'test'
+  ...
+# Subtest: valida coordenadas, persiste la asociación y genera el enlace sin clave
+ok 36 - valida coordenadas, persiste la asociación y genera el enlace sin clave
+  ---
+  duration_ms: 2.2812
+  type: 'test'
+  ...
+# Subtest: reutiliza solo geometría, crea sectores nuevos y protege reservas explícitas e implícitas
+ok 37 - reutiliza solo geometría, crea sectores nuevos y protege reservas explícitas e implícitas
+  ---
+  duration_ms: 10.9203
+  type: 'test'
+  ...
+# Subtest: Gemini recibe contexto confirmado, aforo referencial y límites explícitos
+ok 38 - Gemini recibe contexto confirmado, aforo referencial y límites explícitos
+  ---
+  duration_ms: 0.8314
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1653.0599

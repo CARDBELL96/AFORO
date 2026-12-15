@@ -1,0 +1,32 @@
+[
+  {
+    "engine": "chromium",
+    "native": true,
+    "viewports": [
+      1440,
+      820,
+      390
+    ],
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "native": true,
+    "viewports": [
+      1440,
+      820,
+      390
+    ],
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "native": true,
+    "viewports": [
+      1440,
+      820,
+      390
+    ],
+    "errors": []
+  }
+]

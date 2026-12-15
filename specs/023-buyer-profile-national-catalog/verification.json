@@ -1,0 +1,29 @@
+{
+  "profile": "visual",
+  "humanReview": true,
+  "maxIterations": 12,
+  "timeoutMs": 120000,
+  "gates": {
+    "G01": {"required": true},
+    "G02": {"required": true},
+    "G03": {"required": true},
+    "G04": {"required": true},
+    "G05": {"required": true},
+    "G06": {"required": true},
+    "G07": {"required": true},
+    "G08": {"reason": "La fase no modifica los algoritmos de inventario. Las pruebas de concurrencia existentes cubren regresiones."},
+    "G09": {"required": true},
+    "G10": {"required": true}
+  },
+  "criteria": [
+    {"id": "CA-01", "gate": "G01", "requirement": "Spec, plan, tareas y contratos trazables."},
+    {"id": "CA-02", "gate": "G02", "requirement": "Builds de Web y Core verificados."},
+    {"id": "CA-03", "gate": "G03", "requirement": "Suite oficial y regresiones sin fallos."},
+    {"id": "CA-04", "gate": "G04", "requirement": "PostgreSQL y Redis locales, seed idempotente y contratos integrados."},
+    {"id": "CA-05", "gate": "G05", "requirement": "Navegación y compra simulada hasta Wallet probadas en navegador."},
+    {"id": "CA-06", "gate": "G06", "requirement": "Comprobaciones defensivas de perfil, correo y revocación."},
+    {"id": "CA-07", "gate": "G07", "requirement": "Puertos, persistencia y contratos aditivos."},
+    {"id": "CA-09", "gate": "G09", "requirement": "Capturas en escritorio y móvil, teclado y movimiento reducido."},
+    {"id": "CA-10", "gate": "G10", "requirement": "Resultados y continuidad en Spec Kit."}
+  ]
+}

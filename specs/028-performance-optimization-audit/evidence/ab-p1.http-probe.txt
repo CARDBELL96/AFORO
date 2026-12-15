@@ -1,0 +1,45 @@
+﻿=== /catalog/published ===
+HTTP/1.1 200 OK
+x-request-id: 12486bc6-dd42-4c4f-96ae-9d0c5b15e25e
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+permissions-policy: camera=(), microphone=(), geolocation=()
+x-robots-tag: noindex, nofollow
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'
+vary: Origin, Accept-Encoding
+content-type: application/json; charset=utf-8
+cache-control: public, max-age=15, stale-while-revalidate=30
+etag: W/"vdL37j90gjKQhiVb"
+x-total-count: 200
+content-encoding: gzip
+content-length: 22775
+date: Fri, 11 Dec 2026 04:51:48 GMT
+connection: keep-alive
+keep-alive: timeout=5
+x-aforo-lab-upstream: api-c1
+x-aforo-lab-phase: 027
+
+SIZE_DOWNLOAD=22775
+=== /catalog/events ===
+HTTP/1.1 200 OK
+x-request-id: a6940c37-0c62-4012-86db-fa17e9cc0126
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+permissions-policy: camera=(), microphone=(), geolocation=()
+x-robots-tag: noindex, nofollow
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'
+vary: Origin, Accept-Encoding
+content-type: application/json; charset=utf-8
+cache-control: public, max-age=15, stale-while-revalidate=30
+etag: W/"Wbh2ednVwfYThlN_"
+content-encoding: gzip
+content-length: 5484
+date: Fri, 11 Dec 2026 04:51:48 GMT
+connection: keep-alive
+keep-alive: timeout=5
+x-aforo-lab-upstream: api-c2
+x-aforo-lab-phase: 027
+
+SIZE_DOWNLOAD=5484

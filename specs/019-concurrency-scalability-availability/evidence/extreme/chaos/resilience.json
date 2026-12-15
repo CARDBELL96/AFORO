@@ -1,0 +1,1170 @@
+{
+  "before": {
+    "payments": "2",
+    "tickets": "4",
+    "admissions": "4"
+  },
+  "after": {
+    "payments": "2",
+    "tickets": "4",
+    "admissions": "4"
+  },
+  "events": [
+    {
+      "name": "replica-4372",
+      "action": "terminate",
+      "begin": "2026-12-06T04:55:07.632Z"
+    },
+    {
+      "name": "redis",
+      "action": "stop",
+      "begin": "2026-12-06T04:55:19.213Z",
+      "end": "2026-12-06T04:55:19.736Z"
+    },
+    {
+      "name": "redis",
+      "action": "start",
+      "begin": "2026-12-06T04:55:23.860Z",
+      "end": "2026-12-06T04:55:26.217Z"
+    },
+    {
+      "name": "postgres",
+      "action": "stop",
+      "begin": "2026-12-06T04:55:36.430Z",
+      "end": "2026-12-06T04:55:37.118Z"
+    },
+    {
+      "name": "postgres",
+      "action": "start",
+      "begin": "2026-12-06T04:55:41.126Z",
+      "end": "2026-12-06T04:55:41.654Z"
+    },
+    {
+      "name": "redis",
+      "action": "pause-writes-and-reads",
+      "begin": "2026-12-06T04:55:51.700Z"
+    }
+  ],
+  "results": [
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:06.124Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:06.336Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:06.551Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:06.767Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:06.982Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:07.198Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "baseline",
+      "time": "2026-12-06T04:55:07.416Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:07.633Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:07.847Z",
+      "ms": 4,
+      "status": 502,
+      "replica": null
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:08.066Z",
+      "ms": 11,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:08.279Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:08.493Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:08.711Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:08.927Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:09.145Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:09.360Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:09.575Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:09.791Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_down",
+      "time": "2026-12-06T04:55:10.006Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:12.227Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:12.446Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:12.661Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:12.876Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:13.088Z",
+      "ms": 10,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:13.307Z",
+      "ms": 12,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:13.539Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:13.771Z",
+      "ms": 10,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:13.989Z",
+      "ms": 26,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:14.233Z",
+      "ms": 14,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:14.464Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:14.683Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:14.900Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:15.117Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:15.331Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:15.546Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:15.762Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:15.979Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:16.194Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:16.411Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:16.628Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:16.844Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "replica_recovery",
+      "time": "2026-12-06T04:55:17.060Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:19.736Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:19.946Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:20.165Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:20.381Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:20.596Z",
+      "ms": 24,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:20.830Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:21.047Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:21.264Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:21.480Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:21.696Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:21.913Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:22.127Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:22.344Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:22.561Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:22.777Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:22.992Z",
+      "ms": 10,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:23.206Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:23.422Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_down",
+      "time": "2026-12-06T04:55:23.641Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:26.217Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:26.439Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:26.656Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:26.872Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:27.090Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:27.306Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:27.520Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:27.724Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:27.941Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:28.158Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:28.374Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:28.592Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:28.809Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:29.026Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:29.244Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:29.456Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:29.672Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:29.888Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:30.103Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:30.320Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:30.536Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:30.753Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:30.968Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:33.189Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:33.401Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:33.617Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:33.834Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:34.050Z",
+      "ms": 9,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:34.265Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:34.484Z",
+      "ms": 8,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:34.695Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:34.913Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:35.129Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:35.346Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:35.563Z",
+      "ms": 10,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:35.778Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:35.994Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_recovery",
+      "time": "2026-12-06T04:55:36.214Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:37.118Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:37.329Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:37.546Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:37.764Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:37.979Z",
+      "ms": 10,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:39.262Z",
+      "ms": 3,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:39.480Z",
+      "ms": 2,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:39.682Z",
+      "ms": 3,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:39.897Z",
+      "ms": 3,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:40.100Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:40.301Z",
+      "ms": 2,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:40.518Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:40.722Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_down",
+      "time": "2026-12-06T04:55:40.922Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:41.654Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:41.871Z",
+      "ms": 7,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:42.088Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:42.289Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:42.491Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:42.692Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:42.908Z",
+      "ms": 1,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:43.110Z",
+      "ms": 2,
+      "status": 503,
+      "replica": null
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:43.327Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:43.543Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:43.758Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:43.972Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:44.192Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:44.406Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:44.622Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:44.840Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:45.054Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:47.384Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:47.600Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:47.813Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:48.029Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:48.231Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:48.449Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:48.666Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:48.884Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:49.102Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:49.318Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:49.535Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:49.752Z",
+      "ms": 7,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:49.969Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:50.187Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:50.403Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:50.619Z",
+      "ms": 2,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:50.836Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:51.051Z",
+      "ms": 5,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:51.265Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "postgres_recovery",
+      "time": "2026-12-06T04:55:51.484Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:51.925Z",
+      "ms": 136,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:53.291Z",
+      "ms": 132,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:53.635Z",
+      "ms": 147,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:53.988Z",
+      "ms": 143,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:54.346Z",
+      "ms": 149,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:54.704Z",
+      "ms": 144,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:55.060Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:55.277Z",
+      "ms": 6,
+      "status": 200,
+      "replica": "4372"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:55.495Z",
+      "ms": 3,
+      "status": 200,
+      "replica": "4373"
+    },
+    {
+      "phase": "redis_delayed",
+      "time": "2026-12-06T04:55:55.711Z",
+      "ms": 4,
+      "status": 200,
+      "replica": "4372"
+    }
+  ]
+}

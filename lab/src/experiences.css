@@ -1,0 +1,121 @@
+.portal-hero{position:relative;isolation:isolate;min-height:clamp(430px,65vh,710px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid #4a4c3d}
+.portal-image{position:absolute;z-index:-2;inset:0 0 0 26%}
+.portal-image img{object-position:center 55%;filter:saturate(.74)}
+.portal-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101114 2%,#101114ee 27%,#1011146c 58%,#1011141a 82%),linear-gradient(0deg,#101114a8,transparent 48%)}
+.portal-copy{padding:clamp(2.4rem,6vw,6rem) clamp(1rem,7vw,7rem)}
+.portal-copy .kicker{margin-bottom:1.65rem}
+.portal-copy .kicker span{color:var(--lime);margin-inline:.7em}
+.portal-copy h1{font-size:clamp(3.7rem,11vw,10.9rem);color:#f3f0e8;margin-bottom:1.3rem}
+.portal-copy h1 em{color:var(--lime)}
+.portal-copy .lede{margin-bottom:1.2rem;color:#eeeee7}
+.image-caption{position:absolute;right:clamp(1rem,4vw,4rem);bottom:1.1rem;color:#eee;background:#101114bd;padding:.25rem .4rem}
+.portal-choices{padding-block:2.2rem 4rem}
+.proposal-grid,.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.proposal,.event-card{position:relative;display:block;min-width:0;border-bottom:1px solid currentColor;padding-bottom:.75rem}
+.proposal-photo,.event-card>div{aspect-ratio:2.05;overflow:hidden;background:#212327;margin-bottom:.65rem}
+.proposal.tone-02 img{filter:saturate(.64) contrast(1.18)}
+.proposal strong,.event-card strong{display:block;font:850 clamp(1.55rem,3vw,2.75rem)/1.05 var(--display);padding-right:1.25rem}
+.proposal .jump,.event-card>span{position:absolute;bottom:.7rem;right:.1rem;font-size:1.15rem}
+.proposal:hover strong,.event-card:hover strong{text-decoration:underline;text-underline-offset:.15em}
+.proposal small{color:var(--muted)}
+.concept-subnav,.event-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:.8rem;font-size:.78rem;font-weight:700}
+.concept-hero{position:relative;min-height:560px;display:grid;align-items:center;isolation:isolate;overflow:hidden;border-block:1px solid var(--line)}
+.concept-head{position:relative;padding-block:2.4rem}
+.concept-head h1{margin:.65rem 0 1.1rem}
+.concept-head p:not(.kicker){margin-bottom:1.25rem}
+.pulse-photo{position:absolute;inset:-7% 0;z-index:-2}
+.concept-01 .concept-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090be8 5%,#0c0b10a6 45%,#0c0b101f)}
+.concept-01 .concept-head h1{color:#fff2de}
+.concept-events{padding-block:3rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.filters button,.sound-gallery button,.order button{padding:.45rem .65rem;border:1px solid currentColor;background:none}
+.filters button[aria-pressed=true],.sound-gallery button[aria-pressed=true]{background:var(--lime);color:#14171a;border-color:var(--lime)}
+.concept-editorial{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(1rem,4.5vw,4rem);padding-block:1rem 4rem}
+.editorial-image{aspect-ratio:1.7;overflow:hidden}
+.editorial-image img{height:112%;margin-top:-3%}
+.concept-editorial h2{margin:.55rem 0 .75rem}
+.concept-editorial .button{margin-top:1rem}
+.concept-02{--lime:#edff78;--line:#444739;background:#e8e6d8;color:#161713}
+.concept-02 .concept-hero{background:#ddec80}
+.concept-02 .concept-head{pointer-events:none}
+.concept-02 .concept-head button{pointer-events:auto}
+.concept-02 h1{max-width:70%;text-transform:uppercase;text-shadow:2px 2px #ddec80,-2px -2px #ddec80}
+.concept-02 .concept-head p{width:max-content;max-width:100%;background:#ddec80;padding:.2rem .45rem}
+.poster-collage{position:absolute;inset:9% -3% 2% 38%;z-index:-1}
+.poster-collage img:first-child{position:absolute;height:85%;width:94%;transform:rotate(-7deg);filter:grayscale(1) contrast(1.28)}
+.poster-collage img:last-child{position:absolute;bottom:2%;right:6%;width:42%;height:48%;transform:rotate(8deg);border:7px solid #e8e6d8;filter:saturate(.5)}
+.festival-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(78vw,260px),31%);gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px .85rem}
+.festival-rail>*{scroll-snap-align:start}
+.app[data-motion=on] .concept-02 h1{animation:poster-in .52s ease-out both}
+@keyframes poster-in{from{transform:translateY(18px) skewY(-2deg);opacity:.35}to{transform:none;opacity:1}}
+.concept-03{background:#151127;color:#f7f1ff;--lime:#e9d5ff;--line:#77708a}
+.concept-03 .concept-hero{background:#1c1533}
+.wave{position:absolute;right:-6%;width:88%;height:auto;color:#d295ff;opacity:.67;z-index:-1;pointer-events:none}
+.frequency{position:absolute;bottom:1rem;right:clamp(1rem,7vw,7rem);width:min(42vw,270px);font-size:.78rem;font-weight:700;background:#1b142c;padding:.55rem .7rem;border:1px solid #827598}
+.frequency output{float:right}.frequency input{display:block;width:100%;margin:.35rem 0 0;accent-color:#d295ff}
+.sound-gallery{display:grid;grid-template-columns:.7fr 1fr;gap:1rem;align-items:start}
+.sound-gallery button{display:flex;justify-content:space-between;text-align:left;width:100%;border-width:0 0 1px}
+.local-page{padding-block:clamp(2rem,6vw,5rem)}
+.local-page h1{margin:.6rem 0 1rem;font-size:clamp(3.7rem,9vw,8rem)}
+.local-page .lede{margin-bottom:1.45rem}
+.local-page .section-heading{margin-top:2rem}
+.local-filters,.customizer{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+.local-filters label,.customizer label{display:grid;gap:.2rem;font-size:.8rem;min-width:0}
+.local-filters :is(select,input),.customizer :is(select,input){color:inherit;background:transparent;border:1px solid currentColor;padding:.45rem;max-width:100%}
+.local-filters option,.customizer option{color:#eee;background:#17171b}
+.map-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:1.25rem}
+.map{position:relative;min-height:230px;background:#242828;color:#b9cc92;padding:.85rem}
+.map svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#576450;stroke-width:2}
+.map p{position:relative;font:.7rem ui-monospace,monospace}
+.pin{position:absolute;top:44%;left:15%;font-size:.76rem;padding:.32rem .48rem;border:1px solid #cbd9ac;background:#242d23;color:#edf7d9}
+.pin-1{top:68%;left:47%}.pin[aria-pressed=true]{background:#def875;color:#181d0d}
+.local-agenda{padding:0;list-style:none}.local-agenda li{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding:.55rem 0}
+.local-agenda button,.local-agenda a{color:inherit;background:none;border:0;text-align:left}
+.local-agenda button[aria-pressed=true]{color:var(--lime)}
+.talent{display:flex;flex-wrap:wrap;gap:.7rem}.talent span{border-bottom:1px solid var(--line)}
+.event-experience{background:var(--exp-bg);color:var(--exp-ink);padding-bottom:3.25rem;min-height:75vh}
+.event-experience a:not(.button){text-decoration:underline;text-underline-offset:.22em}
+.event-top{border-bottom:1px solid currentColor}
+.event-experience .kicker{color:var(--exp-accent)}
+.event-hero{padding-block:1.5rem;display:grid;gap:1rem}
+.event-hero h1{font-size:clamp(3.6rem,10vw,9rem);margin:.3rem 0 .6rem;text-transform:uppercase}
+.event-cover{aspect-ratio:2.5;overflow:hidden;background:var(--exp-bg)}
+.cinematic-stage .event-cover img{filter:grayscale(1)}
+.underground-club .event-hero{grid-template-columns:1fr .8fr;align-items:end}
+.underground-club .event-cover{aspect-ratio:1.05;border:7px solid var(--exp-block)}
+.underground-club h1{color:var(--exp-accent)}
+.festival-chronicle .event-hero{grid-template-columns:1fr 1.25fr;align-items:center}
+.festival-chronicle .event-cover{aspect-ratio:1.25}
+.font-serif h1,.font-serif h2{font-family:Georgia,serif;letter-spacing:-.055em;text-transform:none}
+.font-system h1,.font-system h2{font-family:system-ui,sans-serif;font-weight:800}
+.event-sections{display:grid;gap:1.1rem}
+.event-sections section{border-top:1px solid currentColor;padding-top:1rem}
+.event-sections h2{margin-bottom:.6rem;font-size:clamp(1.6rem,3.8vw,3.2rem)}
+.event-story{max-width:60ch}
+.lineup{list-style:none;padding:0;font-weight:700}.lineup li+li{margin-top:.25rem}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;width:min(100%,450px);border:1px solid currentColor}
+.ticket-collector-foil{background:var(--exp-block);color:var(--exp-block-ink);border-style:double;border-width:4px}
+.ticket-festival-pass{border:2px dashed currentColor}
+.ticket strong{display:block;font-size:1.28rem;margin:.4rem 0}.ticket svg{flex:0 0 84px;width:84px}
+.customizer{margin-block:1rem;border:1px solid currentColor;padding:.8rem;align-items:end}
+.customizer input[type=color]{width:3.2rem;height:2.25rem}
+.order{flex-basis:100%;max-width:320px}.order>div{display:flex;align-items:center;gap:.25rem;margin-top:.2rem}.order span{margin-right:auto}.order button:disabled{opacity:.55}
+.app[data-motion=on] [data-intensity=subtle] .event-cover{animation:cover-in .42s ease-out}
+.app[data-motion=on] [data-intensity=expressive] .event-cover{animation:cover-in .8s cubic-bezier(.22,.67,.19,1)}
+@keyframes cover-in{from{clip-path:inset(0 0 30% 0);opacity:.45}to{clip-path:inset(0);opacity:1}}
+@media(max-width:760px){
+ .portal-image{inset:0}.portal-hero::before{background:linear-gradient(90deg,#101114e6,#10111470),linear-gradient(0deg,#101114,transparent 55%)}
+ .portal-copy{padding-bottom:3.4rem}.portal-hero{min-height:450px}.image-caption{font-size:.6rem;bottom:.55rem}
+ .proposal-grid,.event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+ .concept-hero{min-height:475px}.concept-editorial,.map-layout{grid-template-columns:1fr}
+ .festival-rail{grid-auto-columns:minmax(190px,72%)}.wave{width:145%;right:-42%}
+ .concept-03 .concept-head{padding-bottom:6rem}
+ .festival-chronicle .event-hero,.underground-club .event-hero{grid-template-columns:1fr}
+ .underground-club .event-cover,.festival-chronicle .event-cover{aspect-ratio:1.6}
+}
+@media(max-width:460px){
+ .proposal-grid{grid-template-columns:1fr}.sound-gallery{grid-template-columns:1fr}
+ .portal-copy h1{font-size:clamp(3.65rem,13vw,5rem)}
+ .concept-02 h1{max-width:100%}.poster-collage{left:23%;opacity:.75}
+ .event-grid .event-card small{font-size:.63rem}
+}

@@ -1,5 +1,8 @@
 # Modelo C4 — Nivel 4: Diagrama de Código de API Core (C4)
 
+> **Corte de cierre 021.** Consulta la [arquitectura implementada y su evidencia](../../specs/021-final-project-closure/architecture.md). El contenido de diseño inicial se conserva como referencia histórica.
+
+
 **Sistema**: Plataforma de Descubrimiento, Venta y Validación de Entradas para Eventos y Conciertos en Vivo  
 **Contenedor**: `API Core Backend` (Monolito Modular)  
 **Componente Analizado**: `Módulo Reservas e Inventario`  

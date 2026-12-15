@@ -1,0 +1,17 @@
+[
+  {
+    "iteration": 1,
+    "status": 99,
+    "socketsAccepted": 485
+  },
+  {
+    "iteration": 2,
+    "status": 99,
+    "socketsAccepted": 305
+  },
+  {
+    "iteration": 3,
+    "status": 99,
+    "socketsAccepted": 499
+  }
+]

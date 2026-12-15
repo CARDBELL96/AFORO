@@ -32,9 +32,9 @@ const env={...inherited,NODE_ENV:'development',PORT:String(port),AFORO_HOST:'127
   VITE_GOOGLE_MAPS_KEY:'',VITE_GOOGLE_MAPS_MAP_ID:''};
 const commands=[
   ['backend','dist/server.js',[]],
-  ['frontend','node_modules/vite/bin/vite.js',['--host','127.0.0.1','--port','5173','--strictPort']],
-  ['studio','node_modules/vite/bin/vite.js',['--host','127.0.0.1','--port','5175','--strictPort']],
-  ['.','frontend/node_modules/vite/bin/vite.js',['access','--config','access/vite.config.mjs']],
+  ['apps/web','node_modules/vite/bin/vite.js',['--host','127.0.0.1','--port','5173','--strictPort']],
+  ['apps/studio','node_modules/vite/bin/vite.js',['--host','127.0.0.1','--port','5175','--strictPort']],
+  ['.','apps/web/node_modules/vite/bin/vite.js',['apps/access','--config','apps/access/vite.config.mjs']],
 ];
 for(const [folder,file] of commands)if(!existsSync(resolve(root,folder,file)))throw new Error('Falta '+folder+'/'+file);
 const children=[];

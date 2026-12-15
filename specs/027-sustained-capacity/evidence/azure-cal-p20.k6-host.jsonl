@@ -1,0 +1,7 @@
+{"time":"2026-12-11T03:18:19Z","cpuPct":42.9,"memUsedMiB":668,"k6RssMiB":72,"tcpEstab":0,"rttAvgMs":50.374}
+{"time":"2026-12-11T03:18:30Z","cpuPct":2.4,"memUsedMiB":820,"k6RssMiB":231,"tcpEstab":0,"rttAvgMs":49.774}
+{"time":"2026-12-11T03:18:40Z","cpuPct":100,"memUsedMiB":823,"k6RssMiB":235,"tcpEstab":0,"rttAvgMs":49.632}
+{"time":"2026-12-11T03:18:51Z","cpuPct":4.7,"memUsedMiB":841,"k6RssMiB":253,"tcpEstab":0,"rttAvgMs":49.777}
+{"time":"2026-12-11T03:19:02Z","cpuPct":7,"memUsedMiB":845,"k6RssMiB":253,"tcpEstab":0,"rttAvgMs":50.979}
+{"time":"2026-12-11T03:19:12Z","cpuPct":2.4,"memUsedMiB":845,"k6RssMiB":256,"tcpEstab":0,"rttAvgMs":49.861}
+{"time":"2026-12-11T03:19:23Z","cpuPct":100,"memUsedMiB":846,"k6RssMiB":256,"tcpEstab":0,"rttAvgMs":49.716}

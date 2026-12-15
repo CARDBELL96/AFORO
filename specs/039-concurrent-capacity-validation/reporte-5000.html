@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AFORO · Reporte Experimental de 5.000 Peticiones Simultáneas (Fase 039)</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #141720;
+      --surface-2: #1a1e29;
+      --line: rgba(244, 240, 232, 0.11);
+      --ink: #f4f0e8;
+      --muted: #9ea3b0;
+      --coral: #ff5538;
+      --lime: #d8f36a;
+      --mint: #5ce09e;
+      --amber: #f6c967;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+      border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--coral); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(92, 224, 158, 0.14); color: var(--mint); border: 1px solid rgba(92, 224, 158, 0.35); }
+    h1 { margin: 8px 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.1; }
+    h2 { margin: 32px 0 12px; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 78ch; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 22px 0; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .kpi small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi strong { display: block; font-size: 1.9rem; margin: 4px 0 2px; color: var(--lime); letter-spacing: -0.03em; }
+    .kpi span { font-size: 0.8rem; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ok { color: var(--mint); font-weight: 700; }
+    .warn { color: var(--amber); font-weight: 700; }
+    .bad { color: #ff8c98; font-weight: 700; }
+    .bar-chart { display: grid; gap: 10px; margin-top: 12px; }
+    .bar-row { display: grid; grid-template-columns: 120px 1fr 90px; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .bar-track { height: 14px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--coral), var(--lime)); }
+    .bar-fill.mint { background: linear-gradient(90deg, #1db96c, var(--lime)); }
+    .note { background: rgba(216, 243, 106, 0.07); border: 1px solid rgba(216, 243, 106, 0.25); border-radius: 14px; padding: 14px 16px; font-size: 0.86rem; color: #e8e5df; margin-top: 16px; }
+    .sql-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .sql-item { background: var(--surface-2); border: 1px solid rgba(92, 224, 158, 0.25); border-radius: 12px; padding: 12px; font-size: 0.82rem; }
+    .sql-item strong { color: var(--mint); display: block; margin-bottom: 2px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82em; color: var(--lime); }
+    footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">
+          <svg width="24" height="18" viewBox="0 0 28 24" aria-hidden="true">
+            <rect x="0" y="7" width="3.5" height="10" rx="1.75" fill="currentColor" />
+            <rect x="6" y="3" width="3.5" height="18" rx="1.75" fill="currentColor" />
+            <rect x="12" y="0" width="3.5" height="24" rx="1.75" fill="currentColor" />
+            <rect x="18" y="4" width="3.5" height="16" rx="1.75" fill="currentColor" />
+            <rect x="24" y="8" width="3.5" height="8" rx="1.75" fill="currentColor" />
+          </svg>
+          aforo · Fase 039
+        </div>
+        <h1>Validación Experimental de 5.000 Peticiones Simultáneas</h1>
+        <p class="sub">Monolito Modular · Arquitectura Hexagonal · 4 Réplicas API Core + PostgreSQL 16 + Redis 7.4 en Laboratorio Docker Linux aislado (<code>net.core.somaxconn=65535</code>).</p>
+      </div>
+      <span class="pill">0 ERRORES TÉCNICOS · 0 SOBREVENTAS · 7/7 SQL PASS</span>
+    </header>
+
+    <section class="kpis" aria-label="Indicadores clave">
+      <div class="kpi"><small>Concurrencia simultánea validada</small><strong>5.000</strong><span>100 % recibidas por API Core (4×1.250)</span></div>
+      <div class="kpi"><small>Errores técnicos (A, B, C, D, E)</small><strong style="color:var(--mint)">0</strong><span>0 timeouts, 0 HTTP 5xx, 0 socket drops</span></div>
+      <div class="kpi"><small>Throughput pico (Escenario A)</small><strong>1.582,7 req/s</strong><span>5.000 lecturas en 3,16 s (Redis + gzip)</span></div>
+      <div class="kpi"><small>Integridad transaccional SQL</small><strong style="color:var(--mint)">7 / 7 PASS</strong><span>0 sobreventas en &gt;58.000 solicitudes</span></div>
+    </section>
+
+    <h2>1. Diagnóstico del Fallo Previo (CP-04 Windows vs Laboratorio Linux)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:1rem;">Antes · Host Windows Desktop (Fase 038)</h3>
+        <p class="sub" style="margin-bottom:12px;">Winsock recorta <code>SOMAXCONN</code> a <code>200</code> por socket de escucha, rechazando ~75 % de las conexiones simultáneas con <code>ECONNREFUSED</code> antes de alcanzar Node o PostgreSQL.</p>
+        <table>
+          <tr><th>Métrica (1.000 req)</th><th class="num">fetch()</th><th class="num">node:http</th></tr>
+          <tr><td>Recibidas por API Core</td><td class="num">282</td><td class="num">232</td></tr>
+          <tr><td><code>ECONNREFUSED</code> (OS)</td><td class="num bad">718</td><td class="num bad">768</td></tr>
+          <tr><td>Sobreventas SQL</td><td class="num ok">0</td><td class="num ok">0</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:1rem;">Después · Clúster Docker Linux (Fase 039)</h3>
+        <p class="sub" style="margin-bottom:12px;">4 réplicas del mismo Monolito Modular + optimización de <code>Reservations.hold()</code> (1 round-trip en <code>lockBuyer</code>, <code>catalog.sector</code> fuera de <code>FOR UPDATE</code>, cortocircuito en agotado).</p>
+        <table>
+          <tr><th>Métrica (5.000 req)</th><th class="num">Esc. B (500 cupos)</th><th class="num">Esc. C (1 cupo)</th></tr>
+          <tr><td>Recibidas por API Core</td><td class="num ok">5.000 / 5.000</td><td class="num ok">5.000 / 5.000</td></tr>
+          <tr><td>Errores técnicos</td><td class="num ok">0</td><td class="num ok">0</td></tr>
+          <tr><td>Éxitos / Rechazos 409</td><td class="num ok">500 / 4.500</td><td class="num ok">1 / 4.999</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2>2. Validación Progresiva con Barrera Real (100 → 5.000)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Nivel</th><th class="num">Cupo</th><th class="num">Recibidas</th><th class="num">200 OK</th><th class="num">409 Comercial</th><th class="num">Errores Técnicos</th><th class="num">TX / RX Spread</th><th class="num">Throughput</th><th class="num">p50 / p95 (ms)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>100</strong></td><td class="num">10</td><td class="num">100</td><td class="num ok">10</td><td class="num">90</td><td class="num ok">0</td><td class="num">143 / 683 ms</td><td class="num">23,79 req/s</td><td class="num">3.802 / 4.079</td></tr>
+          <tr><td><strong>500</strong></td><td class="num">50</td><td class="num">500</td><td class="num ok">50</td><td class="num">450</td><td class="num ok">0</td><td class="num">337 / 1.052 ms</td><td class="num">132,94 req/s</td><td class="num">2.606 / 3.375</td></tr>
+          <tr><td><strong>1.000</strong></td><td class="num">100</td><td class="num">1.000</td><td class="num ok">100</td><td class="num">900</td><td class="num ok">0</td><td class="num">126 / 936 ms</td><td class="num">155,03 req/s</td><td class="num">4.608 / 6.157</td></tr>
+          <tr><td><strong>2.500</strong></td><td class="num">250</td><td class="num">2.500</td><td class="num ok">250</td><td class="num">2.250</td><td class="num ok">0</td><td class="num">902 / 1.386 ms</td><td class="num">166,64 req/s</td><td class="num">10.639 / 13.864</td></tr>
+          <tr><td><strong>5.000</strong></td><td class="num">500</td><td class="num">5.000</td><td class="num ok">500</td><td class="num">4.500</td><td class="num ok">0</td><td class="num">1.325 / 2.874 ms</td><td class="num">148,51 req/s</td><td class="num">22.442 / 31.600</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Escenarios Obligatorios de 5.000 Peticiones (Repeticiones 3× en A, B y C)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Escenario</th><th class="num">Solicitudes</th><th class="num">200 OK</th><th class="num">409 Comercial</th><th class="num">Errores Técnicos</th><th class="num">Throughput</th><th class="num">p50 / p95 / p99 (ms)</th><th class="num">Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A · Catálogo (#1 / #2 / #3)</strong></td><td class="num">5.000 × 3</td><td class="num ok">5.000 / 5.000 / 5.000</td><td class="num">0</td><td class="num ok">0 / 0 / 0</td><td class="num">1.051 – 1.583 req/s</td><td class="num">1.939 / 2.578 / 2.704 (#3)</td><td class="num">3,16 – 4,76 s</td></tr>
+          <tr><td><strong>B · 500 cupos (#1 / #2 / #3)</strong></td><td class="num">5.000 × 3</td><td class="num ok">500 / 500 / 500</td><td class="num">4.500 × 3</td><td class="num ok">0 / 0 / 0</td><td class="num">170,5 – 179,5 req/s</td><td class="num">19.334 / 26.298 / 26.816 (#1)</td><td class="num">27,8 – 29,3 s</td></tr>
+          <tr><td><strong>C · 1 cupo (#1 / #2 / #3)</strong></td><td class="num">5.000 × 3</td><td class="num ok">1 / 1 / 1</td><td class="num">4.999 × 3</td><td class="num ok">0 / 0 / 0</td><td class="num">233,7 – 285,9 req/s</td><td class="num">9.866 / 15.864 / 16.166 (#3)</td><td class="num">17,5 – 21,4 s</td></tr>
+          <tr><td><strong>D · 5.000 Mixto (Cat+Res+Pag+QR)</strong></td><td class="num">5.000</td><td class="num ok">4.000</td><td class="num">1.000</td><td class="num ok">0</td><td class="num">626,8 req/s</td><td class="num">3.008 / 6.823 / 7.383</td><td class="num">7,98 s</td></tr>
+          <tr><td><strong>E · Sostenido 15 s (200 flujos)</strong></td><td class="num">13.345</td><td class="num ok">10.818</td><td class="num">2.527</td><td class="num ok">0</td><td class="num">861,0 req/s</td><td class="num">4,81 / 1.296 / 2.026</td><td class="num">15,50 s</td></tr>
+        </tbody>
+      </table>
+
+      <div class="bar-chart" aria-label="Comparativa de Throughput por Escenario">
+        <div class="bar-row"><span>Escenario A (#3)</span><div class="bar-track"><div class="bar-fill mint" style="width:100%"></div></div><strong>1.583 req/s</strong></div>
+        <div class="bar-row"><span>Escenario E (15s)</span><div class="bar-track"><div class="bar-fill mint" style="width:54.4%"></div></div><strong>861 req/s</strong></div>
+        <div class="bar-row"><span>Escenario D (Mix)</span><div class="bar-track"><div class="bar-fill" style="width:39.6%"></div></div><strong>627 req/s</strong></div>
+        <div class="bar-row"><span>Escenario C (#3)</span><div class="bar-track"><div class="bar-fill" style="width:18.1%"></div></div><strong>286 req/s</strong></div>
+        <div class="bar-row"><span>Escenario B (#1)</span><div class="bar-track"><div class="bar-fill" style="width:11.3%"></div></div><strong>180 req/s</strong></div>
+      </div>
+    </div>
+
+    <h2>4. Verificación SQL Directa en PostgreSQL 16 (7/7 Invariantes)</h2>
+    <div class="sql-grid">
+      <div class="sql-item"><strong>0 sobreventas</strong><code>sold_count + active_holds_count &gt; capacity</code> → 0 filas</div>
+      <div class="sql-item"><strong>0 inventarios negativos</strong><code>sold_count &lt; 0 OR active_holds_count &lt; 0</code> → 0 filas</div>
+      <div class="sql-item"><strong>0 desfase de holds</strong><code>active_holds_count == sum(PENDING_PAYMENT)</code> → OK</div>
+      <div class="sql-item"><strong>0 desfase de ventas</strong><code>sold_count == sum(CONFIRMED)</code> → OK</div>
+      <div class="sql-item"><strong>0 pagos duplicados</strong><code>GROUP BY reservation_id HAVING count &gt; 1</code> → 0 filas</div>
+      <div class="sql-item"><strong>Emisión 1:1 exacta</strong><code>sum(CONFIRMED.quantity) == count(tickets)</code> → true</div>
+      <div class="sql-item"><strong>Admisión única por QR</strong><code>access_admissions == admitted attempts</code> → true</div>
+    </div>
+
+    <div class="note">
+      <strong>Distinción obligatoria Laboratorio vs Producción:</strong> Estos resultados demuestran la capacidad de <strong>5.000 peticiones simultáneas con 0 errores técnicos y 0 sobreventas</strong> en laboratorio Docker Linux (4 réplicas del Monolito Modular API Core + PostgreSQL 16 + Redis 7.4). El despliegue académico público en Azure Container Apps (plan Consumption) + Neon/Upstash Free opera con 1 réplica base y no fue saturado durante estas pruebas.
+    </div>
+
+    <footer>
+      AFORO · IS-488 Arquitectura de Software (UNSCH) · Spec Kit 039 · Datos brutos verificables en <code>specs/039-concurrent-capacity-validation/evidencias/benchmark-5000-report.json</code>
+    </footer>
+  </div>
+</body>
+</html>
