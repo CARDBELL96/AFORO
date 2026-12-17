@@ -1,0 +1,2 @@
+# Plan de rodaje
+Auditar el cliente y las evidencias disponibles. Probar recorridos locales aislados en Chrome con Playwright. Elegir los planos después de revisar la carga de fotografías y excluir identificadores sensibles. Usar Remotion para temporización y curvas, un compositor de GPU para el acabado y FFmpeg para codificación y control. Conservar originales y pistas por separado. Revisar la secuencia antes del máster y después del multiplexado. Sin cambios funcionales, infraestructura ni despliegues.

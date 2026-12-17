@@ -1,0 +1,75 @@
+{
+  "profile": "visual",
+  "humanReview": true,
+  "maxIterations": 8,
+  "timeoutMs": 1800000,
+  "gates": {
+    "G01": {
+      "required": true
+    },
+    "G02": {
+      "required": true
+    },
+    "G03": {
+      "required": true
+    },
+    "G04": {
+      "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+    },
+    "G05": {
+      "required": true
+    },
+    "G06": {
+      "required": true
+    },
+    "G07": {
+      "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+    },
+    "G08": {
+      "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+    },
+    "G09": {
+      "required": true
+    },
+    "G10": {
+      "required": true
+    }
+  },
+  "criteria": [
+    {
+      "id": "CA-01-G01",
+      "gate": "G01",
+      "requirement": "CA-01 · Cobertura y duración"
+    },
+    {
+      "id": "CA-04-G02",
+      "gate": "G02",
+      "requirement": "CA-04 · Compilación"
+    },
+    {
+      "id": "CA-04-G03",
+      "gate": "G03",
+      "requirement": "CA-04 · Regresión"
+    },
+    {
+      "id": "CA-02-G05",
+      "gate": "G05",
+      "requirement": "CA-02 · Recorridos de navegador"
+    },
+    {
+      "id": "CA-04-G06",
+      "gate": "G06",
+      "requirement": "CA-04 · Datos y modo DEMO"
+    },
+    {
+      "id": "CA-03-G09",
+      "gate": "G09",
+      "requirement": "CA-03 · Exportaciones reproducibles"
+    },
+    {
+      "id": "CA-04-G10",
+      "gate": "G10",
+      "requirement": "CA-04 · Inventario y conservación"
+    }
+  ]
+}

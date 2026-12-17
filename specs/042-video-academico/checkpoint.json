@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "visual",
+    "humanReview": true,
+    "maxIterations": 8,
+    "timeoutMs": 900000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "reason": "Sin integración con servicios nuevos. Solo producción audiovisual local."
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "required": true
+      },
+      "G08": {
+        "required": true
+      },
+      "G09": {
+        "required": true
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01-G01",
+        "gate": "G01",
+        "requirement": "CA-01 · Guion y correspondencia con el encargo"
+      },
+      {
+        "id": "CA-04-G02",
+        "gate": "G02",
+        "requirement": "CA-04 · Compilación Web"
+      },
+      {
+        "id": "CA-04-G03",
+        "gate": "G03",
+        "requirement": "CA-04 · Pruebas de regresión Web"
+      },
+      {
+        "id": "CA-02-G05",
+        "gate": "G05",
+        "requirement": "CA-02 · Evidencia Playwright y navegador"
+      },
+      {
+        "id": "CA-04-G06",
+        "gate": "G06",
+        "requirement": "CA-04 · Protección de datos y QR"
+      },
+      {
+        "id": "CA-02-G07",
+        "gate": "G07",
+        "requirement": "CA-02 · Fronteras de arquitectura y decisiones"
+      },
+      {
+        "id": "CA-02-G08",
+        "gate": "G08",
+        "requirement": "CA-02 · Cifras de laboratorio trazables"
+      },
+      {
+        "id": "CA-03-G09",
+        "gate": "G09",
+        "requirement": "CA-03 · Montaje final con voz y sincronía comprobada"
+      },
+      {
+        "id": "CA-04-G10",
+        "gate": "G10",
+        "requirement": "CA-04 · Registro y control del MP4 definitivo"
+      }
+    ]
+  },
+  "status": "AWAITING_HUMAN_REVIEW",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.404Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01-G01",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.606Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.827Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G02",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.049Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.303Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G03",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.571Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.811Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02-G05",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.066Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.320Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G06",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.639Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G07",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.935Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02-G07",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.215Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G08",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.481Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02-G08",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.777Z"
+    },
+    {
+      "kind": "resume",
+      "note": "Se recibieron 1.m4a a 9.m4a. Se verificará el corte final y se mantendrá la aprobación artística para el estudiante.",
+      "time": "2026-12-17T00:08:39.635Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G09",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:50.877Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03-G09",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.064Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.243Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G10",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.411Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.404Z"
+    },
+    "G02": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.827Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.303Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.811Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.320Z"
+    },
+    "G07": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.935Z"
+    },
+    "G08": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.481Z"
+    },
+    "G09": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:50.877Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.243Z"
+    }
+  },
+  "criteria": {
+    "CA-01-G01": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:16.606Z"
+    },
+    "CA-04-G02": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.049Z"
+    },
+    "CA-04-G03": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:17.571Z"
+    },
+    "CA-02-G05": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.066Z"
+    },
+    "CA-04-G06": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:18.639Z"
+    },
+    "CA-02-G07": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.215Z"
+    },
+    "CA-02-G08": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-16T18:53:19.777Z"
+    },
+    "CA-03-G09": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.064Z"
+    },
+    "CA-04-G10": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T00:24:51.411Z"
+    }
+  },
+  "reviews": {},
+  "issues": [
+    {
+      "cause": "Faltan nueve tomas del estudiante",
+      "evidence": "evidencia.md",
+      "attempts": "Se verificó el MP4 provisional y la carpeta Narracion continúa vacía.",
+      "impact": "Faltan la mezcla con voz humana y la verificación auditiva.",
+      "next": "Reanudar con las tomas, exportar con Renderizar.cmd, verificar voz y sincronía y solicitar revisión del estudiante.",
+      "time": "2026-12-16T18:54:39.110Z"
+    }
+  ]
+}

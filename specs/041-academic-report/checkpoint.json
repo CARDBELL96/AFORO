@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "docs",
+    "maxIterations": 8,
+    "timeoutMs": 120000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G03": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G04": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G05": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G06": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G07": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G08": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G09": {
+        "reason": "Perfil documental. Se conserva el software congelado y se contrasta la evidencia publicada sin revalidar el producto completo."
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "gate": "G01",
+        "id": "CA-01",
+        "requirement": "Trazabilidad de los 17 criterios, versión y ensayos 038 a 040."
+      },
+      {
+        "gate": "G10",
+        "id": "CA-02",
+        "requirement": "DOCX, PDF, índices verificados y revisión editorial."
+      }
+    ]
+  },
+  "status": "DONE",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:08.883Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01",
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:08.968Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:09.057Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02",
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:09.147Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:08.883Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:09.057Z"
+    }
+  },
+  "criteria": {
+    "CA-01": {
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:08.968Z"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "evidence": "resultados.md",
+      "time": "2026-12-15T18:04:09.147Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}

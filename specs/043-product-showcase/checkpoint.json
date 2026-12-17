@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "config": {
+    "profile": "visual",
+    "humanReview": true,
+    "maxIterations": 8,
+    "timeoutMs": 1800000,
+    "gates": {
+      "G01": {
+        "required": true
+      },
+      "G02": {
+        "required": true
+      },
+      "G03": {
+        "required": true
+      },
+      "G04": {
+        "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+      },
+      "G05": {
+        "required": true
+      },
+      "G06": {
+        "required": true
+      },
+      "G07": {
+        "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+      },
+      "G08": {
+        "reason": "Pieza audiovisual independiente sin cambios de integración, arquitectura ni rendimiento del producto."
+      },
+      "G09": {
+        "required": true
+      },
+      "G10": {
+        "required": true
+      }
+    },
+    "criteria": [
+      {
+        "id": "CA-01-G01",
+        "gate": "G01",
+        "requirement": "CA-01 · Cobertura y duración"
+      },
+      {
+        "id": "CA-04-G02",
+        "gate": "G02",
+        "requirement": "CA-04 · Compilación"
+      },
+      {
+        "id": "CA-04-G03",
+        "gate": "G03",
+        "requirement": "CA-04 · Regresión"
+      },
+      {
+        "id": "CA-02-G05",
+        "gate": "G05",
+        "requirement": "CA-02 · Recorridos de navegador"
+      },
+      {
+        "id": "CA-04-G06",
+        "gate": "G06",
+        "requirement": "CA-04 · Datos y modo DEMO"
+      },
+      {
+        "id": "CA-03-G09",
+        "gate": "G09",
+        "requirement": "CA-03 · Exportaciones reproducibles"
+      },
+      {
+        "id": "CA-04-G10",
+        "gate": "G10",
+        "requirement": "CA-04 · Inventario y conservación"
+      }
+    ]
+  },
+  "status": "AWAITING_HUMAN_REVIEW",
+  "history": [
+    {
+      "kind": "gate",
+      "id": "G01",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.672Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-01-G01",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.769Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G02",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.855Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G02",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.949Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G03",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.044Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G03",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.137Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G05",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.237Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-02-G05",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.337Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G06",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.438Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G06",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.553Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G09",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.672Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-03-G09",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.781Z"
+    },
+    {
+      "kind": "gate",
+      "id": "G10",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.900Z"
+    },
+    {
+      "kind": "criterion",
+      "id": "CA-04-G10",
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:26.016Z"
+    }
+  ],
+  "results": {
+    "G01": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.672Z"
+    },
+    "G02": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.855Z"
+    },
+    "G03": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.044Z"
+    },
+    "G05": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.237Z"
+    },
+    "G06": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.438Z"
+    },
+    "G09": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.672Z"
+    },
+    "G10": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.900Z"
+    }
+  },
+  "criteria": {
+    "CA-01-G01": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.769Z"
+    },
+    "CA-04-G02": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:24.949Z"
+    },
+    "CA-04-G03": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.137Z"
+    },
+    "CA-02-G05": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.337Z"
+    },
+    "CA-04-G06": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.553Z"
+    },
+    "CA-03-G09": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:25.781Z"
+    },
+    "CA-04-G10": {
+      "status": "PASS",
+      "evidence": "evidencia.md",
+      "time": "2026-12-17T01:20:26.016Z"
+    }
+  },
+  "reviews": {},
+  "issues": []
+}
