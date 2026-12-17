@@ -43,4 +43,9 @@ Este índice organiza toda la documentación oficial del repositorio **AFORO** (
   - [`specs/035-discover-identity-social/`](../specs/035-discover-identity-social/) (Identidad visual, Open Graph 200 eventos, Discover)
   - [`specs/036-creative-intelligence-wallet/`](../specs/036-creative-intelligence-wallet/) (Creative Workspace, Digital Wallet + Hotfix móvil 036.1)
   - [`specs/037-floating-discover/`](../specs/037-floating-discover/) (Floating Discover lazy-loaded)
-  - [`specs/040-repository-release-readiness/`](../specs/040-repository-release-readiness/) (Reorganización final y entrega)
+  - [`specs/040-repository-release-readiness/`](../specs/040-repository-release-readiness/) (Migración a `apps/`, release `v1.1.1` y verificación CI)
+- **Entregables Académicos, Audiovisuales y Depuración Final (Fases 041–044)**:
+  - [`specs/041-academic-report/`](../specs/041-academic-report/) (Informe final académico — archivos DOCX/PDF conservados localmente en `ENTREGA_FINAL_AFORO/01_INFORME/`)
+  - [`specs/042-video-academico/`](../specs/042-video-academico/) (Video académico — archivos MP4 y narración conservados localmente en `ENTREGA_FINAL_AFORO/02_VIDEO/`)
+  - [`specs/043-product-showcase/`](../specs/043-product-showcase/) (Product Showcase 4K/FHD — conservado localmente en `ENTREGA_FINAL_AFORO/03_PRODUCT_SHOWCASE/`)
+  - [`specs/044-final-repository-cleanup/`](../specs/044-final-repository-cleanup/) (Reorganización final del repositorio, política de publicación pública y sincronización de `dev` y `main`)

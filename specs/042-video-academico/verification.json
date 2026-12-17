@@ -1,0 +1,85 @@
+{
+  "profile": "visual",
+  "humanReview": true,
+  "maxIterations": 8,
+  "timeoutMs": 900000,
+  "gates": {
+    "G01": {
+      "required": true
+    },
+    "G02": {
+      "required": true
+    },
+    "G03": {
+      "required": true
+    },
+    "G04": {
+      "reason": "Sin integración con servicios nuevos. Solo producción audiovisual local."
+    },
+    "G05": {
+      "required": true
+    },
+    "G06": {
+      "required": true
+    },
+    "G07": {
+      "required": true
+    },
+    "G08": {
+      "required": true
+    },
+    "G09": {
+      "required": true
+    },
+    "G10": {
+      "required": true
+    }
+  },
+  "criteria": [
+    {
+      "id": "CA-01-G01",
+      "gate": "G01",
+      "requirement": "CA-01 · Guion y correspondencia con el encargo"
+    },
+    {
+      "id": "CA-04-G02",
+      "gate": "G02",
+      "requirement": "CA-04 · Compilación Web"
+    },
+    {
+      "id": "CA-04-G03",
+      "gate": "G03",
+      "requirement": "CA-04 · Pruebas de regresión Web"
+    },
+    {
+      "id": "CA-02-G05",
+      "gate": "G05",
+      "requirement": "CA-02 · Evidencia Playwright y navegador"
+    },
+    {
+      "id": "CA-04-G06",
+      "gate": "G06",
+      "requirement": "CA-04 · Protección de datos y QR"
+    },
+    {
+      "id": "CA-02-G07",
+      "gate": "G07",
+      "requirement": "CA-02 · Fronteras de arquitectura y decisiones"
+    },
+    {
+      "id": "CA-02-G08",
+      "gate": "G08",
+      "requirement": "CA-02 · Cifras de laboratorio trazables"
+    },
+    {
+      "id": "CA-03-G09",
+      "gate": "G09",
+      "requirement": "CA-03 · Montaje final con voz y sincronía comprobada"
+    },
+    {
+      "id": "CA-04-G10",
+      "gate": "G10",
+      "requirement": "CA-04 · Registro y control del MP4 definitivo"
+    }
+  ]
+}

@@ -103,12 +103,22 @@ AFORO-Fusion/
 ├── docs/                     # Documentación oficial (Análisis, Arquitectura, Diseño, C4, ADRs)
 ├── lab/                      # Espacio experimental separado del producto
 ├── scripts/                  # Herramientas de desarrollo, marca, despliegue cloud y gobernanza
-├── specs/                    # GitHub Spec Kit (001 a 040: specs, planes, tareas, evidencias)
+├── specs/                    # GitHub Spec Kit (001 a 044: specs, planes, tareas, evidencias)
 ├── tests/                    # Pruebas E2E Playwright de exhibición
 ├── Dockerfile                # Imagen multi-stage non-root de API Core
 ├── package.json              # Scripts raíz de orquestación (sin Nx/Turborepo)
 └── playwright.config.cjs     # Configuración Playwright
 ```
+
+### Separación de artefactos (Repositorio público vs. Entrega local)
+
+| Categoría | Ubicación | Distribución | Contenido |
+|---|---|---|---|
+| **Producto funcional (`v1.1.1`)** | [`apps/`](apps/) y [`backend/`](backend/) | Público en GitHub | AFORO Web, AFORO Studio (+ Admin Plus), AFORO Access y API Core. |
+| **Documentación técnica** | [`docs/`](docs/) | Público en GitHub | Análisis, arquitectura, diseño interno, Modelo C4 y `ADR-001` a `ADR-009`. |
+| **Evidencias experimentales y SDD** | [`specs/`](specs/) (`001`–`044`) y [`lab/`](lab/) | Público en GitHub | Especificaciones, pruebas de concurrencia 5.000 req, reportes y trazabilidad. |
+| **Entrega académica local** | `ENTREGA_FINAL_AFORO/01_INFORME/`, `02_VIDEO/`, `05_EVIDENCIAS/` | **Solo local** (`.gitignore`) | Informe Word/PDF (138 pág.), video académico con voz humana, grabaciones y evidencias consolidadas. |
+| **Material audiovisual comercial** | `ENTREGA_FINAL_AFORO/03_PRODUCT_SHOWCASE/` | **Solo local** (`.gitignore`) | *AFORO — The Experience* (máster 4K y copia Full HD, proyecto editable, audio y control de calidad). |
 
 ---
 
@@ -196,7 +206,12 @@ En estricto cumplimiento del **Principio IV (Honestidad Técnica)** de la [Const
 - **Decisiones Arquitectónicas (`ADR-001` a `ADR-009`)**: [`docs/complementos/adrs/`](docs/complementos/adrs/)
 - **Modelo C4 (Niveles 1 a 4)**: [`docs/04-modelo-c4/`](docs/04-modelo-c4/) y diagramas en [`docs/diagramas-exportados/`](docs/diagramas-exportados/)
 - **Cierre académico y matriz de trazabilidad**: [`specs/038-final-academic-validation/cierre-academico.md`](specs/038-final-academic-validation/cierre-academico.md) y [`matriz-trazabilidad.md`](specs/038-final-academic-validation/matriz-trazabilidad.md)
-- **Expediente de entrega y migración (Fase 040)**: [`specs/040-repository-release-readiness/resultados.md`](specs/040-repository-release-readiness/resultados.md)
+- **Expediente de entrega y release `v1.1.1` (Fase 040)**: [`specs/040-repository-release-readiness/resultados.md`](specs/040-repository-release-readiness/resultados.md)
+- **Consolidación documental, audiovisual y sincronización final (Fases 041–044)**:
+  - Informe final académico: [`specs/041-academic-report/resultados.md`](specs/041-academic-report/resultados.md) *(entregable DOCX/PDF conservado localmente en `ENTREGA_FINAL_AFORO/01_INFORME/`)*
+  - Video académico: [`specs/042-video-academico/evidencia.md`](specs/042-video-academico/evidencia.md) *(entregable MP4 y locución conservados localmente en `ENTREGA_FINAL_AFORO/02_VIDEO/`)*
+  - Product Showcase: [`specs/043-product-showcase/evidencia.md`](specs/043-product-showcase/evidencia.md) *(máster 4K/FHD conservado localmente en `ENTREGA_FINAL_AFORO/03_PRODUCT_SHOWCASE/`)*
+  - Reorganización definitiva y política de publicación: [`specs/044-final-repository-cleanup/resultados.md`](specs/044-final-repository-cleanup/resultados.md)
 
 ### Procedimiento rápido de evaluación académica
 1. Explorar https://aforo.tech (cartelera de 200 eventos, `/escena-local` filtrando **Ayacucho**, asistente flotante **Discover** en esquina inferior derecha, compra DEMO y **Wallet** móvil/escritorio).
