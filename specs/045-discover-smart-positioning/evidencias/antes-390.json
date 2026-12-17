@@ -1,0 +1,23 @@
+{
+  "route": "/eventos/the-1975-aforo-sessions",
+  "bar": {
+    "top": 772,
+    "bottom": 844,
+    "left": 0,
+    "right": 390
+  },
+  "buyBtn": {
+    "top": 784,
+    "bottom": 832,
+    "left": 223,
+    "right": 374
+  },
+  "launcher": {
+    "top": 779,
+    "bottom": 830,
+    "left": 170,
+    "right": 376
+  },
+  "overlapsBar": true,
+  "overlapsBuyButton": true
+}

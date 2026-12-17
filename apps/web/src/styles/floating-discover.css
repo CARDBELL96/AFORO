@@ -2,6 +2,10 @@
    Asistente conversacional flotante global (Carbon / Coral / Lime), carga diferida y arquitectura mobile-first. */
 
 .fd-root {
+  --fd-sat: env(safe-area-inset-top, 0px);
+  --fd-sab: env(safe-area-inset-bottom, 0px);
+  --fd-sal: env(safe-area-inset-left, 0px);
+  --fd-sar: env(safe-area-inset-right, 0px);
   position: fixed;
   right: calc(1.25rem + env(safe-area-inset-right, 0px));
   bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
@@ -9,16 +13,77 @@
   pointer-events: none;
 }
 
+.fd-root[data-fd-edge='left'][data-fd-state='open'],
+.fd-root[data-fd-edge='left'][data-fd-state='expanded'] {
+  right: auto;
+  left: calc(1.25rem + env(safe-area-inset-left, 0px));
+}
+
 .fd-root[data-fd-suppressed='true'] {
   display: none;
 }
 
 .fd-launcher-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.6rem;
   pointer-events: auto;
+  will-change: transform;
+}
+
+.fd-launcher-wrap.is-left {
+  align-items: flex-start;
+}
+
+.fd-launcher-wrap.is-dragging {
+  transition: none !important;
+}
+
+.fd-launcher-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fd-launcher-wrap.is-left .fd-launcher-controls {
+  flex-direction: row-reverse;
+}
+
+.fd-reset-btn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  background: rgba(20, 22, 27, 0.92);
+  color: #e8e5df;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fd-launcher-controls:hover .fd-reset-btn,
+.fd-launcher-controls:focus-within .fd-reset-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fd-reset-btn:hover,
+.fd-reset-btn:focus-visible {
+  border-color: rgba(216, 243, 106, 0.72);
+  color: #d8f36a;
+  outline: 2px solid rgba(216, 243, 106, 0.7);
+  outline-offset: 2px;
 }
 
 /* Mensaje de bienvenida discreto y temporal */
@@ -48,12 +113,13 @@
   cursor: pointer;
 }
 
-/* Launcher fijo inferior derecho fiel a la identidad AFORO Discover */
+/* Launcher flotante adaptable y arrastrable fiel a la identidad AFORO Discover */
 .fd-launcher {
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 44px;
   min-height: 56px;
   padding: 0.5rem 0.95rem 0.5rem 0.55rem;
   border-radius: 18px;
@@ -62,14 +128,48 @@
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
   color: #f4f0e8;
   text-align: left;
-  cursor: pointer;
+  cursor: grab;
   backdrop-filter: blur(12px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fd-launcher--dragging {
+  cursor: grabbing;
+  border-color: rgba(216, 243, 106, 0.8);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.68);
+  transform: scale(1.04);
+}
+
+.fd-launcher--compact {
+  width: 52px;
+  height: 52px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  justify-content: center;
+  background: rgba(20, 22, 27, 0.96);
+  border: 1.5px solid rgba(216, 243, 106, 0.72);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.54);
+}
+
+.fd-launcher--compact .fd-launcher__orb {
+  width: 42px;
+  height: 42px;
 }
 
 .fd-launcher:hover,
 .fd-launcher:focus-visible {
   border-color: rgba(216, 243, 106, 0.65);
   box-shadow: 0 20px 52px rgba(0, 0, 0, 0.62);
+}
+
+.fd-launcher:focus-visible {
+  outline: 2px solid #d8f36a;
+  outline-offset: 3px;
 }
 
 .fd-launcher--minimized {
@@ -750,16 +850,22 @@
     bottom: 0;
   }
 
-  .fd-launcher {
+  .fd-launcher:not(.fd-launcher--compact) {
     min-height: 50px;
     padding: 0.42rem 0.8rem 0.42rem 0.45rem;
     border-radius: 999px;
     gap: 0.55rem;
   }
 
-  .fd-launcher__orb {
+  .fd-launcher:not(.fd-launcher--compact) .fd-launcher__orb {
     width: 36px;
     height: 36px;
+  }
+
+  .fd-root[data-fd-edge='left'][data-fd-state='open'],
+  .fd-root[data-fd-edge='left'][data-fd-state='expanded'] {
+    left: 0;
+    right: 0;
   }
 
   .fd-launcher__copy strong {
@@ -812,10 +918,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fd-launcher {
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  .fd-launcher-wrap {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .fd-launcher:hover {
+  .fd-reset-btn {
+    transition: opacity 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .fd-launcher {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+  }
+  .fd-launcher:not(.fd-launcher--dragging):hover {
     transform: translateY(-2px);
   }
   .fd-window {

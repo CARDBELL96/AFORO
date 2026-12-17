@@ -1,0 +1,499 @@
+{
+  "verifiedAt": "2026-12-17T02:15:08.085Z",
+  "chromium": {
+    "engine": "chromium",
+    "viewports": [
+      {
+        "viewport": "mobile-320",
+        "width": 320,
+        "height": 660,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 256,
+          "top": 517,
+          "right": 308,
+          "bottom": 569,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 581,
+          "bottom": 660
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-360",
+        "width": 360,
+        "height": 740,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 296,
+          "top": 604,
+          "right": 348,
+          "bottom": 656,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 668,
+          "bottom": 740
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-375",
+        "width": 375,
+        "height": 812,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 311,
+          "top": 676,
+          "right": 363,
+          "bottom": 728,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 740,
+          "bottom": 812
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-390",
+        "width": 390,
+        "height": 844,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 326,
+          "top": 708,
+          "right": 378,
+          "bottom": 760,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 772,
+          "bottom": 844
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-414",
+        "width": 414,
+        "height": 896,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 350,
+          "top": 760,
+          "right": 402,
+          "bottom": 812,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 824,
+          "bottom": 896
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-430",
+        "width": 430,
+        "height": 932,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 366,
+          "top": 796,
+          "right": 418,
+          "bottom": 848,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 860,
+          "bottom": 932
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "landscape-667x375",
+        "width": 667,
+        "height": 375,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 603,
+          "top": 239,
+          "right": 655,
+          "bottom": 291,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 303,
+          "bottom": 375
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "tablet-768x1024",
+        "width": 768,
+        "height": 1024,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 704,
+          "top": 888,
+          "right": 756,
+          "bottom": 940,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 952,
+          "bottom": 1024
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "desktop-1440x900",
+        "width": 1440,
+        "height": 900,
+        "pass": true,
+        "hidden": false,
+        "compact": false,
+        "reason": "normal",
+        "launcher": {
+          "left": 1192,
+          "top": 822,
+          "right": 1419,
+          "bottom": 880,
+          "width": 227,
+          "height": 58
+        },
+        "bar": null,
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      }
+    ],
+    "interactions": {
+      "openAndClose": true,
+      "dragAndPersist": {
+        "afterDragEdge": "left",
+        "afterDragLeft": 12,
+        "persistedRaw": "{\"edge\":\"left\",\"yRatio\":0.3389}",
+        "homeEdge": "left",
+        "detailEdge": "left",
+        "afterResizeHiddenOrSafe": true,
+        "resetEdge": "right"
+      },
+      "mobileDemoPurchase": {
+        "hiddenWhenPickerOpen": true,
+        "suppressedInCart": true,
+        "suppressedInCheckout": true,
+        "demoOrderCompleted": true,
+        "suppressedInWallet": true,
+        "finalUrl": "http://127.0.0.1:50631/compra/AFR-ORDER-8881d512-edd9-4144-81d2-8df007d132d4"
+      }
+    },
+    "errors": []
+  },
+  "webkit": {
+    "engine": "webkit",
+    "viewports": [
+      {
+        "viewport": "mobile-320",
+        "width": 320,
+        "height": 660,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 256,
+          "top": 516,
+          "right": 308,
+          "bottom": 568,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 580,
+          "bottom": 660
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-360",
+        "width": 360,
+        "height": 740,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 296,
+          "top": 604,
+          "right": 348,
+          "bottom": 656,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 668,
+          "bottom": 740
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-375",
+        "width": 375,
+        "height": 812,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 311,
+          "top": 676,
+          "right": 363,
+          "bottom": 728,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 740,
+          "bottom": 812
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-390",
+        "width": 390,
+        "height": 844,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 326,
+          "top": 708,
+          "right": 378,
+          "bottom": 760,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 772,
+          "bottom": 844
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-414",
+        "width": 414,
+        "height": 896,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 350,
+          "top": 760,
+          "right": 402,
+          "bottom": 812,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 824,
+          "bottom": 896
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "mobile-430",
+        "width": 430,
+        "height": 932,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 366,
+          "top": 796,
+          "right": 418,
+          "bottom": 848,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 860,
+          "bottom": 932
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "landscape-667x375",
+        "width": 667,
+        "height": 375,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 603,
+          "top": 239,
+          "right": 655,
+          "bottom": 291,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 303,
+          "bottom": 375
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "tablet-768x1024",
+        "width": 768,
+        "height": 1024,
+        "pass": true,
+        "hidden": false,
+        "compact": true,
+        "reason": "above-bottom-bar",
+        "launcher": {
+          "left": 704,
+          "top": 888,
+          "right": 756,
+          "bottom": 940,
+          "width": 52,
+          "height": 52
+        },
+        "bar": {
+          "top": 952,
+          "bottom": 1024
+        },
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      },
+      {
+        "viewport": "desktop-1440x900",
+        "width": 1440,
+        "height": 900,
+        "pass": true,
+        "hidden": false,
+        "compact": false,
+        "reason": "normal",
+        "launcher": {
+          "left": 1192,
+          "top": 822,
+          "right": 1419,
+          "bottom": 880,
+          "width": 227,
+          "height": 58
+        },
+        "bar": null,
+        "overlapsBar": false,
+        "overlapsBuyButton": false,
+        "buyHitOk": true,
+        "minTouchOk": true
+      }
+    ],
+    "interactions": {
+      "openAndClose": true,
+      "dragAndPersist": {
+        "afterDragEdge": "left",
+        "afterDragLeft": 12,
+        "persistedRaw": "{\"edge\":\"left\",\"yRatio\":0.3389}",
+        "homeEdge": "left",
+        "detailEdge": "left",
+        "afterResizeHiddenOrSafe": true,
+        "resetEdge": "right"
+      },
+      "mobileDemoPurchase": {
+        "hiddenWhenPickerOpen": true,
+        "suppressedInCart": true,
+        "suppressedInCheckout": true,
+        "demoOrderCompleted": true,
+        "suppressedInWallet": true,
+        "finalUrl": "http://127.0.0.1:50631/compra/AFR-ORDER-d512b592-02f7-4bd1-9a0a-b09858125d81"
+      }
+    },
+    "errors": []
+  }
+}
