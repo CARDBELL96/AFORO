@@ -1,0 +1,27 @@
+{
+  "verifiedAt": "2026-12-17T02:19:43.774Z",
+  "url": "https://aforo.tech/eventos/the-1975-aforo-sessions",
+  "metrics390": {
+    "compact": true,
+    "reason": "above-bottom-bar",
+    "launcher": {
+      "left": 326,
+      "top": 708,
+      "right": 378,
+      "bottom": 760,
+      "width": 52,
+      "height": 52
+    },
+    "bar": {
+      "top": 772,
+      "bottom": 844
+    },
+    "overlapsBar": false,
+    "overlapsBuyButton": false,
+    "buyHitOk": true
+  },
+  "draggedEdge": "left",
+  "hiddenWhenPickerOpen": true,
+  "suppressedInCart": true,
+  "pageErrors": []
+}

@@ -73,11 +73,15 @@ export function FloatingDiscoverWidget({
   onChangeView,
   onTurnCountChange,
   onThinkingChange,
+  isCustomPosition = false,
+  onResetPosition,
 }: {
   viewState: FloatingDiscoverState;
   onChangeView: (next: FloatingDiscoverState) => void;
   onTurnCountChange: (count: number) => void;
   onThinkingChange: (thinking: boolean) => void;
+  isCustomPosition?: boolean;
+  onResetPosition?: () => void;
 }) {
   const { events, globalCity } = useStore();
   const { profile: user } = useSession();
@@ -365,6 +369,19 @@ export function FloatingDiscoverWidget({
         </div>
 
         <div className="fd-head__actions">
+          {isCustomPosition && onResetPosition && (
+            <button
+              type="button"
+              className="fd-icon-btn"
+              onClick={onResetPosition}
+              aria-label="Restablecer posición del botón Discover"
+              title="Restablecer posición del botón"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4L3 6.2M3 3.2v3h3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
           {turns.length > 0 && (
             <button
               type="button"
