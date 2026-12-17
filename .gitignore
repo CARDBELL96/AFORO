@@ -67,3 +67,10 @@ private-azure.json
 secrets/
 backups/
 AforoBackups/
+
+# AFORO — Entregables locales académicos y audiovisuales (privados / pesados; no publicar en GitHub)
+ENTREGA_FINAL_AFORO/
+audios/
+~$*.docx
+~$*.xlsx
+~$*.pptx
